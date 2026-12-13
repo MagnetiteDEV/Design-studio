@@ -479,6 +479,41 @@ textarea.import{width:100%;margin:0;min-height:90px;background:#0c0d12;color:#d7
 .code-hero h1{margin:0;font-size:clamp(32px,4.6vw,48px);font-weight:900;line-height:1.3}
 .code-hero p{margin:12px 0 0;color:var(--chrome-muted);font-size:16px;line-height:1.9}
 .code-more{margin-top:44px}
+
+/* ---------- page builder (Module 9) ---------- */
+#view-builder{max-width:760px;margin:auto;padding:34px 4px 40px;color:var(--chrome-text)}
+#view-builder h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);font-weight:900}
+#view-builder .bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#view-builder .bar>*,#view-builder .bx{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--chrome-line);background:var(--chrome-panel);color:var(--chrome-text);font:inherit}
+#view-builder .bar label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-builder input[type="file"]{max-width:100%}
+#view-builder .frame{margin:12px auto;border:6px solid #222;border-radius:32px;min-height:420px;max-width:360px;background:var(--aurora-base);overflow:hidden;color:var(--glass-label)}
+#view-builder .frame.ios{max-width:390px;border-radius:48px;padding-top:24px}
+#view-builder .frame.web{max-width:100%;border-width:1px;border-radius:12px}
+#view-builder .scr{display:flex;flex-direction:column;gap:12px;padding:16px}
+#view-builder .scr h2,#view-builder .scr p{margin:0}
+#view-builder .scr .btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}
+#view-builder .scr .field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}
+#view-builder .scr .row{display:flex;justify-content:space-between;align-items:center;min-height:48px}
+#view-builder .scr .card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}
+#view-builder .node{outline:1px dashed transparent;cursor:pointer;display:flex;flex-direction:column}
+#view-builder .node>*{pointer-events:none}
+#view-builder .node.on{outline:2px solid var(--primary)}
+#view-builder .node iframe{border:0;width:100%;height:80px}
+#view-builder textarea{width:100%;box-sizing:border-box;padding:8px;direction:ltr}
+#view-builder pre{direction:ltr;text-align:left;overflow:auto;max-height:420px;padding:12px;border-radius:12px;background:#111;color:#eee;font-size:12px}
+#view-builder .hint{margin:0 0 4px;color:var(--chrome-muted);line-height:1.9}
+#view-builder [data-b="preview"],#view-builder [data-b="exitPreview"]{background:var(--primary);color:var(--primary-foreground,#fff);border-color:transparent;font-weight:800}
+#view-builder .bar select{font:inherit;background:transparent;border:0;color:inherit;max-width:100%}
+#view-builder .nav-badge{align-self:flex-start;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--primary);color:var(--primary-foreground,#fff);font-size:12px;font-weight:700}
+#view-builder .pv-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#view-builder .pv-head .pv-name{flex:1;font-weight:900;font-size:17px}
+#view-builder .pv-link{cursor:pointer}
+#view-builder .pv-link iframe{pointer-events:none}
+#view-builder .frame.live .scr{animation:bz-in .28s ease}
+@keyframes bz-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#view-builder .frame.live .scr{animation:none}}
+body.reduced-motion #view-builder .frame.live .scr{animation:none}
 /* ---------- mobile ---------- */
 @media(max-width:1080px){
   #tool{padding:10px 14px calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -1467,6 +1502,7 @@ function showView(name){
   /* heavy subtrees are built on first open, not at startup */
   if(name==="components")ensureCatalog();
   else if(name==="code"){ensureCode();flushCode()}
+  else if(name==="builder")Builder.ensure()
   else if(name==="appearance"){syncEasy();updatePreviewChrome()}
   scrollTo({top:0});
   requestAnimationFrame(()=>{positionNavPucks();positionPucks($("#view-"+name))});
@@ -1615,6 +1651,7 @@ const IC={
  music:'<path d="M9 18.5V6l11-2v12.3a3.4 3.4 0 1 1-2-3.1V7L11 8.6v9.7a3.4 3.4 0 1 1-2-3.1Z"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
  trash:'<path d="M4 7h16l-1.2 13a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8Zm4-4h8l1 2H7Z"/>',
+ layout:'<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/>',
 };
 const icon=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${IC[n]||IC.star}</svg>`;
@@ -2399,11 +2436,11 @@ for(const[slug,nameFa,group,descriptionFa]of CATALOG){
 }
 
 /* ================================================================
-   Module 8 — Shell: the simple three-tab layout. Everything inside
+   Module 8 — Shell: the simple four-tab layout. Everything inside
    is generated by the modules above (looks, gauges, catalog, code).
    ================================================================ */
 const tool=$("#tool");
-const VIEWS=[["appearance","ظاهر","star"],["components","کامپوننت‌ها","book"],["code","گرفتن کد","copy"]];
+const VIEWS=[["appearance","ظاهر","star"],["components","کامپوننت‌ها","book"],["code","گرفتن کد","copy"],["builder","صفحه‌ساز","layout"]];
 tool.innerHTML=`
 <header id="topbar">
   <span class="brand"><span class="orb" aria-hidden="true"></span>استودیوی شیشه</span>
@@ -2489,6 +2526,7 @@ tool.innerHTML=`
   <div data-copy-cards>${copyCardsHtml()}</div>
   <div class="code-more" id="code-body"></div>
 </section>
+<section class="view" id="view-builder" aria-label="صفحه‌ساز"></section>
 </main>
 <nav id="dock" aria-label="بخش‌های ابزار"><span class="puck" aria-hidden="true"></span>
   ${VIEWS.map((v,i)=>`<button type="button" data-view="${v[0]}" aria-selected="${i===0}">${icon(v[2],21)}${v[1]}</button>`).join("")}
@@ -3513,34 +3551,18 @@ Store.subscribe(()=>{ /* keep the system switcher honest after imports */
   const sel=$("#ds-select");
   if(sel&&sel.value!==S.designSystem)sel.value=S.designSystem;
 });
-window.GlassStudio={
-  version:2,
-  registerComponent,unregisterComponent,
-  registerDesignSystem,activateDesignSystem,
-  registerExporter,
-  registries:{
-    components:()=>Registry.list("components"),
-    designSystems:()=>Registry.list("designSystems"),
-    exporters:()=>Registry.list("exporters"),
-  },
-  store:Store,scheduler:Scheduler,persistence:Persistence,
-  gauges:Gauges,tokens:TokenEngine,backdrops:Backdrops,
-  getState:()=>S,activeDesignSystem,renderComponentDemo,
-};
-
-/* init: only the appearance view is built up front; the catalog, advanced
-   settings and code export build lazily on first open. */
-const draft=Persistence.loadDraft();
-if(draft){draft.reducedMotion||=S.reducedMotion;S=draft}
-applyVars();renderPreview();renderEasy();syncChrome();
-renderDesignSystemSwitcher();updateCatalogCount();showView("appearance");
-requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
-  positionNavPucks();positionPucks($("#canvas-inner"))});
-</script>
-<script>
-"use strict";
-(()=>{
+/* ================================================================
+   Module 9 — Builder (صفحه‌ساز): multi-screen page builder with a
+   vertical node list, device frames, undo/redo, custom components,
+   screen navigation (node.nav = target screen id) with a live
+   interactive preview, and per-target code generation
+   (HTML/React/Compose/SwiftUI/Flutter x simple/MVVM/MVI; linked
+   projects generate all screens plus a state-based navigation shell,
+   unlinked projects keep the single-screen output). Self-contained;
+   talks to the shell only through
+   #view-builder, toast/copyText and window.GlassStudio.builder.
+   ================================================================ */
+const Builder=(()=>{
 const KEY="glass-studio-builder",e=escHtml;
 const q=s=>JSON.stringify(s), qd=s=>q(s).replace(/\$/g,"\\$"); // $ interpolates in Kotlin/Dart
 /* هر کامپوننت: [نام, متن پیش‌فرض, نوع state, html, react, compose, swift, flutter] */
@@ -3570,7 +3592,7 @@ const C={
  divider:["جداکننده","","",()=>"<hr>",()=>"<hr />",()=>"HorizontalDivider()",()=>"Divider()",()=>"const Divider()"],
 };
 const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
-const fresh=()=>({screens:[{name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
+const fresh=()=>({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
 const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 /* ورودی ذخیره‌شده یا واردشده غیرقابل‌اعتماد است */
@@ -3578,9 +3600,20 @@ function clean(p){
   const o=fresh();o.custom={};
   for(const[k,d]of Object.entries(p.custom||{}))if(/^x\d+$/.test(k))
     o.custom[k]={name:str(d.name,30),html:str(d.html,3000),react:str(d.react,3000),compose:str(d.compose,3000),swift:str(d.swift,3000),flutter:str(d.flutter,3000)};
-  o.screens=p.screens.slice(0,30).map(s=>({name:str(s.name,30),nodes:(s.nodes||[]).slice(0,100)
-    .filter(n=>has(C,n.type)||has(o.custom,n.type)).map(n=>({type:n.type,text:str(n.text,200)}))}));
+  /* صفحه‌ها id پایدار می‌گیرند؛ پروژه‌های قدیمی بدون id/nav هم سالم لود می‌شوند */
+  const used=new Set();
+  o.screens=p.screens.slice(0,30).map((s,i)=>{
+    let id=typeof s.id==="string"&&/^s[a-z0-9]{1,20}$/i.test(s.id)&&!used.has(s.id)?s.id:"";
+    if(!id){let k=i+1;while(used.has("s"+k))k++;id="s"+k}
+    used.add(id);
+    return{id,name:str(s.name,30),nodes:(s.nodes||[]).slice(0,100)
+      .filter(n=>has(C,n.type)||has(o.custom,n.type))
+      .map(n=>{const node={type:n.type,text:str(n.text,200)};
+        if((n.type==="button"||has(o.custom,n.type))&&typeof n.nav==="string")node.nav=n.nav;
+        return node})}});
   if(!o.screens.length)throw new Error("empty");
+  for(const s of o.screens)for(const n of s.nodes)if(n.nav&&!used.has(n.nav))delete n.nav;
+  if(Number.isInteger(p.cur)&&p.cur>=0&&p.cur<o.screens.length)o.cur=p.cur;
   for(const[k,l]of[["device",["android","ios","web"]],["target",["html","react","compose","swift","flutter"]],["arch",["simple","mvvm","mvi"]]])
     if(l.includes(p[k]))o[k]=p[k];
   return o;
@@ -3591,99 +3624,141 @@ const snap=()=>q(P);
 const save=()=>{try{localStorage.setItem(KEY,snap())}catch{toast("ذخیره نشد؛ پروژه را دانلود کن")}};
 function change(fn){past.push(snap());if(past.length>50)past.shift();future=[];fn();save();draw()}
 function travel(from,to){if(!from.length)return;to.push(snap());P=JSON.parse(from.pop());save();draw()}
+const uid=()=>{let id;do{id="s"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}while(P.screens.some(s=>s.id===id));return id};
+save(); /* مهاجرت id/nav پروژه‌ی قدیمی همان اول ذخیره می‌شود */
 
 /* ---------- code generation ---------- */
 const IDX={html:3,react:4,compose:5,swift:6,flutter:7};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-function code(){
-  const T=P.target,A=P.arch,S_=P.screens[P.cur],N="Screen"+(P.cur+1),st=[],ev=[];
+function screenBody(si,multi){
+  const T=P.target,A=P.arch,S_=P.screens[si],st=[],ev=[];
   const body=S_.nodes.map((n,i)=>{
     if(has(P.custom,n.type)){const d=P.custom[n.type],t=d[T];
       const lit=T==="html"?e(n.text):T==="compose"||T==="flutter"?qd(n.text):q(n.text);
-      return t?t.split("{text}").join(lit):(T==="html"||T==="react"?`<!-- ${d.name.replace(/[<>]/g,"")}: no ${T} template -->`:`// no ${T} template for ${n.type}`).replace(/^<!-- (.*) -->$/,T==="react"?"{/* $1 */}":"<!-- $1 -->")}
+      const out=t?t.split("{text}").join(lit):(T==="html"||T==="react"?`<!-- ${d.name.replace(/[<>]/g,"")}: no ${T} template -->`:`// no ${T} template for ${n.type}`).replace(/^<!-- (.*) -->$/,T==="react"?"{/* $1 */}":"<!-- $1 -->");
+      const ti=multi&&n.nav?P.screens.findIndex(x=>x.id===n.nav):-1;
+      if(ti<0||!t)return out;
+      if(T==="html")return `<div data-nav="${n.nav}">${out}</div>`;
+      if(T==="react")return `<div onClick={() => go(${ti})} role="button">${out}</div>`;
+      if(T==="compose")return `Box(Modifier.clickable { go(${ti}) }) { ${out} }`;
+      if(T==="swift")return `Group { ${out} }.onTapGesture { go(${ti}) }`;
+      return `GestureDetector(onTap: () => widget.go(${ti}), child: ${out})`}
     const c=C[n.type];let v="",s="";
-    if(c[2]==="event"){const id="onTap"+(i+1);ev.push(id);
+    if(c[2]==="event"){const ti=multi&&n.nav?P.screens.findIndex(x=>x.id===n.nav):-1;
+      if(ti>=0){if(T==="html")return `<button class="btn" data-nav="${n.nav}">${e(n.text)}</button>`;
+        v=T==="react"?`() => go(${ti})`:T==="flutter"?`() => widget.go(${ti})`:`{ go(${ti}) }`}
+      else{const id="onTap"+(i+1);ev.push(id);
       v=T==="swift"?(A==="simple"?"{}":A==="mvvm"?`vm.${id}`:`{ vm.send(.${id}) }`)
        :A==="simple"?(T==="flutter"?"() {}":T==="react"?"() => {}":"{}")
-       :A==="mvi"?(T==="react"?`() => dispatch({ type: "${id}" })`:T==="compose"?`{ onIntent(Intent.${cap(id)}) }`:`() => onIntent(${cap(id)}())`):id}
+       :A==="mvi"?(T==="react"?`() => dispatch({ type: "${id}" })`:T==="compose"?`{ onIntent(Intent.${cap(id)}) }`:`() => onIntent(${cap(id)}())`):id}}
     else if(c[2]){const id="field"+(i+1);st.push([id,c[2]]);
       v=T==="swift"?(A==="simple"?"$"+id:A==="mvvm"?"$vm."+id:`Binding(get: { vm.state.${id} }, set: { vm.send(.${id}($0)) })`):A==="simple"||T==="react"&&A==="mvvm"?id:"state."+id;
       s=A==="simple"?(T==="compose"?`{ ${id} = it }`:T==="flutter"?`(x) => setState(() => ${id} = x!)`:"set"+cap(id))
        :A==="mvi"?(T==="react"?`v => dispatch({ type: "${id}", v })`:T==="compose"?`{ onIntent(Intent.${cap(id)}(it)) }`:`(x) => onIntent(${cap(id)}(x!))`)
        :T==="compose"?`{ on${cap(id)}(it) }`:T==="flutter"?`(x) => on${cap(id)}(x!)`:"set"+cap(id)}
     return c[IDX[T]](n.text,v,s)});
+  return{body,st,ev};
+}
+function screenCode(si,multi){
+  const T=P.target,A=P.arch,N="Screen"+(si+1);
+  const{body,st,ev}=screenBody(si,multi);
   const L=(a,f,j="\n")=>a.map(f).join(j), pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
   const val=(k,l)=>k==="bool"?"false":l==="swift"?'""':l==="compose"?'""':"''";
   if(T==="html")return `<!doctype html>\n<html lang="fa" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:Vazirmatn,system-ui}${CSS}</style>\n<main class="scr">\n${pad(body,2)}\n</main>`;
   if(T==="react"){
     const hooks=L(st,([i,k])=>`  const [${i}, set${cap(i)}] = useState(${val(k)});`);
-    if(A==="simple")return `import { useState } from "react";\n\nexport default function ${N}() {\n${hooks}\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    if(A==="mvvm")return `import { useState } from "react";\n\n// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\nexport default function ${N}() {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    return `import { useReducer } from "react";\n\nconst initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\nexport default function ${N}() {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    const rImp=multi?"":`import { ${A==="mvi"?"useReducer":"useState"} } from "react";\n\n`,rExp=multi?"":"export default ",rSig=multi?"{ go }":"";
+    if(A==="simple")return `${rImp}${rExp}function ${N}(${rSig}) {\n${hooks}\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    if(A==="mvvm")return `${rImp}// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\n${rExp}function ${N}(${rSig}) {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
   }
   if(T==="compose"){
-    const imp="import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
+    const imp=multi?"":"import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
     const col=`Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {\n${pad(body,4)}\n}`;
     const ty=k=>k==="bool"?"Boolean":"String";
     const fields=L(st,([i,k])=>`val ${i}: ${ty(k)} = ${val(k,T)}`,", ");
     const state=st.length?`data class ${N}State(${fields})`:`class ${N}State`;
-    if(A==="simple")return `${imp}\n@Composable\nfun ${N}() {\n${L(st,([i,k])=>`    var ${i} by remember { mutableStateOf(${val(k,T)}) }`)}\n${pad([col],4)}\n}`;
+    if(A==="simple")return `${imp}\n@Composable\nfun ${N}(${multi?"go: (Int) -> Unit":""}) {\n${L(st,([i,k])=>`    var ${i} by remember { mutableStateOf(${val(k,T)}) }`)}\n${pad([col],4)}\n}`;
     const vmImp="import androidx.lifecycle.ViewModel\nimport androidx.lifecycle.viewmodel.compose.viewModel\n";
-    if(A==="mvvm")return `${imp}${vmImp}\n${state}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n${L(st,([i,k])=>`    fun on${cap(i)}(v: ${ty(k)}) { state = state.copy(${i} = v) }`)}\n${L(ev,i=>`    fun ${i}() {}`)}\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()) {\n    val state = vm.state\n${L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`    val ${i} = vm::${i}`)}\n${pad([col],4)}\n}`;
-    return `${imp}${vmImp}\n${state}\n\nsealed interface Intent {\n${L(st,([i,k])=>`    data class ${cap(i)}(val v: ${ty(k)}) : Intent`)}\n${L(ev,i=>`    data object ${cap(i)} : Intent`)}\n}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n    fun onIntent(i: Intent) {\n        when (i) {\n${L(st,([i])=>`            is Intent.${cap(i)} -> state = state.copy(${i} = i.v)`)}\n            else -> Unit\n        }\n    }\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()) {\n    val state = vm.state\n    val onIntent = vm::onIntent\n${pad([col],4)}\n}`;
+    if(A==="mvvm")return `${imp}${vmImp}\n${state}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n${L(st,([i,k])=>`    fun on${cap(i)}(v: ${ty(k)}) { state = state.copy(${i} = v) }`)}\n${L(ev,i=>`    fun ${i}() {}`)}\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()${multi?", go: (Int) -> Unit":""}) {\n    val state = vm.state\n${L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`    val ${i} = vm::${i}`)}\n${pad([col],4)}\n}`;
+    return `${imp}${vmImp}\n${state}\n\nsealed interface Intent {\n${L(st,([i,k])=>`    data class ${cap(i)}(val v: ${ty(k)}) : Intent`)}\n${L(ev,i=>`    data object ${cap(i)} : Intent`)}\n}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n    fun onIntent(i: Intent) {\n        when (i) {\n${L(st,([i])=>`            is Intent.${cap(i)} -> state = state.copy(${i} = i.v)`)}\n            else -> Unit\n        }\n    }\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()${multi?", go: (Int) -> Unit":""}) {\n    val state = vm.state\n    val onIntent = vm::onIntent\n${pad([col],4)}\n}`;
   }
   if(T==="swift"){
     const v=`VStack(spacing: 12) {\n${pad(body,4)}\n}.padding()`;
     const decl=(p)=>L(st,([i,k])=>`    ${p}var ${i} = ${val(k,T)}`);
-    if(A==="simple")return `import SwiftUI\n\nstruct ${N}: View {\n${decl("@State private ")}\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
+    if(A==="simple")return `${multi?"":"import SwiftUI\n\n"}struct ${N}: View {\n${multi?"    let go: (Int) -> Void\n":""}${decl("@State private ")}\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
     const model=A==="mvvm"?`final class ${N}ViewModel: ObservableObject {\n${decl("@Published ")}\n${L(ev,i=>`    func ${i}() {}`)}\n}`
      :`struct ${N}State {\n${decl("")}\n}\nenum ${N}Intent {\n${L(st,([i,k])=>`    case ${i}(${k==="bool"?"Bool":"String"})`)}\n${L(ev,i=>`    case ${i}`)}\n}\nfinal class ${N}ViewModel: ObservableObject {\n    @Published private(set) var state = ${N}State()\n    func send(_ intent: ${N}Intent) {\n        switch intent {\n${L(st,([i])=>`        case .${i}(let v): state.${i} = v`)}\n${ev.length?"        default: break\n":""}        }\n    }\n}`;
-    return `import SwiftUI\n\n${model}\n\nstruct ${N}: View {\n    @StateObject private var vm = ${N}ViewModel()\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
+    return `${multi?"":"import SwiftUI\n\n"}${model}\n\nstruct ${N}: View {\n${multi?"    let go: (Int) -> Void\n":""}    @StateObject private var vm = ${N}ViewModel()\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
   }
   /* Flutter */
   const col=`ListView(padding: const EdgeInsets.all(16), children: [\n${pad(body.map(x=>x+","),2)}\n])`;
   const dt=k=>k==="bool"?"bool":"String";
-  if(A==="simple")return `import 'package:flutter/material.dart';\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key});\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n  @override\n  Widget build(BuildContext context) => Scaffold(body: ${col});\n}`;
+  if(A==="simple")return `${multi?"":"import 'package:flutter/material.dart';\n\n"}class ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n  @override\n  Widget build(BuildContext context) => Scaffold(body: ${col});\n}`;
   const model=`class ${N}Data {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n}`;
   const logic=A==="mvvm"?`class ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n${L(st,([i,k])=>`  void on${cap(i)}(${dt(k)} v) { state.${i} = v; notifyListeners(); }`)}\n${L(ev,i=>`  void ${i}() {}`)}\n}`
    :`sealed class Intent {}\n${L(st,([i,k])=>`class ${cap(i)} extends Intent { ${cap(i)}(this.v); final ${dt(k)} v; }`)}\n${L(ev,i=>`class ${cap(i)} extends Intent {}`)}\n\nclass ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n  void onIntent(Intent i) {\n    switch (i) {\n${L(st,([i])=>`      case ${cap(i)}(): state.${i} = i.v;`)}\n      default: break;\n    }\n    notifyListeners();\n  }\n}`;
   const binds=A==="mvvm"?L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`        final ${i} = vm.${i};`):"        final onIntent = vm.onIntent;";
-  return `import 'package:flutter/material.dart';\n\n${model}\n\n${logic}\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key});\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n  final vm = ${N}ViewModel();\n  @override\n  void dispose() { vm.dispose(); super.dispose(); }\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    body: ListenableBuilder(\n      listenable: vm,\n      builder: (context, _) {\n        final state = vm.state;\n${binds}\n        return ${col};\n      },\n    ),\n  );\n}`;
+  return `${multi?"":"import 'package:flutter/material.dart';\n\n"}${model}\n\n${logic}\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n  final vm = ${N}ViewModel();\n  @override\n  void dispose() { vm.dispose(); super.dispose(); }\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    body: ListenableBuilder(\n      listenable: vm,\n      builder: (context, _) {\n        final state = vm.state;\n${binds}\n        return ${col};\n      },\n    ),\n  );\n}`;
+}
+
+/* بدون لینک: خروجی تک‌صفحه مثل قبل. با لینک: همه‌ی صفحه‌ها + پوسته‌ی ناوبری
+   state-based، بدون هیچ کتابخانه‌ی اضافه‌ای. */
+function code(){
+  const T=P.target,A=P.arch;
+  const linked=P.screens.some(s=>s.nodes.some(n=>n.nav&&P.screens.some(x=>x.id===n.nav)));
+  if(!linked)return screenCode(P.cur,false);
+  const pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
+  const cmt=s=>s.name.replace(/[\r\n]+/g," ");
+  if(T==="html"){
+    const secs=P.screens.map((s,i)=>`  <section class="scr" data-screen="${s.id}" aria-label="${e(s.name)}"${i?" hidden":""}>\n${pad(screenBody(i,true).body,4)}\n  </section>`).join("\n");
+    return `<!doctype html>\n<html lang="fa" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:Vazirmatn,system-ui}[hidden]{display:none!important}${CSS}</style>\n<button class="btn" data-back hidden>بازگشت</button>\n${secs}\n<script>\nconst stack=[];let cur=${q(P.screens[0].id)};\nconst show=id=>{document.querySelectorAll("[data-screen]").forEach(s=>s.hidden=s.dataset.screen!==id);cur=id;document.querySelector("[data-back]").hidden=!stack.length};\ndocument.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]");if(nav){stack.push(cur);show(nav.dataset.nav);return}if(ev.target.closest("[data-back]")&&stack.length)show(stack.pop())});\n<\/script>`;
+  }
+  const screens=P.screens.map((s,i)=>`// ${cmt(s)}\n${screenCode(i,true)}`).join("\n\n");
+  if(T==="react")return `import { useState${A==="mvi"?", useReducer":""} } from "react";\n\n${screens}\n\nexport default function App() {\n  const [screen, setScreen] = useState(0);\n  const [stack, setStack] = useState([]);\n  const go = t => { setStack(s => [...s, screen]); setScreen(t); };\n  const back = () => { if (!stack.length) return; setScreen(stack[stack.length - 1]); setStack(stack.slice(0, -1)); };\n  return (\n    <div dir="rtl">\n      {stack.length > 0 && <button className="btn" onClick={back}>بازگشت</button>}\n${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).join("\n")}\n    </div>\n  );\n}`;
+  if(T==="compose")return `import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("بازگشت") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
+  if(T==="swift")return `import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("بازگشت") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
+  return `import 'package:flutter/material.dart';\n\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
 }
 
 /* ---------- UI ---------- */
-const view=document.createElement("section");view.className="view";view.id="view-builder";
-$("#view-code").parentElement.appendChild(view);
-for(const nav of $$(".main-tabs,#dock")){
-  const b=nav.querySelector('[data-view="code"]').cloneNode(true);
-  b.dataset.view="builder";b.setAttribute("aria-selected","false");
-  const w=[...b.childNodes].reverse().find(n=>n.textContent.trim());w.textContent="صفحه‌ساز";
-  nav.appendChild(b);
-}
-const style=document.createElement("style");
-style.textContent=CSS+`#view-builder{max-width:760px;margin:auto;padding:90px 14px 110px;color:var(--glass-label)}
-.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bar>*,.bx{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #8886;background:var(--glass-tint);color:var(--glass-label);font:inherit}
-.frame{margin:12px auto;border:6px solid #222;border-radius:32px;min-height:420px;max-width:360px;background:var(--aurora-base);overflow:hidden}.frame.ios{max-width:390px;border-radius:48px;padding-top:24px}.frame.web{max-width:100%;border-width:1px;border-radius:12px}
-.node{outline:1px dashed transparent;cursor:pointer;display:flex;flex-direction:column}.node>*{pointer-events:none}.node.on{outline:2px solid var(--primary)}.node iframe{border:0;width:100%;height:80px}
-#view-builder textarea{width:100%;box-sizing:border-box;padding:8px;direction:ltr}#view-builder pre{direction:ltr;text-align:left;overflow:auto;max-height:420px;padding:12px;border-radius:12px;background:#111;color:#eee;font-size:12px}`;
-document.head.appendChild(style);
+const view=$("#view-builder");let built=false,preview=null,pvVals={};
 const btn=(a,label,extra="")=>`<button type="button" class="bx" data-b="${a}" ${extra}>${label}</button>`;
 const select=(k,opts)=>`<select data-bs="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(P[k])===String(v)?"selected":""}>${e(l)}</option>`).join("")}</select>`;
-function preview(n){
+function previewHtml(n){
   if(!has(P.custom,n.type))return C[n.type][3](n.text);
   /* sandbox خالی: هیچ اسکریپتی در HTML کاربر اجرا نمی‌شود */
   const doc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body dir="rtl" style="margin:0;font-family:system-ui">${P.custom[n.type].html.split("{text}").join(e(n.text))}`;
   return `<iframe sandbox="" title="${e(P.custom[n.type].name)}" srcdoc="${e(doc)}"></iframe>`;
 }
+const targetName=id=>{const s=P.screens.find(x=>x.id===id);return s?s.name:""};
+function liveNode(n,i){
+  const key=preview.cur+":"+i,v=preview.vals[key];
+  if(n.type==="button")return `<button type="button" class="btn" data-pv="${i}">${e(n.text)}</button>`;
+  if(n.type==="input")return `<input class="field" data-pv-input="${key}" value="${e(v??"")}" placeholder="${e(n.text)}" aria-label="${e(n.text)}">`;
+  if(n.type==="toggle")return `<label class="row">${e(n.text)}<input type="checkbox" data-pv-toggle="${key}" ${v?"checked":""}></label>`;
+  if(has(P.custom,n.type)&&n.nav)return `<div class="pv-link" data-pv="${i}" role="button" tabindex="0">${previewHtml(n)}</div>`;
+  return previewHtml(n);
+}
+function drawPreview(){
+  const s=P.screens[preview.cur];
+  view.innerHTML=`<h1>صفحه‌ساز</h1>
+<div class="pv-head">${preview.stack.length?btn("pvBack","→ بازگشت"):""}<span class="pv-name">${e(s.name)}</span>${btn("exitPreview","خروج از پیش‌نمایش")}</div>
+<div class="frame live ${P.device}"><div class="scr">${s.nodes.map((x,i)=>liveNode(x,i)).join("")||"<p>این صفحه خالی است.</p>"}</div></div>
+<p class="hint">این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها و سوییچ‌ها کار می‌کنند.</p>`;
+}
 function draw(){
+  built=true;
+  if(preview){drawPreview();return}
   P.cur=Math.min(P.cur,P.screens.length-1);
   const s=P.screens[P.cur],n=s.nodes[P.sel];
   view.innerHTML=`<h1>صفحه‌ساز</h1>
+<p class="hint">دکمه را انتخاب کن، از «رفتن به صفحه» به صفحه‌ی دیگر وصلش کن و با «پیش‌نمایش تعاملی» نتیجه را زنده ببین.</p>
 <div class="bar">${select("cur",P.screens.map((x,i)=>[i,x.name]))}${btn("addScreen","+ صفحه")}${btn("rename","تغییر نام")}${btn("delScreen","حذف صفحه")}${btn("undo","↶ برگشت")}${btn("redo","↷ دوباره")}</div>
-<div class="bar">${select("device",[["android","اندروید"],["ios","iOS"],["web","وب"]])}</div>
+<div class="bar">${select("device",[["android","اندروید"],["ios","iOS"],["web","وب"]])}${btn("preview","▶ پیش‌نمایش تعاملی")}</div>
 <div class="bar">${[...Object.entries(C).map(([k,c])=>[k,c[0]]),...Object.entries(P.custom).map(([k,d])=>[k,d.name])].map(([k,l])=>btn("add","+ "+e(l),`data-type="${k}"`)).join("")}</div>
-<div class="frame ${P.device}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${preview(x)}</div>`).join("")||"<p>از بالا یک کامپوننت اضافه کن.</p>"}</div></div>
-${n?`<div class="bar"><input class="bx" data-bs="text" value="${e(n.text)}" aria-label="متن">${btn("up","بالا")}${btn("down","پایین")}${btn("dup","کپی")}${btn("del","حذف")}</div>`:""}
+<div class="frame ${P.device}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${previewHtml(x)}${x.nav&&targetName(x.nav)?`<span class="nav-badge">→ ${e(targetName(x.nav))}</span>`:""}</div>`).join("")||"<p>از بالا یک کامپوننت اضافه کن.</p>"}</div></div>
+${n?`<div class="bar"><input class="bx" data-bs="text" value="${e(n.text)}" aria-label="متن">${n.type==="button"||has(P.custom,n.type)?`<label class="bx">رفتن به صفحه <select data-bs="nav" aria-label="رفتن به صفحه"><option value="">بدون لینک</option>${P.screens.map(x=>`<option value="${x.id}" ${n.nav===x.id?"selected":""}>${e(x.name)}</option>`).join("")}</select></label>`:""}${btn("up","بالا")}${btn("down","پایین")}${btn("dup","کپی")}${btn("del","حذف")}</div>`:""}
 <div class="bar">${select("target",[["html","HTML"],["react","React"],["compose","Jetpack Compose"],["swift","SwiftUI"],["flutter","Flutter"]])}${P.target==="html"?"":select("arch",[["simple","ساده"],["mvvm","MVVM"],["mvi","MVI"]])}${btn("copy","کپی کد")}</div>
 <pre>${e(code())}</pre>
 <details><summary>کامپوننت سفارشی</summary><p>از {text} برای متن استفاده کن. قالب‌های کد اختیاری‌اند.</p>
@@ -3692,17 +3767,30 @@ ${["html","react","compose","swift","flutter"].map(k=>`<textarea id="cx-${k}" ro
 <div class="bar">${btn("export","دانلود پروژه")}<label class="bx">باز کردن پروژه <input type="file" accept=".json" data-bs="file"></label></div>`;
 }
 view.addEventListener("click",ev=>{
+  const pv=preview&&ev.target.closest("[data-pv]");
+  if(pv){const node=P.screens[preview.cur].nodes[+pv.dataset.pv];
+    const ti=node&&node.nav?P.screens.findIndex(x=>x.id===node.nav):-1;
+    if(ti>=0){preview.stack.push(preview.cur);preview.cur=ti;draw()}
+    else toast("این دکمه به صفحه‌ای وصل نیست");
+    return}
   const t=ev.target.closest("[data-b]");if(!t)return;
   const a=t.dataset.b,s=P.screens[P.cur],i=P.sel;
   if(a==="pick"){P.sel=+t.dataset.i;draw()}
+  else if(a==="preview"){preview={cur:P.cur,stack:[],vals:pvVals};draw()}
+  else if(a==="exitPreview"){pvVals=preview.vals;P.cur=preview.cur;
+    if(P.sel>=P.screens[P.cur].nodes.length)P.sel=-1;preview=null;draw()}
+  else if(a==="pvBack"){if(preview.stack.length){preview.cur=preview.stack.pop();draw()}}
   else if(a==="add")change(()=>{const k=t.dataset.type;s.nodes.push({type:k,text:has(C,k)?C[k][1]:"متن"});P.sel=s.nodes.length-1});
   else if(a==="del")change(()=>{s.nodes.splice(i,1);P.sel=-1});
   else if(a==="dup")change(()=>{s.nodes.splice(i+1,0,{...s.nodes[i]})});
   else if(a==="up"||a==="down"){const j=i+(a==="up"?-1:1);if(s.nodes[j])change(()=>{[s.nodes[i],s.nodes[j]]=[s.nodes[j],s.nodes[i]];P.sel=j})}
-  else if(a==="addScreen")change(()=>{P.screens.push({name:"صفحه "+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
+  else if(a==="addScreen")change(()=>{P.screens.push({id:uid(),name:"صفحه "+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
   else if(a==="rename"){const inp=document.createElement("input");inp.className="bx";inp.value=s.name;t.replaceWith(inp);inp.focus();
     inp.onchange=()=>change(()=>{s.name=inp.value.slice(0,30)})}
-  else if(a==="delScreen"&&P.screens.length>1)change(()=>{P.screens.splice(P.cur,1);P.cur=0;P.sel=-1});
+  else if(a==="delScreen"&&P.screens.length>1)change(()=>{const gone=P.screens[P.cur].id;
+    P.screens.splice(P.cur,1);
+    for(const s of P.screens)for(const n of s.nodes)if(n.nav===gone)delete n.nav;
+    P.cur=0;P.sel=-1});
   else if(a==="undo")travel(past,future);
   else if(a==="redo")travel(future,past);
   else if(a==="copy")copyText(code()).then(()=>toast("کد کپی شد"));
@@ -3715,13 +3803,43 @@ view.addEventListener("change",async ev=>{
   const t=ev.target,k=t.dataset.bs;if(!k)return;
   if(k==="file"){try{const next=clean(JSON.parse(await t.files[0].text()));change(()=>{P=next})}catch{toast("فایل پروژه معتبر نیست")}}
   else if(k==="text")change(()=>{P.screens[P.cur].nodes[P.sel].text=t.value.slice(0,200)});
+  else if(k==="nav")change(()=>{const node=P.screens[P.cur].nodes[P.sel];
+    if(t.value)node.nav=t.value;else delete node.nav});
   else if(k==="cur"){P.cur=+t.value;P.sel=-1;draw()}
   else change(()=>{P[k]=t.value});
 });
-view.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.dataset.b==="pick")ev.target.click()});
-window.GlassStudio.builder={code,get project(){return P},draw};
-draw();
+view.addEventListener("input",ev=>{if(!preview)return;const t=ev.target;
+  if(t.dataset.pvInput!==undefined)preview.vals[t.dataset.pvInput]=t.value;
+  if(t.dataset.pvToggle!==undefined)preview.vals[t.dataset.pvToggle]=t.checked});
+view.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;
+  if(ev.target.dataset.b==="pick"||ev.target.dataset.pv!==undefined)ev.target.click()});
+return{code,get project(){return P},get preview(){return preview},draw,ensure:()=>{if(!built)draw()}};
 })();
+
+window.GlassStudio={
+  version:2,
+  registerComponent,unregisterComponent,
+  registerDesignSystem,activateDesignSystem,
+  registerExporter,
+  registries:{
+    components:()=>Registry.list("components"),
+    designSystems:()=>Registry.list("designSystems"),
+    exporters:()=>Registry.list("exporters"),
+  },
+  store:Store,scheduler:Scheduler,persistence:Persistence,
+  gauges:Gauges,tokens:TokenEngine,backdrops:Backdrops,
+  getState:()=>S,activeDesignSystem,renderComponentDemo,builder:Builder,
+};
+
+/* init: only the appearance view is built up front; the catalog, advanced
+   settings and code export build lazily on first open. */
+const draft=Persistence.loadDraft();
+if(draft){draft.reducedMotion||=S.reducedMotion;S=draft}
+applyVars();renderPreview();renderEasy();syncChrome();
+renderDesignSystemSwitcher();updateCatalogCount();showView("appearance");
+requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
+  positionNavPucks();positionPucks($("#canvas-inner"))});
 </script>
 </body>
 </html>
