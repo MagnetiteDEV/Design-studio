@@ -75,7 +75,7 @@ button,input,select,textarea{font-family:inherit}
 .view{display:none}.view.active{display:block;animation:viewin .35s ease}
 @keyframes viewin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #dock{display:none}
-/* ---------- catalog ---------- */
+/* ---------- catalog: generated from the component registry ---------- */
 .cat-head{padding:34px 4px 6px}
 .cat-head h2,.set-head h2{margin:0 0 6px;font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.01em}
 .cat-head p,.set-head p{margin:0;color:var(--chrome-muted);font-size:15px;line-height:1.8;max-width:620px}
@@ -521,6 +521,95 @@ body.reduced-motion *{transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   .view.active,.sheet{animation:none}
 }
+
+/* ---------- modular platform: gauges / dev docs / component vars ---------- */
+.gauge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 24px}
+.gauge-ctl select,.gauge-ctl input[type=text]{width:100%;min-height:44px;border-radius:12px;padding:6px 12px;font-size:14px;
+  background:var(--chrome-panel2);border:1px solid var(--chrome-line);color:var(--chrome-text);margin-top:8px}
+.gauge-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.gauge-chips button{min-height:42px;padding:6px 16px;border-radius:99px;background:var(--chrome-panel2);
+  border:1px solid var(--chrome-line);font-size:13px;font-weight:700;color:var(--chrome-muted)}
+.gauge-chips button[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:transparent}
+.gauge-toggle-row{display:flex;align-items:center;gap:10px;margin-top:10px;min-height:44px}
+.stage-gauges{border-top:1px solid var(--chrome-line);padding-top:14px;margin-top:6px}
+.stage-gauges-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage-gauges-head h3{margin:0;font-size:16px;font-weight:900}
+.stage-gauges-head p{flex-basis:100%;margin:2px 0 4px;color:var(--chrome-muted);font-size:13px;line-height:1.8}
+.ds-switcher{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:color-mix(in oklab,var(--chrome-text) 4%,transparent);
+  border:1px solid var(--chrome-line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.ds-switcher .t{font-weight:900;font-size:14px}.ds-switcher .d{color:var(--chrome-muted);font-size:12.5px;line-height:1.7;flex:1;min-width:min(220px,100%)}
+.ds-switcher select{min-height:42px;border-radius:12px;padding:6px 12px;background:var(--chrome-panel2);
+  border:1px solid var(--chrome-line);color:var(--chrome-text);font-size:13.5px;font-weight:700;max-width:100%}
+.dev-docs{margin-top:22px;border-top:1px dashed color-mix(in oklab,var(--chrome-text) 22%,transparent);padding-top:18px}
+.dev-docs h3{margin:0 0 6px;font-size:16px;font-weight:900}
+.dev-docs p,.dev-docs li{color:var(--chrome-muted);font-size:13px;line-height:1.9}
+.dev-docs ul{margin:8px 0;padding-inline-start:20px}
+.dev-docs code{font-family:"JetBrains Mono",monospace;font-size:11.5px;direction:ltr;unicode-bidi:embed;
+  background:color-mix(in oklab,var(--chrome-text) 7%,transparent);border-radius:6px;padding:1px 6px}
+.dev-example{background:#0c0d12;color:#d7e3f4;border:1px solid var(--chrome-line);border-radius:14px;
+  padding:14px;overflow:auto;max-width:100%;direction:ltr;text-align:left;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.65;white-space:pre}
+.module-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}
+.module-map div{background:var(--chrome-panel2);border:1px solid var(--chrome-line);border-radius:14px;padding:10px 12px}
+.module-map b{display:block;font-size:13px;margin-bottom:2px}
+.module-map span{color:var(--chrome-muted);font-size:12px;line-height:1.7}
+/* component gauges reach the stage demo through --comp-* variables */
+.stage-demo{overflow:hidden}
+.stage-demo>*{transform:scale(var(--comp-scale,1));transition:transform var(--comp-duration,var(--glass-duration)) var(--glass-ease)}
+.stage-demo .g-material,.stage-demo .g-strong,.stage-demo .g-subtle,.stage-demo .g-thick{
+  border-radius:var(--comp-radius,var(--glass-radius-surface));
+  -webkit-backdrop-filter:blur(var(--comp-blur,var(--glass-blur))) saturate(var(--glass-saturate));
+  backdrop-filter:blur(var(--comp-blur,var(--glass-blur))) saturate(var(--glass-saturate));
+  box-shadow:0 var(--comp-elevation,var(--glass-shadow-y)) var(--glass-shadow-blur)
+    color-mix(in oklab,var(--glass-shadow-color) var(--glass-shadow-opacity),transparent),
+    inset 0 1px 0 color-mix(in oklab,var(--glass-highlight-color) var(--glass-highlight-opacity),transparent)}
+.stage-demo .g-material{
+  background:color-mix(in oklab,var(--glass-tint) var(--comp-opacity,var(--eff-opacity)),transparent)}
+.stage-demo[data-comp="card"] .card-pad{padding:var(--comp-pad,16px)}
+.stage-demo[data-comp="input"] .c-input,.stage-demo[data-comp="field"] .c-input{
+  background:color-mix(in oklab,var(--glass-fill-tint) var(--comp-opacity,var(--glass-fill-opacity)),transparent)}
+.stage-demo[data-comp="toolbar"] .g-liquid{border-radius:var(--comp-radius,999px)}
+.stage-demo[data-comp="button"] .c-btn{border-radius:var(--comp-radius,var(--glass-radius-button));
+  padding-inline:var(--comp-pad-x,18px);min-height:var(--comp-height,38px);
+  -webkit-backdrop-filter:blur(var(--comp-blur,0px));backdrop-filter:blur(var(--comp-blur,0px));
+  filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="button"] .c-btn.g-prominent{background:color-mix(in oklab,var(--primary) var(--comp-tint,82%),transparent)}
+.stage-demo[data-comp="button"] .c-btn:active{transform:scale(var(--comp-press,var(--glass-press-scale)))}
+.stage-demo[data-comp="badge"] .c-badge{border-radius:var(--comp-radius,var(--glass-radius-badge));
+  padding-inline:var(--comp-pad-x,11px);filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="input"] .c-input,.stage-demo[data-comp="textarea"] .c-input,
+.stage-demo[data-comp="select"] .c-input,.stage-demo[data-comp="combobox"] .c-input,
+.stage-demo[data-comp="field"] .c-input,.stage-demo[data-comp="input-group"] .c-input{
+  border-radius:var(--comp-radius,var(--glass-radius-control));min-height:var(--comp-height,42px)}
+.stage-demo[data-comp="switch"] .c-switch{width:var(--comp-width,56px);height:var(--comp-height,34px);
+  filter:hue-rotate(var(--comp-hue,0deg));transition-duration:var(--comp-duration,var(--glass-duration))}
+.stage-demo[data-comp="switch"] .c-switch .knob{width:calc(var(--comp-height,34px) - 6px);height:calc(var(--comp-height,34px) - 6px);
+  transition-duration:var(--comp-duration,var(--glass-duration))}
+.stage-demo[data-comp="slider"] input[type=range].c-slider{height:var(--comp-height,34px);filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="slider"] input[type=range].c-slider::-webkit-slider-runnable-track{height:var(--comp-track,7px)}
+.stage-demo[data-comp="slider"] input[type=range].c-slider::-webkit-slider-thumb{
+  width:var(--comp-thumb,28px);height:var(--comp-thumb,28px);margin-top:calc((var(--comp-track,7px) - var(--comp-thumb,28px))/2)}
+.stage-demo[data-comp="dock"] .c-dock{padding:var(--comp-pad,6px);
+  -webkit-backdrop-filter:blur(var(--comp-blur,var(--glass-liquid-blur)));
+  backdrop-filter:blur(var(--comp-blur,var(--glass-liquid-blur)));filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="dock"] .c-dock button{width:var(--comp-width,52px);height:var(--comp-height,46px)}
+.stage-demo[data-comp="dock"] .c-dock .puck{transition-duration:var(--comp-duration,var(--glass-duration))}
+.stage-demo[data-comp="dock"][data-comp-labels="false"] .c-dock button>span:not(.bdg){display:none}
+.stage-demo[data-comp="segmented-control"] .c-seg,.stage-demo[data-comp="tabs"] .c-seg{border-radius:var(--comp-radius,999px);
+  filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="segmented-control"] .c-seg button,.stage-demo[data-comp="tabs"] .c-seg button{min-height:var(--comp-height,34px)}
+.stage-demo[data-comp="segmented-control"] .c-seg .puck,.stage-demo[data-comp="tabs"] .c-seg .puck{
+  transition-duration:var(--comp-duration,var(--glass-duration));border-radius:var(--comp-radius,999px)}
+.stage-demo[data-comp="progress"] .c-progress{height:var(--comp-height,9px);filter:hue-rotate(var(--comp-hue,0deg))}
+.stage-demo[data-comp="avatar"] .c-avatar{width:var(--comp-size,42px);height:var(--comp-size,42px)}
+.stage-demo[data-comp="toolbar"] .g-liquid{-webkit-backdrop-filter:blur(var(--comp-blur,var(--glass-liquid-blur)));
+  backdrop-filter:blur(var(--comp-blur,var(--glass-liquid-blur)))}
+/* stored component gauges also reach the composite preview */
+#canvas-inner .c-btn{border-radius:var(--pv-button-radius,var(--glass-radius-button))}
+#canvas-inner .g-material{border-radius:var(--pv-card-radius,var(--glass-radius-surface))}
+#canvas-inner .c-switch{width:var(--pv-switch-width,56px);height:var(--pv-switch-height,34px)}
+#canvas-inner .c-dock button{width:var(--pv-dock-width,52px);height:var(--pv-dock-height,46px)}
+#canvas-inner .c-seg .puck{transition-duration:var(--pv-seg-duration,var(--glass-duration))}
 </style>
 </head>
 <body>
@@ -528,13 +617,161 @@ body.reduced-motion *{transition-duration:.01ms!important}
 <script>
 "use strict";
 /* ================================================================
-   ابزار طراحی UI با glasscn — پیاده‌سازی اوریجینال بر اساس مدل
-   مستند glasscn.app (لایه‌های material / liquid / liquid-clear،
-   محورهای ThemeScope و توکن‌های CSS). سورس سایت کپی نشده است.
+   استودیوی شیشه — پلتفرم ماژولار طراحی UI (پیاده‌سازی اوریجینال
+   بر اساس مدل مستند glasscn.app؛ سورس سایت کپی نشده است).
+
+   نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
+   1) Core      — Registry + Scheduler + Store + Persistence
+   2) Gauges    — اسکیمای کنترلی اعلامی (اسلایدر/رنگ/چیپ/تاگل/سلکت/متن)
+   3) Tokens    — اسکیمای توکن، اعمال CSS variable و پریست‌ها
+   4) Systems   — رجیستری سیستم طراحی؛ glasscn اولین سیستم ثبت‌شده
+   5) Components— رجیستری کامپوننت؛ کاتالوگ/جستجو/شیت از ثبت‌ها ساخته می‌شود
+   6) Preview   — بوم مرکب + صحنه‌ی کامپوننت + پس‌زمینه‌ها
+   7) Exporters — رجیستری خروجی؛ نمای کد از ثبت‌ها ساخته می‌شود
+   8) Shell     — چیدمان سه‌تبی ساده و رویدادها
+
+   افزودن قابلیت = یک ثبت، بدون دست‌کاری هسته:
+     GlassStudio.registerComponent({...})
+     GlassStudio.registerDesignSystem({...})
+     GlassStudio.registerExporter({...})
    ================================================================ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const faNum=n=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ================================================================
+   Module 1 — Core: registry, scheduler, store, persistence
+   ================================================================ */
+const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const Registry=(()=>{
+  const maps={components:new Map(),designSystems:new Map(),exporters:new Map(),gaugeTypes:new Map()};
+  const hooks={components:[],designSystems:[],exporters:[],gaugeTypes:[]};
+  const need=(obj,fields,kind)=>{for(const f of fields)
+    if(obj==null||obj[f]==null||obj[f]==="")throw new Error(kind+": فیلد «"+f+"» لازم است")};
+  function register(kind,def,fields){
+    need(def,fields,kind);
+    const id=def.id||def.slug;
+    if(maps[kind].has(id))throw new Error(kind+": «"+id+"» قبلاً ثبت شده است");
+    const entry={...def,id};
+    maps[kind].set(id,entry);
+    hooks[kind].forEach(fn=>{try{fn(entry,"register")}catch(e){console.error(e)}});
+    return entry;
+  }
+  function unregister(kind,id){
+    const entry=maps[kind].get(id);if(!entry)return false;
+    maps[kind].delete(id);
+    hooks[kind].forEach(fn=>{try{fn(entry,"unregister")}catch(e){console.error(e)}});
+    return true;
+  }
+  return{maps,register,unregister,
+    on(kind,fn){hooks[kind].push(fn)},
+    get:(kind,id)=>maps[kind].get(id),
+    list:kind=>[...maps[kind].values()],
+    has:(kind,id)=>maps[kind].has(id)};
+})();
+/* One rAF / debounce slot per key: dragging a gauge never queues
+   a rebuild per input event (the smoothness fix, kept). */
+const Scheduler=(()=>{
+  const frames=new Map(),timers=new Map();
+  return{
+    raf(key,fn){if(frames.has(key))return;
+      frames.set(key,requestAnimationFrame(()=>{frames.delete(key);fn()}))},
+    debounce(key,fn,ms){clearTimeout(timers.get(key));
+      timers.set(key,setTimeout(()=>{timers.delete(key);fn()},ms))},
+    cancelDebounce(key){clearTimeout(timers.get(key));timers.delete(key)},
+  };
+})();
+/* Single state object + subscribe/notify. Legacy code still reads
+   the state through `S`; Store owns replacement and notification. */
+const Store=(()=>{
+  let getter=null,setter=null,frame=0;const subs=new Set(),pending=new Set();
+  const api={
+    attach(g,s){getter=g;setter=s},
+    get(){return getter?getter():null},
+    replace(next,reason="replace"){setter(next);api.notify(reason);return next},
+    set(patch,reason="set"){Object.assign(getter(),patch);api.notify(reason)},
+    subscribe(fn){subs.add(fn);return()=>subs.delete(fn)},
+    notify(reason="change"){pending.add(reason);if(frame)return;
+      frame=requestAnimationFrame(()=>{frame=0;const r=[...pending];pending.clear();
+        subs.forEach(fn=>{try{fn(getter(),r)}catch(e){console.error(e)}})})},
+  };
+  return api;
+})();
+/* Persistence: personal presets (localStorage) + JSON import/export. */
+const Persistence={
+  presetKey:"glass-studio-presets",
+  loadPresets(){try{return JSON.parse(localStorage.getItem(this.presetKey)||"[]")}catch{return[]}},
+  savePresets(list){try{localStorage.setItem(this.presetKey,JSON.stringify(list))}catch{}},
+  serialize(state){return JSON.stringify({app:"glass-studio",version:2,state},null,2)},
+  parse(text){
+    const parsed=JSON.parse(text),st=parsed.state||parsed;
+    if(typeof st!=="object"||!st||!st.light)throw new Error("bad-config");
+    return{...freshState(),...st,
+      light:{...defaultTokens("light"),...(st.light||{})},
+      dark:{...defaultTokens("dark"),...(st.dark||{})},
+      compGauges:st.compGauges&&typeof st.compGauges==="object"?st.compGauges:{}};
+  },
+};
+
+/* ================================================================
+   Module 2 — Gauges: declarative control schema + renderer.
+   A gauge: {key,type,labelFa,hintFa,min,max,step,unit,options,
+             default|defaultValue(state),word(value),cssVar,apply}
+   Types: slider | hue | segmented | chips | toggle | select | text
+   Theme gauges and component gauges share this one renderer.
+   ================================================================ */
+const Gauges=(()=>{
+  const types=new Map();
+  const wordOf=(g,v)=>{
+    if(g.word)return g.word(v);
+    if(typeof v==="boolean")return v?"روشن":"خاموش";
+    const opt=(g.options||[]).find(o=>String(o[0])===String(v));
+    if(opt)return opt[1];
+    return typeof v==="number"?faNum(Math.round(v*100)/100)+(g.unit||""):String(v??"");
+  };
+  const head=(g,v,id)=>`<div class="easy-head"><label${id?` for="${id}"`:""}>${escHtml(g.labelFa)}</label>
+    <span class="word" data-gauge-word>${escHtml(wordOf(g,v))}</span></div>
+    ${g.hintFa?`<div class="easy-hint">${escHtml(g.hintFa)}</div>`:""}`;
+  types.set("slider",(g,v,a)=>`${head(g,v,a.id)}
+    <input type="range" ${a.id?`id="${a.id}"`:""} class="${g.className||""}" ${a.attrs||""}
+      min="${g.min}" max="${g.max}" step="${g.step}" value="${v}" aria-label="${escHtml(g.labelFa)}">`);
+  types.set("hue",(g,v,a)=>types.get("slider")({...g,className:"hue-range"},v,a));
+  const options=(g,v,a)=>`${head(g,(g.options||[]).find(o=>String(o[0])===String(v))?.[1]??v)}
+    <div class="gauge-chips" role="group" aria-label="${escHtml(g.labelFa)}">${(g.options||[]).map(o=>
+      `<button type="button" ${a.btnAttrs||""} data-gauge-value="${escHtml(o[0])}"
+        aria-pressed="${String(o[0])===String(v)}">${escHtml(o[1])}</button>`).join("")}</div>`;
+  types.set("segmented",options);types.set("chips",options);
+  types.set("toggle",(g,v,a)=>`${head(g,v?"روشن":"خاموش")}
+    <div class="gauge-toggle-row"><button type="button" class="mini-switch" role="switch"
+      aria-checked="${!!v}" aria-label="${escHtml(g.labelFa)}" ${a.btnAttrs||""}
+      data-gauge-value="${v?"false":"true"}"><i></i></button>
+      <span class="easy-hint" style="margin:0">${v?"روشن است":"خاموش است"}</span></div>`);
+  types.set("select",(g,v,a)=>`${head(g,(g.options||[]).find(o=>String(o[0])===String(v))?.[1]??v,a.id)}
+    <select ${a.id?`id="${a.id}"`:""} ${a.attrs||""} aria-label="${escHtml(g.labelFa)}">${(g.options||[]).map(o=>
+      `<option value="${escHtml(o[0])}" ${String(o[0])===String(v)?"selected":""}>${escHtml(o[1])}</option>`).join("")}</select>`);
+  types.set("text",(g,v,a)=>`${head(g,v||"—",a.id)}
+    <input type="text" ${a.id?`id="${a.id}"`:""} ${a.attrs||""} value="${escHtml(v||"")}"
+      placeholder="${escHtml(g.placeholder||"متن دلخواه")}" aria-label="${escHtml(g.labelFa)}">`);
+  return{
+    registerType(name,renderer){types.set(name,renderer);return renderer},
+    types:()=>[...types.keys()],
+    wordOf,
+    validate(g){if(!g||!g.key||!g.labelFa)throw new Error("gauge: key و labelFa لازم است");
+      if(!types.has(g.type||"slider"))throw new Error("gauge: نوع «"+g.type+"» ثبت نشده است");return g},
+    render(g,value,attrs={}){
+      const type=types.get(g.type||"slider")||types.get("slider");
+      return `<div class="easy-ctl gauge-ctl" data-gauge-key="${escHtml(g.key)}">${type(g,value,attrs)}</div>`;
+    },
+    /* patch value + word in place; never rebuilds the control being dragged */
+    syncValue(root,g,value){
+      const ctl=root.querySelector(`[data-gauge-key="${g.key}"]`);if(!ctl)return;
+      const input=ctl.querySelector("input,select");
+      if(input&&document.activeElement!==input&&input.type!=="text")input.value=value;
+      const w=ctl.querySelector("[data-gauge-word]");if(w)w.textContent=wordOf(g,value);
+    },
+  };
+})();
+
 
 /* ---------- catalog: 87 components + 7 blocks, grouped as in docs ---------- */
 const GROUPS={surfaces:"سطوح و شیشه",typography:"تایپوگرافی",controls:"کنترل‌ها",overlays:"لایه‌های شناور",
@@ -719,6 +956,43 @@ const SET_GROUPS=[
 ["a11y","دسترس‌پذیری"],
 ];
 
+/* ================================================================
+   Module 3 — Token engine: schema drives the advanced settings UI,
+   cached CSS-variable application and every export. Presets are
+   named token patches. The schema belongs to the design system.
+   ================================================================ */
+const TOKEN_SCHEMA=TOKENS.map(t=>({key:t[0],labelFa:t[1],group:t[2],type:"slider",
+  min:t[3],max:t[4],step:t[5],unit:t[6],defaults:{light:t[7],dark:t[8]}}));
+const TokenEngine={
+  schema(){const sys=typeof activeDesignSystem==="function"?activeDesignSystem():null;
+    return (sys&&sys.tokens)||TOKEN_SCHEMA},
+  groups(){const sys=typeof activeDesignSystem==="function"?activeDesignSystem():null;
+    return (sys&&sys.tokenGroups)||SET_GROUPS},
+  byKey(key){return this.schema().find(t=>t.key===key)||TOKEN_BY_KEY[key]&&
+    {key,unit:TOKEN_BY_KEY[key][6],group:TOKEN_BY_KEY[key][2]}},
+  defaults(scheme){const o={};for(const t of this.schema())
+    o[t.key]=t.defaults?t.defaults[scheme]:(scheme==="dark"?t.dark:t.light);return o},
+  cssValue(key,v){
+    if(key==="glass-tracking"||key==="glass-underline-offset")return (v/100)+"em";
+    if(key==="glass-heading-tracking"||key==="glass-display-tracking")return (v/1000)+"em";
+    const t=this.byKey(key);return v+((t&&t.unit)||"");
+  },
+  changed(scheme){const def=this.defaults(scheme);
+    return this.schema().filter(t=>S[scheme][t.key]!==def[t.key])},
+  apply(root){const t=T();for(const tk of this.schema())
+    if(t[tk.key]!=null)setVar(root,"--"+tk.key,this.cssValue(tk.key,t[tk.key]))},
+  applyPreset(map){for(const scheme of["light","dark"])
+    for(const[k,v]of Object.entries(map))S[scheme][k]=v},
+  resetGroup(group){for(const scheme of["light","dark"]){
+      const def=this.defaults(scheme);
+      for(const t of this.schema())if(t.group===group)S[scheme][t.key]=def[t.key]}
+    if(group==="material")S.material="frosted";
+    if(group==="shape")S.shape="round";
+    if(group==="motion"){S.motion="spring";S.ease=MOTIONS.spring.ease}
+    if(group==="type"){S.type="default";S.headingCase="none"}},
+};
+
+
 /* ---------- presets (axes from the docs; values are our tuning) ---------- */
 const PALETTES=[
 ["system","سیستم",256,.17],["dusk","غروب",35,.18],["ocean","اقیانوس",259,.19],["rose","رز",10,.18],
@@ -765,7 +1039,7 @@ const FONTS={
 };
 
 /* ---------- state ---------- */
-function defaultTokens(scheme){const o={};for(const t of TOKENS)o[t[0]]=scheme==="dark"?t[8]:t[7];return o}
+function defaultTokens(scheme){return TokenEngine.defaults(scheme)}
 function freshState(){return{
   scheme:"light",palette:"ocean",hue:259,chroma:.19,harmony:"triadic",customPalette:false,look:"ocean-calm",
   material:"frosted",shape:"round",motion:"spring",density:"default",type:"default",font:"vazirmatn",
@@ -777,9 +1051,11 @@ function freshState(){return{
   optics:true,followLight:false,reducedMotion:false,reduceTransparency:false,reduceHighlights:false,showBorders:false,
   scopePalette:"ocean",scopeScheme:"light",scopeShape:"sharp",
   codeTab:"css",fullCss:false,pm:"pnpm",
+  designSystem:"glasscn",compGauges:{},
 }}
 let S=freshState();
 const T=()=>S[S.scheme];
+Store.attach(()=>S,v=>{S=v});
 
 /* ---------- the simple path: ready-made looks + six friendly controls ---------- */
 const LOOKS=[
@@ -793,8 +1069,9 @@ const LOOKS=[
 ];
 function applyLook(look){
   const keep={selected:S.selected,install:S.install,variant:S.variant,compSize:S.compSize,
-    compLabel:S.compLabel,compDisabled:S.compDisabled,codeTab:S.codeTab,pm:S.pm};
-  S={...freshState(),...keep};
+    compLabel:S.compLabel,compDisabled:S.compDisabled,codeTab:S.codeTab,pm:S.pm,
+    designSystem:S.designSystem,compGauges:S.compGauges};
+  Store.replace({...freshState(),...keep},"look");
   S.scheme=look.scheme;S.palette=look.palette;S.material=look.material;S.shape=look.shape;
   S.motion=look.motion;S.density=look.density;S.backdrop=look.backdrop;S.look=look.id;
   const pal=PALETTES.find(x=>x[0]===look.palette);S.hue=pal[2];S.chroma=pal[3];
@@ -835,43 +1112,144 @@ function lookThumb(look){
     <span class="mini-card" style="border-radius:${Math.min(r,20)}px"><span class="mini-dot" style="background:${c.primary}"></span><span class="mini-line"></span></span>
     <span class="mini-pill" style="background:${c.primary};border-radius:${r>14?999:8}px"></span></span>`;
 }
+
+/* ================================================================
+   Module 4 — Design systems. A system is one registration:
+   {id,nameFa,nameEn,groups,tokens,tokenGroups,themeGauges,
+    presets:{looks,palettes,materials,shapes,motions,densities,
+             types,fonts,harmonies,backdrops}}
+   The amateur UI (look cards, six gauges, catalog groups, token
+   panel) is generated from the active system, so a second system
+   (flat, neumorphic, another glass family…) is a registration,
+   not a rewrite. glasscn is the first registered system.
+   ================================================================ */
+const BACKDROPS=[
+  ["aurora","آرورا","linear-gradient(140deg,var(--aurora-1),var(--aurora-2) 55%,var(--aurora-3))"],
+  ["scenic","صحنه‌ی طبیعی","linear-gradient(180deg,#7fa8c9,#e8c9a0 62%,#3d6076)"],
+  ["mesh","مش رنگی","radial-gradient(circle at 20% 20%,var(--aurora-1),transparent 65%),radial-gradient(circle at 85% 35%,var(--aurora-2),transparent 65%),var(--aurora-base)"],
+  ["plain","ساده","var(--aurora-base)"],
+];
+/* The six friendly theme gauges — same schema/renderer as component gauges.
+   get(state) reads the value, apply(state,value) writes it. */
+const THEME_GAUGES=[
+  {key:"hue",type:"hue",labelFa:"رنگ اصلی",hintFa:"رنگ دکمه‌ها، نمودارها و نور پس‌زمینه از این می‌آید.",
+   min:0,max:360,step:1,get:()=>S.hue,word:v=>hueWord(v),
+   apply:v=>{S.hue=v;S.customPalette=true}},
+  {key:"blur",type:"slider",labelFa:"بلور شیشه",hintFa:"چقدر پشت کارت‌ها محو شود؛ بیشتر یعنی شیشه‌ی یخ‌زده‌تر.",
+   min:0,max:64,step:1,unit:"px",get:()=>T()["glass-blur"],word:v=>easyWord("blur",v),
+   apply:v=>{S.light["glass-blur"]=v;S.dark["glass-blur"]=v;
+     const f=$('[data-act="frost"]');if(f){f.value=v;f.style.setProperty("--fillp",v/64*100+"%");
+       const out=f.closest("section")&&f.closest("section").querySelector("[data-slider-val]");
+       if(out)out.textContent=faNum(v)+"px"}}},
+  {key:"opacity",type:"slider",labelFa:"شفافیت کارت‌ها",hintFa:"بیشتر یعنی پس‌زمینه از پشت کارت بیشتر دیده می‌شود.",
+   min:0,max:100,step:1,get:()=>100-T()["glass-opacity"],word:v=>easyWord("opacity",v),
+   apply:v=>{const o=100-v;for(const sc of["light","dark"]){
+     S[sc]["glass-opacity"]=o;S[sc]["glass-opacity-strong"]=clamp(o+22,0,98);
+     S[sc]["glass-opacity-subtle"]=clamp(o-24,0,98);S[sc]["glass-opacity-thick"]=clamp(o+34,0,100)}}},
+  {key:"radius",type:"slider",labelFa:"گردی گوشه‌ها",hintFa:"گوشه‌های کارت و دکمه چقدر گرد باشند.",
+   min:0,max:36,step:1,unit:"px",get:()=>Math.min(T()["glass-radius-surface"],36),word:v=>easyWord("radius",v),
+   apply:v=>{for(const sc of["light","dark"]){
+     S[sc]["glass-radius-surface"]=v;S[sc]["glass-radius-control"]=Math.round(v/2);
+     S[sc]["glass-radius-button"]=v>=22?999:Math.max(v-2,0);
+     S[sc]["glass-radius-badge"]=v>=22?999:Math.max(v-2,0)}}},
+  {key:"speed",type:"slider",labelFa:"سرعت حرکت",hintFa:"انیمیشن دکمه‌ها و لغزش قرص‌ها چقدر تند باشد.",
+   min:0,max:100,step:1,get:()=>clamp(Math.round((400-T()["glass-duration"])/4),0,100),word:v=>easyWord("speed",v),
+   apply:v=>{for(const sc of["light","dark"]){
+     S[sc]["glass-duration"]=Math.round(400-4*v);S[sc]["aurora-speed"]=v/50}}},
+  {key:"density",type:"slider",labelFa:"اندازه‌ی کنترل‌ها",hintFa:"دکمه‌ها و ردیف‌ها چقدر بزرگ و راحت باشند.",
+   min:.8,max:1.25,step:.05,get:()=>T()["glass-density"],word:v=>easyWord("density",v),
+   apply:v=>{S.light["glass-density"]=v;S.dark["glass-density"]=v;S.density="default"}},
+];
+Gauges.registerType("backdrop-chips",(g,v,a)=>`
+  <div class="easy-head"><label>${escHtml(g.labelFa)}</label></div>
+  <div class="easy-hint">${escHtml(g.hintFa||"")}</div>
+  <div class="bg-chips" role="group" aria-label="${escHtml(g.labelFa)}">
+  ${(g.options||[]).map(b=>`<button type="button" class="bg-chip" ${a.btnAttrs||""}
+    data-gauge-value="${escHtml(b[0])}" aria-pressed="${b[0]===v}">
+    <span class="swatch" style="background:${b[2]}"></span>${escHtml(b[1])}</button>`).join("")}
+  </div>`);
+function registerDesignSystem(def){
+  if(def&&def.themeGauges)def.themeGauges.forEach(g=>Gauges.validate(g));
+  return Registry.register("designSystems",def,["id","nameFa","groups","tokens","presets"]);
+}
+function activeDesignSystem(){
+  let id=null;
+  try{id=S.designSystem}catch{id=null} /* state not built yet: fall back to first system */
+  return Registry.get("designSystems",id)||Registry.list("designSystems")[0]||null;
+}
+function activateDesignSystem(id){
+  const sys=Registry.get("designSystems",id);
+  if(!sys)throw new Error("design-system: «"+id+"» ثبت نشده است");
+  if(S.designSystem===id)return sys;
+  S.designSystem=id;
+  for(const scheme of["light","dark"]){
+    const def=TokenEngine.defaults(scheme);
+    for(const[k,v]of Object.entries(def))if(S[scheme][k]==null)S[scheme][k]=v;
+  }
+  /* generated subtrees rebuild from the new system definition */
+  catalogBuilt=false;settingsBuilt=false;codeBuilt=false;
+  const clear=sel=>{const el=$(sel);if(el)el.innerHTML=""};
+  clear("#cat-list");clear("#group-chips");clear("#settings-body");clear("#code-body");
+  renderEasy();renderDesignSystemSwitcher();
+  if(currentView==="components")ensureCatalog();
+  if(currentView==="code")ensureCode();
+  syncAll();Store.notify("design-system");
+  toast("سیستم طراحی «"+sys.nameFa+"» فعال شد");
+  return sys;
+}
+registerDesignSystem({
+  id:"glasscn",nameFa:"شیشه‌ی مایع (glasscn)",nameEn:"glasscn",
+  descriptionFa:"لایه‌های material و liquid روی پس‌زمینه‌ی زنده؛ مدل مستند glasscn.app.",
+  groups:GROUPS,tokens:TOKEN_SCHEMA,tokenGroups:SET_GROUPS,themeGauges:THEME_GAUGES,
+  presets:{looks:LOOKS,palettes:PALETTES,materials:MATERIALS,shapes:SHAPES,motions:MOTIONS,
+    densities:DENSITIES,types:TYPES,fonts:FONTS,harmonies:HARMONIES,backdrops:BACKDROPS},
+});
+
+/* ================================================================
+   Module 7 — Exporters. One registration per output format:
+   {id,nameFa,hintFa,filename,quick?,icon?,generate(state,selected)}
+   The code view, quick copy cards, copy and download are all
+   generated from this registry.
+   ================================================================ */
+function registerExporter(def){
+  if(!def||typeof def.generate!=="function")
+    throw new Error("exporter: generate(state, selected) لازم است");
+  return Registry.register("exporters",def,["id","nameFa","filename"]);
+}
+registerExporter({id:"css",nameFa:"متغیرهای رنگ و شیشه",filename:"glass-tokens.css",
+  hintFa:"توکن‌های CSS برای هر پروژه‌ای.",generate:()=>exportCss()});
+registerExporter({id:"scope",nameFa:"React (ThemeScope)",filename:"theme.tsx",quick:true,quickOrder:2,icon:"star",
+  quickTitleFa:"برای React و shadcn",hintFa:"کد ThemeScope با همین ظاهر؛ در کامپوننتت بچسبان.",
+  copiedFa:"کد React کپی شد",generate:()=>exportThemeScope()});
+registerExporter({id:"install",nameFa:"دستور نصب",filename:"install.sh",quick:true,quickOrder:3,icon:"plus",
+  quickTitleFa:"دستور نصب کامپوننت‌ها",hintFa:"در ترمینال پروژه‌ات اجرا کن تا کامپوننت‌های انتخابی بیایند.",
+  copiedFa:"دستور نصب کپی شد؛ در ترمینال اجراش کن",generate:()=>exportInstall()});
+registerExporter({id:"vanilla",nameFa:"CSS آماده‌ی استفاده",filename:"glass.css",quick:true,quickOrder:1,icon:"copy",
+  quickTitleFa:"برای سایت معمولی (CSS)",hintFa:"کلاس‌های آماده‌ی شیشه؛ در فایل CSS پروژه‌ات بچسبان.",
+  copiedFa:"کد CSS کپی شد؛ در فایل استایل پروژه‌ات بچسبان",generate:()=>exportVanilla()});
+registerExporter({id:"json",nameFa:"پیکربندی (JSON)",filename:"glass-theme.json",
+  hintFa:"همه‌ی تنظیمات و گیج‌ها؛ برای ذخیره و وارد کردن دوباره.",generate:()=>exportJson()});
+const exporterOf=id=>Registry.get("exporters",id)
+  ||Registry.get("exporters",{css:"vanilla",react:"scope"}[id]||id);
+
 function renderEasy(){
   const grid=$("#look-grid");if(!grid)return;
-  grid.innerHTML=LOOKS.map(l=>`<button type="button" class="look-card" data-look="${l.id}" aria-pressed="${S.look===l.id}">
-    ${lookThumb(l)}<span class="look-name">${l.name}</span><span class="look-desc">${l.desc}</span></button>`).join("")
+  const sys=activeDesignSystem(),looks=sys.presets.looks||LOOKS;
+  grid.innerHTML=looks.map(l=>`<button type="button" class="look-card" data-look="${l.id}" aria-pressed="${S.look===l.id}">
+    ${lookThumb(l)}<span class="look-name">${escHtml(l.name)}</span><span class="look-desc">${escHtml(l.desc)}</span></button>`).join("")
     +`<button type="button" class="look-card dice" data-look="dice" aria-pressed="false">
     <span class="look-thumb" aria-hidden="true">🎲</span><span class="look-name">شانسی</span>
     <span class="look-desc">یه ترکیب تصادفی بساز</span></button>`;
-  const t=T();
-  const ctls=[
-    ["hue","رنگ اصلی","رنگ دکمه‌ها، نمودارها و نور پس‌زمینه از این می‌آید.",0,360,1,S.hue,"hue-range"],
-    ["blur","بلور شیشه","چقدر پشت کارت‌ها محو شود؛ بیشتر یعنی شیشه‌ی یخ‌زده‌تر.",0,64,1,t["glass-blur"],""],
-    ["opacity","شفافیت کارت‌ها","بیشتر یعنی پس‌زمینه از پشت کارت بیشتر دیده می‌شود.",0,100,1,100-t["glass-opacity"],""],
-    ["radius","گردی گوشه‌ها","گوشه‌های کارت و دکمه چقدر گرد باشند.",0,36,1,Math.min(t["glass-radius-surface"],36),""],
-    ["speed","سرعت حرکت","انیمیشن دکمه‌ها و لغزش قرص‌ها چقدر تند باشد.",0,100,1,clamp(Math.round((400-t["glass-duration"])/4),0,100),""],
-    ["density","اندازه‌ی کنترل‌ها","دکمه‌ها و ردیف‌ها چقدر بزرگ و راحت باشند.",.8,1.25,.05,t["glass-density"],""],
-  ];
-  const bgs=[["aurora","آرورا","linear-gradient(140deg,var(--aurora-1),var(--aurora-2) 55%,var(--aurora-3))"],
-    ["scenic","صحنه‌ی طبیعی","linear-gradient(180deg,#7fa8c9,#e8c9a0 62%,#3d6076)"],
-    ["mesh","مش رنگی","radial-gradient(circle at 20% 20%,var(--aurora-1),transparent 65%),radial-gradient(circle at 85% 35%,var(--aurora-2),transparent 65%),var(--aurora-base)"],
-    ["plain","ساده","var(--aurora-base)"]];
-  $("#easy-controls").innerHTML=ctls.map(c=>`<div class="easy-ctl">
-    <div class="easy-head"><label for="easy-${c[0]}">${c[1]}</label><span class="word">${easyWord(c[0],c[6])}</span></div>
-    <div class="easy-hint">${c[2]}</div>
-    <input type="range" id="easy-${c[0]}" class="${c[7]}" data-easy="${c[0]}" min="${c[3]}" max="${c[4]}" step="${c[5]}" value="${c[6]}" aria-label="${c[1]}">
-    </div>`).join("")
-    +`<div class="easy-ctl"><div class="easy-head"><label>روشن یا تیره؟</label></div>
-      <div class="easy-hint">حالت کلی صفحه؛ کد هر دو حالت را با هم می‌دهد.</div>
-      <div class="seg-big" role="group" aria-label="روشن یا تیره">
-        <button type="button" data-easy-scheme="light" aria-pressed="${S.scheme==="light"}">روشن</button>
-        <button type="button" data-easy-scheme="dark" aria-pressed="${S.scheme==="dark"}">تیره</button>
-      </div></div>
-     <div class="easy-ctl"><div class="easy-head"><label>پس‌زمینه</label></div>
-      <div class="easy-hint">شیشه روی پس‌زمینه زنده می‌شود؛ روی رنگ خالی فقط یک باکس خاکستری است.</div>
-      <div class="bg-chips" role="group" aria-label="پس‌زمینه">
-      ${bgs.map(b=>`<button type="button" class="bg-chip" data-backdrop="${b[0]}" aria-pressed="${S.backdrop===b[0]}">
-        <span class="swatch" style="background:${b[2]}"></span>${b[1]}</button>`).join("")}
-      </div></div>`;
+  const schemeGauge={key:"scheme",type:"segmented",labelFa:"روشن یا تیره؟",
+    hintFa:"حالت کلی صفحه؛ کد هر دو حالت را با هم می‌دهد.",
+    options:[["light","روشن"],["dark","تیره"]]};
+  const backdropGauge={key:"backdrop",type:"backdrop-chips",labelFa:"پس‌زمینه",
+    hintFa:"شیشه روی پس‌زمینه زنده می‌شود؛ روی رنگ خالی فقط یک باکس خاکستری است.",
+    options:sys.presets.backdrops||BACKDROPS};
+  $("#easy-controls").innerHTML=(sys.themeGauges||THEME_GAUGES).map(g=>
+      Gauges.render(g,g.get(S),{id:"easy-"+g.key,attrs:`data-easy="${g.key}"`})).join("")
+    +Gauges.render(schemeGauge,S.scheme,{btnAttrs:'data-easy-scheme-btn'})
+    +Gauges.render(backdropGauge,S.backdrop,{btnAttrs:'data-backdrop-btn'});
   const sel=$("#pv-backdrop");if(sel)sel.value=S.backdrop;
 }
 /* Update look cards + the six friendly controls in place (no DOM rebuild,
@@ -881,32 +1259,24 @@ function syncEasy(){
   if(!grid.children.length){renderEasy();return}
   $$(".look-card[data-look]",grid).forEach(c=>
     c.setAttribute("aria-pressed",String(S.look===c.dataset.look)));
-  const t=T();
-  const vals={hue:S.hue,blur:t["glass-blur"],opacity:100-t["glass-opacity"],
-    radius:Math.min(t["glass-radius-surface"],36),
-    speed:clamp(Math.round((400-t["glass-duration"])/4),0,100),density:t["glass-density"]};
-  for(const[k,v]of Object.entries(vals)){
-    const el=$("#easy-"+k);if(!el)continue;
-    if(document.activeElement!==el)el.value=v;
-    const w=el.closest(".easy-ctl").querySelector(".word");
-    if(w)w.textContent=easyWord(k,v);
-  }
-  $$("[data-easy-scheme]").forEach(b=>
-    b.setAttribute("aria-pressed",String(S.scheme===b.dataset.easyScheme)));
-  $$("[data-backdrop]").forEach(b=>
-    b.setAttribute("aria-pressed",String(S.backdrop===b.dataset.backdrop)));
+  const sys=activeDesignSystem(),root=$("#easy-controls");
+  for(const g of(sys.themeGauges||THEME_GAUGES))Gauges.syncValue(root,g,g.get(S));
+  $$('[data-gauge-key="scheme"] [data-gauge-value]',root).forEach(b=>
+    b.setAttribute("aria-pressed",String(S.scheme===b.dataset.gaugeValue)));
+  $$('[data-gauge-key="backdrop"] [data-gauge-value]',root).forEach(b=>
+    b.setAttribute("aria-pressed",String(S.backdrop===b.dataset.gaugeValue)));
   const sel=$("#pv-backdrop");if(sel)sel.value=S.backdrop;
 }
 function copyCardsHtml(){
-  const cards=[
-    ["css","copy","برای سایت معمولی (CSS)","کلاس‌های آماده‌ی شیشه؛ در فایل CSS پروژه‌ات بچسبان."],
-    ["react","star","برای React و shadcn","کد ThemeScope با همین ظاهر؛ در کامپوننتت بچسبان."],
-    ["install","plus","دستور نصب کامپوننت‌ها","در ترمینال پروژه‌ات اجرا کن تا کامپوننت‌های انتخابی بیایند."],
-  ];
-  return `<div class="copy-cards">${cards.map(c=>`<button type="button" class="copy-card" data-copy-kind="${c[0]}">
-    <span class="cc-icon">${icon(c[1],24)}</span>
-    <span><span class="cc-title">${c[2]}</span><span class="cc-note">${c[3]}</span></span>
+  const quick=Registry.list("exporters").filter(e=>e.quick)
+    .sort((a,b)=>(a.quickOrder||99)-(b.quickOrder||99));
+  return `<div class="copy-cards">${quick.map(c=>`<button type="button" class="copy-card" data-copy-kind="${c.id}">
+    <span class="cc-icon">${icon(c.icon||"copy",24)}</span>
+    <span><span class="cc-title">${escHtml(c.quickTitleFa||c.nameFa)}</span><span class="cc-note">${escHtml(c.hintFa||"")}</span></span>
     <span class="cc-go">${icon("copy",17)}کپی کن</span></button>`).join("")}</div>`;
+}
+function refreshCopyCards(){
+  $$("[data-copy-cards]").forEach(el=>{el.innerHTML=copyCardsHtml()});
 }
 async function copyText(text){
   try{await navigator.clipboard.writeText(text)}
@@ -914,10 +1284,9 @@ async function copyText(text){
     document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
 }
 async function copyKind(kind){
-  const map={css:[exportVanilla,"کد CSS کپی شد؛ در فایل استایل پروژه‌ات بچسبان"],
-    react:[exportThemeScope,"کد React کپی شد"],
-    install:[exportInstall,"دستور نصب کپی شد؛ در ترمینال اجراش کن"]};
-  const[fn,msg]=map[kind];flushCode();await copyText(fn());toast(msg);
+  const exporter=exporterOf(kind);if(!exporter)return;
+  flushCode();await copyText(exporter.generate(S,S.selected));
+  toast(exporter.copiedFa||("«"+exporter.nameFa+"» کپی شد"));
 }
 function syncChrome(){
   document.body.dataset.scheme=S.scheme;
@@ -996,12 +1365,7 @@ function schemeNeutrals(scheme){
     "glass-fill-tint":"oklch(.55 .012 286)","glass-thumb":"oklch(1 0 0)","glass-knob":"oklch(1 0 0)",
     "glass-highlight-color":"oklch(1 0 0)","glass-border-color":"oklch(1 0 0)","glass-shadow-color":"oklch(.2 .02 286)"};
 }
-function tokenCssValue(key,v){
-  const t=TOKEN_BY_KEY[key];if(!t)return String(v);
-  if(key==="glass-tracking"||key==="glass-underline-offset")return (v/100)+"em";
-  if(key==="glass-heading-tracking"||key==="glass-display-tracking")return (v/1000)+"em";
-  return v+t[6];
-}
+function tokenCssValue(key,v){return TokenEngine.cssValue(key,v)}
 function clarityScale(){const c=S.reduceTransparency?Math.max(.9,T()["glass-clarity"]):T()["glass-clarity"];
   return .3+1.4*c} /* clarity .5 -> 1x */
 /* Variable writes are cached per element: dragging one slider rewrites only
@@ -1012,27 +1376,24 @@ function setVar(el,k,v){
   if(!m){m=new Map();varCache.set(el,m)}
   if(m.get(k)!==v){m.set(k,v);el.style.setProperty(k,v)}
 }
-let varsFrame=0,codeTimer=0,codeDirty=false;
-function scheduleVars(){
-  if(varsFrame)return;
-  varsFrame=requestAnimationFrame(()=>{varsFrame=0;applyVars()});
-}
+let codeDirty=false;
+function scheduleVars(){Scheduler.raf("vars",applyVars)}
 /* Code export is regenerated after a short pause, not on every input event.
    Copy/download always generate fresh from state, so output never lags. */
 function scheduleCode(){
-  codeDirty=true;clearTimeout(codeTimer);
-  codeTimer=setTimeout(()=>{codeTimer=0;flushCode()},220);
+  codeDirty=true;
+  Scheduler.debounce("code",()=>flushCode(),220);
 }
 function flushCode(){
-  clearTimeout(codeTimer);codeTimer=0;
+  Scheduler.cancelDebounce("code");
   if(codeDirty){codeDirty=false;refreshCode()}
 }
-function scheduleLive(){scheduleVars();scheduleCode()}
+function scheduleLive(){scheduleVars();scheduleCode();Store.notify("live")}
 function applyVars(){
   const root=document.documentElement,t=T(),pal=paletteColors(S.scheme),neu=schemeNeutrals(S.scheme);
   for(const[k,v]of Object.entries(pal))setVar(root,"--"+k,v);
   for(const[k,v]of Object.entries(neu))setVar(root,"--"+k,v);
-  for(const tk of TOKENS)setVar(root,"--"+tk[0],tokenCssValue(tk[0],t[tk[0]]));
+  TokenEngine.apply(root);
   const cs=clarityScale(),eff=k=>clamp(t[k]*cs,0,98)+"%";
   setVar(root,"--eff-opacity",eff("glass-opacity"));
   setVar(root,"--eff-strong",eff("glass-opacity-strong"));
@@ -1064,6 +1425,7 @@ function applyVars(){
     setVar(scope,"--glass-saturate",st["glass-saturate"]+"%");
     scope.style.colorScheme=S.scopeScheme;
   }
+  if(typeof applyPreviewGaugeVars==="function")applyPreviewGaugeVars();
   const warn=$("#contrast-warn");
   if(warn)warn.classList.toggle("show",t["glass-liquid-clear-dim"]<18&&t["glass-liquid-clear-opacity"]<16);
 }
@@ -1188,9 +1550,14 @@ const VARIANTS={
  "dashboard-01":["rings"],"analytics-01":["kpi"],"liquid-glass-01":["photos","music","maps"],
  "liquid-glass-02":["notes","compare"],
 };
-const variantOf=slug=>(VARIANTS[slug]||["default","glass","tinted"]);
+function variantOf(slug){
+  const c=Registry.get("components",slug);
+  return (c&&c.variants)||VARIANTS[slug]||["default","glass","tinted"];
+}
 
-/* ---------- live demo renderer for every catalog entry ---------- */
+/* ---------- glasscn component pack: live demo renderer ----------
+   Each catalog entry below registers a demo() that delegates here;
+   a future component supplies its own demo() in its registration. */
 function demo(slug,big=false){
   const v=big?S.variant:variantOf(slug)[0];
   const lbl=big&&S.compLabel?S.compLabel:null;
@@ -1560,7 +1927,324 @@ function blockDemo(slug,big,v,lbl){
   }
 }
 
-/* ---------- layout ---------- */
+
+/* ================================================================
+   Module 5 — Components. One registration per component:
+   {id,slug,nameFa,nameEn,group,designSystem,descriptionFa,
+    variants:[...], gauges:[...], demo({state,big,variant,label,disabled}),
+    code:{install,react,vanilla,docs}}
+   Catalog tiles, search, groups, the detail sheet and the install
+   export are generated from registrations. Adding a component is
+   one registerComponent() call; core code stays untouched.
+   ================================================================ */
+const gaugeSlider=(key,labelFa,hintFa,min,max,step,unit,cssVar,def,word)=>({
+  key,type:"slider",labelFa,hintFa,min,max,step,unit,cssVar,
+  defaultValue:typeof def==="function"?def:()=>def,
+  format:v=>v+unit,...(word?{word}:{})});
+const gaugeHue=(def=0)=>({key:"hue",type:"hue",labelFa:"چرخش رنگ",cssVar:"--comp-hue",
+  hintFa:"رنگ این کامپوننت را نسبت به رنگ اصلی بچرخان.",min:-90,max:90,step:1,unit:"deg",
+  defaultValue:()=>def,format:v=>v+"deg",word:v=>v===0?"رنگ اصلی":faNum(v)+" درجه"});
+const radiusWord=v=>v<8?"تیز":v<20?"متوسط":"گرد";
+const blurWord=v=>v<12?"کم":v<34?"متوسط":"زیاد";
+const opacityWord=v=>v<35?"شفاف‌تر":v<70?"متوسط":"مات‌تر";
+const durationWord=v=>v<140?"سریع و فنری":v<300?"متوسط":"آرام";
+const scaleWord=v=>v<.95?"کوچک‌تر":v<1.08?"معمولی":"بزرگ‌تر";
+const surfaceGauges=()=>[
+  gaugeSlider("radius","گردی گوشه‌ها","گوشه‌های این سطح چقدر گرد باشند.",0,44,1,"px","--comp-radius",
+    ()=>Math.min(T()["glass-radius-surface"],44),radiusWord),
+  gaugeSlider("blur","بلور شیشه","پشت این سطح چقدر محو شود.",0,52,1,"px","--comp-blur",
+    ()=>T()["glass-blur"],blurWord),
+  gaugeSlider("opacity","ماتی سطح","بیشتر یعنی پس‌زمینه کمتر از پشتش دیده شود.",8,98,1,"%","--comp-opacity",
+    ()=>T()["glass-opacity"],opacityWord),
+  gaugeSlider("elevation","ارتفاع و سایه","چقدر از صفحه فاصله گرفته به نظر برسد.",0,36,1,"px","--comp-elevation",
+    ()=>T()["glass-shadow-y"],v=>v<6?"چسبیده":v<18?"شناور":"خیلی شناور"),
+];
+const controlGauges=()=>[
+  gaugeSlider("radius","گردی گوشه‌ها","گوشه‌های این کنترل چقدر گرد باشند.",0,36,1,"px","--comp-radius",
+    ()=>Math.min(T()["glass-radius-control"]*2,36),radiusWord),
+  gaugeSlider("scale","اندازه","کل کامپوننت چقدر بزرگ دیده شود.",.85,1.2,.01,"","--comp-scale",1,scaleWord),
+  gaugeSlider("duration","سرعت حرکت","واکنش و لغزش این کنترل چقدر تند باشد.",60,520,10,"ms","--comp-duration",
+    ()=>T()["glass-duration"],durationWord),
+  gaugeHue(),
+];
+const RICH_GAUGES={
+  button:[
+    gaugeSlider("radius","گردی گوشه‌ها","از مربع تا کپسول کامل.",0,36,1,"px","--comp-radius",
+      ()=>Math.min(T()["glass-radius-button"],36),radiusWord),
+    gaugeSlider("padX","فاصله‌ی داخلی","متن دکمه چقدر از لبه‌ها فاصله داشته باشد.",8,38,1,"px","--comp-pad-x",18,
+      v=>v<14?"جمع‌وجور":v<26?"معمولی":"پهن"),
+    gaugeSlider("height","ارتفاع دکمه","برای لمس راحت‌تر، بلندترش کن.",32,58,1,"px","--comp-height",38,
+      v=>v<38?"کوچک":v<48?"معمولی":"بزرگ"),
+    gaugeSlider("blur","بلور شیشه","پشت دکمه‌ی شیشه‌ای چقدر محو شود.",0,36,1,"px","--comp-blur",
+      ()=>T()["glass-liquid-blur"],blurWord),
+    gaugeSlider("tint","قدرت رنگ","دکمه‌ی اصلی چقدر پررنگ باشد.",25,100,1,"%","--comp-tint",82,opacityWord),
+    gaugeSlider("press","فشردگی هنگام فشار","زیر انگشت چقدر جمع شود.",.88,1,.01,"","--comp-press",
+      ()=>T()["glass-press-scale"],v=>v<.94?"کشسان":v<.99?"ملایم":"بدون فشردگی"),
+    gaugeHue(),
+  ],
+  card:[
+    gaugeSlider("radius","گردی گوشه‌ها","گوشه‌های کارت چقدر گرد باشند.",0,44,1,"px","--comp-radius",
+      ()=>Math.min(T()["glass-radius-surface"],44),radiusWord),
+    gaugeSlider("opacity","ماتی کارت","بیشتر یعنی پس‌زمینه کمتر از پشت کارت دیده شود.",8,98,1,"%","--comp-opacity",
+      ()=>T()["glass-opacity"],opacityWord),
+    gaugeSlider("elevation","ارتفاع و سایه","کارت چقدر شناور به نظر برسد.",0,36,1,"px","--comp-elevation",
+      ()=>T()["glass-shadow-y"],v=>v<6?"چسبیده":v<18?"شناور":"خیلی شناور"),
+    gaugeSlider("blur","بلور شیشه","پشت کارت چقدر محو شود.",0,52,1,"px","--comp-blur",
+      ()=>T()["glass-blur"],blurWord),
+    gaugeSlider("pad","فاصله‌ی داخلی","محتوای کارت چقدر از لبه‌ها فاصله داشته باشد.",8,32,1,"px","--comp-pad",16,
+      v=>v<14?"جمع‌وجور":v<24?"معمولی":"باز و راحت"),
+  ],
+  glass:surfaceGauges(),"liquid-glass":surfaceGauges(),
+  slider:[
+    gaugeSlider("thumb","اندازه‌ی دستگیره","دایره‌ای که می‌کشی چقدر بزرگ باشد.",18,42,1,"px","--comp-thumb",28,
+      v=>v<24?"کوچک":v<34?"معمولی":"بزرگ"),
+    gaugeSlider("track","ضخامت ریل","خط زیر دستگیره چقدر کلفت باشد.",3,16,1,"px","--comp-track",7,
+      v=>v<6?"باریک":v<11?"معمولی":"کلفت"),
+    gaugeSlider("height","ارتفاع ناحیه‌ی لمس","کشیدن روی گوشی چقدر راحت باشد.",28,54,1,"px","--comp-height",34),
+    gaugeSlider("duration","سرعت حرکت","دستگیره چقدر نرم دنبال انگشت بیاید.",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
+  ],
+  switch:[
+    gaugeSlider("width","پهنای سوییچ","کپسول سوییچ چقدر پهن باشد.",42,76,1,"px","--comp-width",56,
+      v=>v<50?"جمع‌وجور":v<64?"معمولی":"پهن"),
+    gaugeSlider("height","ارتفاع سوییچ","سوییچ چقدر بلند باشد.",26,46,1,"px","--comp-height",34,
+      v=>v<30?"کوچک":v<40?"معمولی":"بزرگ"),
+    gaugeSlider("duration","سرعت فنر","دستگیره چقدر تند به سمت دیگر بپرد.",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
+  ],
+  dock:[
+    gaugeSlider("width","پهنای هر مقصد","هر دکمه‌ی داک چقدر جا بگیرد.",42,68,1,"px","--comp-width",52),
+    gaugeSlider("height","ارتفاع داک","نوار شناور چقدر بلند باشد.",38,62,1,"px","--comp-height",46,
+      v=>v<44?"باریک":v<54?"معمولی":"بلند"),
+    gaugeSlider("pad","فاصله‌ی داخلی","دکمه‌ها چقدر از لبه‌ی کپسول فاصله داشته باشند.",2,14,1,"px","--comp-pad",6),
+    gaugeSlider("blur","بلور شیشه","پشت داک چقدر محو شود.",0,40,1,"px","--comp-blur",
+      ()=>T()["glass-liquid-blur"],blurWord),
+    gaugeSlider("duration","سرعت لغزش قرص","قرص انتخاب چقدر تند جابه‌جا شود.",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    {key:"labels",type:"toggle",labelFa:"برچسب زیر آیکن‌ها",hintFa:"اسم هر مقصد زیر آیکنش دیده شود.",
+     defaultValue:()=>true},
+    gaugeHue(),
+  ],
+  "segmented-control":[
+    {key:"height",type:"segmented",labelFa:"ارتفاع سگمنت",cssVar:"--comp-height",
+     hintFa:"هر بخش چقدر بلند و قابل لمس باشد.",format:v=>v+"px",defaultValue:()=>38,
+     options:[[32,"فشرده"],[38,"معمولی"],[46,"راحت"]]},
+    gaugeSlider("radius","گردی گوشه‌ها","از مستطیل نرم تا کپسول کامل.",8,36,1,"px","--comp-radius",36,radiusWord),
+    gaugeSlider("duration","سرعت لغزش","قرص انتخاب چقدر تند بلغزد.",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
+  ],
+  tabs:[
+    gaugeSlider("height","ارتفاع تب‌ها","هر تب چقدر بلند باشد.",30,54,1,"px","--comp-height",38),
+    gaugeSlider("radius","گردی قرص","قرص تب انتخابی چقدر گرد باشد.",6,36,1,"px","--comp-radius",36,radiusWord),
+    gaugeSlider("duration","سرعت لغزش","قرص چقدر تند بین تب‌ها برود.",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
+  ],
+  badge:[
+    gaugeSlider("radius","گردی گوشه‌ها","نشان چقدر کپسولی باشد.",0,24,1,"px","--comp-radius",24,radiusWord),
+    gaugeSlider("padX","فاصله‌ی داخلی","متن نشان چقدر از لبه‌ها فاصله داشته باشد.",6,24,1,"px","--comp-pad-x",11),
+    gaugeHue(),
+  ],
+  input:[
+    gaugeSlider("radius","گردی گوشه‌ها","گوشه‌های فیلد چقدر گرد باشند.",0,30,1,"px","--comp-radius",
+      ()=>T()["glass-radius-control"],radiusWord),
+    gaugeSlider("height","ارتفاع فیلد","برای تایپ راحت‌تر، بلندترش کن.",36,60,1,"px","--comp-height",42),
+    gaugeSlider("opacity","قدرت پس‌زمینه","فیلد چقدر از شیشه جدا دیده شود.",4,60,1,"%","--comp-opacity",
+      ()=>T()["glass-fill-opacity"],opacityWord),
+  ],
+  progress:[
+    gaugeSlider("height","ضخامت نوار","نوار پیشرفت چقدر کلفت باشد.",4,20,1,"px","--comp-height",9,
+      v=>v<8?"باریک":v<14?"معمولی":"کلفت"),
+    gaugeHue(),
+  ],
+  avatar:[
+    gaugeSlider("size","اندازه‌ی آواتار","دایره‌ی عکس چقدر بزرگ باشد.",28,64,1,"px","--comp-size",42,
+      v=>v<36?"کوچک":v<52?"معمولی":"بزرگ"),
+  ],
+  toolbar:[
+    gaugeSlider("radius","گردی تولبار","از مستطیل نرم تا کپسول کامل.",10,36,1,"px","--comp-radius",36,radiusWord),
+    gaugeSlider("blur","بلور شیشه","پشت تولبار چقدر محو شود.",0,40,1,"px","--comp-blur",
+      ()=>T()["glass-liquid-blur"],blurWord),
+    gaugeSlider("scale","اندازه","کل تولبار چقدر بزرگ دیده شود.",.85,1.2,.01,"","--comp-scale",1,scaleWord),
+  ],
+};
+function gaugesForComponent(slug,group){
+  if(RICH_GAUGES[slug])return RICH_GAUGES[slug];
+  if(group==="surfaces"||group==="overlays"||group==="blocks")return surfaceGauges();
+  if(group==="controls"||group==="navigation")return controlGauges();
+  return [...surfaceGauges().slice(0,3),
+    gaugeSlider("scale","اندازه","کل کامپوننت چقدر بزرگ دیده شود.",.85,1.2,.01,"","--comp-scale",1,scaleWord)];
+}
+function registerComponent(def){
+  if(def&&def.gauges)def.gauges.forEach(g=>Gauges.validate(g));
+  const entry=Registry.register("components",
+    {designSystem:"glasscn",variants:["default"],gauges:[],code:{},...def},
+    ["slug","nameFa","group","demo"]);
+  bySlug[entry.slug]=[entry.slug,entry.nameFa,entry.group,entry.descriptionFa||""];
+  return entry;
+}
+function unregisterComponent(slug){
+  const ok=Registry.unregister("components",slug);
+  if(ok){delete bySlug[slug];
+    S.install=S.install.filter(n=>n!==slug);
+    if(S.selected===slug)S.selected="button";}
+  return ok;
+}
+const componentOf=slug=>Registry.get("components",slug);
+const componentsOfSystem=(id=S.designSystem)=>
+  Registry.list("components").filter(c=>(c.designSystem||"glasscn")===id);
+function renderComponentDemo(slug,big=false){
+  const c=componentOf(slug);
+  if(c)return c.demo({state:S,big,variant:S.variant,label:S.compLabel,disabled:S.compDisabled});
+  return demo(slug,big);
+}
+/* --- gauge values: stored per component, defaults follow the theme --- */
+const gaugeDefault=g=>g.defaultValue?g.defaultValue(S):g.default;
+function effectiveGaugeValue(slug,g){
+  const stored=(S.compGauges[slug]||{})[g.key];
+  return stored!==undefined?stored:gaugeDefault(g);
+}
+const gaugeCssValue=(g,v)=>g.format?g.format(v)
+  :(typeof v==="number"?v+(g.unit||""):String(v));
+function storedGaugeEntries(){
+  const slugs=[...new Set([S.selected,...S.install])];
+  return slugs.map(slug=>{
+    const c=componentOf(slug);if(!c)return null;
+    const stored=S.compGauges[slug]||{};
+    const gauges=(c.gauges||[]).filter(g=>stored[g.key]!==undefined)
+      .map(g=>({gauge:g,value:stored[g.key]}));
+    return gauges.length?{component:c,gauges}:null;
+  }).filter(Boolean);
+}
+function compGaugeStyle(slug){
+  const c=componentOf(slug);if(!c)return"";
+  return (c.gauges||[]).filter(g=>g.cssVar)
+    .map(g=>`${g.cssVar}:${gaugeCssValue(g,effectiveGaugeValue(slug,g))}`).join(";");
+}
+function applyStageGaugeVars(){
+  const el=$(".stage-demo");if(!el)return;
+  const slug=el.dataset.comp,c=componentOf(slug);if(!c)return;
+  for(const g of c.gauges||[]){
+    const v=effectiveGaugeValue(slug,g);
+    if(g.cssVar)el.style.setProperty(g.cssVar,gaugeCssValue(g,v));
+    if(g.key==="labels")el.dataset.compLabels=String(!!v);
+  }
+}
+/* stored gauges for preview-relevant components reach the composite canvas */
+const PREVIEW_GAUGE_VARS=[
+  ["button","radius","--pv-button-radius","px"],["card","radius","--pv-card-radius","px"],
+  ["switch","width","--pv-switch-width","px"],["switch","height","--pv-switch-height","px"],
+  ["dock","width","--pv-dock-width","px"],["dock","height","--pv-dock-height","px"],
+  ["segmented-control","duration","--pv-seg-duration","ms"],
+];
+function applyPreviewGaugeVars(){
+  const canvas=$("#canvas-inner");if(!canvas)return;
+  for(const[slug,key,varName,unit]of PREVIEW_GAUGE_VARS){
+    const v=(S.compGauges[slug]||{})[key];
+    if(v===undefined)canvas.style.removeProperty(varName);
+    else canvas.style.setProperty(varName,v+unit);
+  }
+}
+function commonGauges(comp){
+  return[
+    {key:"variant",type:"select",labelFa:"گونه",hintFa:"شکل آماده‌ی این کامپوننت.",
+     options:(comp.variants||["default"]).map(v=>[v,v])},
+    {key:"size",type:"segmented",labelFa:"اندازه",hintFa:"اندازه‌ی کلی کامپوننت.",
+     options:[["sm","کوچک"],["md","متوسط"],["lg","بزرگ"]]},
+    {key:"label",type:"text",labelFa:"برچسب",hintFa:"متن دلخواه روی کامپوننت.",placeholder:"متن دلخواه"},
+    {key:"disabled",type:"toggle",labelFa:"غیرفعال",hintFa:"حالت خاموش و غیرقابل کلیک را ببین."},
+  ];
+}
+const commonGaugeValue=key=>({variant:S.variant,size:S.compSize,
+  label:S.compLabel,disabled:S.compDisabled}[key]);
+function setCompGauge(slug,key,rawValue,el){
+  if(key==="variant"){S.variant=rawValue;renderSheet();scheduleCode();return}
+  if(key==="size"){S.compSize=rawValue;renderSheet();scheduleCode();return}
+  if(key==="disabled"){S.compDisabled=rawValue===true||rawValue==="true";
+    renderSheet();scheduleCode();return}
+  if(key==="label"){S.compLabel=rawValue;
+    Scheduler.raf("prop-label",()=>{const d=$(".stage-demo");if(!d)return;
+      d.innerHTML=renderComponentDemo(S.selected,true);positionPucks(d)});
+    scheduleCode();return}
+  const c=componentOf(slug);if(!c)return;
+  const g=(c.gauges||[]).find(x=>x.key===key);if(!g)return;
+  let value=rawValue;
+  if(g.type==="slider"||g.type==="hue")value=parseFloat(rawValue);
+  else if(g.type==="toggle")value=rawValue===true||rawValue==="true";
+  else if(g.type==="segmented"||g.type==="chips"){
+    const opt=(g.options||[]).find(o=>String(o[0])===String(rawValue));
+    value=opt?opt[0]:rawValue;
+  }
+  if(!S.compGauges[slug])S.compGauges[slug]={};
+  S.compGauges[slug][key]=value;
+  const ctl=el&&el.closest(".gauge-ctl");
+  if(ctl){const w=ctl.querySelector("[data-gauge-word]");
+    if(w)w.textContent=Gauges.wordOf(g,value)}
+  if(g.rebuild)renderSheet();
+  else{applyStageGaugeVars();
+    if(g.type==="segmented"||g.type==="chips"||g.type==="toggle"){
+      const root=ctl&&ctl.parentElement;
+      if(root)$$("[data-comp-gauge-btn]",ctl).forEach(b=>
+        b.setAttribute("aria-pressed",String(String(b.dataset.gaugeValue)===String(value))));
+      if(g.type==="toggle"&&ctl){
+        const btn=ctl.querySelector("[data-comp-gauge-btn]");
+        if(btn){btn.setAttribute("aria-checked",String(!!value));
+          btn.dataset.gaugeValue=String(!value)}}
+    }}
+  applyPreviewGaugeVars();scheduleCode();Store.notify("component-gauge");
+}
+function resetCompGauges(slug){
+  delete S.compGauges[slug];
+  renderSheet();applyPreviewGaugeVars();scheduleCode();Store.notify("component-gauge");
+  toast("گیج‌های این کامپوننت به پیش‌فرض برگشتند");
+}
+/* --- gauge values in exports --- */
+function componentGaugeCss(){
+  const entries=storedGaugeEntries();if(!entries.length)return"";
+  const vars=[],classes=[];
+  for(const{component:c,gauges}of entries){
+    const own=[];
+    for(const{gauge:g,value}of gauges){
+      vars.push(`  --${c.slug}-${g.key}: ${gaugeCssValue(g,value)};`);
+      if(g.cssVar)own.push(`  ${g.cssVar}: var(--${c.slug}-${g.key});`);
+    }
+    if(own.length)classes.push(`.glass-${c.slug} {\n${own.join("\n")}\n}`);
+  }
+  return `\n/* component gauges (set in the studio sheet) */\n:root {\n${vars.join("\n")}\n}\n${classes.join("\n")}\n`;
+}
+function componentGaugeReact(){
+  const entries=storedGaugeEntries();if(!entries.length)return"";
+  const lines=entries.map(({component:c,gauges})=>
+    `    ${JSON.stringify(c.slug)}: { ${gauges.map(({gauge:g,value})=>
+      `${JSON.stringify(g.key)}: ${JSON.stringify(gaugeCssValue(g,value))}`).join(", ")} },`);
+  return `  components: {\n${lines.join("\n")}\n  },\n`;
+}
+function componentGaugeComments(){
+  const entries=storedGaugeEntries();if(!entries.length)return"";
+  return "\n# component gauges\n"+entries.map(({component:c,gauges})=>
+    `# ${c.slug}: ${gauges.map(({gauge:g,value})=>g.key+"="+gaugeCssValue(g,value)).join(", ")}`
+  ).join("\n")+"\n";
+}
+/* --- the glasscn pack: all 87 components + 7 blocks, registered --- */
+const pascalName=slug=>slug.split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join("");
+for(const[slug,nameFa,group,descriptionFa]of CATALOG){
+  registerComponent({
+    id:slug,slug,nameFa,nameEn:slug,group,designSystem:"glasscn",descriptionFa,
+    variants:VARIANTS[slug]||["default","glass","tinted"],
+    gauges:gaugesForComponent(slug,group),
+    demo:({big})=>demo(slug,big),
+    code:{install:slug,react:"<"+pascalName(slug)+" />",vanilla:".glass-"+slug,
+      docs:"https://glasscn.app/docs/"+slug},
+  });
+}
+
+/* ================================================================
+   Module 8 — Shell: the simple three-tab layout. Everything inside
+   is generated by the modules above (looks, gauges, catalog, code).
+   ================================================================ */
 const tool=$("#tool");
 const VIEWS=[["appearance","ظاهر","star"],["components","کامپوننت‌ها","book"],["code","گرفتن کد","copy"]];
 tool.innerHTML=`
@@ -1595,7 +2279,7 @@ tool.innerHTML=`
       <section class="step" aria-label="گام سه">
         <div class="step-head"><span class="step-num">۳</span>
           <span><h2>کدش رو بگیر</h2><p>روی هر کارت بزن تا کدش کپی شود.</p></span></div>
-        ${copyCardsHtml()}
+        <div data-copy-cards>${copyCardsHtml()}</div>
         <button type="button" class="quiet-link" data-goto="code">خروجی‌های بیشتر و کد کامل ${icon("chev",16)}</button>
       </section>
       <section class="advanced" aria-label="تنظیمات پیشرفته">
@@ -1604,6 +2288,7 @@ tool.innerHTML=`
           <span class="d" style="display:block">همه‌ی توکن‌ها، پریست‌های شخصی و جزئیات ریز اینجاست؛ برای شروع لازمش نداری.</span></span>
           <span class="chev">${icon("chev",19)}</span></button>
         <div class="adv-body panel" id="adv-body" hidden>
+          <div id="ds-switcher"></div>
           <div class="adv-tools">
             <div class="searchbox">${icon("search",18)}<input id="adv-search" type="search" placeholder="جستجو در تنظیمات: بلور، سایه، فونت…" aria-label="جستجو در تنظیمات پیشرفته"></div>
             <label class="prop" style="color:var(--chrome-muted)">پس‌زمینه‌ی پیش‌نمایش
@@ -1617,6 +2302,7 @@ tool.innerHTML=`
             <button type="button" class="tbtn" id="btn-reset">بازنشانی همه‌چیز</button>
           </div>
           <div id="settings-body"></div>
+          <div id="dev-docs"></div>
           <p class="note">این ابزار پیاده‌سازی اوریجینالی از مدل مستند <a href="https://glasscn.app/" target="_blank" rel="noopener">glasscn.app</a> است و سورس سایت کپی نشده.
           شکست نور لبه فقط در Chromium رندر می‌شود؛ در Safari و Firefox نسخه‌ی diffuse مبناست.
           شیشه‌ی clear فقط روی عکس و ویدیو و با dim زیرش؛ هرگز liquid داخل liquid نگذار.</p>
@@ -1634,7 +2320,7 @@ tool.innerHTML=`
 </section>
 <section class="view" id="view-components" aria-label="کامپوننت‌ها">
   <div class="cat-head"><h2>کامپوننت‌ها</h2>
-    <p>۸۷ کامپوننت و ۷ بلاک آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش و به کدت اضافه‌اش کنی.</p>
+    <p><span id="cat-count">۸۷ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
     <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت"></div>
     <div class="groupchips" id="group-chips" role="group" aria-label="دسته‌ها"></div>
   </div>
@@ -1643,7 +2329,7 @@ tool.innerHTML=`
 <section class="view" id="view-code" aria-label="گرفتن کد">
   <div class="code-hero"><h1>کدت آماده‌ست.</h1>
     <p>هر تغییری که در «ظاهر» دادی همین حالا در این کد هست. یکی را انتخاب کن و کپی کن.</p></div>
-  ${copyCardsHtml()}
+  <div data-copy-cards>${copyCardsHtml()}</div>
   <div class="code-more" id="code-body"></div>
 </section>
 </main>
@@ -1666,29 +2352,52 @@ function toast(msg){const t=$("#toast");t.querySelector("span").textContent=msg;
 
 /* ---------- catalog ---------- */
 let catFilter="all",catQuery="";
-let catalogBuilt=false,demoObserver=null,filterFrame=0;
+let catalogBuilt=false,demoObserver=null;
+function catalogGroups(){
+  const sys=activeDesignSystem();
+  const groups={...(sys?sys.groups:GROUPS)};
+  for(const c of componentsOfSystem())
+    if(!groups[c.group])groups[c.group]=c.groupFa||c.group;
+  return groups;
+}
+function updateCatalogCount(){
+  const el=$("#cat-count");if(!el)return;
+  const all=componentsOfSystem(),blocks=all.filter(c=>c.group==="blocks").length;
+  el.textContent=faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک";
+}
 function renderGroupChips(){
   const el=$("#group-chips");if(!el)return;
   if(!el.children.length)
-    el.innerHTML=[["all","همه"],...Object.entries(GROUPS)].map(([k,v])=>
-      `<button type="button" class="gchip" data-group="${k}" aria-pressed="${catFilter===k}">${v}</button>`).join("");
+    el.innerHTML=[["all","همه"],...Object.entries(catalogGroups())].map(([k,v])=>
+      `<button type="button" class="gchip" data-group="${escHtml(k)}" aria-pressed="${catFilter===k}">${escHtml(v)}</button>`).join("");
   $$(".gchip",el).forEach(b=>b.setAttribute("aria-pressed",String(catFilter===b.dataset.group)));
 }
-/* The catalog DOM is built once (on first open). Demos fill in as their tile
-   approaches the viewport; search/group filtering only toggles visibility,
-   so no demo is ever re-created and scroll position survives filtering. */
+function tileHtml(c){
+  const search=(c.slug+" "+(c.nameEn||"")+" "+c.nameFa+" "+(c.descriptionFa||"")+" "+c.group)
+    .toLowerCase().replace(/"/g,"");
+  return `<div class="tile" data-select="${escHtml(c.slug)}" data-search="${escHtml(search)}"
+    role="button" tabindex="0" aria-label="انتخاب ${escHtml(c.nameFa)} (${escHtml(c.slug)})" aria-pressed="false">
+    <span class="demo" data-demo="${escHtml(c.slug)}"></span>
+    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span></span>
+    <span class="desc" style="display:block">${escHtml(c.descriptionFa||"")}</span></div>`;
+}
+function observeDemo(el){
+  if(demoObserver)demoObserver.observe(el);else fillDemo(el);
+}
+/* The catalog DOM is built once (on first open) from registrations.
+   Demos fill in as their tile approaches the viewport; search/group
+   filtering only toggles visibility, so no demo is ever re-created
+   and scroll position survives filtering. A component registered at
+   runtime is appended as one tile — nothing else rebuilds. */
 function ensureCatalog(){
   if(catalogBuilt)return;catalogBuilt=true;
-  renderGroupChips();
-  $("#cat-list").innerHTML=Object.entries(GROUPS).map(([g,gfa])=>{
-    const items=CATALOG.filter(c=>c[2]===g);
-    return `<div class="cat-group" data-group-section="${g}"><h3>${gfa}<span data-count></span></h3>
-      <div class="tile-grid">${items.map(c=>
-      `<div class="tile" data-select="${c[0]}" data-search="${(c[0]+" "+c[1]+" "+c[3]).toLowerCase().replace(/"/g,"")}"
-        role="button" tabindex="0" aria-label="انتخاب ${c[1]} (${c[0]})" aria-pressed="false">
-        <span class="demo" data-demo="${c[0]}"></span>
-        <span class="meta"><span class="fa">${c[1]}</span><span class="slug">${c[0]}</span></span>
-        <span class="desc" style="display:block">${c[3]}</span></div>`).join("")}</div></div>`;
+  renderGroupChips();updateCatalogCount();
+  const comps=componentsOfSystem();
+  $("#cat-list").innerHTML=Object.entries(catalogGroups()).map(([g,gfa])=>{
+    const items=comps.filter(c=>c.group===g);
+    if(!items.length)return"";
+    return `<div class="cat-group" data-group-section="${escHtml(g)}"><h3>${escHtml(gfa)}<span data-count></span></h3>
+      <div class="tile-grid">${items.map(tileHtml).join("")}</div></div>`;
   }).join("")+`<p class="note" id="cat-empty" hidden></p>`;
   if("IntersectionObserver"in window){
     demoObserver=new IntersectionObserver(entries=>{
@@ -1699,9 +2408,36 @@ function ensureCatalog(){
   }else $$("#cat-list .tile .demo").forEach(fillDemo);
   filterCatalog();
 }
+function refreshCatalogRegistration(comp,action){
+  updateCatalogCount();
+  if(!catalogBuilt)return;
+  if((comp.designSystem||"glasscn")!==S.designSystem)return;
+  if(action==="unregister"){
+    const tile=$(`#cat-list .tile[data-select="${comp.slug}"]`);
+    if(tile)tile.remove();
+    filterCatalog();syncCatalogState();return;
+  }
+  if($(`#cat-list .tile[data-select="${comp.slug}"]`))return;
+  let section=$(`#cat-list .cat-group[data-group-section="${comp.group}"]`);
+  if(!section){
+    const groups=catalogGroups();
+    section=document.createElement("div");
+    section.className="cat-group";section.dataset.groupSection=comp.group;
+    section.innerHTML=`<h3>${escHtml(groups[comp.group]||comp.group)}<span data-count></span></h3><div class="tile-grid"></div>`;
+    const empty=$("#cat-empty");
+    if(empty)empty.before(section);else $("#cat-list").appendChild(section);
+    const chips=$("#group-chips");if(chips)chips.innerHTML="";renderGroupChips();
+  }
+  const holder=document.createElement("div");
+  holder.innerHTML=tileHtml(comp);
+  const tile=holder.firstElementChild;
+  section.querySelector(".tile-grid").appendChild(tile);
+  observeDemo(tile.querySelector(".demo"));
+  filterCatalog();
+}
 function fillDemo(el){
   if(el.dataset.filled)return;el.dataset.filled="1";
-  el.innerHTML=demo(el.dataset.demo);
+  el.innerHTML=renderComponentDemo(el.dataset.demo);
   requestAnimationFrame(()=>positionPucks(el));
 }
 function filterCatalog(){
@@ -1723,10 +2459,7 @@ function filterCatalog(){
     if(!shown)empty.textContent=`برای «${catQuery}» چیزی پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن.`}
   syncCatalogState();
 }
-function scheduleFilter(){
-  if(filterFrame)return;
-  filterFrame=requestAnimationFrame(()=>{filterFrame=0;filterCatalog()});
-}
+function scheduleFilter(){Scheduler.raf("catalog-filter",filterCatalog)}
 function renderCatalog(){ensureCatalog();filterCatalog()}
 /* Selected / in-install state is patched onto existing tiles in place. */
 function syncCatalogState(){
@@ -1761,28 +2494,51 @@ function positionPucks(root=document){
   }
 }
 
-/* ---------- preview: stage + composed app screen ---------- */
+/* ================================================================
+   Module 6 — Preview: component stage + composite canvas.
+   The stage is generated from the component registration; its
+   gauges are auto-rendered from the schema. Backdrops are their
+   own small module below.
+   ================================================================ */
 function renderStage(){
-  const c=bySlug[S.selected],vars=variantOf(S.selected);
+  const c=componentOf(S.selected)||componentsOfSystem()[0];
+  if(!c)return"";
+  const vars=c.variants||["default"];
   if(!vars.includes(S.variant))S.variant=vars[0];
+  const gauges=[...commonGauges(c),...(c.gauges||[])];
+  const docs=c.code&&c.code.docs;
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
-    <div class="stage-head"><span class="fa h-title">${c[1]}</span><span class="slug">${c[0]}</span>
+    <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
       <span style="flex:1"></span>
-      <button type="button" class="c-btn sm ${S.install.includes(c[0])?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c[0])}">
-      ${S.install.includes(c[0])?"از کد بردار":"افزودن به کد"}</button>
-      <a class="c-btn sm tinted pressable" style="text-decoration:none" href="https://glasscn.app/docs/${c[0]}" target="_blank" rel="noopener">مستندات glasscn</a>
-      <span class="desc">${c[3]}</span></div>
-    <div class="stage-demo">${demo(c[0],true)}</div>
-    <div class="stage-props">
-      <label class="prop">گونه<select id="prop-variant" aria-label="گونه‌ی کامپوننت">
-        ${vars.map(v=>`<option value="${v}" ${v===S.variant?"selected":""}>${v}</option>`).join("")}</select></label>
-      <label class="prop">اندازه<select id="prop-size" aria-label="اندازه">
-        ${[["sm","کوچک"],["md","متوسط"],["lg","بزرگ"]].map(s=>`<option value="${s[0]}" ${s[0]===S.compSize?"selected":""}>${s[1]}</option>`).join("")}</select></label>
-      <label class="prop">برچسب<input type="text" id="prop-label" value="${S.compLabel.replace(/"/g,"&quot;")}" placeholder="متن دلخواه" aria-label="برچسب کامپوننت"></label>
-      <span class="prop">غیرفعال<span style="display:flex;align-items:center;gap:8px;min-height:38px">${switchHtml(String(S.compDisabled),"غیرفعال")}</span></span>
+      <button type="button" class="c-btn sm ${S.install.includes(c.slug)?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c.slug)}">
+      ${S.install.includes(c.slug)?"از کد بردار":"افزودن به کد"}</button>
+      ${docs?`<a class="c-btn sm tinted pressable" style="text-decoration:none" href="${escHtml(docs)}" target="_blank" rel="noopener">مستندات</a>`:""}
+      <span class="desc">${escHtml(c.descriptionFa||"")}</span></div>
+    <div class="stage-demo" data-comp="${escHtml(c.slug)}" data-comp-labels="${String((S.compGauges[c.slug]||{}).labels!==false)}" style="${escHtml(compGaugeStyle(c.slug))}">${renderComponentDemo(c.slug,true)}</div>
+    <div class="stage-gauges">
+      <div class="stage-gauges-head"><h3>گیج‌های ${escHtml(c.nameFa)}</h3>
+        <span style="flex:1"></span>
+        <button type="button" class="tbtn" data-reset-gauges="${escHtml(c.slug)}">بازنشانی گیج‌ها</button>
+        <p>هر گیج را حرکت بده؛ همین کامپوننت، پیش‌نمایش و همه‌ی خروجی‌های کد همان لحظه به‌روز می‌شوند.</p></div>
+      <div class="gauge-grid">${gauges.map(g=>{
+        const isCommon=["variant","size","label","disabled"].includes(g.key);
+        const value=isCommon?commonGaugeValue(g.key):effectiveGaugeValue(c.slug,g);
+        return Gauges.render(g,value,{
+          id:"gauge-"+c.slug+"-"+g.key,
+          attrs:`data-comp-gauge="${g.key}" data-comp-slug="${escHtml(c.slug)}"`,
+          btnAttrs:`data-comp-gauge-btn="${g.key}" data-comp-slug="${escHtml(c.slug)}"`,
+        })}).join("")}</div>
     </div></section>`;
 }
 let previewBuilt=false,lastBackdrop=null;
+const Backdrops={
+  list:()=>activeDesignSystem()?.presets.backdrops||BACKDROPS,
+  apply(el,id){
+    el.className="backdrop "+(id==="aurora"?"":id);
+    el.innerHTML=id==="scenic"?SCENE.replace('class="scene"','style="width:100%;height:100%"')
+      :(id==="aurora"?'<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>':"");
+  },
+};
 /* The composed preview screen is built once; theme changes reach it through
    CSS variables. Only backdrop/width/direction/label are patched here, so
    interactive demo state (switches, accordions) survives theme changes. */
@@ -1791,9 +2547,7 @@ function updatePreviewChrome(){
   const bd=$("#canvas-backdrop");
   if(lastBackdrop!==S.backdrop){
     lastBackdrop=S.backdrop;
-    bd.className="backdrop "+(S.backdrop==="aurora"?"":S.backdrop);
-    bd.innerHTML=S.backdrop==="scenic"?SCENE.replace('class="scene"','style="width:100%;height:100%"')
-      :(S.backdrop==="aurora"?'<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>':"");
+    Backdrops.apply(bd,S.backdrop);
   }
   const canvas=$("#canvas");
   canvas.classList.toggle("wide",S.canvasWide);
@@ -1910,18 +2664,18 @@ function renderPreview(){
   requestAnimationFrame(()=>positionPucks($("#canvas-inner")));
 }
 
-/* ---------- settings panel ---------- */
+/* ---------- settings panel: generated from the active system ---------- */
 const openAcc=new Set(["presets"]);
 function chipRow(id,entries,current){
   return `<div class="chiprow" role="group" aria-label="${id}">${entries.map(([k,label,extra])=>
   `<button type="button" class="pchip" data-preset="${id}:${k}" aria-pressed="${current===k}">${extra||""}${label}</button>`).join("")}</div>`;
 }
 function sliderCtl(t){
-  const[key,label,,min,max,step,unit]=t,v=T()[key];
-  return `<div class="ctl"><div class="ctl-head"><label for="ctl-${key}">${label}</label>
-    <span class="val" id="val-${key}">--${key}: ${tokenCssValue(key,v)}</span></div>
-    <input type="range" id="ctl-${key}" data-token="${key}" min="${min}" max="${max}" step="${step}" value="${v}"
-      aria-label="${label}"></div>`;
+  const v=T()[t.key];
+  return `<div class="ctl"><div class="ctl-head"><label for="ctl-${t.key}">${escHtml(t.labelFa)}</label>
+    <span class="val" id="val-${t.key}">--${t.key}: ${tokenCssValue(t.key,v)}</span></div>
+    <input type="range" id="ctl-${t.key}" data-token="${t.key}" min="${t.min}" max="${t.max}" step="${t.step}" value="${v}"
+      aria-label="${escHtml(t.labelFa)}"></div>`;
 }
 function toggleRow(id,title,desc,on){
   return `<div class="toggle-row"><span class="grow"><span class="t">${title}</span>
@@ -2010,8 +2764,8 @@ function renderSettings(){
     <div class="set-label">اعداد</div>
     ${chipRow("numeric",[["tabular-nums","جدولی (tabular)"],["oldstyle-nums","قدیمی (oldstyle)"],["normal","معمولی"]],S.numeric)}`,
   };
-  $("#settings-body").innerHTML=SET_GROUPS.map(([g,gfa])=>{
-    const body=bodies[g]||TOKENS.filter(t=>t[2]===g).map(sliderCtl).join("");
+  $("#settings-body").innerHTML=TokenEngine.groups().map(([g,gfa])=>{
+    const body=bodies[g]||TokenEngine.schema().filter(t=>t.group===g).map(sliderCtl).join("");
     const open=openAcc.has(g);
     return `<div class="acc"><button type="button" data-acc="${g}" aria-expanded="${open}">${gfa}
       ${g!=="presets"&&g!=="a11y"?`<span class="reset" data-reset-group="${g}" role="button" tabindex="0" aria-label="بازنشانی ${gfa}">بازنشانی</span>`:""}
@@ -2020,7 +2774,7 @@ function renderSettings(){
   }).join("");
   renderPresetList();
 }
-function savedPresets(){try{return JSON.parse(localStorage.getItem("glass-studio-presets")||"[]")}catch{return[]}}
+function savedPresets(){return Persistence.loadPresets()}
 function renderPresetList(){
   const el=$("#preset-list");if(!el)return;
   const list=savedPresets();
@@ -2030,19 +2784,16 @@ function renderPresetList(){
     :`<p style="color:var(--chrome-muted);font-size:12.5px;line-height:1.8;margin:4px 0">هنوز پریستی ذخیره نکرده‌ای؛ تنظیمات فعلی را با یک نام نگه دار.</p>`;
 }
 
-/* ---------- code export ---------- */
-function changedTokens(scheme){
-  const def=defaultTokens(scheme);
-  return TOKENS.filter(t=>S[scheme][t[0]]!==def[t[0]]);
-}
+/* ---------- exporter implementations (registered in Module 7) ---------- */
+function changedTokens(scheme){return TokenEngine.changed(scheme)}
 function cssBlock(selector,scheme,full){
   const pal=paletteColors(scheme),neu=schemeNeutrals(scheme);
   const lines=[];
   if(full||S.palette!=="system"||S.customPalette)
     for(const[k,v]of Object.entries(pal))lines.push(`  --${k}: ${v};`);
   if(full)for(const[k,v]of Object.entries(neu))lines.push(`  --${k}: ${v};`);
-  const toks=full?TOKENS:changedTokens(scheme);
-  for(const t of toks)lines.push(`  --${t[0]}: ${tokenCssValue(t[0],S[scheme][t[0]])};`);
+  const toks=full?TokenEngine.schema():changedTokens(scheme);
+  for(const t of toks)lines.push(`  --${t.key}: ${tokenCssValue(t.key,S[scheme][t.key])};`);
   if(full||S.ease!==MOTIONS.spring.ease)lines.push(`  --glass-ease: ${S.ease};`);
   if(full||S.font!=="vazirmatn")lines.push(`  --glass-font-sans: ${FONTS[S.font].stack};`);
   if(full||S.headingCase!=="none")lines.push(`  --glass-heading-case: ${S.headingCase};`);
@@ -2051,14 +2802,15 @@ function cssBlock(selector,scheme,full){
 }
 function exportCss(){
   return `/* glasscn tokens — generated by the glass studio\n   palette: ${S.customPalette?`custom hue ${Math.round(S.hue)} / ${S.harmony}`:S.palette} · material: ${S.material} · shape: ${S.shape} · motion: ${S.motion} */\n`
-    +cssBlock(":root","light",S.fullCss)+"\n\n"+cssBlock(".dark","dark",S.fullCss)+"\n";
+    +cssBlock(":root","light",S.fullCss)+"\n\n"+cssBlock(".dark","dark",S.fullCss)+"\n"
+    +componentGaugeCss();
 }
 function exportThemeScope(){
   const pal=S.customPalette?`{ hue: ${Math.round(S.hue)}, harmony: "${S.harmony}", chroma: ${S.chroma.toFixed(3)} }`:`"${S.palette}"`;
   const changed=[...changedTokens("light"),...changedTokens("dark")];
   const seen=new Set(),tokLines=[];
-  for(const t of changed){if(seen.has(t[0]))continue;seen.add(t[0]);
-    tokLines.push(`    "${t[0]}": "${tokenCssValue(t[0],T()[t[0]])}",`)}
+  for(const t of changed){if(seen.has(t.key))continue;seen.add(t.key);
+    tokLines.push(`    "${t.key}": "${tokenCssValue(t.key,T()[t.key])}",`)}
   return `import { ThemeScope } from "@/components/glass/theme-scope"
 import { createGlassTheme } from "@/lib/glass-theme"
 
@@ -2068,7 +2820,8 @@ const brand = createGlassTheme({
   shape: "${S.shape}",
   motion: "${S.motion}",
   density: "${S.density}",
-  type: "${S.type}",${tokLines.length?`
+  type: "${S.type}",
+${componentGaugeReact()}${tokLines.length?`
   tokens: {
 ${tokLines.join("\n")}
   },`:""}
@@ -2095,17 +2848,19 @@ function exportInstall(){
     ...(S.motion!=="spring"?["motion-"+S.motion]:[]),
     ...(S.density!=="default"?["density-"+S.density]:[]),
     ...(S.type!=="default"?["type-"+S.type]:[])];
+  const installNames=S.install.map(slug=>{
+    const c=componentOf(slug);return (c&&c.code&&c.code.install)||slug});
   const urls=a=>a.map(n=>`https://glasscn.app/r/${n}.json`).join(" ");
   return `# 1) foundation + palette + presets
 ${pm} shadcn@latest add ${urls(base)}
 
 # 2) components (${S.install.length} selected in the catalog)
-${pm} shadcn@latest add ${urls(S.install)}
+${pm} shadcn@latest add ${urls(installNames)}
 
 # or by namespace, after adding to components.json:
 #   "registries": { "@glasscn-app": "https://glasscn.app/r/{name}.json" }
-${pm} shadcn@latest add ${[...base,...S.install].map(n=>"@glasscn-app/"+n).join(" ")}
-`;
+${pm} shadcn@latest add ${[...base,...installNames].map(n=>"@glasscn-app/"+n).join(" ")}
+${componentGaugeComments()}`;
 }
 function exportVanilla(){
   const t=T();
@@ -2114,7 +2869,7 @@ function exportVanilla(){
 :root {
 ${Object.entries(paletteColors(S.scheme)).map(([k,v])=>`  --${k}: ${v};`).join("\n")}
 ${Object.entries(schemeNeutrals(S.scheme)).map(([k,v])=>`  --${k}: ${v};`).join("\n")}
-${TOKENS.map(tk=>`  --${tk[0]}: ${tokenCssValue(tk[0],t[tk[0]])};`).join("\n")}
+${TokenEngine.schema().map(tk=>`  --${tk.key}: ${tokenCssValue(tk.key,t[tk.key])};`).join("\n")}
   --glass-ease: ${S.ease};
 }
 .glass-material { /* content layer: cards, panes */
@@ -2146,31 +2901,31 @@ ${TOKENS.map(tk=>`  --${tk[0]}: ${tokenCssValue(tk[0],t[tk[0]])};`).join("\n")}
 
 /* <section class="glass-material">…card…</section>
    <nav class="glass-liquid">…dock…</nav> */
-`;
+`+componentGaugeCss();
 }
-function exportJson(){return JSON.stringify({app:"glass-studio",version:1,state:S},null,2)}
-const CODE_TABS=[["css","متغیرهای رنگ و شیشه","glass-tokens.css"],["scope","React (ThemeScope)","theme.tsx"],
-  ["install","دستور نصب","install.sh"],["vanilla","CSS آماده‌ی استفاده","glass.css"],["json","پیکربندی (JSON)","glass-theme.json"]];
+function exportJson(){return Persistence.serialize(S)}
 function codeText(){
-  return {css:exportCss,scope:exportThemeScope,install:exportInstall,vanilla:exportVanilla,json:exportJson}[S.codeTab]();
+  const exporter=exporterOf(S.codeTab)||Registry.list("exporters")[0];
+  return exporter.generate(S,S.selected);
 }
 let codeBuilt=false;
 function ensureCode(){if(!codeBuilt)renderCode()}
 function renderCode(){
   codeBuilt=true;
-  const tab=CODE_TABS.find(t=>t[0]===S.codeTab);
+  const tab=exporterOf(S.codeTab)||Registry.list("exporters")[0];
   $("#code-body").innerHTML=`
   <div class="set-head"><h2 style="font-size:24px">خروجی‌های بیشتر</h2>
     <p>برای وقتی جزئیات بیشتری می‌خواهی: همه‌ی قالب‌ها، دانلود فایل و وارد کردن پیکربندی.</p></div>
   <div class="code-tabs" role="tablist" aria-label="نوع خروجی">
-    ${CODE_TABS.map(t=>`<button type="button" class="code-tab" role="tab" data-code-tab="${t[0]}" aria-selected="${S.codeTab===t[0]}">${t[1]}</button>`).join("")}
+    ${Registry.list("exporters").map(t=>`<button type="button" class="code-tab" role="tab" data-code-tab="${t.id}" aria-selected="${S.codeTab===t.id}">${escHtml(t.nameFa)}</button>`).join("")}
   </div>
   ${S.codeTab==="css"?`<div style="padding:12px 0 0">${toggleRow("fullCss","مجموعه‌ی کامل توکن‌ها","خاموش: فقط توکن‌هایی که تغییر داده‌ای.",S.fullCss)}</div>`:""}
   ${S.codeTab==="install"?`<div style="padding:12px 0 0"><div class="set-label">مدیر بسته</div>
     ${chipRow("pm",[["pnpm","pnpm"],["npm","npm"],["bun","bun"],["yarn","yarn"]],S.pm)}
     <div class="set-label">کامپوننت‌های انتخابی (${faNum(S.install.length)})</div></div>
     <div class="sel-chips">${S.install.map(n=>`<span class="sel-chip">${n}<button type="button" data-uninstall="${n}" aria-label="حذف ${n} از نصب">✕</button></span>`).join("")||'<span style="color:var(--chrome-muted);font-size:12.5px">از کاتالوگ کامپوننت انتخاب کن.</span>'}</div>`:""}
-  <div class="code-box"><div class="code-head"><span class="fn">${tab[2]}</span>
+  ${tab.hintFa?`<p class="note" style="margin:12px 0 0">${escHtml(tab.hintFa)}</p>`:""}
+  <div class="code-box"><div class="code-head"><span class="fn">${escHtml(tab.filename)}</span>
     <button type="button" class="dlbtn" id="code-download">دانلود</button>
     <button type="button" class="copybtn" id="code-copy">کپی کن</button></div>
     <pre id="code-pre" tabindex="0" aria-label="کد خروجی"></pre></div>
@@ -2182,27 +2937,14 @@ function renderCode(){
 function refreshCode(){const pre=$("#code-pre");if(pre)pre.textContent=codeText()}
 
 /* ---------- preset application ---------- */
-function applyTokenPreset(map){
-  for(const scheme of["light","dark"]){
-    const def=defaultTokens(scheme);
-    for(const[k,v]of Object.entries(map))S[scheme][k]=v;
-  }
-}
-function resetGroupTokens(group){
-  for(const scheme of["light","dark"]){
-    const def=defaultTokens(scheme);
-    for(const t of TOKENS)if(t[2]===group)S[scheme][t[0]]=def[t[0]];
-  }
-  if(group==="material")S.material="frosted";
-  if(group==="shape")S.shape="round";
-  if(group==="motion"){S.motion="spring";S.ease=MOTIONS.spring.ease}
-  if(group==="type"){S.type="default";S.headingCase="none"}
-}
+function applyTokenPreset(map){TokenEngine.applyPreset(map)}
+function resetGroupTokens(group){TokenEngine.resetGroup(group)}
 /* One state change = variable writes + in-place state patches.
    Catalog/settings/code subtrees are built lazily on first open and
    afterwards only patched, never re-created. */
 function syncAll(){
   applyVars();syncChrome();syncEasy();updatePreviewChrome();
+  Store.notify("sync");
   syncSettings();syncChips();
   if(codeBuilt)refreshCode();
   syncCatalogState();
@@ -2227,7 +2969,7 @@ function applyPreset(axis,value,sync=true){
   if(sync)syncAll();
 }
 
-/* ---------- events ---------- */
+/* ---------- events: one delegation layer for every module ---------- */
 document.addEventListener("click",e=>{
   const viewBtn=e.target.closest("[data-view]");
   if(viewBtn){showView(viewBtn.dataset.view);return}
@@ -2235,15 +2977,22 @@ document.addEventListener("click",e=>{
   if(gotoBtn){showView(gotoBtn.dataset.goto);return}
   const lookBtn=e.target.closest("[data-look]");
   if(lookBtn){lookBtn.dataset.look==="dice"?randomize():applyLook(LOOKS.find(l=>l.id===lookBtn.dataset.look));return}
-  const bgBtn=e.target.closest("[data-backdrop]");
-  if(bgBtn){S.backdrop=bgBtn.dataset.backdrop;updatePreviewChrome();syncEasy();return}
-  const schemeBtn=e.target.closest("[data-easy-scheme]");
-  if(schemeBtn){S.look=null;applyPreset("scheme",schemeBtn.dataset.easyScheme);return}
+  const bgBtn=e.target.closest("[data-backdrop-btn]");
+  if(bgBtn){S.backdrop=bgBtn.dataset.gaugeValue;updatePreviewChrome();syncEasy();return}
+  const schemeBtn=e.target.closest("[data-easy-scheme-btn]");
+  if(schemeBtn){S.look=null;applyPreset("scheme",schemeBtn.dataset.gaugeValue);return}
+  const gaugeBtn=e.target.closest("[data-comp-gauge-btn]");
+  if(gaugeBtn){setCompGauge(gaugeBtn.dataset.compSlug,gaugeBtn.dataset.compGaugeBtn,
+    gaugeBtn.dataset.gaugeValue,gaugeBtn);return}
+  const resetGauges=e.target.closest("[data-reset-gauges]");
+  if(resetGauges){resetCompGauges(resetGauges.dataset.resetGauges);return}
+  if(e.target.closest("[data-copy-example]")){
+    copyText(DEV_EXAMPLE).then(()=>toast("مثال ثبت کامپوننت کپی شد"));return}
   const copyBtn=e.target.closest("[data-copy-kind]");
   if(copyBtn){copyKind(copyBtn.dataset.copyKind);return}
   if(e.target.closest("#adv-toggle")){
     const body=$("#adv-body"),open=body.hidden;
-    if(open){ensureSettings();syncSettings()}
+    if(open){ensureSettings();syncSettings();renderDesignSystemSwitcher();renderDevDocs()}
     body.hidden=!open;
     $("#adv-toggle").setAttribute("aria-expanded",String(open));
     $("#adv-toggle .chev").style.transform=open?"rotate(90deg) scaleX(-1)":"";
@@ -2280,10 +3029,12 @@ document.addEventListener("click",e=>{
   const un=e.target.closest("[data-uninstall]");
   if(un){S.install=S.install.filter(n=>n!==un.dataset.uninstall);syncCatalogState();if(codeBuilt)renderCode();if($("#sheet-wrap").classList.contains("open"))renderSheet();return}
   const pl=e.target.closest("[data-preset-load]");
-  if(pl){const p=savedPresets()[+pl.dataset.presetLoad];if(p){S={...freshState(),...p.state,light:{...defaultTokens("light"),...(p.state.light||{})},dark:{...defaultTokens("dark"),...(p.state.dark||{})}};syncAll();toast("پریست «"+p.name+"» بارگذاری شد")}return}
+  if(pl){const p=savedPresets()[+pl.dataset.presetLoad];
+    if(p){try{Store.replace(Persistence.parse(JSON.stringify(p.state)),"preset-load");
+      syncAll();toast("پریست «"+p.name+"» بارگذاری شد")}catch{toast("این پریست خوانا نیست")}}return}
   const pd=e.target.closest("[data-preset-del]");
   if(pd){const list=savedPresets();list.splice(+pd.dataset.presetDel,1);
-    localStorage.setItem("glass-studio-presets",JSON.stringify(list));renderPresetList();return}
+    Persistence.savePresets(list);renderPresetList();return}
   const act=e.target.closest("[data-act]");
   if(act)handleAct(act,e);
 });
@@ -2291,7 +3042,7 @@ function handleAct(el,e){
   const a=el.dataset.act;
   if(a==="switch"){const on=el.getAttribute("aria-checked")!=="true";
     el.setAttribute("aria-checked",String(on));
-    if(el.closest(".stage-props")){S.compDisabled=on;renderSheet()}}
+    }
   else if(a==="check"){const cur=el.getAttribute("aria-checked");
     const next=cur==="true"?"false":"true";el.setAttribute("aria-checked",next);
     el.innerHTML=next==="true"?icon("check",15):""}
@@ -2358,31 +3109,21 @@ function filterAdvanced(q){
     if(q&&any)acc.querySelector(".acc-body").hidden=false;
   });
 }
-let propLabelFrame=0;
 document.addEventListener("input",e=>{
   const el=e.target;
   if(el.id==="adv-search"){filterAdvanced(el.value);return}
+  if(el.dataset.compGauge){
+    setCompGauge(el.dataset.compSlug,el.dataset.compGauge,el.value,el);return}
   if(el.dataset.easy){
-    const key=el.dataset.easy,v=parseFloat(el.value);
+    const sys=activeDesignSystem();
+    const g=(sys.themeGauges||THEME_GAUGES).find(x=>x.key===el.dataset.easy);
+    if(!g)return;
+    const v=parseFloat(el.value);
     if(S.look){S.look=null;
       $$(".look-card").forEach(c=>c.setAttribute("aria-pressed","false"))}
     const word=el.closest(".easy-ctl").querySelector(".word");
-    if(word)word.textContent=easyWord(key,v);
-    const both=(k,val)=>{S.light[k]=val;S.dark[k]=val};
-    if(key==="hue"){S.hue=v;S.customPalette=true}
-    else if(key==="blur"){both("glass-blur",v);
-      const f=$('[data-act="frost"]');if(f){f.value=v;f.style.setProperty("--fillp",v/64*100+"%");
-        const out=f.closest("section")&&f.closest("section").querySelector("[data-slider-val]");
-        if(out)out.textContent=faNum(v)+"px"}}
-    else if(key==="opacity"){const o=100-v;
-      both("glass-opacity",o);both("glass-opacity-strong",clamp(o+22,0,98));
-      both("glass-opacity-subtle",clamp(o-24,0,98));both("glass-opacity-thick",clamp(o+34,0,100))}
-    else if(key==="radius"){both("glass-radius-surface",v);
-      both("glass-radius-control",Math.round(v/2));
-      both("glass-radius-button",v>=22?999:Math.max(v-2,0));
-      both("glass-radius-badge",v>=22?999:Math.max(v-2,0))}
-    else if(key==="speed"){both("glass-duration",Math.round(400-4*v));both("aurora-speed",v/50)}
-    else if(key==="density"){both("glass-density",v);S.density="default"}
+    if(word)word.textContent=Gauges.wordOf(g,v);
+    g.apply(v,S);
     scheduleLive();return}
 
   if(el.id==="cat-search"){catQuery=el.value;scheduleFilter();return}
@@ -2412,18 +3153,14 @@ document.addEventListener("input",e=>{
       if(out)out.textContent=faNum(el.value)+"٪";scheduleLive()}
     else if(out)out.textContent=faNum(el.value)+"٪";
     return}
-  if(el.id==="prop-label"){S.compLabel=el.value;
-    if(!propLabelFrame)propLabelFrame=requestAnimationFrame(()=>{
-      propLabelFrame=0;const demoEl=$(".stage-demo");if(!demoEl)return;
-      demoEl.innerHTML=demo(S.selected,true);positionPucks(demoEl)});
-    return}
 });
 document.addEventListener("change",e=>{
   const el=e.target;
   applyVars();flushCode(); /* slider released: settle everything now */
   if(el.id==="pv-backdrop"){S.backdrop=el.value;updatePreviewChrome();syncEasy()}
-  else if(el.id==="prop-variant"){S.variant=el.value;renderSheet()}
-  else if(el.id==="prop-size"){S.compSize=el.value;renderSheet()}
+  else if(el.id==="ds-select"){activateDesignSystem(el.value)}
+  else if(el.dataset.compGauge){
+    setCompGauge(el.dataset.compSlug,el.dataset.compGauge,el.value,el)}
   else if(el.id==="scope-palette"){S.scopePalette=el.value;applyVars()}
   else if(el.id==="scope-scheme"){S.scopeScheme=el.value;applyVars()}
   else if(el.id==="scope-shape"){S.scopeShape=el.value;applyVars()}
@@ -2438,7 +3175,8 @@ $("#pv-dir").addEventListener("click",e=>{S.canvasDir=S.canvasDir==="rtl"?"ltr":
   e.currentTarget.textContent=S.canvasDir==="rtl"?"LTR":"RTL";updatePreviewChrome();
   requestAnimationFrame(()=>positionPucks($("#canvas-inner")))});
 $("#btn-reset").addEventListener("click",()=>{const keep={selected:S.selected,install:S.install};
-  S={...freshState(),...keep};syncAll();toast("همه‌چیز به ظاهر «اقیانوس آرام» برگشت")});
+  Store.replace({...freshState(),...keep},"reset");syncAll();
+  toast("همه‌چیز به ظاهر «اقیانوس آرام» برگشت")});
 $("#btn-random").addEventListener("click",randomize);
 $("#btn-copy-top").addEventListener("click",()=>copyKind("css"));
 $("#btn-scheme").addEventListener("click",()=>{S.look=null;
@@ -2452,20 +3190,18 @@ document.addEventListener("click",async e=>{
     toast("کد در کلیپ‌بورد کپی شد")}
   else if(e.target.id==="code-download"){
     flushCode();
-    const tab=CODE_TABS.find(t=>t[0]===S.codeTab);
+    const tab=exporterOf(S.codeTab)||Registry.list("exporters")[0];
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([codeText()],{type:"text/plain;charset=utf-8"}));
-    a.download=tab[2];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+    a.download=tab.filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
   else if(e.target.id==="json-apply"){
-    try{const parsed=JSON.parse($("#json-import").value);
-      const st=parsed.state||parsed;
-      if(typeof st!=="object"||!st.light)throw new Error("bad");
-      S={...freshState(),...st,light:{...defaultTokens("light"),...(st.light||{})},dark:{...defaultTokens("dark"),...(st.dark||{})}};syncAll();toast("پیکربندی اعمال شد")}
+    try{Store.replace(Persistence.parse($("#json-import").value),"json-import");
+      syncAll();toast("پیکربندی اعمال شد")}
     catch{toast("JSON معتبر نیست؛ خروجی همین ابزار را بچسبان")}}
   else if(e.target.id==="preset-save"){
     const name=($("#preset-name").value||"").trim()||"پریست "+faNum(savedPresets().length+1);
     const list=savedPresets();list.push({name,state:S});
-    localStorage.setItem("glass-studio-presets",JSON.stringify(list));
+    Persistence.savePresets(list);
     renderPresetList();toast("پریست «"+name+"» ذخیره شد")}
 });
 /* pointer light tracking: one rect read + one variable write per frame */
@@ -2497,9 +3233,127 @@ document.addEventListener("visibilitychange",()=>{
 });
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.reducedMotion=true;
 
+
+/* ================================================================
+   برای توسعه‌دهنده — extension docs + public API.
+   Future components / design systems / exporters register through
+   window.GlassStudio from an extra script; core stays untouched.
+   ================================================================ */
+const DEV_EXAMPLE=`GlassStudio.registerComponent({
+  slug: "my-chip",
+  nameFa: "چیپ من",
+  nameEn: "My Chip",
+  group: "controls",
+  designSystem: "glasscn",
+  descriptionFa: "یک چیپ شیشه‌ای با گیج گردی و رنگ.",
+  variants: ["glass", "tinted"],
+  gauges: [
+    { key: "radius", type: "slider", labelFa: "گردی گوشه‌ها",
+      hintFa: "از مربع تا کپسول.", min: 0, max: 28, step: 1,
+      unit: "px", cssVar: "--comp-radius", default: 20 },
+    { key: "hue", type: "hue", labelFa: "چرخش رنگ",
+      min: -90, max: 90, step: 1, unit: "deg",
+      cssVar: "--comp-hue", default: 0,
+      format: v => v + "deg" },
+  ],
+  demo: ({ big, label }) =>
+    '<span class="g-liquid" style="padding:10px 20px;' +
+    'border-radius:var(--comp-radius,20px);' +
+    'filter:hue-rotate(var(--comp-hue,0deg))">' +
+    (label || "چیپ من") + "</span>",
+  code: { install: "my-chip", react: "<MyChip />",
+          vanilla: ".glass-my-chip" },
+});
+
+// سیستم طراحی تازه (flat / neumorphic / …):
+// GlassStudio.registerDesignSystem({ id, nameFa, groups, tokens,
+//   tokenGroups, themeGauges, presets: { looks, backdrops, … } })
+//
+// خروجی تازه:
+// GlassStudio.registerExporter({ id, nameFa, filename, hintFa,
+//   generate: (state, selected) => "..." })
+//
+// نوع گیج تازه:
+// GlassStudio.gauges.registerType("my-type", (gauge, value, attrs) => "...")`;
+function renderDesignSystemSwitcher(){
+  const el=$("#ds-switcher");if(!el)return;
+  const systems=Registry.list("designSystems");
+  el.innerHTML=`<div class="ds-switcher">
+    <span class="t">سیستم طراحی</span>
+    <span class="d">ظاهرها، توکن‌ها و کامپوننت‌ها از سیستم فعال ساخته می‌شوند؛
+    سیستم تازه با یک ثبت به این فهرست اضافه می‌شود.</span>
+    <select id="ds-select" aria-label="سیستم طراحی">${systems.map(sys=>
+      `<option value="${escHtml(sys.id)}" ${sys.id===S.designSystem?"selected":""}>${escHtml(sys.nameFa)}</option>`).join("")}
+    </select></div>`;
+}
+function renderDevDocs(){
+  const el=$("#dev-docs");if(!el)return;
+  const counts={
+    components:Registry.list("components").length,
+    systems:Registry.list("designSystems").length,
+    exporters:Registry.list("exporters").length,
+    tokens:TokenEngine.schema().length,
+  };
+  el.innerHTML=`<section class="dev-docs" aria-label="برای توسعه‌دهنده">
+    <h3>برای توسعه‌دهنده</h3>
+    <p>این پلتفرم ماژولار است: افزودن قابلیت یعنی یک ثبت در رجیستری، بدون دست‌کاری هسته.
+    الان ${faNum(counts.components)} کامپوننت، ${faNum(counts.systems)} سیستم طراحی،
+    ${faNum(counts.tokens)} توکن و ${faNum(counts.exporters)} خروجی ثبت شده‌اند.</p>
+    <div class="module-map">
+      <div><b>Core</b><span>رجیستری، زمان‌بند rAF، استور و ذخیره‌سازی پریست‌ها.</span></div>
+      <div><b>Gauges</b><span>اسکیمای کنترلی اعلامی؛ گیج تم و کامپوننت یک رندرر دارند.</span></div>
+      <div><b>Tokens</b><span>اسکیمای توکن، اعمال CSS variable و پریست‌های نام‌دار.</span></div>
+      <div><b>Systems</b><span>سیستم طراحی فعال، ظاهرها و گروه‌های کاتالوگ را تعیین می‌کند.</span></div>
+      <div><b>Components</b><span>کاتالوگ، جستجو، شیت و نصب از ثبت کامپوننت ساخته می‌شود.</span></div>
+      <div><b>Preview</b><span>بوم مرکب، صحنه‌ی کامپوننت و پس‌زمینه‌ها.</span></div>
+      <div><b>Exporters</b><span>نمای کد، کپی و دانلود از ثبت خروجی ساخته می‌شود.</span></div>
+    </div>
+    <ul>
+      <li><b>کامپوننت تازه:</b> <code>GlassStudio.registerComponent({...})</code> با slug، نام فارسی، گروه،
+      <code>demo()</code> و گیج‌ها؛ همان لحظه در کاتالوگ، جستجو، شیت و خروجی نصب ظاهر می‌شود.</li>
+      <li><b>سیستم طراحی تازه:</b> <code>GlassStudio.registerDesignSystem({...})</code> با گروه‌ها، اسکیمای توکن،
+      گیج‌های تم و پریست‌ها؛ بعد از سوییچ بالای همین بخش فعالش کن.</li>
+      <li><b>گیج تازه:</b> یک آبجکت در آرایه‌ی <code>gauges</code> کامپوننت با key، type، برچسب فارسی و
+      <code>cssVar</code>؛ مقدارش خودکار به دمو، پیش‌نمایش و همه‌ی خروجی‌ها می‌رسد.
+      نوع‌های آماده: slider، hue، segmented، chips، toggle، select، text.</li>
+      <li><b>خروجی تازه:</b> <code>GlassStudio.registerExporter({...})</code> با
+      <code>generate(state, selected)</code>؛ تب، کپی و دانلودش خودکار ساخته می‌شود.</li>
+    </ul>
+    <p>مثال کامل و آماده‌ی کپی:</p>
+    <pre class="dev-example" dir="ltr">${escHtml(DEV_EXAMPLE)}</pre>
+    <button type="button" class="tbtn primary" data-copy-example>کپی مثال ثبت کامپوننت</button>
+  </section>`;
+}
+/* registry hooks: runtime registrations refresh only their own subtree */
+Registry.on("components",refreshCatalogRegistration);
+Registry.on("designSystems",()=>renderDesignSystemSwitcher());
+Registry.on("exporters",()=>{
+  refreshCopyCards();
+  if(codeBuilt)renderCode();
+});
+Store.subscribe(()=>{ /* keep the system switcher honest after imports */
+  const sel=$("#ds-select");
+  if(sel&&sel.value!==S.designSystem)sel.value=S.designSystem;
+});
+window.GlassStudio={
+  version:2,
+  registerComponent,unregisterComponent,
+  registerDesignSystem,activateDesignSystem,
+  registerExporter,
+  registries:{
+    components:()=>Registry.list("components"),
+    designSystems:()=>Registry.list("designSystems"),
+    exporters:()=>Registry.list("exporters"),
+  },
+  store:Store,scheduler:Scheduler,persistence:Persistence,
+  gauges:Gauges,tokens:TokenEngine,backdrops:Backdrops,
+  getState:()=>S,activeDesignSystem,renderComponentDemo,
+};
+
 /* init: only the appearance view is built up front; the catalog, advanced
    settings and code export build lazily on first open. */
-applyVars();renderPreview();renderEasy();syncChrome();showView("appearance");
+applyVars();renderPreview();renderEasy();syncChrome();
+renderDesignSystemSwitcher();updateCatalogCount();showView("appearance");
 requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
   positionNavPucks();positionPucks($("#canvas-inner"))});
