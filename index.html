@@ -701,15 +701,15 @@ const Store=(()=>{
 const Persistence={
   presetKey:"glass-studio-presets",
   loadPresets(){try{return JSON.parse(localStorage.getItem(this.presetKey)||"[]")}catch{return[]}},
-  savePresets(list){try{localStorage.setItem(this.presetKey,JSON.stringify(list))}catch{}},
+  savePresets(list){try{localStorage.setItem(this.presetKey,JSON.stringify(list));return true}catch{return false}},
+  draftKey:"glass-studio-draft",
+  saveDraft(state){try{localStorage.setItem(this.draftKey,this.serialize(state))}catch{}},
+  loadDraft(){try{const t=localStorage.getItem(this.draftKey);return t?this.parse(t):null}catch{return null}},
   serialize(state){return JSON.stringify({app:"glass-studio",version:2,state},null,2)},
   parse(text){
-    const parsed=JSON.parse(text),st=parsed.state||parsed;
+    const parsed=JSON.parse(text),st=parsed&&(parsed.state||parsed);
     if(typeof st!=="object"||!st||!st.light)throw new Error("bad-config");
-    return{...freshState(),...st,
-      light:{...defaultTokens("light"),...(st.light||{})},
-      dark:{...defaultTokens("dark"),...(st.dark||{})},
-      compGauges:st.compGauges&&typeof st.compGauges==="object"?st.compGauges:{}};
+    return sanitizeState(st);
   },
 };
 
@@ -1057,6 +1057,53 @@ let S=freshState();
 const T=()=>S[S.scheme];
 Store.attach(()=>S,v=>{S=v});
 
+/* Imported / stored config is untrusted: copy only known keys with valid values. */
+function sanitizeState(st){
+  const out=freshState(),isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+  const num=(v,min,max)=>typeof v==="number"&&Number.isFinite(v)?clamp(v,min,max):undefined;
+  for(const k of Object.keys(out))
+    if(typeof out[k]==="boolean"&&typeof st[k]==="boolean")out[k]=st[k];
+  const pick=(k,list)=>{if(list.includes(st[k]))out[k]=st[k]};
+  const ids=a=>a.map(x=>x[0]);
+  pick("designSystem",Registry.list("designSystems").map(x=>x.id));
+  pick("scheme",["light","dark"]);pick("scopeScheme",["light","dark"]);
+  pick("palette",["system",...ids(PALETTES)]);pick("scopePalette",ids(PALETTES));
+  pick("harmony",Object.keys(HARMONIES));
+  pick("material",Object.keys(MATERIALS));pick("shape",Object.keys(SHAPES));
+  pick("scopeShape",Object.keys(SHAPES));pick("motion",Object.keys(MOTIONS));
+  pick("density",Object.keys(DENSITIES));pick("type",Object.keys(TYPES));
+  pick("font",Object.keys(FONTS));pick("backdrop",ids(BACKDROPS));
+  pick("headingCase",["none","uppercase","lowercase"]);
+  pick("numeric",["tabular-nums","oldstyle-nums","normal"]);
+  pick("canvasDir",["rtl","ltr"]);pick("compSize",["sm","md","lg"]);
+  pick("pm",["pnpm","npm","bun","yarn"]);
+  pick("codeTab",Registry.list("exporters").map(x=>x.id));
+  pick("look",[null,...LOOKS.map(x=>x.id)]);
+  out.hue=num(st.hue,0,360)??out.hue;out.chroma=num(st.chroma,0,.4)??out.chroma;
+  if(typeof st.ease==="string"&&/^(linear|cubic-bezier\([\d.,\s-]+\))$/.test(st.ease))out.ease=st.ease;
+  if(typeof st.compLabel==="string")out.compLabel=st.compLabel.slice(0,80);
+  if(typeof st.variant==="string"&&/^[\w-]{1,30}$/.test(st.variant))out.variant=st.variant;
+  if(Registry.has("components",st.selected))out.selected=st.selected;
+  if(Array.isArray(st.install))
+    out.install=[...new Set(st.install.filter(n=>Registry.has("components",n)))];
+  for(const scheme of["light","dark"])for(const t of TokenEngine.schema()){
+    const v=num(isObj(st[scheme])?st[scheme][t.key]:undefined,t.min,t.max);
+    if(v!==undefined)out[scheme][t.key]=v;
+  }
+  if(isObj(st.compGauges))for(const[slug,vals]of Object.entries(st.compGauges)){
+    const c=Registry.get("components",slug);if(!c||!isObj(vals))continue;
+    for(const g of c.gauges||[]){
+      let v=vals[g.key];if(v===undefined)continue;
+      if(g.type==="slider"||g.type==="hue")v=num(v,g.min,g.max);
+      else if(g.type==="toggle")v=typeof v==="boolean"?v:undefined;
+      else if(g.options)v=g.options.some(o=>o[0]===v)?v:undefined;
+      else v=typeof v==="string"&&/^[\w .#%-]{0,40}$/.test(v)?v:undefined;
+      if(v!==undefined)(out.compGauges[slug]||={})[g.key]=v;
+    }
+  }
+  return out;
+}
+
 /* ---------- the simple path: ready-made looks + six friendly controls ---------- */
 const LOOKS=[
  {id:"ocean-calm",name:"اقیانوس آرام",desc:"روشن، آبی و تمیز؛ مثل خود glasscn",scheme:"light",palette:"ocean",material:"frosted",shape:"round",motion:"spring",density:"default",backdrop:"aurora"},
@@ -1067,8 +1114,10 @@ const LOOKS=[
  {id:"cherry",name:"گیلاسی",desc:"تیره، قرمز و پررنگ",scheme:"dark",palette:"cherry",material:"vivid",shape:"round",motion:"snappy",density:"default",backdrop:"aurora"},
  {id:"sand",name:"شن و کهربا",desc:"گرم و مات، حس کاغذ و خاک",scheme:"light",palette:"sand",material:"matte",shape:"soft",motion:"smooth",density:"comfortable",backdrop:"plain"},
 ];
+const A11Y_KEYS=["reducedMotion","reduceTransparency","reduceHighlights","showBorders"];
+const a11yPrefs=()=>Object.fromEntries(A11Y_KEYS.map(k=>[k,S[k]]));
 function applyLook(look){
-  const keep={selected:S.selected,install:S.install,variant:S.variant,compSize:S.compSize,
+  const keep={...a11yPrefs(),selected:S.selected,install:S.install,variant:S.variant,compSize:S.compSize,
     compLabel:S.compLabel,compDisabled:S.compDisabled,codeTab:S.codeTab,pm:S.pm,
     designSystem:S.designSystem,compGauges:S.compGauges};
   Store.replace({...freshState(),...keep},"look");
@@ -1229,6 +1278,114 @@ registerExporter({id:"vanilla",nameFa:"CSS آماده‌ی استفاده",filen
   copiedFa:"کد CSS کپی شد؛ در فایل استایل پروژه‌ات بچسبان",generate:()=>exportVanilla()});
 registerExporter({id:"json",nameFa:"پیکربندی (JSON)",filename:"glass-theme.json",
   hintFa:"همه‌ی تنظیمات و گیج‌ها؛ برای ذخیره و وارد کردن دوباره.",generate:()=>exportJson()});
+/* ---------- native exporters (Android / iOS / design tokens) ---------- */
+/* "oklch(L C H / A%)" -> [r,g,b,a] in sRGB 0..1 (out-of-gamut is clipped) */
+function oklchToRgba(str){
+  const m=/oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)%)?\s*\)/.exec(str);
+  if(!m)throw new Error("bad color: "+str);
+  const L=+m[1],C=+m[2],h=+m[3]*Math.PI/180,a=C*Math.cos(h),b=C*Math.sin(h);
+  const l=(L+.3963377774*a+.2158037573*b)**3,
+        mm=(L-.1055613458*a-.0638541728*b)**3,
+        s=(L-.0894841775*a-1.291485548*b)**3;
+  const gamma=x=>clamp(x<=.0031308?12.92*x:1.055*Math.pow(x,1/2.4)-.055,0,1);
+  return[gamma(4.0767416621*l-3.3077115913*mm+.2309699292*s),
+         gamma(-1.2684380046*l+2.6097574011*mm-.3413193965*s),
+         gamma(-.0041960863*l-.7034186147*mm+1.707614701*s),
+         m[4]===undefined?1:+m[4]/100];
+}
+const hex2=x=>Math.round(x*255).toString(16).padStart(2,"0").toUpperCase();
+const schemeColors=scheme=>({...paletteColors(scheme),...schemeNeutrals(scheme)});
+
+function exportCompose(){
+  const color=s=>{const[r,g,b,a]=oklchToRgba(s);return `Color(0x${hex2(a)}${hex2(r)}${hex2(g)}${hex2(b)})`};
+  const scheme=(name,fn,key)=>{const c=schemeColors(key);return `val ${name} = ${fn}(
+    primary = ${color(c.primary)},
+    onPrimary = ${color(c["primary-foreground"])},
+    secondary = ${color(c["chart-2"])},
+    tertiary = ${color(c["chart-3"])},
+    background = ${color(c["aurora-base"])},
+    onBackground = ${color(c["glass-label"])},
+    surface = ${color(c["glass-tint"])},
+    onSurface = ${color(c["glass-label"])},
+    onSurfaceVariant = ${color(c["glass-label-secondary"])},
+    error = ${color(c.destructive)},
+)`};
+  const t=T();
+  return `// GlassTheme.kt — Material 3. Add your own package line.
+// Compose has no built-in backdrop blur; GlassTokens carries the values for a blur library.
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+${scheme("GlassLight","lightColorScheme","light")}
+
+${scheme("GlassDark","darkColorScheme","dark")}
+
+object GlassTokens {
+    val blur = ${t["glass-blur"]}.dp
+    const val surfaceAlpha = ${(t["glass-opacity"]/100).toFixed(2)}f
+    val buttonRadius = ${t["glass-radius-button"]}.dp
+    const val durationMillis = ${t["glass-duration"]}
+}
+
+val GlassShapes = Shapes(
+    small = RoundedCornerShape(${t["glass-radius-control"]}.dp),
+    medium = RoundedCornerShape(${t["glass-radius-surface"]}.dp),
+    large = RoundedCornerShape(${t["glass-radius-surface"]}.dp),
+)
+
+@Composable
+fun GlassTheme(dark: Boolean, content: @Composable () -> Unit) =
+    MaterialTheme(colorScheme = if (dark) GlassDark else GlassLight, shapes = GlassShapes, content = content)
+`;
+}
+function exportSwiftUI(){
+  const ui=s=>{const[r,g,b,a]=oklchToRgba(s).map(x=>x.toFixed(4));return `UIColor(red: ${r}, green: ${g}, blue: ${b}, alpha: ${a})`};
+  const l=schemeColors("light"),d=schemeColors("dark"),t=T();
+  const names={glassPrimary:"primary",glassOnPrimary:"primary-foreground",glassBackground:"aurora-base",
+    glassSurface:"glass-tint",glassLabel:"glass-label",glassSecondaryLabel:"glass-label-secondary",glassDestructive:"destructive"};
+  return `// GlassTheme.swift — iOS 15+
+import SwiftUI
+import UIKit
+
+extension Color {
+${Object.entries(names).map(([n,k])=>`    static let ${n} = Color(UIColor { $0.userInterfaceStyle == .dark
+        ? ${ui(d[k])}
+        : ${ui(l[k])} })`).join("\n")}
+}
+
+enum GlassTokens {
+    static let surfaceRadius: CGFloat = ${t["glass-radius-surface"]}
+    static let controlRadius: CGFloat = ${t["glass-radius-control"]}
+    static let duration: Double = ${(t["glass-duration"]/1000).toFixed(3)}
+}
+
+extension View {
+    func glassCard() -> some View {
+        self.padding(16)
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: GlassTokens.surfaceRadius, style: .continuous))
+    }
+}
+`;
+}
+function exportDesignTokens(){
+  const group=scheme=>({
+    color:Object.fromEntries(Object.entries(schemeColors(scheme)).map(([k,v])=>{
+      const[r,g,b,a]=oklchToRgba(v);
+      return[k,{$type:"color",$value:"#"+hex2(r)+hex2(g)+hex2(b)+(a<1?hex2(a):"")}]})),
+    size:Object.fromEntries(["glass-radius-surface","glass-radius-control","glass-radius-button","glass-blur"]
+      .map(k=>[k,{$type:"dimension",$value:S[scheme][k]+"px"}])),
+  });
+  return JSON.stringify({light:group("light"),dark:group("dark")},null,2);
+}
+registerExporter({id:"compose",nameFa:"اندروید (Compose)",filename:"GlassTheme.kt",
+  hintFa:"رنگ و گردی برای Material 3.",generate:()=>exportCompose()});
+registerExporter({id:"swiftui",nameFa:"iOS (SwiftUI)",filename:"GlassTheme.swift",
+  hintFa:"رنگ‌های روشن و تیره و یک کارت شیشه‌ای.",generate:()=>exportSwiftUI()});
+registerExporter({id:"tokens",nameFa:"Design Tokens (hex)",filename:"design.tokens.json",
+  hintFa:"توکن‌ها با رنگ hex برای ابزارهای دیگر.",generate:()=>exportDesignTokens()});
 const exporterOf=id=>Registry.get("exporters",id)
   ||Registry.get("exporters",{css:"vanilla",react:"scope"}[id]||id);
 
@@ -1333,7 +1490,7 @@ function harmonyHues(h,harmony){
 }
 function paletteColors(scheme){
   const h=S.hue,c=S.chroma,dark=scheme==="dark",hues=harmonyHues(h,S.harmony);
-  const L=dark?.74:.55, auroraL=dark?.44:.85;
+  const L=dark?.74:.50, auroraL=dark?.44:.85;
   const col=(l,ch,hh)=>`oklch(${l} ${ch.toFixed(3)} ${Math.round(hh)})`;
   const charts=hues.map((hh,i)=>i===7?col(dark?.68:.62,.012,h):col(L+(i%3-1)*.07,Math.max(c*(i===0?1:.82),.02),hh));
   return{
@@ -1560,7 +1717,7 @@ function variantOf(slug){
    a future component supplies its own demo() in its registration. */
 function demo(slug,big=false){
   const v=big?S.variant:variantOf(slug)[0];
-  const lbl=big&&S.compLabel?S.compLabel:null;
+  const lbl=big&&S.compLabel?escHtml(S.compLabel):null;
   const dis=big&&S.compDisabled?"disabled":"";
   const W=big?"min(440px,100%)":"100%";
   switch(slug){
@@ -2098,7 +2255,7 @@ const componentsOfSystem=(id=S.designSystem)=>
   Registry.list("components").filter(c=>(c.designSystem||"glasscn")===id);
 function renderComponentDemo(slug,big=false){
   const c=componentOf(slug);
-  if(c)return c.demo({state:S,big,variant:S.variant,label:S.compLabel,disabled:S.compDisabled});
+  if(c)return c.demo({state:S,big,variant:S.variant,label:escHtml(S.compLabel),disabled:S.compDisabled});
   return demo(slug,big);
 }
 /* --- gauge values: stored per component, defaults follow the theme --- */
@@ -2863,31 +3020,38 @@ ${pm} shadcn@latest add ${[...base,...installNames].map(n=>"@glasscn-app/"+n).jo
 ${componentGaugeComments()}`;
 }
 function exportVanilla(){
-  const t=T();
+  const vars=scheme=>[
+    ...Object.entries({...paletteColors(scheme),...schemeNeutrals(scheme)}).map(([k,v])=>`  --${k}: ${v};`),
+    ...TokenEngine.schema().map(tk=>`  --${tk.key}: ${tokenCssValue(tk.key,S[scheme][tk.key])};`),
+  ].join("\n");
   return `/* Vanilla glass — no React needed (PWA / WebView).
-   Original classes driven by the same token values. */
+   Light is the default; add class="dark" on <html> for dark mode. */
 :root {
-${Object.entries(paletteColors(S.scheme)).map(([k,v])=>`  --${k}: ${v};`).join("\n")}
-${Object.entries(schemeNeutrals(S.scheme)).map(([k,v])=>`  --${k}: ${v};`).join("\n")}
-${TokenEngine.schema().map(tk=>`  --${tk.key}: ${tokenCssValue(tk.key,t[tk.key])};`).join("\n")}
+${vars("light")}
   --glass-ease: ${S.ease};
+  --glass-font-sans: ${FONTS[S.font].stack};
+}
+.dark {
+${vars("dark")}
 }
 .glass-material { /* content layer: cards, panes */
   background: color-mix(in oklab, var(--glass-tint) var(--glass-opacity), transparent);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border-width) solid color-mix(in oklab, #fff var(--glass-border-opacity), transparent);
+  border: var(--glass-border-width) solid color-mix(in oklab, var(--glass-border-color) var(--glass-border-opacity), transparent);
   border-radius: var(--glass-radius-surface);
   box-shadow: 0 var(--glass-shadow-y) var(--glass-shadow-blur)
-    color-mix(in oklab, #000 var(--glass-shadow-opacity), transparent),
+    color-mix(in oklab, var(--glass-shadow-color) var(--glass-shadow-opacity), transparent),
     inset 0 1px 0 color-mix(in oklab, #fff var(--glass-highlight-opacity), transparent);
   color: var(--glass-label);
+  font-family: var(--glass-font-sans);
 }
 .glass-liquid { /* control layer: dock, toolbar — never inside liquid */
   background: color-mix(in oklab, var(--glass-tint) var(--glass-liquid-opacity), transparent);
   -webkit-backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
   backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
   border-radius: 999px;
+  color: var(--glass-label);
   transition: transform var(--glass-duration) var(--glass-ease);
 }
 .glass-liquid:active { transform: scale(var(--glass-press-grow)); }
@@ -2901,6 +3065,16 @@ ${TokenEngine.schema().map(tk=>`  --${tk.key}: ${tokenCssValue(tk.key,t[tk.key])
 
 /* <section class="glass-material">…card…</section>
    <nav class="glass-liquid">…dock…</nav> */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-material, .glass-liquid { background: var(--glass-tint); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-material, .glass-liquid { background: var(--glass-tint); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-liquid { transition: none; }
+  .glass-liquid:active { transform: none; }
+}
 `+componentGaugeCss();
 }
 function exportJson(){return Persistence.serialize(S)}
@@ -3174,7 +3348,7 @@ $("#pv-dir").addEventListener("click",e=>{S.canvasDir=S.canvasDir==="rtl"?"ltr":
   e.currentTarget.setAttribute("aria-pressed",String(S.canvasDir==="ltr"));
   e.currentTarget.textContent=S.canvasDir==="rtl"?"LTR":"RTL";updatePreviewChrome();
   requestAnimationFrame(()=>positionPucks($("#canvas-inner")))});
-$("#btn-reset").addEventListener("click",()=>{const keep={selected:S.selected,install:S.install};
+$("#btn-reset").addEventListener("click",()=>{const keep={...a11yPrefs(),selected:S.selected,install:S.install};
   Store.replace({...freshState(),...keep},"reset");syncAll();
   toast("همه‌چیز به ظاهر «اقیانوس آرام» برگشت")});
 $("#btn-random").addEventListener("click",randomize);
@@ -3201,8 +3375,8 @@ document.addEventListener("click",async e=>{
   else if(e.target.id==="preset-save"){
     const name=($("#preset-name").value||"").trim()||"پریست "+faNum(savedPresets().length+1);
     const list=savedPresets();list.push({name,state:S});
-    Persistence.savePresets(list);
-    renderPresetList();toast("پریست «"+name+"» ذخیره شد")}
+    const ok=Persistence.savePresets(list);
+    renderPresetList();toast(ok?"پریست «"+name+"» ذخیره شد":"ذخیره نشد؛ حافظه‌ی مرورگر در دسترس نیست")}
 });
 /* pointer light tracking: one rect read + one variable write per frame */
 let lightFrame=0,lightEvent=null;
@@ -3232,6 +3406,10 @@ document.addEventListener("visibilitychange",()=>{
   document.body.classList.toggle("tab-hidden",document.hidden);
 });
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)S.reducedMotion=true;
+/* autosave the working theme so a refresh never loses it */
+const saveDraftSoon=()=>Scheduler.debounce("draft",()=>Persistence.saveDraft(S),400);
+for(const type of["click","input","change"])document.addEventListener(type,saveDraftSoon);
+addEventListener("pagehide",()=>Persistence.saveDraft(S));
 
 
 /* ================================================================
@@ -3352,11 +3530,198 @@ window.GlassStudio={
 
 /* init: only the appearance view is built up front; the catalog, advanced
    settings and code export build lazily on first open. */
+const draft=Persistence.loadDraft();
+if(draft){draft.reducedMotion||=S.reducedMotion;S=draft}
 applyVars();renderPreview();renderEasy();syncChrome();
 renderDesignSystemSwitcher();updateCatalogCount();showView("appearance");
 requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
   positionNavPucks();positionPucks($("#canvas-inner"))});
+</script>
+<script>
+"use strict";
+(()=>{
+const KEY="glass-studio-builder",e=escHtml;
+const q=s=>JSON.stringify(s), qd=s=>q(s).replace(/\$/g,"\\$"); // $ interpolates in Kotlin/Dart
+/* هر کامپوننت: [نام, متن پیش‌فرض, نوع state, html, react, compose, swift, flutter] */
+const C={
+ title:["تیتر","عنوان صفحه","",t=>`<h2>${e(t)}</h2>`,t=>`<h2>{${q(t)}}</h2>`,
+  t=>`Text(${qd(t)}, style = MaterialTheme.typography.headlineSmall)`,t=>`Text(${q(t)}).font(.title2.bold())`,
+  t=>`Text(${qd(t)}, style: Theme.of(context).textTheme.headlineSmall)`],
+ text:["متن","یک توضیح کوتاه","",t=>`<p>${e(t)}</p>`,t=>`<p>{${q(t)}}</p>`,t=>`Text(${qd(t)})`,t=>`Text(${q(t)})`,t=>`Text(${qd(t)})`],
+ button:["دکمه","ادامه","event",t=>`<button class="btn">${e(t)}</button>`,
+  (t,v)=>`<button className="btn" onClick={${v}}>{${q(t)}}</button>`,
+  (t,v)=>`Button(onClick = ${v}, modifier = Modifier.fillMaxWidth()) { Text(${qd(t)}) }`,
+  (t,v)=>`Button(${q(t)}, action: ${v}).buttonStyle(.borderedProminent)`,
+  (t,v)=>`FilledButton(onPressed: ${v}, child: Text(${qd(t)}))`],
+ input:["ورودی","ایمیل","text",t=>`<input class="field" placeholder="${e(t)}" aria-label="${e(t)}">`,
+  (t,v,s)=>`<input className="field" placeholder={${q(t)}} value={${v}} onChange={e => ${s}(e.target.value)} />`,
+  (t,v,s)=>`OutlinedTextField(value = ${v}, onValueChange = ${s}, label = { Text(${qd(t)}) }, modifier = Modifier.fillMaxWidth())`,
+  (t,v)=>`TextField(${q(t)}, text: ${v}).textFieldStyle(.roundedBorder)`,
+  (t,v,s)=>`TextFormField(initialValue: ${v}, onChanged: ${s}, decoration: InputDecoration(labelText: ${qd(t)}))`],
+ toggle:["سوییچ","اعلان‌ها","bool",t=>`<label class="row">${e(t)}<input type="checkbox"></label>`,
+  (t,v,s)=>`<label className="row">{${q(t)}}<input type="checkbox" checked={${v}} onChange={e => ${s}(e.target.checked)} /></label>`,
+  (t,v,s)=>`Row(verticalAlignment = Alignment.CenterVertically) { Text(${qd(t)}, Modifier.weight(1f)); Switch(checked = ${v}, onCheckedChange = ${s}) }`,
+  (t,v)=>`Toggle(${q(t)}, isOn: ${v})`,(t,v,s)=>`SwitchListTile(title: Text(${qd(t)}), value: ${v}, onChanged: ${s})`],
+ card:["کارت","محتوای کارت","",t=>`<div class="card">${e(t)}</div>`,t=>`<div className="card">{${q(t)}}</div>`,
+  t=>`Card(Modifier.fillMaxWidth()) { Text(${qd(t)}, Modifier.padding(16.dp)) }`,
+  t=>`Text(${q(t)}).padding().frame(maxWidth: .infinity).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))`,
+  t=>`Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(${qd(t)})))`],
+ divider:["جداکننده","","",()=>"<hr>",()=>"<hr />",()=>"HorizontalDivider()",()=>"Divider()",()=>"const Divider()"],
+};
+const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
+const fresh=()=>({screens:[{name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
+const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+/* ورودی ذخیره‌شده یا واردشده غیرقابل‌اعتماد است */
+function clean(p){
+  const o=fresh();o.custom={};
+  for(const[k,d]of Object.entries(p.custom||{}))if(/^x\d+$/.test(k))
+    o.custom[k]={name:str(d.name,30),html:str(d.html,3000),react:str(d.react,3000),compose:str(d.compose,3000),swift:str(d.swift,3000),flutter:str(d.flutter,3000)};
+  o.screens=p.screens.slice(0,30).map(s=>({name:str(s.name,30),nodes:(s.nodes||[]).slice(0,100)
+    .filter(n=>has(C,n.type)||has(o.custom,n.type)).map(n=>({type:n.type,text:str(n.text,200)}))}));
+  if(!o.screens.length)throw new Error("empty");
+  for(const[k,l]of[["device",["android","ios","web"]],["target",["html","react","compose","swift","flutter"]],["arch",["simple","mvvm","mvi"]]])
+    if(l.includes(p[k]))o[k]=p[k];
+  return o;
+}
+let P;try{P=clean(JSON.parse(localStorage.getItem(KEY)))}catch{P=fresh()}
+let past=[],future=[];
+const snap=()=>q(P);
+const save=()=>{try{localStorage.setItem(KEY,snap())}catch{toast("ذخیره نشد؛ پروژه را دانلود کن")}};
+function change(fn){past.push(snap());if(past.length>50)past.shift();future=[];fn();save();draw()}
+function travel(from,to){if(!from.length)return;to.push(snap());P=JSON.parse(from.pop());save();draw()}
+
+/* ---------- code generation ---------- */
+const IDX={html:3,react:4,compose:5,swift:6,flutter:7};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function code(){
+  const T=P.target,A=P.arch,S_=P.screens[P.cur],N="Screen"+(P.cur+1),st=[],ev=[];
+  const body=S_.nodes.map((n,i)=>{
+    if(has(P.custom,n.type)){const d=P.custom[n.type],t=d[T];
+      const lit=T==="html"?e(n.text):T==="compose"||T==="flutter"?qd(n.text):q(n.text);
+      return t?t.split("{text}").join(lit):(T==="html"||T==="react"?`<!-- ${d.name.replace(/[<>]/g,"")}: no ${T} template -->`:`// no ${T} template for ${n.type}`).replace(/^<!-- (.*) -->$/,T==="react"?"{/* $1 */}":"<!-- $1 -->")}
+    const c=C[n.type];let v="",s="";
+    if(c[2]==="event"){const id="onTap"+(i+1);ev.push(id);
+      v=T==="swift"?(A==="simple"?"{}":A==="mvvm"?`vm.${id}`:`{ vm.send(.${id}) }`)
+       :A==="simple"?(T==="flutter"?"() {}":T==="react"?"() => {}":"{}")
+       :A==="mvi"?(T==="react"?`() => dispatch({ type: "${id}" })`:T==="compose"?`{ onIntent(Intent.${cap(id)}) }`:`() => onIntent(${cap(id)}())`):id}
+    else if(c[2]){const id="field"+(i+1);st.push([id,c[2]]);
+      v=T==="swift"?(A==="simple"?"$"+id:A==="mvvm"?"$vm."+id:`Binding(get: { vm.state.${id} }, set: { vm.send(.${id}($0)) })`):A==="simple"||T==="react"&&A==="mvvm"?id:"state."+id;
+      s=A==="simple"?(T==="compose"?`{ ${id} = it }`:T==="flutter"?`(x) => setState(() => ${id} = x!)`:"set"+cap(id))
+       :A==="mvi"?(T==="react"?`v => dispatch({ type: "${id}", v })`:T==="compose"?`{ onIntent(Intent.${cap(id)}(it)) }`:`(x) => onIntent(${cap(id)}(x!))`)
+       :T==="compose"?`{ on${cap(id)}(it) }`:T==="flutter"?`(x) => on${cap(id)}(x!)`:"set"+cap(id)}
+    return c[IDX[T]](n.text,v,s)});
+  const L=(a,f,j="\n")=>a.map(f).join(j), pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
+  const val=(k,l)=>k==="bool"?"false":l==="swift"?'""':l==="compose"?'""':"''";
+  if(T==="html")return `<!doctype html>\n<html lang="fa" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:Vazirmatn,system-ui}${CSS}</style>\n<main class="scr">\n${pad(body,2)}\n</main>`;
+  if(T==="react"){
+    const hooks=L(st,([i,k])=>`  const [${i}, set${cap(i)}] = useState(${val(k)});`);
+    if(A==="simple")return `import { useState } from "react";\n\nexport default function ${N}() {\n${hooks}\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    if(A==="mvvm")return `import { useState } from "react";\n\n// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\nexport default function ${N}() {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    return `import { useReducer } from "react";\n\nconst initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\nexport default function ${N}() {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+  }
+  if(T==="compose"){
+    const imp="import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
+    const col=`Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {\n${pad(body,4)}\n}`;
+    const ty=k=>k==="bool"?"Boolean":"String";
+    const fields=L(st,([i,k])=>`val ${i}: ${ty(k)} = ${val(k,T)}`,", ");
+    const state=st.length?`data class ${N}State(${fields})`:`class ${N}State`;
+    if(A==="simple")return `${imp}\n@Composable\nfun ${N}() {\n${L(st,([i,k])=>`    var ${i} by remember { mutableStateOf(${val(k,T)}) }`)}\n${pad([col],4)}\n}`;
+    const vmImp="import androidx.lifecycle.ViewModel\nimport androidx.lifecycle.viewmodel.compose.viewModel\n";
+    if(A==="mvvm")return `${imp}${vmImp}\n${state}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n${L(st,([i,k])=>`    fun on${cap(i)}(v: ${ty(k)}) { state = state.copy(${i} = v) }`)}\n${L(ev,i=>`    fun ${i}() {}`)}\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()) {\n    val state = vm.state\n${L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`    val ${i} = vm::${i}`)}\n${pad([col],4)}\n}`;
+    return `${imp}${vmImp}\n${state}\n\nsealed interface Intent {\n${L(st,([i,k])=>`    data class ${cap(i)}(val v: ${ty(k)}) : Intent`)}\n${L(ev,i=>`    data object ${cap(i)} : Intent`)}\n}\n\nclass ${N}ViewModel : ViewModel() {\n    var state by mutableStateOf(${N}State())\n        private set\n    fun onIntent(i: Intent) {\n        when (i) {\n${L(st,([i])=>`            is Intent.${cap(i)} -> state = state.copy(${i} = i.v)`)}\n            else -> Unit\n        }\n    }\n}\n\n@Composable\nfun ${N}(vm: ${N}ViewModel = viewModel()) {\n    val state = vm.state\n    val onIntent = vm::onIntent\n${pad([col],4)}\n}`;
+  }
+  if(T==="swift"){
+    const v=`VStack(spacing: 12) {\n${pad(body,4)}\n}.padding()`;
+    const decl=(p)=>L(st,([i,k])=>`    ${p}var ${i} = ${val(k,T)}`);
+    if(A==="simple")return `import SwiftUI\n\nstruct ${N}: View {\n${decl("@State private ")}\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
+    const model=A==="mvvm"?`final class ${N}ViewModel: ObservableObject {\n${decl("@Published ")}\n${L(ev,i=>`    func ${i}() {}`)}\n}`
+     :`struct ${N}State {\n${decl("")}\n}\nenum ${N}Intent {\n${L(st,([i,k])=>`    case ${i}(${k==="bool"?"Bool":"String"})`)}\n${L(ev,i=>`    case ${i}`)}\n}\nfinal class ${N}ViewModel: ObservableObject {\n    @Published private(set) var state = ${N}State()\n    func send(_ intent: ${N}Intent) {\n        switch intent {\n${L(st,([i])=>`        case .${i}(let v): state.${i} = v`)}\n${ev.length?"        default: break\n":""}        }\n    }\n}`;
+    return `import SwiftUI\n\n${model}\n\nstruct ${N}: View {\n    @StateObject private var vm = ${N}ViewModel()\n    var body: some View {\n${pad([v],8)}\n    }\n}`;
+  }
+  /* Flutter */
+  const col=`ListView(padding: const EdgeInsets.all(16), children: [\n${pad(body.map(x=>x+","),2)}\n])`;
+  const dt=k=>k==="bool"?"bool":"String";
+  if(A==="simple")return `import 'package:flutter/material.dart';\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key});\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n  @override\n  Widget build(BuildContext context) => Scaffold(body: ${col});\n}`;
+  const model=`class ${N}Data {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n}`;
+  const logic=A==="mvvm"?`class ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n${L(st,([i,k])=>`  void on${cap(i)}(${dt(k)} v) { state.${i} = v; notifyListeners(); }`)}\n${L(ev,i=>`  void ${i}() {}`)}\n}`
+   :`sealed class Intent {}\n${L(st,([i,k])=>`class ${cap(i)} extends Intent { ${cap(i)}(this.v); final ${dt(k)} v; }`)}\n${L(ev,i=>`class ${cap(i)} extends Intent {}`)}\n\nclass ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n  void onIntent(Intent i) {\n    switch (i) {\n${L(st,([i])=>`      case ${cap(i)}(): state.${i} = i.v;`)}\n      default: break;\n    }\n    notifyListeners();\n  }\n}`;
+  const binds=A==="mvvm"?L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`        final ${i} = vm.${i};`):"        final onIntent = vm.onIntent;";
+  return `import 'package:flutter/material.dart';\n\n${model}\n\n${logic}\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key});\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n  final vm = ${N}ViewModel();\n  @override\n  void dispose() { vm.dispose(); super.dispose(); }\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    body: ListenableBuilder(\n      listenable: vm,\n      builder: (context, _) {\n        final state = vm.state;\n${binds}\n        return ${col};\n      },\n    ),\n  );\n}`;
+}
+
+/* ---------- UI ---------- */
+const view=document.createElement("section");view.className="view";view.id="view-builder";
+$("#view-code").parentElement.appendChild(view);
+for(const nav of $$(".main-tabs,#dock")){
+  const b=nav.querySelector('[data-view="code"]').cloneNode(true);
+  b.dataset.view="builder";b.setAttribute("aria-selected","false");
+  const w=[...b.childNodes].reverse().find(n=>n.textContent.trim());w.textContent="صفحه‌ساز";
+  nav.appendChild(b);
+}
+const style=document.createElement("style");
+style.textContent=CSS+`#view-builder{max-width:760px;margin:auto;padding:90px 14px 110px;color:var(--glass-label)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bar>*,.bx{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #8886;background:var(--glass-tint);color:var(--glass-label);font:inherit}
+.frame{margin:12px auto;border:6px solid #222;border-radius:32px;min-height:420px;max-width:360px;background:var(--aurora-base);overflow:hidden}.frame.ios{max-width:390px;border-radius:48px;padding-top:24px}.frame.web{max-width:100%;border-width:1px;border-radius:12px}
+.node{outline:1px dashed transparent;cursor:pointer;display:flex;flex-direction:column}.node>*{pointer-events:none}.node.on{outline:2px solid var(--primary)}.node iframe{border:0;width:100%;height:80px}
+#view-builder textarea{width:100%;box-sizing:border-box;padding:8px;direction:ltr}#view-builder pre{direction:ltr;text-align:left;overflow:auto;max-height:420px;padding:12px;border-radius:12px;background:#111;color:#eee;font-size:12px}`;
+document.head.appendChild(style);
+const btn=(a,label,extra="")=>`<button type="button" class="bx" data-b="${a}" ${extra}>${label}</button>`;
+const select=(k,opts)=>`<select data-bs="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(P[k])===String(v)?"selected":""}>${e(l)}</option>`).join("")}</select>`;
+function preview(n){
+  if(!has(P.custom,n.type))return C[n.type][3](n.text);
+  /* sandbox خالی: هیچ اسکریپتی در HTML کاربر اجرا نمی‌شود */
+  const doc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body dir="rtl" style="margin:0;font-family:system-ui">${P.custom[n.type].html.split("{text}").join(e(n.text))}`;
+  return `<iframe sandbox="" title="${e(P.custom[n.type].name)}" srcdoc="${e(doc)}"></iframe>`;
+}
+function draw(){
+  P.cur=Math.min(P.cur,P.screens.length-1);
+  const s=P.screens[P.cur],n=s.nodes[P.sel];
+  view.innerHTML=`<h1>صفحه‌ساز</h1>
+<div class="bar">${select("cur",P.screens.map((x,i)=>[i,x.name]))}${btn("addScreen","+ صفحه")}${btn("rename","تغییر نام")}${btn("delScreen","حذف صفحه")}${btn("undo","↶ برگشت")}${btn("redo","↷ دوباره")}</div>
+<div class="bar">${select("device",[["android","اندروید"],["ios","iOS"],["web","وب"]])}</div>
+<div class="bar">${[...Object.entries(C).map(([k,c])=>[k,c[0]]),...Object.entries(P.custom).map(([k,d])=>[k,d.name])].map(([k,l])=>btn("add","+ "+e(l),`data-type="${k}"`)).join("")}</div>
+<div class="frame ${P.device}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${preview(x)}</div>`).join("")||"<p>از بالا یک کامپوننت اضافه کن.</p>"}</div></div>
+${n?`<div class="bar"><input class="bx" data-bs="text" value="${e(n.text)}" aria-label="متن">${btn("up","بالا")}${btn("down","پایین")}${btn("dup","کپی")}${btn("del","حذف")}</div>`:""}
+<div class="bar">${select("target",[["html","HTML"],["react","React"],["compose","Jetpack Compose"],["swift","SwiftUI"],["flutter","Flutter"]])}${P.target==="html"?"":select("arch",[["simple","ساده"],["mvvm","MVVM"],["mvi","MVI"]])}${btn("copy","کپی کد")}</div>
+<pre>${e(code())}</pre>
+<details><summary>کامپوننت سفارشی</summary><p>از {text} برای متن استفاده کن. قالب‌های کد اختیاری‌اند.</p>
+<input class="bx" id="cx-name" placeholder="نام" aria-label="نام">
+${["html","react","compose","swift","flutter"].map(k=>`<textarea id="cx-${k}" rows="2" placeholder="${k}" aria-label="${k}"></textarea>`).join("")}${btn("addCustom","ثبت کامپوننت")}</details>
+<div class="bar">${btn("export","دانلود پروژه")}<label class="bx">باز کردن پروژه <input type="file" accept=".json" data-bs="file"></label></div>`;
+}
+view.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-b]");if(!t)return;
+  const a=t.dataset.b,s=P.screens[P.cur],i=P.sel;
+  if(a==="pick"){P.sel=+t.dataset.i;draw()}
+  else if(a==="add")change(()=>{const k=t.dataset.type;s.nodes.push({type:k,text:has(C,k)?C[k][1]:"متن"});P.sel=s.nodes.length-1});
+  else if(a==="del")change(()=>{s.nodes.splice(i,1);P.sel=-1});
+  else if(a==="dup")change(()=>{s.nodes.splice(i+1,0,{...s.nodes[i]})});
+  else if(a==="up"||a==="down"){const j=i+(a==="up"?-1:1);if(s.nodes[j])change(()=>{[s.nodes[i],s.nodes[j]]=[s.nodes[j],s.nodes[i]];P.sel=j})}
+  else if(a==="addScreen")change(()=>{P.screens.push({name:"صفحه "+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
+  else if(a==="rename"){const inp=document.createElement("input");inp.className="bx";inp.value=s.name;t.replaceWith(inp);inp.focus();
+    inp.onchange=()=>change(()=>{s.name=inp.value.slice(0,30)})}
+  else if(a==="delScreen"&&P.screens.length>1)change(()=>{P.screens.splice(P.cur,1);P.cur=0;P.sel=-1});
+  else if(a==="undo")travel(past,future);
+  else if(a==="redo")travel(future,past);
+  else if(a==="copy")copyText(code()).then(()=>toast("کد کپی شد"));
+  else if(a==="addCustom"){const g=k=>$("#cx-"+k).value.trim();
+    if(!g("name")||!g("html")){toast("نام و HTML لازم است");return}
+    change(()=>{P.custom["x"+Date.now()]={name:g("name"),html:g("html"),react:g("react"),compose:g("compose"),swift:g("swift"),flutter:g("flutter")}})}
+  else if(a==="export"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([snap()],{type:"application/json"}));l.download="ui-project.json";l.click();setTimeout(()=>URL.revokeObjectURL(l.href),2000)}
+});
+view.addEventListener("change",async ev=>{
+  const t=ev.target,k=t.dataset.bs;if(!k)return;
+  if(k==="file"){try{const next=clean(JSON.parse(await t.files[0].text()));change(()=>{P=next})}catch{toast("فایل پروژه معتبر نیست")}}
+  else if(k==="text")change(()=>{P.screens[P.cur].nodes[P.sel].text=t.value.slice(0,200)});
+  else if(k==="cur"){P.cur=+t.value;P.sel=-1;draw()}
+  else change(()=>{P[k]=t.value});
+});
+view.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target.dataset.b==="pick")ev.target.click()});
+window.GlassStudio.builder={code,get project(){return P},draw};
+draw();
+})();
 </script>
 </body>
 </html>

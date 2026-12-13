@@ -11,7 +11,8 @@
 
 1. **ظاهر انتخاب کن** — کارت‌های ظاهر آماده (اقیانوس آرام، غروب گرم، نعنایی، تیره‌ی مینیمال…) یا شانسی.
 2. **تنظیمش کن** — شش اسلایدر بزرگ و ساده: رنگ اصلی، بلور، شفافیت، گردی گوشه، سرعت حرکت، اندازه‌ی کنترل‌ها؛ به‌علاوه‌ی روشن/تیره و پس‌زمینه. پیش‌نمایش زنده با هر تغییر حرکت می‌کند.
-3. **کد رو بگیر** — خروجی قابل کپی برای سایت معمولی (CSS)، برای React و shadcn، و دستور نصب کامپوننت‌ها.
+3. **کد رو بگیر** — خروجی قابل کپی برای سایت معمولی (CSS)، React و shadcn، دستور نصب کامپوننت‌ها، اندروید (Compose)، iOS (SwiftUI) و Design Tokens.
+4. **صفحه بساز** — در تب «صفحه‌ساز» کامپوننت‌ها را داخل قاب اندروید، iOS یا وب بچین، جابه‌جا و حذف کن و برای HTML، React، Compose، SwiftUI یا Flutter کد بگیر (ساده، MVVM یا MVI)؛ کامپوننت سفارشی، Undo/Redo و دانلود/باز کردن پروژه هم هست.
 
 پشت بخش «تنظیمات پیشرفته» همه‌ی تنظیمات ریز هم هست: حدود ۶۰ توکن در گروه‌های
 Material و Liquid و Rim & Depth و Shape و Motion و Type، ۱۳ پالت + پالت سفارشی،
@@ -32,7 +33,8 @@ Material و Liquid و Rim & Depth و Shape و Motion و Type، ۱۳ پالت + �
 - **Systems** — `registerDesignSystem({...})`؛ glasscn اولین سیستم است و رابط از سیستم فعال ساخته می‌شود
 - **Components** — `registerComponent({...})` با دمو، گیج‌ها و خروجی کد؛ کاتالوگ و جستجو و شیت و دستور نصب از ثبت‌ها ساخته می‌شوند
 - **Preview** — صحنه‌ی کامپوننت، پیش‌نمایش ترکیبی و پس‌زمینه‌ها
-- **Exporters** — `registerExporter({...})`؛ هر پنج خروجی ثبت‌شده‌اند و تب‌های کد از رجیستری می‌آیند
+- **Exporters** — `registerExporter({...})`؛ هر هشت خروجی ثبت‌شده‌اند و تب‌های کد از رجیستری می‌آیند
+- **Builder** — صفحه‌ساز: صفحه‌ها و گره‌های کامپوننت، قاب دستگاه، قالب کد هر کامپوننت برای پنج پلتفرم
 - **Shell** — همان UX ساده‌ی سه‌تبی برای کاربر آماتور
 
 API عمومی روی `window.GlassStudio` است؛ مثال آماده‌ی کپی برای افزودن کامپوننت،
@@ -53,6 +55,10 @@ API عمومی روی `window.GlassStudio` است؛ مثال آماده‌ی ک�
 A Persian RTL UI design tool based on the Liquid Glass principles of
 [glasscn.app](https://glasscn.app/) — an original implementation of its documented
 model, not a copy of its source. Pick a look, tune six friendly sliders, copy the
-code (vanilla CSS, React/shadcn, or install commands). All 87 web components + 7
-blocks in a searchable live catalog, ~60 advanced tokens behind a disclosure.
+code (vanilla CSS, React/shadcn, install commands, Android Compose, iOS SwiftUI,
+design tokens), or compose screens in the page builder and export HTML, React,
+Compose, SwiftUI or Flutter. All 87 web components + 7 blocks in a searchable
+live catalog, ~60 advanced tokens behind a disclosure. Imported/stored config
+is sanitised, the working theme autosaves, and accessibility preferences
+survive look changes and reset.
 Single self-contained `index.html`, no build step.
