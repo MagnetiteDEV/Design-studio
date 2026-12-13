@@ -8,7 +8,7 @@
 <title>ابزار طراحی UI با glasscn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;800&family=Manrope:wght@400;700;800&family=Nunito:wght@400;700;900&family=Space+Grotesk:wght@400;600;700&family=Fraunces:wght@400;700;900&family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;700&family=Newsreader:wght@400;700&family=Instrument+Serif&family=Bricolage+Grotesque:wght@400;700;800&family=DM+Sans:wght@400;700;900&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -112,20 +112,42 @@ button,input,select,textarea{font-family:inherit}
   -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
   backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
   transition:transform var(--glass-duration) var(--glass-ease)}
-.g-material{background:linear-gradient(var(--glass-sheen-angle),color-mix(in oklab,#fff var(--glass-sheen),transparent),transparent 55%),
+.g-material{background:var(--glass-texture,none),linear-gradient(var(--glass-sheen-angle),color-mix(in oklab,#fff var(--glass-sheen),transparent),transparent 55%),
   color-mix(in oklab,var(--glass-tint) var(--eff-opacity),transparent);border-radius:var(--glass-radius-surface)}
-.g-strong{background:color-mix(in oklab,var(--glass-tint) var(--eff-strong),transparent);border-radius:var(--glass-radius-surface)}
-.g-subtle{background:color-mix(in oklab,var(--glass-tint) var(--eff-subtle),transparent);border-radius:var(--glass-radius-surface)}
-.g-thick{background:color-mix(in oklab,var(--glass-tint) var(--eff-thick),transparent);border-radius:var(--glass-radius-surface)}
-.g-liquid{background:linear-gradient(var(--glass-light-angle),color-mix(in oklab,#fff calc(var(--glass-specular)*.35),transparent),transparent 45%),
-  color-mix(in oklab,var(--glass-tint) var(--eff-liquid),transparent);border-radius:999px;
-  -webkit-backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
-  backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate))}
+.g-strong{background:var(--glass-texture,none),color-mix(in oklab,var(--glass-tint) var(--eff-strong),transparent);border-radius:var(--glass-radius-surface)}
+.g-subtle{background:var(--glass-texture,none),color-mix(in oklab,var(--glass-tint) var(--eff-subtle),transparent);border-radius:var(--glass-radius-surface)}
+.g-thick{background:var(--glass-texture,none),color-mix(in oklab,var(--glass-tint) var(--eff-thick),transparent);border-radius:var(--glass-radius-surface);
+  -webkit-backdrop-filter:blur(calc(var(--glass-blur)*1.5)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  backdrop-filter:blur(calc(var(--glass-blur)*1.5)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness))}
+.g-liquid{background:var(--glass-texture,none),linear-gradient(var(--glass-light-angle),color-mix(in oklab,#fff calc(var(--glass-specular)*.35),transparent),transparent 45%),
+  color-mix(in oklab,var(--glass-tint) calc(var(--eff-liquid) + var(--glass-surface-depth,0)*var(--glass-depth-opacity)),transparent);border-radius:999px;
+  -webkit-backdrop-filter:blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth,0)*var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter,blur(0px));
+  backdrop-filter:blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth,0)*var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter,blur(0px))}
 .g-clear{background:color-mix(in oklab,#fff var(--glass-liquid-clear-opacity),transparent);color:#fff;border-radius:999px;
   border-color:rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate));
-  backdrop-filter:blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate))}
-.g-prominent{background:color-mix(in oklab,var(--primary) 82%,transparent);color:var(--primary-foreground);border-radius:var(--glass-radius-button)}
+  -webkit-backdrop-filter:blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter,blur(0px));
+  backdrop-filter:blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter,blur(0px))}
+.g-prominent{background:color-mix(in oklab,var(--primary) 82%,transparent);color:var(--primary-foreground);border-radius:var(--glass-radius-button);
+  -webkit-backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter,blur(0px));
+  backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter,blur(0px))}
+/* light rim: lit edge toward --glass-light-angle, shaded edge opposite (glass-light) */
+.g-liquid::before,.g-clear::before,.g-prominent::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;padding:1.2px;
+  background:linear-gradient(var(--glass-light-angle),
+    color-mix(in oklab,var(--glass-highlight-color) var(--glass-specular),transparent),
+    transparent 42%,transparent 62%,
+    color-mix(in oklab,#000 var(--glass-edge-shade),transparent));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude}
+/* press illumination: glow spreads from the finger (glass-illuminate) */
+.g-liquid::after,.g-clear::after,.g-prominent::after{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;opacity:0;transition:opacity var(--glass-duration) var(--glass-ease);
+  background:radial-gradient(90px circle at var(--glass-press-x,50%) var(--glass-press-y,50%),
+    color-mix(in oklab,var(--glass-highlight-color) var(--glass-illumination),transparent),transparent 70%)}
+.g-liquid:active::after,.g-clear:active::after,.g-prominent:active::after{opacity:1}
+body[data-window-active="false"] .g-liquid::before,body[data-window-active="false"] .g-clear::before,
+body[data-window-active="false"] .g-prominent::before{opacity:var(--glass-inactive-strength)}
 .pressable{transition:transform var(--glass-duration) var(--glass-ease)}
 .pressable:active{transform:scale(var(--glass-press-scale)) scaleX(calc(1 + var(--glass-press-stretch)))}
 .liquid-press:active{transform:scale(var(--glass-press-grow))}
@@ -671,6 +693,88 @@ body.reduced-motion *{transition-duration:.01ms!important}
   #view-builder .add,#view-builder .inspect{display:flex;flex-direction:column;gap:8px;position:sticky;inset:auto;top:90px;max-height:calc(100vh - 180px);overflow:auto;box-shadow:none;background:none;border:0;padding:0}
   #view-builder [data-fab]{display:none}
 }
+/* ---------- harvest: glasscn effects fallbacks + data/morph demos ---------- */
+.h-title{font-family:var(--glass-font-heading,var(--glass-font-sans))}
+.stat-num{font-family:var(--glass-font-display,var(--glass-font-heading,var(--glass-font-sans)))}
+.body-txt{font-feature-settings:var(--glass-font-features,normal);hyphens:var(--glass-hyphens,manual)}
+.c-kbd{font-family:var(--glass-font-mono,"JetBrains Mono",monospace)}
+/* no backdrop-filter: 92% opaque tint fallback (upstream stylesheet) */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .g-material,.g-strong,.g-subtle,.g-thick,.g-liquid,.g-clear{
+    background:color-mix(in oklab,var(--glass-tint) 92%,transparent)}
+  .g-prominent{background:var(--primary)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .g-material,.g-strong,.g-subtle,.g-thick,.g-liquid,.g-clear{
+    background:color-mix(in oklab,var(--glass-tint) 92%,transparent);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .g-liquid::before,.g-clear::before,.g-prominent::before,
+  .g-liquid::after,.g-clear::after,.g-prominent::after{display:none}
+}
+@media(prefers-contrast:more){
+  .g-material,.g-strong,.g-subtle,.g-thick,.g-liquid,.g-clear{
+    background:color-mix(in oklab,var(--glass-tint) 96%,transparent);
+    border:1.5px solid var(--glass-label-secondary)}
+  .g-liquid::before,.g-clear::before,.g-prominent::before{display:none}
+}
+@media(forced-colors:active){
+  .g-material,.g-strong,.g-subtle,.g-thick,.g-liquid,.g-clear{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:Canvas;color:CanvasText;
+    border:1px solid CanvasText;box-shadow:none}
+  .g-prominent{-webkit-backdrop-filter:none;backdrop-filter:none;background:ButtonText;color:ButtonFace;box-shadow:none}
+  .g-liquid::before,.g-clear::before,.g-prominent::before,
+  .g-liquid::after,.g-clear::after,.g-prominent::after{display:none}
+  .c-switch,.c-seg,.c-slider{forced-color-adjust:none;border:1px solid ButtonText}
+}
+/* token colour / select controls in advanced settings */
+.ctl .ctl-row{display:flex;align-items:center;gap:10px}
+.ctl input[type=color]{width:52px;height:38px;flex:none;border:1px solid var(--chrome-line);
+  border-radius:12px;background:var(--chrome-panel2);padding:3px;cursor:pointer}
+.ctl select{flex:1;min-width:0;min-height:40px;border-radius:12px;padding:6px 12px;font-size:13.5px;
+  background:var(--chrome-panel2);border:1px solid var(--chrome-line);color:var(--chrome-text)}
+.ctl .ctl-reset{min-height:36px;padding:4px 12px;border-radius:99px;background:var(--chrome-panel2);
+  border:1px solid var(--chrome-line);font-size:12px;font-weight:700;color:var(--chrome-muted)}
+.ctl .ctl-reset[hidden]{display:none!important}
+/* legibility estimate */
+.legibility{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;
+  background:color-mix(in oklab,var(--chrome-text) 4%,transparent);
+  border:1px solid var(--chrome-line);border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.8}
+.legibility .ratio{font-weight:900;font-size:16px}
+.legibility .lvl{font-weight:800;border-radius:99px;padding:2px 12px;font-size:12px;
+  background:color-mix(in oklab,var(--success) 18%,transparent);color:var(--success)}
+.legibility .lvl.low{background:color-mix(in oklab,var(--destructive) 16%,transparent);color:var(--destructive)}
+.legibility .d{color:var(--chrome-muted);flex:1;min-width:min(220px,100%)}
+.leg-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin-top:10px}
+.leg-rows div{background:var(--chrome-panel2);border:1px solid var(--chrome-line);border-radius:12px;padding:9px 12px;
+  font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+.leg-rows b{font-variant-numeric:tabular-nums}
+/* data demos: draw/grow-in, following palette tokens */
+@keyframes ringdraw{from{stroke-dashoffset:var(--ring-c,300)}}
+.ring-arc{animation:ringdraw calc(var(--glass-duration)*6) var(--glass-ease) both}
+@keyframes bargrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bar-fill{transform-origin:right;animation:bargrow calc(var(--glass-duration)*3) var(--glass-ease) both}
+[dir="ltr"] .bar-fill{transform-origin:left}
+@keyframes sparkdraw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.spark-line{stroke-dasharray:600;animation:sparkdraw calc(var(--glass-duration)*5) var(--glass-ease) both}
+body.reduced-motion .ring-arc,body.reduced-motion .bar-fill,body.reduced-motion .spark-line{animation:none}
+@media(prefers-reduced-motion:reduce){.ring-arc,.bar-fill,.spark-line{animation:none}}
+/* glass-group sliding indicator + cluster merge + morph */
+.grp{position:relative;display:inline-flex;gap:2px;padding:5px}
+.grp .puck{position:absolute;top:5px;bottom:5px;border-radius:999px;z-index:0;
+  background:color-mix(in oklab,var(--glass-fill-tint) var(--glass-fill-opacity-strong),transparent);
+  transition:transform var(--glass-duration) var(--glass-ease),width var(--glass-duration) var(--glass-ease)}
+.grp button{position:relative;z-index:1;min-width:52px;height:42px;padding:0 14px;border-radius:999px;
+  font-weight:700;color:var(--glass-label)}
+.grp button[aria-pressed="true"]{color:color-mix(in oklab,var(--primary) var(--glass-ink-strength),var(--glass-label))}
+.cluster{position:relative;display:flex;align-items:center;gap:26px;padding:14px 18px;max-width:100%}
+.cluster .contour{position:absolute;inset:6px 10px;border-radius:999px;opacity:0;transform:scaleX(.72);
+  transition:opacity calc(var(--glass-duration)*1.6) var(--glass-ease),transform calc(var(--glass-duration)*1.6) var(--glass-ease)}
+.cluster.merged{gap:8px}
+.cluster.merged .contour{opacity:1;transform:scaleX(1)}
+.cluster>*{transition:transform calc(var(--glass-duration)*1.6) var(--glass-ease)}
+.cluster .g-liquid{z-index:1}
+.morph-box{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.morph-box .g-liquid{padding:12px 20px;font-weight:800}
 </style>
 </head>
 <body>
@@ -678,8 +782,14 @@ body.reduced-motion *{transition-duration:.01ms!important}
 <script>
 "use strict";
 /* ================================================================
-   استودیوی شیشه — پلتفرم ماژولار طراحی UI (پیاده‌سازی اوریجینال
-   بر اساس مدل مستند glasscn.app؛ سورس سایت کپی نشده است).
+   استودیوی شیشه — پلتفرم ماژولار طراحی UI.
+   برداشت از ریپوی رسمی glasscn (مجوز MIT):
+   https://github.com/TimMikeladze/glasscn
+   commit 1e9fd4320a944e75819dbf2b6837f667affb6353
+   Copyright (c) 2026 Tim Mikeladze — MIT License.
+   اسکیمای ۱۰۹ توکن، پالت‌ها/پریست‌ها، افکت‌های شیشه (شکست نور
+   Chromium + متریال diffuse)، خوانایی و کامپوننت‌های داده از آن
+   منبع به وانيلا CSS/JS ترجمه شده‌اند؛ کد React/Tailwind چسبانده نشده.
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -942,88 +1052,181 @@ const TOKENS=[
 ["glass-opacity-strong","شفافیت قوی (دیالوگ و منو)","material",0,100,1,"%",74,72],
 ["glass-opacity-subtle","شفافیت ملایم","material",0,100,1,"%",28,24],
 ["glass-opacity-thick","شفافیت ضخیم","material",0,100,1,"%",86,84],
-["glass-blur","بلور پس‌زمینه (frost)","material",0,64,1,"px",28,28],
+["glass-blur","بلور پس‌زمینه (frost)","material",0,80,1,"px",28,28],
 ["glass-saturate","اشباع رنگ پشت شیشه","material",0,300,5,"%",180,180],
-["glass-brightness","روشنایی پشت شیشه","material",50,150,1,"%",100,100],
+["glass-brightness","روشنایی پشت شیشه","material",40,160,1,"%",100,100],
 ["glass-clarity","وضوح (clear ↔ tinted)","material",0,1,.01,"",.5,.5],
 ["glass-sheen","برق سطحی (sheen)","material",0,60,1,"%",0,0],
 ["glass-sheen-angle","زاویه‌ی برق","material",0,360,5,"deg",160,160],
 ["glass-fill-opacity","شفافیت fill کنترل‌ها","material",0,60,1,"%",12,24],
-["glass-fill-opacity-strong","شفافیت fill قوی","material",0,70,1,"%",20,36],
-["glass-separator-opacity","شفافیت جداکننده","material",0,50,1,"%",12,16],
+["glass-fill-opacity-strong","شفافیت fill قوی","material",0,80,1,"%",20,36],
+["glass-separator-opacity","شفافیت جداکننده","material",0,60,1,"%",12,16],
 ["glass-ink-strength","قدرت رنگ متن اکسنت","material",0,100,1,"%",75,60],
 ["glass-liquid-opacity","شفافیت liquid regular","liquid",0,100,1,"%",58,48],
-["glass-liquid-blur","بلور liquid","liquid",0,48,1,"px",18,18],
+["glass-liquid-blur","بلور liquid","liquid",0,60,1,"px",18,18],
 ["glass-liquid-saturate","اشباع liquid","liquid",0,300,5,"%",160,160],
-["glass-liquid-clear-opacity","شفافیت liquid clear","liquid",0,80,1,"%",10,8],
-["glass-liquid-clear-dim","تیرگی زیر clear (dim)","liquid",0,80,1,"%",35,35],
-["glass-liquid-clear-blur","بلور clear","liquid",0,32,1,"px",4,4],
-["glass-refraction","شکست نور لبه (فقط Chromium)","liquid",0,28,1,"px",14,14],
-["glass-bezel","پهنای لبه‌ی شکست (bezel)","liquid",0,32,1,"px",12,12],
-["glass-depth-opacity","فروست عمق اضافی","liquid",0,50,1,"%",12,12],
-["glass-depth-blur","بلور عمق اضافی","liquid",0,24,1,"px",6,6],
-["glass-illumination","نور فشار انگشت","liquid",0,80,1,"%",22,22],
+["glass-liquid-clear-opacity","شفافیت liquid clear","liquid",0,60,1,"%",10,8],
+["glass-liquid-clear-dim","تیرگی زیر clear (dim)","liquid",0,60,1,"%",35,35],
+["glass-liquid-clear-blur","بلور clear","liquid",0,30,1,"px",4,4],
+["glass-refraction","شکست نور لبه (فقط Chromium)","liquid",0,32,1,"px",14,14],
+["glass-bezel","پهنای لبه‌ی شکست (bezel)","liquid",1,32,1,"px",12,12],
+["glass-depth-opacity","فروست عمق اضافی","liquid",0,30,1,"%",12,12],
+["glass-depth-blur","بلور عمق اضافی","liquid",0,20,1,"px",6,6],
+["glass-illumination","نور فشار انگشت","rim",0,60,1,"%",22,22],
 ["glass-inactive-strength","قدرت حالت غیرفعال پنجره","liquid",0,1,.05,"",.4,.4],
 ["glass-border-opacity","شفافیت حاشیه","rim",0,100,1,"%",85,12],
 ["glass-border-width","ضخامت حاشیه","rim",0,4,.5,"px",1,1],
 ["glass-highlight-opacity","هایلایت لبه‌ی بالا","rim",0,100,1,"%",92,14],
 ["glass-specular","برق لبه‌ی نورگیر (specular)","rim",0,100,1,"%",88,65],
-["glass-edge-shade","سایه‌ی لبه‌ی داخلی","rim",0,80,1,"%",22,32],
+["glass-edge-shade","سایه‌ی لبه‌ی داخلی","rim",0,60,1,"%",22,32],
 ["glass-light-angle","زاویه‌ی نور مجازی","rim",-180,180,5,"deg",-45,-45],
-["glass-shadow-y","فاصله‌ی سایه","rim",0,40,1,"px",10,10],
-["glass-shadow-blur","نرمی سایه","rim",0,90,2,"px",30,30],
-["glass-shadow-opacity","قدرت سایه","rim",0,90,1,"%",12,45],
-["glass-dim","اسکریم پشت دیالوگ","rim",0,80,1,"%",15,45],
-["glass-glow","درخشش اکسنت داخل پنل","rim",0,70,1,"%",0,0],
-["glass-shadow-over-content","عمق سایه روی محتوا","rim",1,3,.1,"",1.6,1.6],
+["glass-shadow-y","فاصله‌ی سایه","depth",0,60,1,"px",10,10],
+["glass-shadow-blur","نرمی سایه","depth",0,120,2,"px",30,30],
+["glass-shadow-opacity","قدرت سایه","depth",0,80,1,"%",12,45],
+["glass-dim","اسکریم پشت دیالوگ","depth",0,80,1,"%",15,45],
+["glass-glow","درخشش اکسنت داخل پنل","depth",0,80,1,"%",0,0],
+["glass-shadow-over-content","عمق سایه روی محتوا","depth",1,3,.05,"",1.6,1.6],
 ["glass-radius-surface","شعاع سطح (کارت و شیت)","shape",0,48,1,"px",24,24],
 ["glass-radius-control","شعاع کنترل (ورودی و منو)","shape",0,36,1,"px",12,12],
 ["glass-radius-button","شعاع دکمه (۹۹۹ = کپسول)","shape",0,999,1,"px",999,999],
 ["glass-radius-badge","شعاع نشان","shape",0,999,1,"px",999,999],
 ["glass-ring-width","ضخامت حلقه‌ی فوکوس","shape",2,6,.5,"px",3,3],
-["glass-density","چگالی (ارتفاع و فاصله)","shape",.7,1.4,.05,"",1,1],
-["glass-hit-min","حداقل ناحیه‌ی لمس","shape",36,56,1,"px",44,44],
-["glass-duration","مدت گذار","motion",0,600,10,"ms",200,200],
-["glass-press-scale","فشردگی هنگام فشار","motion",.85,1,.01,"",.97,.97],
-["glass-press-stretch","کشسانی فشار","motion",0,.15,.01,"",.04,.04],
-["glass-press-grow","رشد liquid هنگام فشار","motion",1,1.15,.01,"",1.04,1.04],
-["glass-knob-lens-scale","لنز شدن دستگیره","motion",1,1.4,.05,"",1.15,1.15],
-["aurora-opacity","شفافیت حباب‌های آرورا","motion",0,100,1,"%",100,100],
-["aurora-scale","اندازه‌ی حباب‌ها","motion",.4,2,.1,"",1,1],
-["aurora-speed","سرعت رانش آرورا","motion",0,3,.1,"",1,1],
-["aurora-blur","بلور اضافی آرورا","motion",0,80,2,"px",0,0],
-["glass-text-scale","مقیاس متن","type",.8,1.3,.02,"",1,1],
+["glass-density","چگالی (ارتفاع و فاصله)","density",.75,1.3,.01,"",1,1],
+["glass-hit-min","حداقل ناحیه‌ی لمس","density",24,64,1,"px",44,44],
+["glass-duration","مدت گذار","motion",0,800,10,"ms",200,200],
+["glass-press-scale","فشردگی هنگام فشار","motion",.85,1,.005,"",.97,.97],
+["glass-press-stretch","کشسانی فشار","motion",0,.15,.005,"",.04,.04],
+["glass-press-grow","رشد liquid هنگام فشار","motion",1,1.2,.005,"",1.04,1.04],
+["glass-knob-lens-scale","لنز شدن دستگیره","motion",1,1.5,.01,"",1.15,1.15],
+["aurora-opacity","شفافیت حباب‌های آرورا","aurora",0,100,1,"%",100,100],
+["aurora-scale","اندازه‌ی حباب‌ها","aurora",.4,2,.05,"",1,1],
+["aurora-speed","سرعت رانش آرورا","aurora",0,4,.1,"",1,1],
+["aurora-blur","بلور اضافی آرورا","aurora",0,120,2,"px",0,0],
+["glass-text-scale","مقیاس متن","type",.8,1.3,.01,"",1,1],
 ["glass-type-ratio","نسبت رشد تیترها","type",1.05,1.6,.01,"",1.25,1.25],
-["glass-leading","ارتفاع خط متن","type",1.2,2,.05,"",1.6,1.6],
-["glass-tracking","فاصله‌ی حروف متن (em×۱۰۰)","type",-5,10,.5,"",0,0],
-["glass-body-weight","وزن متن","type",300,700,50,"",400,400],
+["glass-leading","ارتفاع خط متن","type",1.2,2.1,.05,"",1.6,1.6],
+["glass-tracking","فاصله‌ی حروف متن (em×۱۰۰)","type",-3,6,.5,"",0,0],
+["glass-body-weight","وزن متن","type",300,600,10,"",400,400],
 ["glass-heading-weight","وزن تیتر","type",300,900,50,"",650,650],
-["glass-heading-tracking","فاصله‌ی حروف تیتر (em×۱۰۰۰)","type",-60,60,5,"",-15,-15],
-["glass-heading-leading","ارتفاع خط تیتر","type",.95,1.5,.05,"",1.15,1.15],
-["glass-display-weight","وزن اعداد بزرگ","type",300,900,50,"",700,700],
-["glass-display-tracking","فاصله‌ی حروف اعداد (em×۱۰۰۰)","type",-80,20,5,"",-30,-30],
-["glass-measure","طول خط متن بلند (ch)","type",40,95,1,"ch",68,68],
-["glass-underline-offset","فاصله‌ی زیرخط لینک (em×۱۰۰)","type",5,50,1,"",22,22],
+["glass-heading-tracking","فاصله‌ی حروف تیتر (em×۱۰۰۰)","type",-60,120,5,"",-15,-15],
+["glass-heading-leading","ارتفاع خط تیتر","type",.9,1.5,.01,"",1.15,1.15],
+["glass-display-weight","وزن اعداد بزرگ","type",100,900,50,"",700,700],
+["glass-display-tracking","فاصله‌ی حروف اعداد (em×۱۰۰۰)","type",-80,50,5,"",-30,-30],
+["glass-measure","طول خط متن بلند (ch)","type",40,100,1,"ch",68,68],
+["glass-underline-offset","فاصله‌ی زیرخط لینک (em×۱۰۰)","type",0,50,1,"",22,22],
 ];
 const TOKEN_BY_KEY=Object.fromEntries(TOKENS.map(t=>[t[0],t]));
+/* 11 upstream primitive groups + our presets/a11y panels */
 const SET_GROUPS=[
 ["presets","رنگ و پریست‌ها"],
+["colour","رنگ (Colour)"],
 ["material","شیشه‌ی محتوا (Material)"],
 ["liquid","دکمه‌های شناور (Liquid)"],
-["rim","لبه و سایه (Rim & Depth)"],
-["shape","گوشه و فاصله (Shape)"],
-["motion","حرکت و پس‌زمینه (Motion)"],
+["rim","لبه و نور (Rim)"],
+["depth","عمق و سایه (Depth)"],
+["shape","گوشه‌ها (Shape)"],
+["density","چگالی و لمس (Density)"],
+["motion","حرکت (Motion)"],
+["aurora","پس‌زمینه‌ی آرورا (Aurora)"],
+["fonts","فونت‌ها (Fonts)"],
 ["type","نوشته‌ها (Type)"],
-["a11y","دسترس‌پذیری"],
+["a11y","دسترس‌پذیری و خوانایی"],
 ];
+/* The other 43 of the 109 primitives: colour + select tokens.
+   Stored value null = "from palette / preset axis"; a string is a
+   user override. That keeps palette switching and old drafts lossless.
+   [key, labelFa, group, type, options?] */
+const FONT_STACKS={
+ vazirmatn:'"Vazirmatn",system-ui,sans-serif',
+ plex:'"IBM Plex Sans Arabic","Vazirmatn",sans-serif',
+ kufi:'"Noto Kufi Arabic","Vazirmatn",sans-serif',
+ system:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+ inter:'Inter,system-ui,sans-serif',manrope:'Manrope,system-ui,sans-serif',
+ nunito:'Nunito,ui-rounded,system-ui,sans-serif',
+ "space-grotesk":'"Space Grotesk",system-ui,sans-serif',
+ fraunces:'Fraunces,Georgia,serif',playfair:'"Playfair Display",Georgia,serif',
+ lora:'Lora,Georgia,serif',newsreader:'Newsreader,Georgia,serif',
+ "instrument-serif":'"Instrument Serif",Georgia,serif',
+ bricolage:'"Bricolage Grotesque",system-ui,sans-serif',
+ "dm-sans":'"DM Sans",system-ui,sans-serif',
+ "plex-sans":'"IBM Plex Sans",system-ui,sans-serif',
+ "plex-serif":'"IBM Plex Serif",Georgia,serif',
+};
+const MONO_STACKS={
+ jetbrains:'"JetBrains Mono",ui-monospace,Menlo,monospace',
+ "plex-mono":'"IBM Plex Mono",ui-monospace,Menlo,monospace',
+ "space-mono":'"Space Mono",ui-monospace,Menlo,monospace',
+ "dm-mono":'"DM Mono",ui-monospace,Menlo,monospace',
+ system:'ui-monospace,SFMono-Regular,Menlo,monospace',
+};
+const fontOptions=mono=>Object.entries(mono?MONO_STACKS:FONT_STACKS)
+  .map(([k,v])=>[v,k]);
+const EXTRA_TOKENS=[
+["primary","رنگ اصلی (اکسنت)","colour","colour"],
+["primary-foreground","متن روی اکسنت","colour","colour"],
+["ring","حلقه‌ی فوکوس","colour","colour"],
+["chart-1","رنگ نمودار ۱","colour","colour"],["chart-2","رنگ نمودار ۲","colour","colour"],
+["chart-3","رنگ نمودار ۳","colour","colour"],["chart-4","رنگ نمودار ۴","colour","colour"],
+["chart-5","رنگ نمودار ۵","colour","colour"],["chart-6","رنگ نمودار ۶","colour","colour"],
+["chart-7","رنگ نمودار ۷","colour","colour"],["chart-8","رنگ نمودار ۸ (دیگر)","colour","colour"],
+["aurora-1","حباب آرورا ۱","colour","colour"],["aurora-2","حباب آرورا ۲","colour","colour"],
+["aurora-3","حباب آرورا ۳","colour","colour"],
+["success","موفقیت","colour","colour"],["success-foreground","متن روی موفقیت","colour","colour"],
+["warning","هشدار","colour","colour"],["warning-foreground","متن روی هشدار","colour","colour"],
+["info","اطلاع","colour","colour"],["info-foreground","متن روی اطلاع","colour","colour"],
+["aurora-base","زمینه‌ی صفحه","colour","colour"],
+["glass-tint","رنگ خود شیشه (frost)","material","colour"],
+["glass-texture","بافت دانه‌ای روی شیشه","material","select",
+  [["none","بدون بافت"],["fine","ریز"],["coarse","درشت"],["heavy","سنگین"]]],
+["glass-fill-tint","رنگ fill کنترل‌ها","material","colour"],
+["glass-thumb","دستگیره‌ی سگمنت","material","colour"],
+["glass-label","متن روی شیشه","material","colour"],
+["glass-label-secondary","متن دوم روی شیشه","material","colour"],
+["glass-label-tertiary","متن سوم (placeholder)","material","colour"],
+["glass-label-quaternary","متن چهارم (واترمارک)","material","colour"],
+["glass-knob","دستگیره‌ی سوییچ و اسلایدر","material","colour"],
+["glass-border-color","رنگ لبه‌ی پنل","rim","colour"],
+["glass-highlight-color","رنگ برق لبه و نور فشار","rim","colour"],
+["glass-shadow-color","رنگ سایه","depth","colour"],
+["glass-ease","منحنی حرکت (easing)","motion","select",
+  [["cubic-bezier(.22,1.28,.36,1)","فنری"],["cubic-bezier(.4,0,.2,1)","نرم"],
+   ["cubic-bezier(.18,1.45,.32,1)","چابک"],["linear","خطی"]]],
+["glass-font-sans","فونت متن","fonts","select",fontOptions(false)],
+["glass-font-heading","فونت تیتر","fonts","select",fontOptions(false)],
+["glass-font-display","فونت اعداد بزرگ","fonts","select",fontOptions(false)],
+["glass-font-mono","فونت کد","fonts","select",fontOptions(true)],
+["glass-heading-case","حروف تیتر","type","select",
+  [["none","همان‌طور که نوشته شده"],["uppercase","بزرگ (UPPER)"],["capitalize","حرف اول بزرگ"],["lowercase","کوچک"]]],
+["glass-heading-wrap","شکست خط تیتر","type","select",
+  [["balance","متعادل (balance)"],["pretty","زیبا (pretty)"],["wrap","معمولی"]]],
+["glass-hyphens","خط‌تیره‌ی خودکار","type","select",
+  [["manual","خاموش (manual)"],["auto","روشن (auto)"]]],
+["glass-numeric","سبک اعداد","type","select",
+  [["tabular-nums","جدولی (tabular)"],["proportional-nums","متناسب"],["oldstyle-nums","قدیمی (oldstyle)"],
+   ["tabular-nums slashed-zero","جدولی با صفر خط‌دار"]]],
+["glass-font-features","ویژگی‌های OpenType","type","select",
+  [["normal","پیش‌فرض"],['"ss01" 1',"ست سبکی ۱ (ss01)"],['"cv11" 1',"اعداد جایگزین (cv11)"],
+   ['"ss01" 1, "cv11" 1',"ss01 + cv11"],['"liga" 0, "calt" 0',"بدون لیگاتور"]]],
+];
+/* grain texture values (upstream TEXTURES, translated) */
+function grainValue(kind){
+  const spec={fine:[.9,.18],coarse:[.55,.28],heavy:[.7,.45]}[kind];
+  if(!spec)return"none";
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="${spec[0]}" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 ${spec[1]} 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
+  return `url(data:image/svg+xml;base64,${btoa(svg)})`;
+}
 
 /* ================================================================
    Module 3 — Token engine: schema drives the advanced settings UI,
    cached CSS-variable application and every export. Presets are
    named token patches. The schema belongs to the design system.
    ================================================================ */
-const TOKEN_SCHEMA=TOKENS.map(t=>({key:t[0],labelFa:t[1],group:t[2],type:"slider",
-  min:t[3],max:t[4],step:t[5],unit:t[6],defaults:{light:t[7],dark:t[8]}}));
+const TOKEN_SCHEMA=[
+ ...TOKENS.map(t=>({key:t[0],labelFa:t[1],group:t[2],type:"slider",
+   min:t[3],max:t[4],step:t[5],unit:t[6],defaults:{light:t[7],dark:t[8]}})),
+ ...EXTRA_TOKENS.map(t=>({key:t[0],labelFa:t[1],group:t[2],type:t[3],options:t[4],
+   defaults:{light:null,dark:null}})),
+];
 const TokenEngine={
   schema(){const sys=typeof activeDesignSystem==="function"?activeDesignSystem():null;
     return (sys&&sys.tokens)||TOKEN_SCHEMA},
@@ -1034,9 +1237,12 @@ const TokenEngine={
   defaults(scheme){const o={};for(const t of this.schema())
     o[t.key]=t.defaults?t.defaults[scheme]:(scheme==="dark"?t.dark:t.light);return o},
   cssValue(key,v){
+    if(v==null)return"";
+    if(key==="glass-texture")return grainValue(v);
     if(key==="glass-tracking"||key==="glass-underline-offset")return (v/100)+"em";
     if(key==="glass-heading-tracking"||key==="glass-display-tracking")return (v/1000)+"em";
-    const t=this.byKey(key);return v+((t&&t.unit)||"");
+    const t=this.byKey(key);
+    return typeof v==="number"?v+((t&&t.unit)||""):String(v);
   },
   changed(scheme){const def=this.defaults(scheme);
     return this.schema().filter(t=>S[scheme][t.key]!==def[t.key])},
@@ -1050,8 +1256,34 @@ const TokenEngine={
     if(group==="material")S.material="frosted";
     if(group==="shape")S.shape="round";
     if(group==="motion"){S.motion="spring";S.ease=MOTIONS.spring.ease}
-    if(group==="type"){S.type="default";S.headingCase="none"}},
+    if(group==="density")S.density="default";
+    if(group==="fonts")S.font="vazirmatn";
+    if(group==="type"){S.type="default";S.headingCase="none";S.numeric="tabular-nums"}},
 };
+/* Effective value of any of the 109 primitives in a scheme: user
+   override wins, then palette/neutrals for colours, preset axes for
+   ease/fonts/case/numeric, upstream defaults for the rest. */
+function primitiveValue(scheme,key){
+  const t=TokenEngine.byKey(key),v=S[scheme][key];
+  if(t&&t.type==="slider")return TokenEngine.cssValue(key,v);
+  if(v!=null)return TokenEngine.cssValue(key,v);
+  const pal=paletteColors(scheme),neu=schemeNeutrals(scheme);
+  if(key in pal)return pal[key];
+  if(key in neu)return neu[key];
+  switch(key){
+    case "glass-texture":return"none";
+    case "glass-ease":return S.ease;
+    case "glass-font-sans":case "glass-font-heading":case "glass-font-display":
+      return FONTS[S.font].stack;
+    case "glass-font-mono":return MONO_STACKS.jetbrains;
+    case "glass-heading-case":return S.headingCase;
+    case "glass-heading-wrap":return"balance";
+    case "glass-hyphens":return"manual";
+    case "glass-numeric":return S.numeric;
+    case "glass-font-features":return"normal";
+    default:return"";
+  }
+}
 
 
 /* ---------- presets (axes from the docs; values are our tuning) ---------- */
@@ -1060,14 +1292,29 @@ const PALETTES=[
 ["sage","مریم‌گلی",158,.12],["amber","کهربا",66,.13],["graphite","گرافیت",265,.012],["lavender","اسطوخودوس",300,.15],
 ["mint","نعناع",165,.11],["cherry","گیلاس",22,.19],["lagoon","تالاب",200,.1],["sand","شن",70,.07],["midnight","نیمه‌شب",275,.18]];
 const HARMONIES={analogous:"مشابه",triadic:"سه‌گانه",complementary:"مکمل",split:"مکمل شکافته",mono:"تک‌رنگ"};
+/* upstream MATERIALS: t = both schemes, light/dark = per-scheme */
 const MATERIALS={
  frosted:{fa:"یخ‌زده",t:{}},
- vivid:{fa:"زنده",t:{"glass-opacity":28,"glass-opacity-strong":55,"glass-opacity-subtle":14,"glass-opacity-thick":70,"glass-blur":16,"glass-saturate":240,"glass-sheen":22,"glass-sheen-angle":135}},
- crystal:{fa:"کریستال",t:{"glass-opacity":38,"glass-blur":10,"glass-saturate":150,"glass-sheen":16,"glass-sheen-angle":120,"glass-border-opacity":100,"glass-border-width":1.5,"glass-highlight-opacity":100}},
- smoked:{fa:"دودی",t:{"glass-opacity":72,"glass-opacity-strong":86,"glass-opacity-subtle":68,"glass-opacity-thick":94,"glass-blur":30,"glass-saturate":140,"glass-brightness":85,"glass-sheen":6,"glass-liquid-opacity":72,"glass-border-opacity":16,"glass-highlight-opacity":18,"glass-shadow-opacity":30},smoked:true},
- matte:{fa:"مات",t:{"glass-opacity":90,"glass-opacity-strong":96,"glass-opacity-subtle":75,"glass-opacity-thick":100,"glass-blur":0,"glass-saturate":100,"glass-liquid-blur":0,"glass-liquid-clear-blur":0,"glass-refraction":0,"glass-depth-opacity":0,"glass-depth-blur":0}},
- vapor:{fa:"بخار",t:{"glass-opacity":40,"glass-blur":56,"glass-saturate":200,"glass-border-opacity":35,"glass-highlight-opacity":50,"glass-shadow-blur":60}},
- neon:{fa:"نئون",t:{"glass-opacity":48,"glass-blur":24,"glass-saturate":220,"glass-sheen":8,"glass-border-opacity":70,"glass-glow":38}},
+ vivid:{fa:"زنده",t:{"glass-blur":16,"glass-saturate":240,"glass-sheen":22,"glass-sheen-angle":135},
+   light:{"glass-opacity":28,"glass-opacity-strong":55,"glass-opacity-subtle":14,"glass-opacity-thick":70},
+   dark:{"glass-opacity":26,"glass-opacity-strong":55,"glass-opacity-subtle":12,"glass-opacity-thick":70,"glass-sheen":5}},
+ crystal:{fa:"کریستال",t:{"glass-blur":10,"glass-saturate":150,"glass-border-width":1.5,"glass-sheen":16,"glass-sheen-angle":120},
+   light:{"glass-opacity":38,"glass-border-opacity":100,"glass-highlight-opacity":100},
+   dark:{"glass-opacity":34,"glass-border-opacity":28,"glass-highlight-opacity":30,"glass-sheen":6}},
+ smoked:{fa:"دودی",t:{"glass-blur":30,"glass-saturate":140,"glass-brightness":85,"glass-sheen":6},
+   light:{"glass-opacity":72,"glass-opacity-strong":86,"glass-opacity-subtle":68,"glass-opacity-thick":94,
+     "glass-border-opacity":16,"glass-highlight-opacity":18,"glass-shadow-opacity":30,
+     "glass-liquid-opacity":72,"glass-ink-strength":20,"glass-fill-opacity":24,"glass-fill-opacity-strong":36},
+   dark:{"glass-opacity":60,"glass-opacity-strong":84,"glass-opacity-thick":92},smoked:true},
+ matte:{fa:"مات",t:{"glass-blur":0,"glass-liquid-blur":0,"glass-liquid-clear-blur":0,"glass-refraction":0,
+     "glass-depth-opacity":0,"glass-depth-blur":0,"glass-saturate":100,"glass-sheen":0,
+     "glass-opacity":90,"glass-opacity-strong":96,"glass-opacity-subtle":75,"glass-opacity-thick":100}},
+ vapor:{fa:"بخار",t:{"glass-blur":56,"glass-saturate":200,"glass-sheen":0,"glass-shadow-blur":60},
+   light:{"glass-opacity":40,"glass-border-opacity":35,"glass-highlight-opacity":50},
+   dark:{"glass-opacity":35,"glass-border-opacity":6,"glass-highlight-opacity":8}},
+ neon:{fa:"نئون",t:{"glass-glow":38,"glass-blur":24,"glass-saturate":220,"glass-sheen":8},
+   light:{"glass-opacity":48,"glass-border-opacity":70},
+   dark:{"glass-opacity":40,"glass-border-opacity":22}},
 };
 const SHAPES={
  round:{fa:"گرد",t:{"glass-radius-surface":24,"glass-radius-control":12,"glass-radius-button":999,"glass-radius-badge":999}},
@@ -1077,20 +1324,27 @@ const SHAPES={
 };
 const MOTIONS={
  spring:{fa:"فنری",t:{"glass-duration":200,"glass-press-scale":.97,"aurora-speed":1},ease:"cubic-bezier(.22,1.28,.36,1)"},
- smooth:{fa:"نرم",t:{"glass-duration":240,"glass-press-scale":.98,"aurora-speed":.8},ease:"cubic-bezier(.4,0,.2,1)"},
- snappy:{fa:"چابک",t:{"glass-duration":150,"glass-press-scale":.94,"aurora-speed":1.3},ease:"cubic-bezier(.18,1.45,.32,1)"},
+ smooth:{fa:"نرم",t:{"glass-duration":220,"glass-press-scale":.98,"aurora-speed":.8},ease:"cubic-bezier(.4,0,.2,1)"},
+ snappy:{fa:"چابک",t:{"glass-duration":160,"glass-press-scale":.94,"aurora-speed":1.3},ease:"cubic-bezier(.18,1.45,.32,1)"},
  still:{fa:"ساکن",t:{"glass-duration":0,"glass-press-scale":1,"glass-press-stretch":0,"glass-press-grow":1,"glass-knob-lens-scale":1,"aurora-speed":0},ease:"linear"},
 };
 const DENSITIES={compact:{fa:"فشرده",v:.85},default:{fa:"پیش‌فرض",v:1},comfortable:{fa:"راحت",v:1.15}};
 const TYPES={
  default:{fa:"پیش‌فرض",t:{}},
- system:{fa:"سیستمی",t:{"glass-heading-weight":700,"glass-heading-tracking":-20}},
- modern:{fa:"مدرن",t:{"glass-type-ratio":1.2,"glass-heading-weight":600,"glass-heading-tracking":-25,"glass-display-tracking":-40}},
- editorial:{fa:"تحریریه‌ای",t:{"glass-type-ratio":1.333,"glass-leading":1.7,"glass-heading-weight":400,"glass-heading-leading":1.05,"glass-display-weight":400}},
- friendly:{fa:"دوستانه",t:{"glass-body-weight":500,"glass-heading-weight":800,"glass-display-weight":900}},
- technical:{fa:"فنی",t:{"glass-type-ratio":1.2,"glass-heading-weight":600,"glass-heading-tracking":40,"glass-display-weight":500},upper:true},
- classic:{fa:"کلاسیک",t:{"glass-text-scale":1.06,"glass-type-ratio":1.414,"glass-leading":1.75,"glass-heading-weight":700,"glass-heading-tracking":0}},
- grotesk:{fa:"گروتسک",t:{"glass-type-ratio":1.333,"glass-heading-weight":750,"glass-heading-tracking":-35,"glass-display-weight":800,"glass-display-tracking":-50}},
+ system:{fa:"سیستمی",t:{"glass-heading-weight":700,"glass-heading-tracking":-20,"glass-display-weight":700},
+   fonts:{"glass-font-sans":FONT_STACKS.system,"glass-font-heading":FONT_STACKS.system,"glass-font-display":FONT_STACKS.system,"glass-font-mono":MONO_STACKS.system}},
+ modern:{fa:"مدرن",t:{"glass-type-ratio":1.2,"glass-heading-weight":600,"glass-heading-tracking":-25,"glass-display-tracking":-40},
+   fonts:{"glass-font-mono":MONO_STACKS.jetbrains}},
+ editorial:{fa:"تحریریه‌ای",t:{"glass-type-ratio":1.333,"glass-leading":1.7,"glass-heading-weight":400,"glass-heading-tracking":-10,"glass-heading-leading":1.05,"glass-display-weight":400,"glass-display-tracking":-20},numeric:"oldstyle-nums",
+   fonts:{"glass-font-sans":FONT_STACKS.inter,"glass-font-heading":FONT_STACKS["instrument-serif"],"glass-font-display":FONT_STACKS["instrument-serif"],"glass-font-mono":MONO_STACKS.jetbrains}},
+ friendly:{fa:"دوستانه",t:{"glass-body-weight":500,"glass-heading-weight":800,"glass-heading-tracking":-10,"glass-display-weight":900},
+   fonts:{"glass-font-sans":FONT_STACKS.nunito,"glass-font-heading":FONT_STACKS.nunito,"glass-font-display":FONT_STACKS.nunito}},
+ technical:{fa:"فنی",t:{"glass-type-ratio":1.2,"glass-heading-weight":600,"glass-heading-tracking":40,"glass-display-weight":500},upper:true,numeric:"tabular-nums slashed-zero",
+   fonts:{"glass-font-sans":FONT_STACKS["plex-sans"],"glass-font-heading":FONT_STACKS["space-grotesk"],"glass-font-display":MONO_STACKS.jetbrains,"glass-font-mono":MONO_STACKS.jetbrains}},
+ classic:{fa:"کلاسیک",t:{"glass-text-scale":1.06,"glass-type-ratio":1.414,"glass-leading":1.75,"glass-heading-weight":700,"glass-heading-tracking":0},numeric:"oldstyle-nums",
+   fonts:{"glass-font-sans":FONT_STACKS.newsreader,"glass-font-heading":FONT_STACKS.playfair,"glass-font-display":FONT_STACKS.playfair,"glass-font-mono":MONO_STACKS["plex-mono"]}},
+ grotesk:{fa:"گروتسک",t:{"glass-type-ratio":1.333,"glass-heading-weight":750,"glass-heading-tracking":-35,"glass-display-weight":800,"glass-display-tracking":-50},
+   fonts:{"glass-font-sans":FONT_STACKS["dm-sans"],"glass-font-heading":FONT_STACKS.bricolage,"glass-font-display":FONT_STACKS.bricolage,"glass-font-mono":MONO_STACKS["dm-mono"]}},
 };
 const FONTS={
  vazirmatn:{fa:"وزیرمتن",stack:'"Vazirmatn",system-ui,sans-serif'},
@@ -1134,8 +1388,8 @@ function sanitizeState(st){
   pick("scopeShape",Object.keys(SHAPES));pick("motion",Object.keys(MOTIONS));
   pick("density",Object.keys(DENSITIES));pick("type",Object.keys(TYPES));
   pick("font",Object.keys(FONTS));pick("backdrop",ids(BACKDROPS));
-  pick("headingCase",["none","uppercase","lowercase"]);
-  pick("numeric",["tabular-nums","oldstyle-nums","normal"]);
+  pick("headingCase",["none","uppercase","capitalize","lowercase"]);
+  pick("numeric",["tabular-nums","proportional-nums","oldstyle-nums","tabular-nums slashed-zero","normal"]);
   pick("canvasDir",["rtl","ltr"]);pick("compSize",["sm","md","lg"]);
   pick("pm",["pnpm","npm","bun","yarn"]);
   pick("codeTab",Registry.list("exporters").map(x=>x.id));
@@ -1148,8 +1402,18 @@ function sanitizeState(st){
   if(Array.isArray(st.install))
     out.install=[...new Set(st.install.filter(n=>Registry.has("components",n)))];
   for(const scheme of["light","dark"])for(const t of TokenEngine.schema()){
-    const v=num(isObj(st[scheme])?st[scheme][t.key]:undefined,t.min,t.max);
-    if(v!==undefined)out[scheme][t.key]=v;
+    const raw=isObj(st[scheme])?st[scheme][t.key]:undefined;
+    if(t.type==="slider"){
+      const v=num(raw,t.min,t.max);
+      if(v!==undefined)out[scheme][t.key]=v;
+    }else if(t.type==="colour"){
+      if(typeof raw==="string"&&raw.length<=80&&
+        /^(#[0-9a-f]{3,8}|(oklch|oklab|lch|lab|rgba?|hsla?|hwb)\([\d\s.,%/-]+\)|transparent|white|black)$/i.test(raw.trim()))
+        out[scheme][t.key]=raw.trim();
+    }else if(t.type==="select"){
+      if(typeof raw==="string"&&(t.options||[]).some(o=>o[0]===raw))
+        out[scheme][t.key]=raw;
+    }
   }
   if(isObj(st.compGauges))for(const[slug,vals]of Object.entries(st.compGauges)){
     const c=Registry.get("components",slug);if(!c||!isObj(vals))continue;
@@ -1186,10 +1450,10 @@ function applyLook(look){
   S.motion=look.motion;S.density=look.density;S.backdrop=look.backdrop;S.look=look.id;
   const pal=PALETTES.find(x=>x[0]===look.palette);S.hue=pal[2];S.chroma=pal[3];
   S.ease=MOTIONS[look.motion].ease;
-  applyTokenPreset(MATERIALS[look.material].t);
-  applyTokenPreset(SHAPES[look.shape].t);
-  applyTokenPreset(MOTIONS[look.motion].t);
-  applyTokenPreset({"glass-density":DENSITIES[look.density].v});
+  applyPreset("material",look.material,false);
+  applyPreset("shape",look.shape,false);
+  applyPreset("motion",look.motion,false);
+  applyPreset("density",look.density,false);
   syncAll();
   toast("ظاهر «"+look.name+"» اعمال شد؛ پیش‌نمایش و کد به‌روز شدند");
 }
@@ -1197,6 +1461,8 @@ function randomize(){
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   S.hue=Math.floor(Math.random()*360);S.chroma=.08+Math.random()*.15;
   S.customPalette=true;S.look=null;S.harmony=pick(Object.keys(HARMONIES));
+  for(const t of TokenEngine.schema())if(t.group==="colour"){
+    S.light[t.key]=null;S.dark[t.key]=null}
   applyPreset("material",pick(Object.keys(MATERIALS)),false);
   applyPreset("shape",pick(Object.keys(SHAPES)),false);
   applyPreset("motion",pick(Object.keys(MOTIONS)),false);
@@ -1216,7 +1482,7 @@ function easyWord(key,v){
 function lookThumb(look){
   const keep={hue:S.hue,chroma:S.chroma};
   const pal=PALETTES.find(x=>x[0]===look.palette);S.hue=pal[2];S.chroma=pal[3];
-  const c=paletteColors(look.scheme);S.hue=keep.hue;S.chroma=keep.chroma;
+  const c=paletteColors(look.scheme,look.palette);S.hue=keep.hue;S.chroma=keep.chroma;
   const r=SHAPES[look.shape].t["glass-radius-surface"];
   return `<span class="look-thumb" style="background:radial-gradient(70% 90% at 15% 10%,${c["aurora-1"]},transparent 70%),radial-gradient(70% 90% at 90% 30%,${c["aurora-2"]},transparent 70%),radial-gradient(80% 90% at 50% 110%,${c["aurora-3"]},transparent 70%),${c["aurora-base"]}">
     <span class="mini-card" style="border-radius:${Math.min(r,20)}px"><span class="mini-dot" style="background:${c.primary}"></span><span class="mini-line"></span></span>
@@ -1342,9 +1608,9 @@ registerExporter({id:"json",nameFa:"پیکربندی (JSON)",filename:"glass-the
 /* ---------- native exporters (Android / iOS / design tokens) ---------- */
 /* "oklch(L C H / A%)" -> [r,g,b,a] in sRGB 0..1 (out-of-gamut is clipped) */
 function oklchToRgba(str){
-  const m=/oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+)%)?\s*\)/.exec(str);
-  if(!m)throw new Error("bad color: "+str);
-  const L=+m[1],C=+m[2],h=+m[3]*Math.PI/180,a=C*Math.cos(h),b=C*Math.sin(h);
+  const m=/oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+|none)(?:\s*\/\s*([\d.]+)%)?\s*\)/.exec(str);
+  if(!m)return[0,0,0,1];
+  const L=+m[1],C=+m[2],h=(m[3]==="none"?0:+m[3])*Math.PI/180,a=C*Math.cos(h),b=C*Math.sin(h);
   const l=(L+.3963377774*a+.2158037573*b)**3,
         mm=(L-.1055613458*a-.0638541728*b)**3,
         s=(L-.0894841775*a-1.291485548*b)**3;
@@ -1370,6 +1636,9 @@ function exportCompose(){
     onSurface = ${color(c["glass-label"])},
     onSurfaceVariant = ${color(c["glass-label-secondary"])},
     error = ${color(c.destructive)},
+    // chart + status (glasscn primitives)
+    // chart1 ${c["chart-1"]} · chart2 ${c["chart-2"]} · chart3 ${c["chart-3"]} · chart4 ${c["chart-4"]}
+    // success ${c.success} · warning ${c.warning} · info ${c.info}
 )`};
   const t=T();
   return `// GlassTheme.kt — Material 3. Add your own package line.
@@ -1386,7 +1655,12 @@ ${scheme("GlassDark","darkColorScheme","dark")}
 
 object GlassTokens {
     val blur = ${t["glass-blur"]}.dp
+    val liquidBlur = ${t["glass-liquid-blur"]}.dp
+    val refraction = ${t["glass-refraction"]}.dp
+    val bezel = ${t["glass-bezel"]}.dp
     const val surfaceAlpha = ${(t["glass-opacity"]/100).toFixed(2)}f
+    const val liquidAlpha = ${(t["glass-liquid-opacity"]/100).toFixed(2)}f
+    const val clarity = ${t["glass-clarity"]}f
     val buttonRadius = ${t["glass-radius-button"]}.dp
     const val durationMillis = ${t["glass-duration"]}
 }
@@ -1420,6 +1694,13 @@ ${Object.entries(names).map(([n,k])=>`    static let ${n} = Color(UIColor { $0.u
 enum GlassTokens {
     static let surfaceRadius: CGFloat = ${t["glass-radius-surface"]}
     static let controlRadius: CGFloat = ${t["glass-radius-control"]}
+    static let buttonRadius: CGFloat = ${Math.min(t["glass-radius-button"],999)}
+    static let blur: CGFloat = ${t["glass-blur"]}
+    static let liquidBlur: CGFloat = ${t["glass-liquid-blur"]}
+    static let refraction: CGFloat = ${t["glass-refraction"]}
+    static let bezel: CGFloat = ${t["glass-bezel"]}
+    static let surfaceAlpha: Double = ${(t["glass-opacity"]/100).toFixed(2)}
+    static let clarity: Double = ${t["glass-clarity"]}
     static let duration: Double = ${(t["glass-duration"]/1000).toFixed(3)}
 }
 
@@ -1433,11 +1714,20 @@ extension View {
 }
 function exportDesignTokens(){
   const group=scheme=>({
-    color:Object.fromEntries(Object.entries(schemeColors(scheme)).map(([k,v])=>{
+    color:Object.fromEntries(TokenEngine.schema().filter(t=>t.type==="colour").map(t=>{
+      const v=primitiveValue(scheme,t.key);
+      if(v.startsWith("#"))return[t.key,{$type:"color",$value:v}];
       const[r,g,b,a]=oklchToRgba(v);
-      return[k,{$type:"color",$value:"#"+hex2(r)+hex2(g)+hex2(b)+(a<1?hex2(a):"")}]})),
-    size:Object.fromEntries(["glass-radius-surface","glass-radius-control","glass-radius-button","glass-blur"]
-      .map(k=>[k,{$type:"dimension",$value:S[scheme][k]+"px"}])),
+      return[t.key,{$type:"color",$value:"#"+hex2(r)+hex2(g)+hex2(b)+(a<1?hex2(a):"")}]})),
+    size:Object.fromEntries(TokenEngine.schema()
+      .filter(t=>t.type==="slider"&&["px","rem","ch"].includes(t.unit))
+      .map(t=>[t.key,{$type:"dimension",$value:primitiveValue(scheme,t.key)}])),
+    number:Object.fromEntries(TokenEngine.schema()
+      .filter(t=>t.type==="slider"&&!["px","rem","ch"].includes(t.unit))
+      .map(t=>[t.key,{$type:t.unit==="ms"?"duration":"number",
+        $value:t.unit==="ms"?S[scheme][t.key]+"ms":S[scheme][t.key]}])),
+    font:Object.fromEntries(["glass-font-sans","glass-font-heading","glass-font-display","glass-font-mono"]
+      .map(k=>[k,{$type:"fontFamily",$value:primitiveValue(scheme,k)}])),
   });
   return JSON.stringify({light:group("light"),dark:group("dark")},null,2);
 }
@@ -1467,7 +1757,9 @@ function renderEasy(){
   $("#easy-controls").innerHTML=(sys.themeGauges||THEME_GAUGES).map(g=>
       Gauges.render(g,g.get(S),{id:"easy-"+g.key,attrs:`data-easy="${g.key}"`})).join("")
     +Gauges.render(schemeGauge,S.scheme,{btnAttrs:'data-easy-scheme-btn'})
-    +Gauges.render(backdropGauge,S.backdrop,{btnAttrs:'data-backdrop-btn'});
+    +Gauges.render(backdropGauge,S.backdrop,{btnAttrs:'data-backdrop-btn'})
+    +`<div class="legibility" id="legibility" role="status" aria-label="تخمین خوانایی"></div>`;
+  updateLegibility();
   const sel=$("#pv-backdrop");if(sel)sel.value=S.backdrop;
 }
 /* Update look cards + the six friendly controls in place (no DOM rebuild,
@@ -1550,12 +1842,33 @@ function harmonyHues(h,harmony){
     mono:[0,8,-8,16,-16,24,-24,0]}[harmony]||[0,120,240,60,180,300,30,0];
   return off.map(o=>(h+o+360)%360);
 }
-function paletteColors(scheme){
+/* upstream hand-tuned palettes: exact primary/aurora/ring colours */
+const TUNED_PALETTES={
+ system:{light:{primary:"oklch(0.543 0.187 256.2)",aurora:["oklch(0.963 0.007 286.3)","oklch(0.963 0.007 286.3)","oklch(0.963 0.007 286.3)"],
+   charts:["oklch(0.73 0.194 147.4)","oklch(0.753 0.172 55.7)","oklch(0.622 0.263 322.5)","oklch(0.65 0.238 17.9)","oklch(0.559 0.23 279.3)","oklch(0.745 0.127 203.3)","oklch(0.648 0.007 286.2)"],
+   base:"oklch(0.963 0.007 286.3)"},
+  dark:{primary:"oklch(0.543 0.187 256.2)",aurora:["oklch(0 0 none)","oklch(0 0 none)","oklch(0 0 none)"],
+   charts:["oklch(0.756 0.208 147)","oklch(0.762 0.167 57.1)","oklch(0.658 0.279 322.4)","oklch(0.658 0.231 16)","oklch(0.641 0.193 274.7)","oklch(0.787 0.134 203.3)","oklch(0.681 0.007 286.2)"],
+   base:"oklch(0 0 none)"}},
+ dusk:{light:{primary:"oklch(0.657 0.19 34.8)",aurora:["oklch(0.829 0.098 37.8)","oklch(0.809 0.109 296.4)","oklch(0.907 0.07 70.2)"],rings:["oklch(0.685 0.189 296.4)","oklch(0.803 0.159 69.8)"]},
+  dark:{primary:"oklch(0.728 0.171 36.5)",aurora:["oklch(0.48 0.132 31.7)","oklch(0.401 0.159 289.2)","oklch(0.456 0.088 60.9)"],rings:["oklch(0.685 0.189 296.4)","oklch(0.803 0.159 69.8)"]}},
+ ocean:{light:{primary:"oklch(0.583 0.203 259)",aurora:["oklch(0.817 0.093 256.2)","oklch(0.899 0.073 185.2)","oklch(0.828 0.094 291.7)"],rings:["oklch(0.773 0.127 186.5)","oklch(0.665 0.187 286.4)"]},
+  dark:{primary:"oklch(0.705 0.159 252.4)",aurora:["oklch(0.389 0.133 260.3)","oklch(0.442 0.071 205.5)","oklch(0.36 0.154 280)"],rings:["oklch(0.773 0.127 186.5)","oklch(0.665 0.187 286.4)"]}},
+ rose:{light:{primary:"oklch(0.618 0.194 9.9)",aurora:["oklch(0.844 0.092 1.1)","oklch(0.843 0.106 311.1)","oklch(0.907 0.051 1.4)"],rings:["oklch(0.698 0.191 302)","oklch(0.771 0.143 43.5)"]},
+  dark:{primary:"oklch(0.719 0.182 8.2)",aurora:["oklch(0.431 0.14 4.8)","oklch(0.407 0.146 306.5)","oklch(0.339 0.122 309.2)"],rings:["oklch(0.698 0.191 302)","oklch(0.771 0.143 43.5)"]}},
+ sage:{light:{primary:"oklch(0.589 0.126 157.8)",aurora:["oklch(0.89 0.071 160.3)","oklch(0.927 0.098 121.8)","oklch(0.87 0.057 211.5)"],rings:["oklch(0.779 0.178 129)","oklch(0.711 0.118 221.5)"]},
+  dark:{primary:"oklch(0.769 0.149 158.2)",aurora:["oklch(0.456 0.091 159.1)","oklch(0.47 0.105 130.5)","oklch(0.432 0.068 211.9)"],rings:["oklch(0.779 0.178 129)","oklch(0.711 0.118 221.5)"]}},
+ amber:{light:{primary:"oklch(0.65 0.144 65.8)",aurora:["oklch(0.901 0.092 79.5)","oklch(0.849 0.086 40.3)","oklch(0.953 0.079 95.9)"],rings:["oklch(0.712 0.183 34)","oklch(0.823 0.164 94.1)"]},
+  dark:{primary:"oklch(0.82 0.152 73.2)",aurora:["oklch(0.471 0.094 74)","oklch(0.414 0.106 35.8)","oklch(0.448 0.085 102.3)"],rings:["oklch(0.712 0.183 34)","oklch(0.823 0.164 94.1)"]}},
+ graphite:{light:{primary:"oklch(0.227 0.004 286.1)",aurora:["oklch(0.881 0.015 264.5)","oklch(0.911 0.025 301.1)","oklch(0.892 0.024 227.8)"],rings:["oklch(0.589 0.012 286)","oklch(0.753 0.008 286.2)"]},
+  dark:{primary:"oklch(0.963 0.007 286.3)",aurora:["oklch(0.326 0.02 269.5)","oklch(0.339 0.032 300)","oklch(0.315 0.028 236.2)"],rings:["oklch(0.589 0.012 286)","oklch(0.753 0.008 286.2)"]}},
+};
+function paletteColors(scheme,paletteId){
   const h=S.hue,c=S.chroma,dark=scheme==="dark",hues=harmonyHues(h,S.harmony);
   const L=dark?.74:.50, auroraL=dark?.44:.85;
   const col=(l,ch,hh)=>`oklch(${l} ${ch.toFixed(3)} ${Math.round(hh)})`;
   const charts=hues.map((hh,i)=>i===7?col(dark?.68:.62,.012,h):col(L+(i%3-1)*.07,Math.max(c*(i===0?1:.82),.02),hh));
-  return{
+  const out={
     "primary":col(L,Math.max(c,.015),h),"primary-foreground":dark?"oklch(.16 .02 "+h+")":"oklch(.99 0 0)",
     "ring":col(L,Math.max(c,.015),h),
     ...Object.fromEntries(charts.map((v,i)=>["chart-"+(i+1),v])),
@@ -1568,25 +1881,42 @@ function paletteColors(scheme){
     "info":dark?"oklch(.74 .126 205)":"oklch(.52 .089 205)","info-foreground":dark?"oklch(.2 .036 205)":"oklch(.99 0 0)",
     "destructive":dark?"oklch(.7 .19 22)":"oklch(.56 .22 27)",
   };
+  const id=paletteId||(S.customPalette?null:S.palette);
+  const tuned=id&&TUNED_PALETTES[id]&&TUNED_PALETTES[id][scheme];
+  if(tuned){
+    out.primary=tuned.primary;out.ring=tuned.primary;out["chart-1"]=tuned.primary;
+    if(tuned.rings){out["chart-2"]=tuned.rings[0];out["chart-3"]=tuned.rings[1]}
+    if(tuned.charts)tuned.charts.forEach((v,i)=>out["chart-"+(i+2)]=v);
+    tuned.aurora.forEach((v,i)=>out["aurora-"+(i+1)]=v);
+    out["aurora-base"]=tuned.base||(dark?"oklch(0.116 0.006 285.4)":"oklch(0.955 0.007 268.5)");
+    if(id==="graphite")out["primary-foreground"]=dark?"oklch(0.15 0 0)":"oklch(0.99 0 0)";
+    if(id==="system")out["primary-foreground"]="oklch(1 0 none)";
+  }
+  return out;
 }
 function schemeNeutrals(scheme){
   const dark=scheme==="dark",smoked=S.material==="smoked";
-  if(smoked)return{"glass-tint":"oklch(.2 .01 270)","glass-label":"oklch(.985 0 0)",
-    "glass-label-secondary":"oklch(.88 .01 270)","glass-label-tertiary":"oklch(.68 .01 270)",
-    "glass-fill-tint":"oklch(.6 .01 285)","glass-thumb":"oklch(1 0 0 / 20%)","glass-knob":"oklch(1 0 0)",
+  if(smoked)return{"glass-tint":"oklch(0.2 0.01 270)","glass-label":"oklch(0.985 0 0)",
+    "glass-label-secondary":"oklch(0.88 0.01 270)","glass-label-tertiary":"oklch(0.68 0.01 270)",
+    "glass-label-quaternary":"oklch(0.5 0.01 270)",
+    "glass-fill-tint":"oklch(0.6 0.01 285)","glass-thumb":"oklch(1 0 0 / 20%)","glass-knob":"oklch(1 0 0)",
     "glass-highlight-color":"oklch(1 0 0)","glass-border-color":"oklch(1 0 0)","glass-shadow-color":"oklch(0 0 0)"};
-  return dark?{"glass-tint":"oklch(.24 .006 286)","glass-label":"oklch(.99 0 0)",
-    "glass-label-secondary":"oklch(.86 .01 285)","glass-label-tertiary":"oklch(.66 .01 285)",
-    "glass-fill-tint":"oklch(.6 .012 286)","glass-thumb":"oklch(1 0 0 / 22%)","glass-knob":"oklch(1 0 0)",
+  return dark?{"glass-tint":"oklch(0.227 0.004 286.1)","glass-label":"oklch(1 0 none)",
+    "glass-label-secondary":"oklch(0.88 0.01 285)","glass-label-tertiary":"oklch(0.66 0.01 285)",
+    "glass-label-quaternary":"oklch(0.45 0.01 285)",
+    "glass-fill-tint":"oklch(0.575 0.012 286)","glass-thumb":"oklch(1 0 0 / 20%)","glass-knob":"oklch(1 0 0)",
     "glass-highlight-color":"oklch(1 0 0)","glass-border-color":"oklch(1 0 0)","glass-shadow-color":"oklch(0 0 0)"}
-  :{"glass-tint":"oklch(1 0 0)","glass-label":"oklch(.16 .01 286)",
-    "glass-label-secondary":"oklch(.4 .012 286)","glass-label-tertiary":"oklch(.55 .01 286)",
-    "glass-fill-tint":"oklch(.55 .012 286)","glass-thumb":"oklch(1 0 0)","glass-knob":"oklch(1 0 0)",
-    "glass-highlight-color":"oklch(1 0 0)","glass-border-color":"oklch(1 0 0)","glass-shadow-color":"oklch(.2 .02 286)"};
+  :{"glass-tint":"oklch(1 0 0)","glass-label":"oklch(0 0 none)",
+    "glass-label-secondary":"oklch(0.37 0.012 286)","glass-label-tertiary":"oklch(0.52 0.01 286)",
+    "glass-label-quaternary":"oklch(0.76 0.005 285)",
+    "glass-fill-tint":"oklch(0.575 0.012 286)","glass-thumb":"oklch(1 0 0)","glass-knob":"oklch(1 0 0)",
+    "glass-highlight-color":"oklch(1 0 0)","glass-border-color":"oklch(1 0 0)","glass-shadow-color":"oklch(0 0 0)"};
 }
 function tokenCssValue(key,v){return TokenEngine.cssValue(key,v)}
-function clarityScale(){const c=S.reduceTransparency?Math.max(.9,T()["glass-clarity"]):T()["glass-clarity"];
-  return .3+1.4*c} /* clarity .5 -> 1x */
+/* upstream clarityOpacity: .5 keeps frost, 0 halves toward clear, 1 opaque */
+function clarityOpacity(opacity,clarity){
+  return opacity*Math.min(1,clarity*2)+(1-opacity)*Math.max(0,clarity*2-1)}
+function clarityScale(){return 1}
 /* Variable writes are cached per element: dragging one slider rewrites only
    the variables that actually changed, once per animation frame. */
 const varCache=new WeakMap();
@@ -1613,16 +1943,17 @@ function applyVars(){
   for(const[k,v]of Object.entries(pal))setVar(root,"--"+k,v);
   for(const[k,v]of Object.entries(neu))setVar(root,"--"+k,v);
   TokenEngine.apply(root);
-  const cs=clarityScale(),eff=k=>clamp(t[k]*cs,0,98)+"%";
+  const clar=S.reduceTransparency?.95:t["glass-clarity"];
+  const eff=k=>clamp(clarityOpacity(t[k]/100,clar)*100,0,98)+"%";
   setVar(root,"--eff-opacity",eff("glass-opacity"));
   setVar(root,"--eff-strong",eff("glass-opacity-strong"));
   setVar(root,"--eff-subtle",eff("glass-opacity-subtle"));
   setVar(root,"--eff-thick",eff("glass-opacity-thick"));
   setVar(root,"--eff-liquid",eff("glass-liquid-opacity"));
-  setVar(root,"--glass-ease",S.ease);
-  setVar(root,"--glass-heading-case",S.headingCase);
-  setVar(root,"--glass-numeric",S.numeric);
-  setVar(root,"--glass-font-sans",FONTS[S.font].stack);
+  for(const k of["glass-ease","glass-heading-case","glass-heading-wrap","glass-hyphens",
+      "glass-numeric","glass-font-features","glass-texture","glass-font-sans",
+      "glass-font-heading","glass-font-display","glass-font-mono"])
+    setVar(root,"--"+k,primitiveValue(S.scheme,k));
   if(S.reduceHighlights||S.reduceTransparency){
     setVar(root,"--glass-specular","0%");setVar(root,"--glass-illumination","0%");}
   if(S.showBorders)setVar(root,"--glass-border-opacity","100%");
@@ -1633,13 +1964,13 @@ function applyVars(){
   if(scope){const keep={hue:S.hue,chroma:S.chroma};
     const p=PALETTES.find(x=>x[0]===S.scopePalette)||PALETTES[2];
     S.hue=p[2];S.chroma=p[3];
-    const sp=paletteColors(S.scopeScheme),sn=schemeNeutrals(S.scopeScheme);
+    const sp=paletteColors(S.scopeScheme,S.scopePalette),sn=schemeNeutrals(S.scopeScheme);
     S.hue=keep.hue;S.chroma=keep.chroma;
     for(const[k,v]of Object.entries({...sp,...sn}))setVar(scope,"--"+k,v);
     const sh=SHAPES[S.scopeShape].t;
     for(const[k,v]of Object.entries(sh))setVar(scope,"--"+k,tokenCssValue(k,v));
     const st=S[S.scopeScheme];
-    setVar(scope,"--eff-opacity",clamp(st["glass-opacity"]*cs,0,98)+"%");
+    setVar(scope,"--eff-opacity",clamp(clarityOpacity(st["glass-opacity"]/100,st["glass-clarity"])*100,0,98)+"%");
     setVar(scope,"--glass-blur",st["glass-blur"]+"px");
     setVar(scope,"--glass-saturate",st["glass-saturate"]+"%");
     scope.style.colorScheme=S.scopeScheme;
@@ -1647,6 +1978,94 @@ function applyVars(){
   if(typeof applyPreviewGaugeVars==="function")applyPreviewGaugeVars();
   const warn=$("#contrast-warn");
   if(warn)warn.classList.toggle("show",t["glass-liquid-clear-dim"]<18&&t["glass-liquid-clear-opacity"]<16);
+  if(typeof updateLegibility==="function")updateLegibility();
+}
+
+/* ---------- legibility estimate (translated from upstream) ----------
+   Worst text contrast inside each frost tier over ground + aurora
+   blobs, accent label, prominent/tinted labels. A guide, not proof. */
+function parseOklch(v){
+  const m=String(v||"").trim().match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+|none)(?:deg)?\s*(?:\/\s*([\d.]+)(%?))?\s*\)$/i);
+  if(m)return[+m[1]/(m[2]?100:1),+m[3],m[4]==="none"?0:+m[4],
+    m[5]===undefined?1:+m[5]/(m[6]?100:1)];
+  const hex=String(v||"").trim().match(/^#([0-9a-f]{6})$/i);
+  if(hex){const n=parseInt(hex[1],16);
+    return{rgb:[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]}}
+  return null;
+}
+function oklchGamma([l,c,h]){
+  const a=c*Math.cos(h*Math.PI/180),b=c*Math.sin(h*Math.PI/180);
+  const L=(l+.3963377774*a+.2158037573*b)**3,M=(l-.1055613458*a-.0638541728*b)**3,
+        S=(l-.0894841775*a-1.291485548*b)**3;
+  const g=x=>{x=clamp(x,0,1);return x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055};
+  return[g(4.0767416621*L-3.3077115913*M+.2309699292*S),
+         g(-1.2684380046*L+2.6097574011*M-.3413193965*S),
+         g(-.0041960863*L-.7034186147*M+1.707614701*S)];
+}
+const colourGamma=v=>{const p=parseOklch(v);
+  return!p?[0,0,0]:p.rgb?p.rgb:oklchGamma(p)};
+const lumOfGamma=rgb=>{const[r,g,b]=rgb.map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+  return .2126*r+.7152*g+.0722*b};
+const contrastOf=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+const overRgb=(top,bottom,alpha)=>top.map((x,i)=>x*alpha+bottom[i]*(1-alpha));
+function legibilityReport(scheme=S.scheme){
+  const t=S[scheme],get=k=>primitiveValue(scheme,k);
+  const tint=colourGamma(get("glass-tint"));
+  const brightness=t["glass-brightness"]/100;
+  const grounds=["aurora-base","aurora-1","aurora-2","aurora-3"]
+    .map(k=>colourGamma(get(k)));
+  const clar=S.reduceTransparency?.95:t["glass-clarity"];
+  const sheen=t["glass-sheen"]/100;
+  const tiers={subtle:"glass-opacity-subtle",default:"glass-opacity",
+    strong:"glass-opacity-strong",thick:"glass-opacity-thick",liquid:"glass-liquid-opacity"};
+  const panes=tier=>{
+    const alpha=clarityOpacity(t[tiers[tier]]/100,clar);
+    return grounds.flatMap(g=>{
+      const lit=g.map(x=>Math.min(1,x*brightness));
+      const frosted=overRgb(tint,lit,alpha);
+      return[lumOfGamma(frosted),lumOfGamma(overRgb([1,1,1],frosted,sheen))];
+    })};
+  const worst=(fg,tier)=>{const l=lumOfGamma(colourGamma(fg));
+    return Math.round(Math.min(...panes(tier).map(p=>contrastOf(l,p)))*100)/100};
+  const label=get("glass-label"),secondary=get("glass-label-secondary");
+  const primary=colourGamma(get("primary")),primaryFg=colourGamma(get("primary-foreground"));
+  const ground=colourGamma(get("aurora-base"));
+  const backdrops=grounds.map(g=>overRgb(tint,g.map(x=>Math.min(1,x*brightness)),
+    clarityOpacity(t["glass-opacity"]/100,clar)));
+  const mixInk=(fillRgb,alpha)=>{ /* ink = 30% accent + 70% label, gamma approx */
+    const lab=colourGamma(label);
+    const ink=lumOfGamma(fillRgb.map((x,i)=>x*.3+lab[i]*.7));
+    return Math.round(Math.min(...backdrops.map(b=>
+      contrastOf(ink,lumOfGamma(overRgb(fillRgb,b,alpha)))))*100)/100};
+  const destructive=colourGamma(paletteColors(scheme).destructive);
+  return{
+    text:Object.fromEntries(Object.keys(tiers).map(k=>[k,worst(label,k)])),
+    secondary:Object.fromEntries(Object.keys(tiers).map(k=>[k,worst(secondary,k)])),
+    accentLabel:Math.round(contrastOf(lumOfGamma(primary),lumOfGamma(primaryFg))*100)/100,
+    accentOnGround:Math.round(contrastOf(lumOfGamma(primary),lumOfGamma(ground))*100)/100,
+    prominentLabel:Math.round(Math.min(...grounds.map(g=>
+      contrastOf(lumOfGamma(primaryFg),lumOfGamma(overRgb(primary,g,.94)))))*100)/100,
+    tintedLabel:mixInk(primary,scheme==="dark"?.22:.16),
+    destructiveLabel:mixInk(destructive,.14),
+  };
+}
+function updateLegibility(){
+  const el=$("#legibility");if(!el)return;
+  const r=legibilityReport(),ratio=r.text.default;
+  const level=ratio>=7?"AAA":ratio>=4.5?"AA":"کم";
+  el.innerHTML=`<span>خوانایی متن روی شیشه</span>
+    <span class="ratio">${faNum(ratio)}:۱</span>
+    <span class="lvl${level==="کم"?" low":""}">${level}</span>
+    <span class="d">بدترین حالت روی آرورا؛ برچسب دکمه‌ی اصلی ${faNum(r.accentLabel)}:۱.
+    ${level==="کم"?"شفافیت کارت‌ها را کمتر یا وضوح را بیشتر کن.":""}</span>`;
+  const rows=$("#leg-rows");
+  if(rows)rows.innerHTML=[
+    ["متن روی پنل ملایم",r.text.subtle],["متن روی پنل پیش‌فرض",r.text.default],
+    ["متن روی پنل قوی",r.text.strong],["متن روی liquid",r.text.liquid],
+    ["متن دوم روی پنل",r.secondary.default],["برچسب اکسنت",r.accentLabel],
+    ["اکسنت روی زمینه",r.accentOnGround],["برچسب prominent",r.prominentLabel],
+    ["دکمه‌ی tinted",r.tintedLabel],["دکمه‌ی destructive",r.destructiveLabel],
+  ].map(([k,v])=>`<div><span>${k}</span><b>${faNum(v)}:۱</b></div>`).join("");
 }
 
 /* ---------- tiny inline icons (original paths) ---------- */
@@ -1692,13 +2111,27 @@ const SCENE=`<svg class="scene" viewBox="0 0 600 340" preserveAspectRatio="xMidY
 <path d="M60 268h150M330 288h190M120 310h240" stroke="#dfeaf0" stroke-width="3" stroke-linecap="round" opacity=".45"/></svg>`;
 
 /* chart helpers (original maths, palette-driven) */
+let ringSeq=0;
 function ringSvg(pct,color,size=92,sw=10,label=""){
-  const r=(size-sw)/2,c=2*Math.PI*r,off=c*(1-clamp(pct,0,1.4)%1===0&&pct>0?1:clamp(pct,0,1));
+  const r=(size-sw)/2,c=2*Math.PI*r;
+  const lap=pct>1?1:clamp(pct,0,1),over=pct>1?clamp(pct-1,0,1):0;
+  const gid="ring-g"+(++ringSeq);
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${label}">
+  <defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="color-mix(in oklab, ${color} 55%, white)"/>
+  </linearGradient></defs>
   <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="color-mix(in oklab, ${color} 22%, transparent)" stroke-width="${sw}"/>
-  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"
-   stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size/2} ${size/2})"
-   style="transition:stroke-dashoffset var(--glass-duration) var(--glass-ease)"/></svg>`;
+  <circle class="ring-arc" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="url(#${gid})" stroke-width="${sw}" stroke-linecap="round"
+   stroke-dasharray="${c}" stroke-dashoffset="${c*(1-lap)}" transform="rotate(-90 ${size/2} ${size/2})"
+   style="--ring-c:${c};transition:stroke-dashoffset var(--glass-duration) var(--glass-ease)"/>
+  ${over?`<circle class="ring-arc" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round"
+   stroke-dasharray="${c}" stroke-dashoffset="${c*(1-over)}" transform="rotate(-90 ${size/2} ${size/2})"
+   style="--ring-c:${c};filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))"/>`:""}</svg>`;
+}
+/* stored per-component gauge value (demo side) */
+function compVal(slug,key,def){
+  const v=(S.compGauges[slug]||{})[key];
+  return v===undefined?def:v;
 }
 function sparkSvg(points,color,w=150,h=44,fill=true){
   const max=Math.max(...points),min=Math.min(...points);
@@ -1706,7 +2139,7 @@ function sparkSvg(points,color,w=150,h=44,fill=true){
   const line=xy.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">
   ${fill?`<path d="${line} L${w} ${h} L0 ${h} Z" fill="color-mix(in oklab, ${color} 24%, transparent)"/>`:""}
-  <path d="${line}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="spark-line" d="${line}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1]}" r="4" fill="${color}"/></svg>`;
 }
 function barsSvg(data,colors,w=220,h=110){
@@ -1766,6 +2199,14 @@ const VARIANTS={
  "data-table":["search","selection","virtual"],table:["hover","selected"],
  "bar-chart":["stacked","grouped","horizontal"],"area-chart":["stacked","percent"],
  "donut-chart":["legend","selected"],"line-chart":["smooth","stepped"],
+ "activity-rings":["rings","legend"],"progress-ring":["goal","countdown"],
+ sparkline:["area","line"],heatmap:["weeks","year"],"bar-list":["ranked","share"],
+ gauge:["target","plain"],tracker:["habit","uptime"],"category-bar":["score","budget"],
+ "range-chart":["weather","health"],"glass-group":["indicator","plain"],
+ "glass-cluster":["merged","split"],"glass-morph":["reorder","insert"],
+ "action-sheet":["choices"],"confirmation-popover":["destructive"],
+ "navigation-bar":["large","inline"],"scroll-edge":["soft","hard"],
+ "search-field":["capsule","minimal"],stepper:["capsule"],
  "settings-01":["grouped"],"auth-01":["passkey"],"chat-01":["streaming"],
  "dashboard-01":["rings"],"analytics-01":["kpi"],"liquid-glass-01":["photos","music","maps"],
  "liquid-glass-02":["notes","compare"],
@@ -1860,16 +2301,27 @@ function demo(slug,big=false){
     ?`<div class="c-tabs" role="tablist">${["زنجیره","حال","هفته"].map((x,i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-act="tab" class="live">${x}</button>`).join("")}</div>`
     :segHtml(["زنجیره","حال","هفته"],0)}
     <p class="muted" style="font-size:13px;margin:12px 2px 0">۵ از ۷ شب نوشته شده.</p></div>`;
-  case "glass-group":case "button-group":return `<div class="${v==="joined"?"":"g-liquid"}" style="display:flex;padding:${v==="joined"?"0":"5px"};gap:${v==="joined"?"0":"2px"};${v==="joined"?"border:1.5px solid color-mix(in oklab,var(--glass-label) 20%,transparent);border-radius:999px;overflow:hidden":""}">
+  case "glass-group":return `<div class="grp g-liquid" role="group" aria-label="گروه شیشه‌ای"><span class="puck" aria-hidden="true"></span>
+    ${["bold","italic","link"].map((x,i)=>`<button type="button" class="live pressable" data-act="grp" aria-pressed="${i===0}"
+      style="font-weight:${x==="bold"?900:600};font-style:${x==="italic"?"italic":"normal"}">${x==="link"?icon("send",17):x[0].toUpperCase()}</button>`).join("")}</div>`;
+  case "button-group":return `<div class="${v==="joined"?"":"g-liquid"}" style="display:flex;padding:${v==="joined"?"0":"5px"};gap:${v==="joined"?"0":"2px"};${v==="joined"?"border:1.5px solid color-mix(in oklab,var(--glass-label) 20%,transparent);border-radius:999px;overflow:hidden":""}">
     ${["bold","italic","link"].map((x,i)=>`<button type="button" class="live pressable" data-act="toggle" aria-pressed="${i===0}"
       style="width:52px;height:42px;font-weight:${x==="bold"?900:600};font-style:${x==="italic"?"italic":"normal"};border-radius:999px;color:var(--glass-label);${i===0?"background:color-mix(in oklab,var(--primary) 22%,transparent)":""}">${x==="link"?icon("send",17):x[0].toUpperCase()}</button>`).join("")}</div>`;
-  case "glass-cluster":return `<div style="display:flex;align-items:center;gap:${big?6:14}px">
+  case "glass-cluster":return `<div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+    <div class="cluster ${big?"merged":""}" data-cluster>
+    <span class="contour g-liquid" aria-hidden="true"></span>
     <span class="g-liquid" style="width:58px;height:58px;display:flex;align-items:center;justify-content:center">${icon("heart",24)}</span>
     <span class="g-liquid" style="padding:14px 22px;font-weight:800">${lbl||"خوشه‌ی مشترک"}</span>
-    <span class="g-liquid" style="width:58px;height:58px;display:flex;align-items:center;justify-content:center">${icon("star",24)}</span></div>`;
-  case "glass-morph":return `<div style="display:flex;gap:8px" data-morph>
-    ${["الف","ب","ج"].map((x,i)=>`<span class="g-liquid" style="padding:12px 20px;font-weight:800;transition:all var(--glass-duration) var(--glass-ease)">${x}</span>`).join("")}
-    <button type="button" class="c-btn sm tinted pressable live" data-act="morph">جابه‌جا کن</button></div>`;
+    <span class="g-liquid" style="width:58px;height:58px;display:flex;align-items:center;justify-content:center">${icon("star",24)}</span></div>
+    ${big?`<button type="button" class="c-btn sm tinted pressable live" data-act="cluster">جدا کن / ادغام کن</button>`:""}</div>`;
+  case "glass-morph":return `<div style="display:flex;flex-direction:column;gap:12px;align-items:center;width:${W}">
+    <div class="morph-box" data-morph>
+    ${["الف","ب","ج"].map(x=>`<span class="g-liquid" data-morph-id="${x}">${x}</span>`).join("")}</div>
+    ${big?`<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <button type="button" class="c-btn sm tinted pressable live" data-act="morph">جابه‌جا کن</button>
+      <button type="button" class="c-btn sm secondary pressable live" data-act="morph-add">+ افزودن</button>
+      <button type="button" class="c-btn sm secondary pressable live" data-act="morph-remove">− حذف</button></div>
+    <p class="muted" style="font-size:12.5px;margin:0;text-align:center">هویت هر همسایه در درج، حذف و جابه‌جایی حفظ می‌شود.</p>`:""}</div>`;
   case "slider":return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:2px">
     <b>${lbl||"فروست"}</b><span class="muted" data-slider-val>۶۲٪</span></div>${sliderHtml(62,lbl||"فروست")}
     ${v==="ticks"?`<div style="display:flex;justify-content:space-between" class="tertiary">${"۰۱۲۳۴۵۶۷۸۹۱۰".split("").map(x=>`<span style="font-size:10px">${x}</span>`).join("")}</div>`:""}</div>`;
@@ -1956,23 +2408,32 @@ function demo(slug,big=false){
     <button type="button" class="live" style="color:var(--primary);font-weight:700;font-size:14px;min-height:40px">لغو</button></div>`;
   case "grouped-list":return `<div style="width:${W}"><div class="tertiary" style="font-size:12px;font-weight:800;margin:0 6px 8px">زمان</div>
     ${groupedRows()}<p class="tertiary" style="font-size:12px;margin:8px 6px 0">تغییرها بلافاصله ذخیره می‌شوند.</p></div>`;
-  case "activity-rings":return `<div style="position:relative;width:${big?170:104}px;height:${big?170:104}px">
-    ${[[.82,"var(--chart-5)",1],[.64,"var(--chart-2)",.78],[.45,"var(--chart-7)",.56]].map(r=>
-    `<span style="position:absolute;inset:${(1-r[2])*50}%">${ringSvg(r[0],r[1],(big?170:104)*r[2],big?15:10,"حلقه‌ی فعالیت")}</span>`).join("")}</div>`;
-  case "progress-ring":return `<div style="position:relative;width:${big?150:96}px;height:${big?150:96}px">
-    ${ringSvg(.64,"var(--primary)",big?150:96,big?13:10,"پیشرفت ۶۴ درصد")}
+  case "activity-rings":{const mv=compVal(slug,"move",82)/100,ex=compVal(slug,"exercise",64)/100,st=compVal(slug,"stand",45)/100;
+    return `<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center">
+    <div style="position:relative;width:${big?170:104}px;height:${big?170:104}px">
+    ${[[mv,"var(--chart-5)",1],[ex,"var(--chart-2)",.78],[st,"var(--chart-7)",.56]].map(r=>
+    `<span style="position:absolute;inset:${(1-r[2])*50}%">${ringSvg(r[0],r[1],(big?170:104)*r[2],big?15:10,"حلقه‌ی فعالیت")}</span>`).join("")}</div>
+    ${big?`<div style="display:flex;flex-direction:column;gap:7px;font-size:13px">
+      ${[["حرکت",mv,"var(--chart-5)"],["ورزش",ex,"var(--chart-2)"],["ایستادن",st,"var(--chart-7)"]].map(r=>
+      `<span style="display:flex;gap:8px;align-items:center"><i style="width:11px;height:11px;border-radius:50%;background:${r[2]}"></i>${r[0]}<b style="margin-inline-start:auto">${faNum(Math.round(r[1]*100))}٪</b></span>`).join("")}
+      <span class="tertiary" style="font-size:11.5px">بالای ۱۰۰٪ حلقه دور دوم می‌زند.</span></div>`:""}</div>`}
+  case "progress-ring":{const val=compVal(slug,"value",64);
+    return `<div style="position:relative;width:${big?150:96}px;height:${big?150:96}px">
+    ${ringSvg(val/100,"var(--primary)",big?150:96,compVal(slug,"thickness",big?13:10),"پیشرفت "+faNum(val)+" درصد")}
     <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-    <b class="stat-num" style="font-size:${big?34:24}px">۶۴٪</b><span class="muted" style="font-size:11.5px">از هدف</span></span></div>`;
-  case "sparkline":return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;align-items:baseline">
-    <span class="muted" style="font-size:12.5px;font-weight:700">میانگین خواب</span><b class="stat-num" style="font-size:24px">۷٫۵</b></div>
-    ${sparkSvg([6.8,7.1,6.9,7.4,7.2,7.6,7.5],"var(--primary)",big?400:220,big?74:48)}
-    <div class="tertiary" style="font-size:11.5px">۷٫۴ ساعت، هفته‌ی گذشته</div></div>`;
+    <b class="stat-num" style="font-size:${big?34:24}px">${faNum(val)}٪</b><span class="muted" style="font-size:11.5px">${lbl||"از هدف"}</span></span></div>`}
+  case "sparkline":{const pts=[6.8,7.1,6.9,7.4,7.2,7.6,7.5,7.3,7.8,7.6,8.0,7.9]
+      .slice(0,compVal(slug,"points",7));
+    return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;align-items:baseline">
+    <span class="muted" style="font-size:12.5px;font-weight:700">${lbl||"میانگین خواب"}</span><b class="stat-num" style="font-size:24px">${faNum(pts[pts.length-1])}</b></div>
+    ${sparkSvg(pts,"var(--primary)",big?400:220,compVal(slug,"height",big?74:48))}
+    <div class="tertiary" style="font-size:11.5px">آخرین نقطه روشن است؛ خط خودش را می‌کشد.</div></div>`}
   case "stat":case "kpi":return v==="skeleton"
     ?`<div style="width:${W}"><span class="skel" style="display:block;height:14px;width:44%"></span><span class="skel" style="display:block;height:36px;width:66%;margin-top:10px"></span></div>`
     :`<div class="g-material card-pad" style="width:${W}"><div class="muted" style="font-size:12.5px;font-weight:700">${lbl||"حفظ‌شده"}</div>
-    <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span class="stat-num">۷۱٪</span>
-    <span class="c-badge tinted" style="color:var(--success);background:color-mix(in oklab,var(--success) 16%,transparent)">▲ ۳٪</span></div>
-    ${slug==="kpi"?sparkSvg([58,62,60,66,69,71],"var(--chart-2)",big?380:210,42):`<p class="muted" style="font-size:12.5px;margin:8px 0 0">از ۳۱۱ شب گذشته</p>`}</div>`;
+    <div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span class="stat-num">${faNum(compVal(slug,"value",71))}٪</span>
+    <span class="c-badge tinted" style="color:${compVal(slug,"trend",3)>=0?"var(--success)":"var(--destructive)"};background:color-mix(in oklab,${compVal(slug,"trend",3)>=0?"var(--success)":"var(--destructive)"} 16%,transparent)">${compVal(slug,"trend",3)>=0?"▲":"▼"} ${faNum(Math.abs(compVal(slug,"trend",3)))}٪</span></div>
+    ${slug==="kpi"?sparkSvg([58,62,60,66,69,compVal(slug,"value",71)],"var(--chart-2)",big?380:210,42):`<p class="muted" style="font-size:12.5px;margin:8px 0 0">از ۳۱۱ شب گذشته</p>`}</div>`;
   case "widget":return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:${W}">
     <div class="g-material card-pad"><span class="icon-tile" style="background:var(--chart-3)">${icon("flame",18)}</span>
     <div class="stat-num" style="margin-top:10px">۱۸</div><div class="muted" style="font-size:12.5px">شب زنجیره</div></div>
@@ -1980,39 +2441,48 @@ function demo(slug,big=false){
     <div class="stat-num" style="margin-top:10px">۴۱۲</div><div class="muted" style="font-size:12.5px">کیلوکالری فعال</div></div>
     ${big?`<div class="g-material card-pad" style="grid-column:1/-1;display:flex;align-items:center;gap:16px">${ringSvg(.78,"var(--chart-2)",74,9,"فعالیت")}
     <span><b class="h-title">فعالیت امروز</b><div class="muted" style="font-size:12.5px;margin-top:4px">۳۹ از ۳۰ دقیقه‌ی ورزش</div></span></div>`:""}</div>`;
-  case "range-chart":return `<div style="width:${W};display:flex;flex-direction:column;gap:9px">
-    ${[["شنبه",8,19,14],["یکشنبه",10,23,18],["دوشنبه",6,16,9],["سه‌شنبه",12,26,21]].map(r=>
+  case "range-chart":return `<div style="width:${W};display:flex;flex-direction:column;gap:9px" role="list" aria-label="نمودار بازه‌ی دما">
+    ${[["شنبه",8,19,14],["یکشنبه",10,23,18],["دوشنبه",6,16,9],["سه‌شنبه",12,26,21],["چهارشنبه",9,22,17],["پنجشنبه",7,20,12]]
+      .slice(0,compVal(slug,"rows",4)).map(r=>
     `<div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:52px" class="muted">${r[0]}</span>
      <b>${faNum(r[1])}°</b><span style="flex:1;height:7px;border-radius:99px;position:relative;background:color-mix(in oklab,var(--glass-fill-tint) 22%,transparent)">
      <span style="position:absolute;top:0;bottom:0;inset-inline-start:${r[1]/30*100}%;width:${(r[2]-r[1])/30*100}%;border-radius:99px;background:linear-gradient(90deg,var(--chart-7),var(--chart-3))"></span>
      <span style="position:absolute;top:50%;inset-inline-start:${r[3]/30*100}%;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--chart-3);transform:translate(50%,-50%)"></span></span>
      <b>${faNum(r[2])}°</b></div>`).join("")}</div>`;
-  case "bar-list":return `<div style="width:${W};display:flex;flex-direction:column;gap:8px">
-    ${[["نوشتن صبحگاهی",26,30],["پیاده‌روی ۸ هزار قدم",23,30],["خواندن ۲۰ صفحه",19,30]].map((r,i)=>
+  case "bar-list":{const rows=[["نوشتن صبحگاهی",26],["پیاده‌روی ۸ هزار قدم",23],["خواندن ۲۰ صفحه",19],["بدون گوشی پیش از خواب",15]]
+      .slice(0,compVal(slug,"rows",3));
+    return `<div style="width:${W};display:flex;flex-direction:column;gap:8px">
+    ${rows.map((r,i)=>
     `<div style="position:relative;border-radius:12px;overflow:hidden;background:color-mix(in oklab,var(--glass-fill-tint) 14%,transparent)">
-     <span style="position:absolute;inset:0;width:${r[1]/r[2]*100}%;background:color-mix(in oklab,var(--chart-${i+1}) 34%,transparent)"></span>
-     <span style="position:relative;display:flex;justify-content:space-between;padding:10px 14px;font-size:13.5px"><b>${r[0]}</b><span class="muted">${faNum(r[1])}/${faNum(r[2])}</span></span></div>`).join("")}</div>`;
-  case "gauge":return `<div style="position:relative;width:${big?200:132}px">
-    <svg viewBox="0 0 200 128" width="100%" aria-label="گیج بازیابی ۷۸">
+     <span class="bar-fill" style="position:absolute;inset:0;width:${r[1]/30*100}%;background:color-mix(in oklab,var(--chart-${i+1}) 34%,transparent)"></span>
+     <span style="position:relative;display:flex;justify-content:space-between;padding:10px 14px;font-size:13.5px"><b>${r[0]}</b><span class="muted">${faNum(r[1])}/۳۰</span></span></div>`).join("")}</div>`}
+  case "gauge":{const val=compVal(slug,"value",78),target=compVal(slug,"target",85);
+    const ang=Math.PI*(1-target/100),tx=100+84*Math.cos(ang),ty=112-84*Math.sin(ang);
+    return `<div style="position:relative;width:${big?200:132}px">
+    <svg viewBox="0 0 200 128" width="100%" role="img" aria-label="گیج بازیابی ${faNum(val)} از ۱۰۰، هدف ${faNum(target)}">
     <path d="M22 112 A84 84 0 0 1 178 112" fill="none" stroke="color-mix(in oklab,var(--primary) 20%,transparent)" stroke-width="17" stroke-linecap="round"/>
-    <path d="M22 112 A84 84 0 0 1 178 112" fill="none" stroke="var(--primary)" stroke-width="17" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${264*(1-.78)}"/></svg>
-    <span style="position:absolute;inset:auto 0 2px;text-align:center"><b class="stat-num" style="font-size:30px">۷۸</b>
-    <div class="muted" style="font-size:11.5px">بازیابی · ۵٫۲ از ۸ ساعت</div></span></div>`;
-  case "tracker":return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px">
-    <b>${lbl||"نوشتن صبحگاهی"}</b><span class="muted">۲۲ از ۳۰ روز</span></div>
-    <div class="tracker">${Array.from({length:30},(_,i)=>`<i class="${i%9===4?"bad":i%7===3?"mid":""}" style="opacity:${.45+ (i%5)*.13}"></i>`).join("")}</div>
-    <div style="display:flex;justify-content:space-between" class="tertiary"><span style="font-size:11px">۱ شهریور</span><span style="font-size:11px">۳۰ شهریور</span></div></div>`;
-  case "category-bar":return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px">
-    <b>آمادگی</b><b class="stat-num" style="font-size:22px">۶۲</b></div>
+    <path class="ring-arc" d="M22 112 A84 84 0 0 1 178 112" fill="none" stroke="var(--primary)" stroke-width="17" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${264*(1-val/100)}" style="--ring-c:264"/>
+    <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="5" fill="var(--glass-label)" stroke="var(--glass-tint)" stroke-width="2"/></svg>
+    <span style="position:absolute;inset:auto 0 2px;text-align:center"><b class="stat-num" style="font-size:30px">${faNum(val)}</b>
+    <div class="muted" style="font-size:11.5px">${lbl||"بازیابی"} · هدف ${faNum(target)}</div></span></div>`}
+  case "tracker":{const days=compVal(slug,"days",30);
+    return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px">
+    <b>${lbl||"نوشتن صبحگاهی"}</b><span class="muted">${faNum(Math.round(days*.73))} از ${faNum(days)} روز</span></div>
+    <div class="tracker" role="img" aria-label="ردیاب ${faNum(days)} روز گذشته">${Array.from({length:days},(_,i)=>`<i class="${i%9===4?"bad":i%7===3?"mid":""}" style="opacity:${.45+(i%5)*.13}"></i>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between" class="tertiary"><span style="font-size:11px">${faNum(days)} روز پیش</span><span style="font-size:11px">امروز</span></div></div>`}
+  case "category-bar":{const marker=compVal(slug,"marker",62);
+    return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px">
+    <b>${lbl||"آمادگی"}</b><b class="stat-num" style="font-size:22px">${faNum(marker)}</b></div>
     <div style="display:flex;gap:3px;height:13px;position:relative">
     ${["var(--destructive)","var(--warning)","var(--chart-3)","var(--success)"].map((c,i)=>
     `<span style="flex:1;border-radius:${i===0?"99px 4px 4px 99px":i===3?"4px 99px 99px 4px":"4px"};background:${c};opacity:.85"></span>`).join("")}
-    <span style="position:absolute;top:-4px;inset-inline-start:62%;width:5px;height:21px;border-radius:99px;background:var(--glass-label);transform:translateX(50%)"></span></div>
-    <div style="display:flex;justify-content:space-between;margin-top:7px" class="tertiary">${["کم","منصفانه","خوب","اوج"].map(x=>`<span style="font-size:11px">${x}</span>`).join("")}</div></div>`;
-  case "heatmap":{let cells="";for(let i=0;i<7*18;i++){const lv=(i*7+i*i)%5;
-    cells+=`<i style="${lv?`background:color-mix(in oklab,var(--success) ${lv*24}%,transparent)`:""}"></i>`}
-    return `<div style="width:${W};overflow:hidden"><div class="heat" role="img" aria-label="هیت‌مپ مشارکت">${cells}</div>
-    <div style="display:flex;justify-content:space-between;margin-top:8px" class="tertiary"><span style="font-size:11px">کمتر</span><span style="font-size:11px">بیشتر</span></div></div>`}
+    <span style="position:absolute;top:-4px;inset-inline-start:${marker}%;width:5px;height:21px;border-radius:99px;background:var(--glass-label);transform:translateX(50%);transition:inset-inline-start var(--glass-duration) var(--glass-ease)"></span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:7px" class="tertiary">${["کم","منصفانه","خوب","اوج"].map(x=>`<span style="font-size:11px">${x}</span>`).join("")}</div></div>`}
+  case "heatmap":{const weeks=compVal(slug,"weeks",18),cell=compVal(slug,"cell",11);
+    let cells="";for(let i=0;i<7*weeks;i++){const lv=(i*7+i*i)%5;
+      cells+=`<i title="${lv?faNum(lv*3)+" ورودی":"بدون ورودی"}" style="width:${cell}px;height:${cell}px;${lv?`background:color-mix(in oklab,var(--chart-2) ${lv*24}%,transparent)`:""}"></i>`}
+    return `<div style="width:${W};overflow:hidden"><div class="heat" role="img" aria-label="هیت‌مپ مشارکت ${faNum(weeks)} هفته" style="grid-template-rows:repeat(7,${cell}px)">${cells}</div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px" class="tertiary"><span style="font-size:11px">کمتر</span><span style="font-size:11px">${faNum(weeks)} هفته · بیشتر</span></div></div>`}
   case "chart":case "area-chart":case "line-chart":return `<div class="g-material card-pad" style="width:${W}">
     <div style="display:flex;justify-content:space-between;align-items:baseline"><b class="h-title">${lbl||"دقیقه‌های فعال"}</b>
     <span class="c-badge tinted">هفته</span></div>
@@ -2157,10 +2627,12 @@ function blockDemo(slug,big,v,lbl){
    export are generated from registrations. Adding a component is
    one registerComponent() call; core code stays untouched.
    ================================================================ */
-const gaugeSlider=(key,labelFa,hintFa,min,max,step,unit,cssVar,def,word)=>({
+const gaugeSlider=(key,labelFa,hintFa,min,max,step,unit,cssVar,def,word,rebuild)=>({
   key,type:"slider",labelFa,hintFa,min,max,step,unit,cssVar,
   defaultValue:typeof def==="function"?def:()=>def,
-  format:v=>v+unit,...(word?{word}:{})});
+  format:v=>v+unit,...(word?{word}:{}),...(rebuild?{rebuild:true}:{})});
+const dataGauge=(key,labelFa,hintFa,min,max,def,unit="%")=>
+  gaugeSlider(key,labelFa,hintFa,min,max,1,unit,null,def,null,true);
 const gaugeHue=(def=0)=>({key:"hue",type:"hue",labelFa:"چرخش رنگ",cssVar:"--comp-hue",
   hintFa:"رنگ این کامپوننت را نسبت به رنگ اصلی بچرخان.",min:-90,max:90,step:1,unit:"deg",
   defaultValue:()=>def,format:v=>v+"deg",word:v=>v===0?"رنگ اصلی":faNum(v)+" درجه"});
@@ -2289,6 +2761,66 @@ const RICH_GAUGES={
     gaugeSlider("blur","بلور شیشه","پشت تولبار چقدر محو شود.",0,40,1,"px","--comp-blur",
       ()=>T()["glass-liquid-blur"],blurWord),
     gaugeSlider("scale","اندازه","کل تولبار چقدر بزرگ دیده شود.",.85,1.2,.01,"","--comp-scale",1,scaleWord),
+  ],
+  "activity-rings":[
+    dataGauge("move","حلقه‌ی حرکت","بالای ۱۰۰٪ دور دوم می‌زند.",0,160,82),
+    dataGauge("exercise","حلقه‌ی ورزش","",0,160,64),
+    dataGauge("stand","حلقه‌ی ایستادن","",0,160,45),
+    gaugeHue(),
+  ],
+  "progress-ring":[
+    dataGauge("value","پیشرفت","",0,100,64),
+    dataGauge("thickness","ضخامت حلقه","",4,22,13,"px"),
+    gaugeHue(),
+  ],
+  sparkline:[
+    dataGauge("points","تعداد نقطه‌ها","",3,12,7,""),
+    dataGauge("height","ارتفاع نمودار","",28,110,74,"px"),
+    gaugeHue(),
+  ],
+  stat:[
+    dataGauge("value","مقدار","",0,100,71),
+    dataGauge("trend","روند","منفی یعنی افت.",-20,20,3),
+  ],
+  kpi:[
+    dataGauge("value","مقدار شاخص","",0,100,71),
+    dataGauge("trend","روند","منفی یعنی افت.",-20,20,3),
+  ],
+  heatmap:[
+    dataGauge("weeks","تعداد هفته‌ها","",6,26,18,""),
+    dataGauge("cell","اندازه‌ی خانه","",7,16,11,"px"),
+  ],
+  "bar-list":[dataGauge("rows","تعداد ردیف‌ها","",2,4,3,""),gaugeHue()],
+  gauge:[
+    dataGauge("value","مقدار گیج","",0,100,78),
+    dataGauge("target","تیک هدف","",0,100,85),
+    gaugeHue(),
+  ],
+  tracker:[dataGauge("days","تعداد روزها","",7,42,30,"")],
+  "category-bar":[dataGauge("marker","جای نشانگر","",0,100,62)],
+  "range-chart":[dataGauge("rows","تعداد روزها","",2,6,4,"")],
+  widget:[
+    gaugeSlider("radius","گردی ویجت","",0,40,1,"px","--comp-radius",
+      ()=>Math.min(T()["glass-radius-surface"],40),radiusWord),
+    gaugeSlider("scale","اندازه","",.85,1.2,.01,"","--comp-scale",1,scaleWord),
+  ],
+  "glass-group":[
+    gaugeSlider("blur","بلور کپسول مشترک","",0,40,1,"px","--comp-blur",
+      ()=>T()["glass-liquid-blur"],blurWord),
+    gaugeSlider("duration","سرعت نشانگر لغزنده","",60,520,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
+  ],
+  "glass-cluster":[
+    gaugeSlider("blur","بلور خوشه","",0,40,1,"px","--comp-blur",
+      ()=>T()["glass-liquid-blur"],blurWord),
+    gaugeSlider("duration","سرعت ادغام و جدا شدن","",60,700,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+  ],
+  "glass-morph":[
+    gaugeSlider("duration","سرعت مورف","",60,700,10,"ms","--comp-duration",
+      ()=>T()["glass-duration"],durationWord),
+    gaugeHue(),
   ],
 };
 function gaugesForComponent(slug,group){
@@ -2523,8 +3055,11 @@ tool.innerHTML=`
           </div>
           <div id="settings-body"></div>
           <div id="dev-docs"></div>
-          <p class="note">این ابزار پیاده‌سازی اوریجینالی از مدل مستند <a href="https://glasscn.app/" target="_blank" rel="noopener">glasscn.app</a> است و سورس سایت کپی نشده.
-          شکست نور لبه فقط در Chromium رندر می‌شود؛ در Safari و Firefox نسخه‌ی diffuse مبناست.
+          <p class="note">برداشت از ریپوی رسمی <a href="https://github.com/TimMikeladze/glasscn" target="_blank" rel="noopener">glasscn</a>
+          با مجوز MIT (© 2026 Tim Mikeladze): هر ۱۰۹ توکن در ۱۱ گروه، پالت‌ها و پریست‌ها، افکت‌های شیشه و کامپوننت‌های داده
+          به وانيلا CSS/JS ترجمه شده‌اند.
+          شکست نور لبه فقط در Chromium رندر می‌شود؛ در Safari و Firefox متریال diffuse کامل مبناست و بدون backdrop-filter
+          فال‌بک ۹۲٪ مات اعمال می‌شود.
           شیشه‌ی clear فقط روی عکس و ویدیو و با dim زیرش؛ هرگز liquid داخل liquid نگذار.</p>
         </div>
       </section>
@@ -2698,11 +3233,12 @@ function syncCatalogState(){
   });
 }
 function positionPucks(root=document){
-  const segs=[...(root.matches&&root.matches(".c-seg,.c-dock")?[root]:[]),
-    ...$$(".c-seg,.c-dock",root)];
+  const segs=[...(root.matches&&root.matches(".c-seg,.c-dock,.grp")?[root]:[]),
+    ...$$(".c-seg,.c-dock,.grp",root)];
   const jobs=[]; /* all layout reads first… */
   for(const seg of segs){
-    const puck=seg.querySelector(".puck"),sel=seg.querySelector('[aria-selected="true"]');
+    const puck=seg.querySelector(".puck"),
+      sel=seg.querySelector('[aria-selected="true"],[aria-pressed="true"]');
     if(!puck||!sel)continue;
     jobs.push([puck,sel.offsetWidth,sel.offsetLeft,seg.clientWidth,
       getComputedStyle(seg).direction==="rtl"]);
@@ -2898,6 +3434,39 @@ function sliderCtl(t){
     <input type="range" id="ctl-${t.key}" data-token="${t.key}" min="${t.min}" max="${t.max}" step="${t.step}" value="${v}"
       aria-label="${escHtml(t.labelFa)}"></div>`;
 }
+function colourHex(v){
+  if(/^#[0-9a-f]{6}$/i.test(v))return v;
+  const[r,g,b]=oklchToRgba(v);
+  return"#"+hex2(r)+hex2(g)+hex2(b);
+}
+function colourCtl(t){
+  const eff=primitiveValue(S.scheme,t.key),over=T()[t.key]!=null;
+  return `<div class="ctl"><div class="ctl-head"><label for="ctl-${t.key}">${escHtml(t.labelFa)}</label>
+    <span class="val" id="val-${t.key}">--${t.key}: ${escHtml(eff)}</span></div>
+    <div class="ctl-row">
+      <input type="color" id="ctl-${t.key}" data-token-color="${t.key}" value="${colourHex(eff)}"
+        aria-label="${escHtml(t.labelFa)}">
+      <span style="flex:1;font-size:12.5px;color:var(--chrome-muted)">${over?"رنگ سفارشی تو":"از پالت می‌آید"}</span>
+      <button type="button" class="ctl-reset" data-token-reset="${t.key}" ${over?"":"hidden"}>برگرد به پالت</button>
+    </div></div>`;
+}
+function selectCtl(t){
+  const eff=primitiveValue(S.scheme,t.key);
+  const cur=T()[t.key]!=null?T()[t.key]
+    :(t.key==="glass-texture"?"none":eff);
+  const opts=(t.options||[]).some(o=>o[0]===cur)?t.options
+    :[[cur,cur],...(t.options||[])];
+  return `<div class="ctl"><div class="ctl-head"><label for="ctl-${t.key}">${escHtml(t.labelFa)}</label>
+    <span class="val" id="val-${t.key}">--${t.key}: ${escHtml(t.key==="glass-texture"?cur:eff)}</span></div>
+    <div class="ctl-row"><select id="ctl-${t.key}" data-token-select="${t.key}"
+      aria-label="${escHtml(t.labelFa)}">${opts.map(o=>
+      `<option value="${escHtml(o[0])}" ${o[0]===cur?"selected":""}>${escHtml(o[1])}</option>`).join("")}</select>
+    <button type="button" class="ctl-reset" data-token-reset="${t.key}" ${T()[t.key]!=null?"":"hidden"}>پیش‌فرض</button>
+    </div></div>`;
+}
+function tokenCtl(t){
+  return t.type==="colour"?colourCtl(t):t.type==="select"?selectCtl(t):sliderCtl(t);
+}
 function toggleRow(id,title,desc,on){
   return `<div class="toggle-row"><span class="grow"><span class="t">${title}</span>
     ${desc?`<div class="d">${desc}</div>`:""}</span>
@@ -2925,6 +3494,23 @@ function syncSettings(){
     const val=$("#val-"+k);
     if(val)val.textContent=`--${k}: ${tokenCssValue(k,T()[k])}`;
   });
+  $$("[data-token-color]").forEach(el=>{
+    const k=el.dataset.tokenColor,eff=primitiveValue(S.scheme,k);
+    if(document.activeElement!==el)el.value=colourHex(eff);
+    const val=$("#val-"+k);
+    if(val)val.textContent=`--${k}: ${eff}`;
+    const ctl=el.closest(".ctl"),rst=ctl&&ctl.querySelector("[data-token-reset]");
+    if(rst)rst.hidden=T()[k]==null;
+  });
+  $$("[data-token-select]").forEach(el=>{
+    const k=el.dataset.tokenSelect;
+    const cur=T()[k]!=null?T()[k]:(k==="glass-texture"?"none":primitiveValue(S.scheme,k));
+    if(document.activeElement!==el&&[...el.options].some(o=>o.value===cur))el.value=cur;
+    const val=$("#val-"+k);
+    if(val)val.textContent=`--${k}: ${k==="glass-texture"?cur:primitiveValue(S.scheme,k)}`;
+    const ctl=el.closest(".ctl"),rst=ctl&&ctl.querySelector("[data-token-reset]");
+    if(rst)rst.hidden=T()[k]==null;
+  });
   const hue=$("#ctl-hue"),chr=$("#ctl-chroma");
   if(hue&&document.activeElement!==hue)hue.value=S.hue;
   if(chr&&document.activeElement!==chr)chr.value=S.chroma;
@@ -2940,7 +3526,7 @@ function renderSettings(){
   settingsBuilt=true;
   const palChips=PALETTES.map(p=>{
     const keep={hue:S.hue,chroma:S.chroma};S.hue=p[2];S.chroma=p[3];
-    const c=paletteColors(S.scheme);S.hue=keep.hue;S.chroma=keep.chroma;
+    const c=paletteColors(S.scheme,p[0]);S.hue=keep.hue;S.chroma=keep.chroma;
     return[p[0],p[1],`<span class="sw" style="background:linear-gradient(135deg,${c["aurora-1"]},${c.primary} 55%,${c["chart-4"]})"></span>`]});
   const bodies={
   presets:`
@@ -2968,6 +3554,13 @@ function renderSettings(){
     ${chipRow("type",Object.entries(TYPES).map(([k,v])=>[k,v.fa]),S.type)}
     <div class="set-label">فونت بوم (فارسی)</div>
     ${chipRow("font",Object.entries(FONTS).map(([k,v])=>[k,v.fa]),S.font)}
+    <div class="set-label">کد اشتراک تم</div>
+    <div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap">
+      <button type="button" class="tbtn" id="share-copy">کپی کد اشتراک</button>
+      <input class="name-input" id="share-import" placeholder="کد اشتراک را اینجا بچسبان…" aria-label="کد اشتراک ورودی" dir="ltr">
+      <button type="button" class="tbtn primary" id="share-apply">اعمال کد</button></div>
+    <p style="color:var(--chrome-muted);font-size:12.5px;line-height:1.8;margin:4px 0">
+      هر ۱۰۹ توکن glasscn در گروه‌های زیر هست؛ رنگ‌ها از پالت می‌آیند مگر خودت عوضشان کنی.</p>
     <div class="set-label">پریست‌های من</div>
     <div style="display:flex;gap:8px;margin:8px 0">
       <input class="name-input" id="preset-name" placeholder="نام پریست من…" aria-label="نام پریست">
@@ -2983,10 +3576,12 @@ function renderSettings(){
     <div class="set-label">حروف تیتر</div>
     ${chipRow("headingCase",[["none","همان‌طور که نوشته شده"],["uppercase","بزرگ (UPPERCASE)"],["lowercase","کوچک"]],S.headingCase)}
     <div class="set-label">اعداد</div>
-    ${chipRow("numeric",[["tabular-nums","جدولی (tabular)"],["oldstyle-nums","قدیمی (oldstyle)"],["normal","معمولی"]],S.numeric)}`,
+    ${chipRow("numeric",[["tabular-nums","جدولی (tabular)"],["proportional-nums","متناسب"],["oldstyle-nums","قدیمی (oldstyle)"],["tabular-nums slashed-zero","صفر خط‌دار"]],S.numeric)}
+    <div class="set-label">تخمین خوانایی (بدترین حالت روی آرورا)</div>
+    <div class="leg-rows" id="leg-rows"></div>`,
   };
   $("#settings-body").innerHTML=TokenEngine.groups().map(([g,gfa])=>{
-    const body=bodies[g]||TokenEngine.schema().filter(t=>t.group===g).map(sliderCtl).join("");
+    const body=bodies[g]||TokenEngine.schema().filter(t=>t.group===g).map(tokenCtl).join("");
     const open=openAcc.has(g);
     return `<div class="acc"><button type="button" data-acc="${g}" aria-expanded="${open}">${gfa}
       ${g!=="presets"&&g!=="a11y"?`<span class="reset" data-reset-group="${g}" role="button" tabindex="0" aria-label="بازنشانی ${gfa}">بازنشانی</span>`:""}
@@ -2994,6 +3589,7 @@ function renderSettings(){
       <div class="acc-body" ${open?"":"hidden"}>${body}</div></div>`;
   }).join("");
   renderPresetList();
+  updateLegibility();
 }
 function savedPresets(){return Persistence.loadPresets()}
 function renderPresetList(){
@@ -3008,17 +3604,30 @@ function renderPresetList(){
 /* ---------- exporter implementations (registered in Module 7) ---------- */
 function changedTokens(scheme){return TokenEngine.changed(scheme)}
 function cssBlock(selector,scheme,full){
-  const pal=paletteColors(scheme),neu=schemeNeutrals(scheme);
   const lines=[];
-  if(full||S.palette!=="system"||S.customPalette)
-    for(const[k,v]of Object.entries(pal))lines.push(`  --${k}: ${v};`);
-  if(full)for(const[k,v]of Object.entries(neu))lines.push(`  --${k}: ${v};`);
-  const toks=full?TokenEngine.schema():changedTokens(scheme);
-  for(const t of toks)lines.push(`  --${t.key}: ${tokenCssValue(t.key,S[scheme][t.key])};`);
-  if(full||S.ease!==MOTIONS.spring.ease)lines.push(`  --glass-ease: ${S.ease};`);
-  if(full||S.font!=="vazirmatn")lines.push(`  --glass-font-sans: ${FONTS[S.font].stack};`);
-  if(full||S.headingCase!=="none")lines.push(`  --glass-heading-case: ${S.headingCase};`);
-  if(full||S.numeric!=="tabular-nums")lines.push(`  --glass-numeric: ${S.numeric};`);
+  if(full){
+    /* all 109 primitives, effective values */
+    for(const t of TokenEngine.schema())
+      lines.push(`  --${t.key}: ${primitiveValue(scheme,t.key)};`);
+    lines.push(`  --destructive: ${paletteColors(scheme).destructive};`);
+  }else{
+    if(S.palette!=="system"||S.customPalette)
+      for(const[k,v]of Object.entries(paletteColors(scheme)))
+        if(k!=="destructive")lines.push(`  --${k}: ${v};`);
+    const seen=new Set(lines.map(l=>l.trim().split(":")[0].slice(2)));
+    for(const t of changedTokens(scheme)){
+      if(seen.has(t.key))continue;seen.add(t.key);
+      lines.push(`  --${t.key}: ${primitiveValue(scheme,t.key)};`);
+    }
+    if(S.ease!==MOTIONS.spring.ease&&!seen.has("glass-ease"))
+      lines.push(`  --glass-ease: ${S.ease};`);
+    if(S.font!=="vazirmatn"&&!seen.has("glass-font-sans"))
+      lines.push(`  --glass-font-sans: ${FONTS[S.font].stack};`);
+    if(S.headingCase!=="none"&&!seen.has("glass-heading-case"))
+      lines.push(`  --glass-heading-case: ${S.headingCase};`);
+    if(S.numeric!=="tabular-nums"&&!seen.has("glass-numeric"))
+      lines.push(`  --glass-numeric: ${S.numeric};`);
+  }
   return lines.length?`${selector} {\n${lines.join("\n")}\n}`:`${selector} {\n  /* no changes yet — move a slider */\n}`;
 }
 function exportCss(){
@@ -3031,7 +3640,7 @@ function exportThemeScope(){
   const changed=[...changedTokens("light"),...changedTokens("dark")];
   const seen=new Set(),tokLines=[];
   for(const t of changed){if(seen.has(t.key))continue;seen.add(t.key);
-    tokLines.push(`    "${t.key}": "${tokenCssValue(t.key,T()[t.key])}",`)}
+    tokLines.push(`    "${t.key}": "${primitiveValue(S.scheme,t.key).replace(/"/g,'\\"')}",`)}
   return `import { ThemeScope } from "@/components/glass/theme-scope"
 import { createGlassTheme } from "@/lib/glass-theme"
 
@@ -3085,21 +3694,22 @@ ${componentGaugeComments()}`;
 }
 function exportVanilla(){
   const vars=scheme=>[
-    ...Object.entries({...paletteColors(scheme),...schemeNeutrals(scheme)}).map(([k,v])=>`  --${k}: ${v};`),
-    ...TokenEngine.schema().map(tk=>`  --${tk.key}: ${tokenCssValue(tk.key,S[scheme][tk.key])};`),
+    ...TokenEngine.schema().map(tk=>`  --${tk.key}: ${primitiveValue(scheme,tk.key)};`),
+    `  --destructive: ${paletteColors(scheme).destructive};`,
   ].join("\n");
   return `/* Vanilla glass — no React needed (PWA / WebView).
-   Light is the default; add class="dark" on <html> for dark mode. */
+   All 109 glasscn primitives (MIT, Tim Mikeladze). Light is the
+   default; add class="dark" on <html> for dark mode.
+   Edge refraction needs the GlassEffects runtime (Chromium only);
+   without it this diffuse material is complete on its own. */
 :root {
 ${vars("light")}
-  --glass-ease: ${S.ease};
-  --glass-font-sans: ${FONTS[S.font].stack};
 }
 .dark {
 ${vars("dark")}
 }
-.glass-material { /* content layer: cards, panes */
-  background: color-mix(in oklab, var(--glass-tint) var(--glass-opacity), transparent);
+.glass-material, .glass { /* content layer: cards, panes */
+  background: var(--glass-texture), color-mix(in oklab, var(--glass-tint) var(--glass-opacity), transparent);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border: var(--glass-border-width) solid color-mix(in oklab, var(--glass-border-color) var(--glass-border-opacity), transparent);
@@ -3110,30 +3720,69 @@ ${vars("dark")}
   color: var(--glass-label);
   font-family: var(--glass-font-sans);
 }
+.glass-strong { background: var(--glass-texture), color-mix(in oklab, var(--glass-tint) var(--glass-opacity-strong), transparent); }
+.glass-subtle { background: var(--glass-texture), color-mix(in oklab, var(--glass-tint) var(--glass-opacity-subtle), transparent); }
+.glass-thick { background: var(--glass-texture), color-mix(in oklab, var(--glass-tint) var(--glass-opacity-thick), transparent); }
+.glass-strong, .glass-subtle, .glass-thick {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  border: var(--glass-border-width) solid color-mix(in oklab, var(--glass-border-color) var(--glass-border-opacity), transparent);
+  border-radius: var(--glass-radius-surface); color: var(--glass-label);
+  font-family: var(--glass-font-sans);
+}
 .glass-liquid { /* control layer: dock, toolbar — never inside liquid */
-  background: color-mix(in oklab, var(--glass-tint) var(--glass-liquid-opacity), transparent);
-  -webkit-backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
-  backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
+  position: relative;
+  background: var(--glass-texture), color-mix(in oklab, var(--glass-tint) calc(var(--glass-liquid-opacity) + var(--glass-surface-depth, 0) * var(--glass-depth-opacity)), transparent);
+  -webkit-backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
+  backdrop-filter: blur(calc(var(--glass-liquid-blur) + var(--glass-surface-depth, 0) * var(--glass-depth-blur))) saturate(var(--glass-liquid-saturate)) brightness(var(--glass-brightness)) var(--glass-optical-filter, blur(0px));
   border-radius: 999px;
   color: var(--glass-label);
   transition: transform var(--glass-duration) var(--glass-ease);
 }
 .glass-liquid:active { transform: scale(var(--glass-press-grow)); }
-.glass-clear { /* media only, with a dim under it */
+.glass-clear, .glass-liquid-clear { /* media only, with a dim under it */
   background: color-mix(in oklab, #fff var(--glass-liquid-clear-opacity), transparent);
-  -webkit-backdrop-filter: blur(var(--glass-liquid-clear-blur));
-  backdrop-filter: blur(var(--glass-liquid-clear-blur));
+  -webkit-backdrop-filter: blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter, blur(0px));
+  backdrop-filter: blur(var(--glass-liquid-clear-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter, blur(0px));
   border-radius: 999px; color: #fff;
+}
+.glass-prominent {
+  background: color-mix(in oklab, var(--primary) 82%, transparent);
+  color: var(--primary-foreground); border-radius: var(--glass-radius-button);
+  -webkit-backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter, blur(0px));
+  backdrop-filter: blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate)) var(--glass-optical-filter, blur(0px));
 }
 .glass-dim { background: #000; opacity: var(--glass-liquid-clear-dim); }
 
 /* <section class="glass-material">…card…</section>
    <nav class="glass-liquid">…dock…</nav> */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-material, .glass-liquid { background: var(--glass-tint); }
+  .glass-material, .glass, .glass-strong, .glass-subtle, .glass-thick,
+  .glass-liquid, .glass-clear, .glass-liquid-clear {
+    background: color-mix(in oklab, var(--glass-tint) 92%, transparent);
+  }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-material, .glass-liquid { background: var(--glass-tint); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass-material, .glass, .glass-strong, .glass-subtle, .glass-thick,
+  .glass-liquid, .glass-clear, .glass-liquid-clear {
+    background: color-mix(in oklab, var(--glass-tint) 92%, transparent);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass-material, .glass, .glass-strong, .glass-subtle, .glass-thick,
+  .glass-liquid, .glass-clear, .glass-liquid-clear {
+    background: color-mix(in oklab, var(--glass-tint) 96%, transparent);
+    border: 1.5px solid var(--glass-label-secondary);
+  }
+}
+@media (forced-colors: active) {
+  .glass-material, .glass, .glass-strong, .glass-subtle, .glass-thick,
+  .glass-liquid, .glass-clear, .glass-liquid-clear {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    background: Canvas; color: CanvasText; border: 1px solid CanvasText; box-shadow: none;
+  }
+  .glass-prominent { background: ButtonText; color: ButtonFace; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glass-liquid { transition: none; }
@@ -3142,6 +3791,38 @@ ${vars("dark")}
 `+componentGaugeCss();
 }
 function exportJson(){return Persistence.serialize(S)}
+/* share code: whole theme state, base64url (upstream encodeTheme idea) */
+function encodeShareCode(state=S){
+  const bytes=new TextEncoder().encode(JSON.stringify({app:"glass-studio",version:3,state}));
+  let bin="";for(const b of bytes)bin+=String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeShareCode(code){
+  try{
+    const b=String(code).replace(/-/g,"+").replace(/_/g,"/");
+    const raw=atob(b);
+    const text=new TextDecoder().decode(
+      Uint8Array.from(raw,ch=>ch.charCodeAt(0)));
+    return Persistence.parse(text);
+  }catch{return null}
+}
+/* shadcn registry:theme item (upstream themeToRegistryItem) */
+function exportRegistryItem(){
+  const vars=scheme=>Object.fromEntries(
+    TokenEngine.schema().map(t=>[t.key,primitiveValue(scheme,t.key)]));
+  return JSON.stringify({
+    $schema:"https://ui.shadcn.com/schema/registry-item.json",
+    name:"glass-custom-theme",type:"registry:theme",
+    title:"Custom glass theme",
+    description:"Made in the glass studio (glasscn primitives, MIT).",
+    cssVars:{light:vars("light"),dark:vars("dark")},
+  },null,2);
+}
+registerExporter({id:"registry",nameFa:"آیتم تم shadcn (registry)",filename:"glass-custom-theme.json",
+  hintFa:"registry:theme با هر ۱۰۹ توکن؛ با shadcn add نصبش کن.",generate:()=>exportRegistryItem()});
+registerExporter({id:"share",nameFa:"کد اشتراک تم",filename:"glass-theme-code.txt",
+  hintFa:"این کد را بفرست؛ گیرنده در تنظیمات پیشرفته واردش می‌کند و همان تم را می‌گیرد.",
+  copiedFa:"کد اشتراک تم کپی شد",generate:()=>encodeShareCode()});
 function codeText(){
   const exporter=exporterOf(S.codeTab)||Registry.list("exporters")[0];
   return exporter.generate(S,S.selected);
@@ -3190,17 +3871,28 @@ function syncAll(){
 }
 function applyPreset(axis,value,sync=true){
   if(axis==="scheme"){S.scheme=value}
-  else if(axis==="palette"){const p=PALETTES.find(x=>x[0]===value);S.palette=value;S.hue=p[2];S.chroma=p[3];S.customPalette=false}
+  else if(axis==="palette"){const p=PALETTES.find(x=>x[0]===value);S.palette=value;S.hue=p[2];S.chroma=p[3];S.customPalette=false;
+    for(const t of TokenEngine.schema())if(t.group==="colour"){
+      S.light[t.key]=null;S.dark[t.key]=null}}
   else if(axis==="harmony"){S.harmony=value}
-  else if(axis==="material"){resetGroupTokens("material");resetGroupTokens("liquid");resetGroupTokens("rim");
-    S.material=value;applyTokenPreset(MATERIALS[value].t)}
+  else if(axis==="material"){
+    for(const g of["material","liquid","rim","depth"])resetGroupTokens(g);
+    S.material=value;const m=MATERIALS[value];
+    applyTokenPreset(m.t);
+    for(const[k,v]of Object.entries(m.light||{}))S.light[k]=v;
+    for(const[k,v]of Object.entries(m.dark||{}))S.dark[k]=v}
   else if(axis==="shape"){S.shape=value;applyTokenPreset(SHAPES[value].t)}
   else if(axis==="motion"){S.motion=value;S.ease=MOTIONS[value].ease;applyTokenPreset(MOTIONS[value].t);
+    S.light["glass-ease"]=null;S.dark["glass-ease"]=null;
     if(value!=="still"){applyTokenPreset({"glass-press-stretch":.04,"glass-press-grow":1.04,"glass-knob-lens-scale":1.15})}}
   else if(axis==="density"){S.density=value;applyTokenPreset({"glass-density":DENSITIES[value].v})}
-  else if(axis==="type"){resetGroupTokens("type");S.type=value;applyTokenPreset(TYPES[value].t);
-    S.headingCase=TYPES[value].upper?"uppercase":"none"}
-  else if(axis==="font"){S.font=value}
+  else if(axis==="type"){resetGroupTokens("type");resetGroupTokens("fonts");
+    S.type=value;applyTokenPreset(TYPES[value].t);
+    if(TYPES[value].fonts)applyTokenPreset(TYPES[value].fonts);
+    S.headingCase=TYPES[value].upper?"uppercase":"none";
+    S.numeric=TYPES[value].numeric||"tabular-nums"}
+  else if(axis==="font"){S.font=value;
+    S.light["glass-font-sans"]=null;S.dark["glass-font-sans"]=null}
   else if(axis==="headingCase"){S.headingCase=value}
   else if(axis==="numeric"){S.numeric=value}
   else if(axis==="pm"){S.pm=value}
@@ -3273,6 +3965,18 @@ document.addEventListener("click",e=>{
   const pd=e.target.closest("[data-preset-del]");
   if(pd){const list=savedPresets();list.splice(+pd.dataset.presetDel,1);
     Persistence.savePresets(list);renderPresetList();return}
+  const tokReset=e.target.closest("[data-token-reset]");
+  if(tokReset){const k=tokReset.dataset.tokenReset;
+    S.light[k]=null;S.dark[k]=null;S.look=null;syncAll();
+    toast("توکن به پیش‌فرض برگشت");return}
+  if(e.target.closest("#share-copy")){
+    copyText(encodeShareCode()).then(()=>toast("کد اشتراک تم کپی شد"));return}
+  if(e.target.closest("#share-apply")){
+    const restored=decodeShareCode(($("#share-import").value||"").trim());
+    if(restored){Store.replace(restored,"share-import");syncAll();
+      toast("تم اشتراکی اعمال شد")}
+    else toast("این کد اشتراک خوانا نیست");
+    return}
   const act=e.target.closest("[data-act]");
   if(act)handleAct(act,e);
 });
@@ -3302,8 +4006,53 @@ function handleAct(el,e){
   else if(a==="step"){const val=el.parentElement.querySelector("[data-step-val]");
     const n=clamp((parseInt(val.textContent.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)))||0)+ +el.dataset.d,0,20);
     val.textContent=faNum(n)}
-  else if(a==="morph"){const box=el.closest("[data-morph]");const spans=$$("span",box);
-    box.insertBefore(spans[spans.length-1],spans[0])}
+  else if(a==="grp"){
+    $$("[data-act='grp']",el.parentElement).forEach(b=>
+      b.setAttribute("aria-pressed",String(b===el)));
+    positionPucks(el.parentElement)}
+  else if(a==="cluster"){
+    const box=el.closest("div").querySelector("[data-cluster]");
+    if(box)box.classList.toggle("merged")}
+  else if(a==="morph"||a==="morph-add"||a==="morph-remove"){
+    const box=el.closest("div").parentElement.querySelector("[data-morph]")
+      ||el.closest("[data-morph]");
+    if(!box)return;
+    const items=$$("[data-morph-id]",box);
+    const before=new Map(items.map(n=>[n.dataset.morphId,n.getBoundingClientRect()]));
+    if(a==="morph"&&items.length>1)box.insertBefore(items[items.length-1],items[0]);
+    else if(a==="morph-add"&&items.length<6){
+      const n=document.createElement("span");
+      n.className="g-liquid";n.dataset.morphId="x"+Date.now();
+      n.textContent=["د","ه","و"][items.length-3]||"✦";box.append(n);
+      if(!S.reducedMotion)n.animate(
+        [{transform:"scale(.6)",opacity:0},{transform:"none",opacity:1}],
+        {duration:T()["glass-duration"]*2,easing:"ease-out"});
+    }
+    else if(a==="morph-remove"&&items.length>1){
+      const gone=items[items.length-1];
+      if(S.reducedMotion)gone.remove();
+      else{const ghost=gone.cloneNode(true);
+        const r=gone.getBoundingClientRect(),br=box.getBoundingClientRect();
+        Object.assign(ghost.style,{position:"absolute",
+          left:(r.left-br.left)+"px",top:(r.top-br.top)+"px",
+          width:r.width+"px",height:r.height+"px",pointerEvents:"none",margin:"0"});
+        gone.remove();box.append(ghost);
+        ghost.animate([{transform:"none",opacity:1},
+          {transform:"scale(.6)",opacity:0}],
+          {duration:T()["glass-duration"]*2,easing:"ease-out"})
+          .addEventListener("finish",()=>ghost.remove());
+      }
+    }
+    if(!S.reducedMotion)for(const n of $$("[data-morph-id]",box)){
+      const old=before.get(n.dataset.morphId);if(!old)continue;
+      const r=n.getBoundingClientRect();
+      const dx=old.left-r.left,dy=old.top-r.top;
+      if(Math.abs(dx)+Math.abs(dy)>.5)n.animate(
+        [{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],
+        {duration:T()["glass-duration"]*2,easing:"cubic-bezier(.22,1.15,.36,1)"});
+    }
+    GlassEffects.schedule();
+  }
   else if(a==="heart"){el.style.color=el.style.color==="rgb(255, 90, 120)"?"#fff":"#ff5a78";
     toast(el.style.color==="#fff"?"پسند برداشته شد":"پسندیده شد")}
   else if(a==="play"){const playing=el.dataset.playing==="1";el.dataset.playing=playing?"0":"1";
@@ -3365,6 +4114,25 @@ document.addEventListener("input",e=>{
     scheduleLive();return}
 
   if(el.id==="cat-search"){catQuery=el.value;scheduleFilter();return}
+  if(el.dataset.tokenColor){const k=el.dataset.tokenColor;S.look=null;
+    S[S.scheme][k]=el.value;
+    const val=$("#val-"+k);if(val)val.textContent=`--${k}: ${el.value}`;
+    const rst=el.closest(".ctl")&&el.closest(".ctl").querySelector("[data-token-reset]");
+    if(rst)rst.hidden=false;
+    scheduleLive();return}
+  if(el.dataset.tokenSelect){const k=el.dataset.tokenSelect;S.look=null;
+    S[S.scheme][k]=el.value;
+    if(k==="glass-ease")S.ease=el.value;
+    if(k==="glass-heading-case")S.headingCase=el.value;
+    if(k==="glass-numeric")S.numeric=el.value;
+    if(k==="glass-font-sans"){
+      const fk=Object.keys(FONTS).find(f=>FONTS[f].stack===el.value);
+      if(fk)S.font=fk}
+    const val=$("#val-"+k);
+    if(val)val.textContent=`--${k}: ${k==="glass-texture"?el.value:primitiveValue(S.scheme,k)}`;
+    const rst=el.closest(".ctl")&&el.closest(".ctl").querySelector("[data-token-reset]");
+    if(rst)rst.hidden=false;
+    scheduleLive();syncChips();return}
   if(el.dataset.token){const k=el.dataset.token;S.look=null;S[S.scheme][k]=parseFloat(el.value);
     const val=$("#val-"+k);if(val)val.textContent=`--${k}: ${tokenCssValue(k,S[S.scheme][k])}`;
     scheduleLive();
@@ -3476,6 +4244,183 @@ const saveDraftSoon=()=>Scheduler.debounce("draft",()=>Persistence.saveDraft(S),
 for(const type of["click","input","change"])document.addEventListener(type,saveDraftSoon);
 addEventListener("pagehide",()=>Persistence.saveDraft(S));
 
+
+/* ================================================================
+   GlassEffects runtime (vanilla translation of upstream):
+   Chromium edge refraction via SVG displacement lens maps;
+   Safari/Firefox keep the complete diffuse CSS material;
+   no backdrop-filter gets the 92% opaque fallback in CSS.
+   ================================================================ */
+const GlassEffects=(()=>{
+  const SURFACES=".g-liquid,.g-clear,.g-prominent,[data-liquid-surface]";
+  const canRefract=/\b(?:Chrome|Chromium|HeadlessChrome)\/\d+/.test(navigator.userAgent)
+    &&typeof CSS!=="undefined"&&CSS.supports("backdrop-filter","url(#glass)");
+  const prefs=["(prefers-reduced-transparency: reduce)","(prefers-contrast: more)",
+    "(forced-colors: active)"].map(q=>matchMedia(q));
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  let svg=null,defs=null,frame=0,seq=0,started=false;
+  const surfaces=new Map(),filters=new Map(),maps=new Map(),candidates=new Set();
+  function lensMap(width,height,radius,bezel){
+    const ratio=Math.min(1,Math.sqrt(180000/(width*height)));
+    const w=Math.max(1,Math.floor(width*ratio)),h=Math.max(1,Math.floor(height*ratio));
+    const limit=Math.min(w,h)/2;
+    radius=Math.min(limit,Math.max(0,radius*ratio));
+    bezel=Math.min(limit,Math.max(1,bezel*ratio));
+    const data=new Uint8ClampedArray(w*h*4),halfW=w/2,halfH=h/2;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const dx=x+.5-halfW,dy=y+.5-halfH;
+      const qx=Math.abs(dx)-halfW+radius,qy=Math.abs(dy)-halfH+radius;
+      const cx=Math.max(qx,0),cy=Math.max(qy,0);
+      const corner=Math.hypot(cx,cy);
+      const dist=-(corner+Math.min(Math.max(qx,qy),0)-radius);
+      let bx=0,by=0;
+      if(dist>0&&dist<bezel){
+        const t=dist/bezel,profile=Math.sqrt(1-(1-t)**2);
+        const incident=Math.atan2(1-t,profile);
+        const transmitted=Math.asin(Math.sin(incident)/1.5);
+        const bend=Math.min(1,Math.sin(incident-transmitted)*profile*2.8);
+        const nx=corner>0?cx/corner:qx>qy?1:0;
+        const ny=corner>0?cy/corner:qx>qy?0:1;
+        bx=-Math.sign(dx)*nx*bend;by=-Math.sign(dy)*ny*bend;
+      }
+      const i=(y*w+x)*4;
+      data[i]=Math.round(128+bx*127);data[i+1]=Math.round(128+by*127);
+      data[i+2]=128;data[i+3]=255;
+    }
+    return{width:w,height:h,data};
+  }
+  function remove(el){
+    const s=surfaces.get(el);if(!s)return;
+    surfaces.delete(el);
+    el.style.removeProperty("--glass-optical-filter");
+    el.removeAttribute("data-glass-refracting");
+    if(--s.filter.uses===0){s.filter.node.remove();filters.delete(s.key)}
+  }
+  function update(el){
+    if(!el.isConnected){remove(el);candidates.delete(el);return}
+    const rect=el.getBoundingClientRect();
+    if(rect.bottom<-120||rect.top>innerHeight+120||rect.right<-120||rect.left>innerWidth+120){
+      remove(el);return}
+    const width=Math.round(el.offsetWidth),height=Math.round(el.offsetHeight);
+    const style=getComputedStyle(el);
+    const strength=parseFloat(style.getPropertyValue("--glass-refraction"))||0;
+    const clarity=parseFloat(style.getPropertyValue("--glass-clarity"));
+    const parentLiquid=el.parentElement&&el.parentElement.closest("[data-glass-refracting],[data-liquid-surface]");
+    const regular=el.classList.contains("g-liquid")&&!parentLiquid;
+    const depth=regular&&!prefs.some(q=>q.matches)&&!S.reduceTransparency
+      ?Math.min(1,Math.max(0,(Math.min(width,height)-56)/224)):0;
+    if(depth>0)el.style.setProperty("--glass-surface-depth",depth.toFixed(3));
+    else el.style.removeProperty("--glass-surface-depth");
+    const allow=canRefract&&S.optics&&!S.reduceTransparency&&!prefs.some(q=>q.matches)
+      &&strength>0&&clarity<.98&&!parentLiquid&&width>0&&height>0
+      &&width*height<=180000&&height<=600&&!el.hidden;
+    if(!allow){remove(el);return}
+    const corner=style.borderTopLeftRadius;
+    const radius=corner.includes("%")?Math.min(width,height)*parseFloat(corner)/100
+      :parseFloat(corner)||0;
+    const bezel=parseFloat(style.getPropertyValue("--glass-bezel"))||12;
+    const key=`${width}:${height}:${radius}:${bezel}:${strength}`;
+    if(surfaces.get(el)&&surfaces.get(el).key===key)return;
+    remove(el);
+    let entry=filters.get(key);
+    if(!entry){
+      const geo=`${width}:${height}:${radius}:${bezel}`;
+      let texture=maps.get(geo);
+      if(!texture){
+        const map=lensMap(width,height,radius,bezel);
+        const canvas=document.createElement("canvas");
+        canvas.width=map.width;canvas.height=map.height;
+        const ctx=canvas.getContext("2d");if(!ctx)return;
+        const px=ctx.createImageData(map.width,map.height);
+        px.data.set(map.data);ctx.putImageData(px,0,0);
+        texture=canvas.toDataURL();
+        if(maps.size>=64)maps.delete(maps.keys().next().value);
+        maps.set(geo,texture);
+      }
+      const NS="http://www.w3.org/2000/svg";
+      const node=document.createElementNS(NS,"filter");
+      node.id="glass-lens-"+(++seq);
+      for(const[k,v]of Object.entries({x:"0",y:"0",width:String(width),
+        height:String(height),filterUnits:"userSpaceOnUse",
+        "color-interpolation-filters":"sRGB"}))node.setAttribute(k,v);
+      const image=document.createElementNS(NS,"feImage");
+      for(const[k,v]of Object.entries({href:texture,width:String(width),
+        height:String(height),preserveAspectRatio:"none",result:"lens"}))
+        image.setAttribute(k,v);
+      const disp=document.createElementNS(NS,"feDisplacementMap");
+      for(const[k,v]of Object.entries({in:"SourceGraphic",in2:"lens",
+        scale:String(strength*2),xChannelSelector:"R",yChannelSelector:"G"}))
+        disp.setAttribute(k,v);
+      node.append(image,disp);defs.append(node);
+      entry={id:node.id,node,uses:0};filters.set(key,entry);
+    }
+    entry.uses++;
+    surfaces.set(el,{key,filter:entry});
+    el.style.setProperty("--glass-optical-filter",`url("#${entry.id}")`);
+    el.setAttribute("data-glass-refracting","");
+  }
+  function refresh(){
+    frame=0;
+    document.querySelectorAll(SURFACES).forEach(el=>candidates.add(el));
+    for(const el of[...candidates])update(el);
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
+  function activity(){
+    document.body.dataset.windowActive=
+      String(document.visibilityState!=="hidden"&&document.hasFocus());
+  }
+  let pointerFrame=0,lastPointer=null;
+  function illuminate(){
+    pointerFrame=0;const e=lastPointer;lastPointer=null;
+    if(!e||!(e.target instanceof Element))return;
+    const el=e.target.closest(".g-liquid,.g-clear,.g-prominent,[data-liquid-surface]");
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    el.style.setProperty("--glass-press-x",Math.round(e.clientX-r.left)+"px");
+    el.style.setProperty("--glass-press-y",Math.round(e.clientY-r.top)+"px");
+    if(S.followLight&&!motion.matches&&e.pointerType==="mouse")
+      el.style.setProperty("--glass-light-angle",
+        Math.round(Math.atan2(e.clientX-r.left-r.width/2,
+          r.height/2-(e.clientY-r.top))*180/Math.PI)+"deg");
+  }
+  function start(){
+    if(started)return;started=true;
+    const NS="http://www.w3.org/2000/svg";
+    svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("aria-hidden","true");
+    svg.setAttribute("width","0");svg.setAttribute("height","0");
+    svg.style.cssText="position:absolute;pointer-events:none;overflow:hidden";
+    defs=document.createElementNS(NS,"defs");svg.append(defs);
+    document.body.append(svg);
+    activity();
+    const stripRuntime=s=>(s||"").replace(
+      /--glass-(?:press-[xy]|light-angle|optical-filter|surface-depth)\s*:[^;]*(?:;|$)/g,"").trim();
+    new MutationObserver(records=>{
+      const changed=records.some(r=>{
+        if(svg.contains(r.target))return false;
+        if(r.type==="attributes"&&r.attributeName==="style"&&r.target instanceof HTMLElement)
+          return stripRuntime(r.oldValue)!==stripRuntime(r.target.getAttribute("style"));
+        return true;
+      });
+      if(changed)schedule();
+    }).observe(document.documentElement,{childList:true,subtree:true,
+      attributes:true,attributeOldValue:true,
+      attributeFilter:["class","style","hidden"]});
+    if(typeof ResizeObserver!=="undefined")
+      new ResizeObserver(schedule).observe(document.body);
+    prefs.forEach(q=>q.addEventListener&&q.addEventListener("change",schedule));
+    addEventListener("focus",activity);addEventListener("blur",activity);
+    document.addEventListener("visibilitychange",activity);
+    for(const type of["pointerdown","pointermove"])
+      document.addEventListener(type,e=>{
+        lastPointer=e;
+        if(!pointerFrame)pointerFrame=requestAnimationFrame(illuminate);
+      },{passive:true});
+    schedule();
+  }
+  return{start,schedule,canRefract:()=>canRefract,
+    refracting:()=>surfaces.size};
+})();
 
 /* ================================================================
    برای توسعه‌دهنده — extension docs + public API.
@@ -3883,6 +4828,8 @@ window.GlassStudio={
   },
   store:Store,scheduler:Scheduler,persistence:Persistence,
   gauges:Gauges,tokens:TokenEngine,backdrops:Backdrops,
+  effects:GlassEffects,legibility:legibilityReport,
+  primitiveValue,encodeShareCode,decodeShareCode,
   getState:()=>S,activeDesignSystem,renderComponentDemo,builder:Builder,
 };
 
@@ -3890,7 +4837,15 @@ window.GlassStudio={
    settings and code export build lazily on first open. */
 const draft=Persistence.loadDraft();
 if(draft){draft.reducedMotion||=S.reducedMotion;S=draft}
+let sharedTheme=false;
+try{
+  const m=/(?:^|[#&])theme=([A-Za-z0-9_-]+)/.exec(location.hash||"");
+  if(m){const restored=decodeShareCode(m[1]);
+    if(restored){S=restored;sharedTheme=true}}
+}catch{}
 applyVars();renderPreview();renderEasy();syncChrome();
+GlassEffects.start();
+if(sharedTheme)setTimeout(()=>toast("تم اشتراکی بارگذاری شد"),350);
 renderDesignSystemSwitcher();updateCatalogCount();showView("builder");
 requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{

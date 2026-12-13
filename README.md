@@ -20,7 +20,7 @@ Material و Liquid و Rim & Depth و Shape و Motion و Type، ۱۳ پالت + �
 
 ## کامپوننت‌ها
 
-کاتالوگ هر ۸۷ کامپوننت وب + ۷ بلاک glasscn در ۸ گروه، با جستجو و دموی زنده.
+کاتالوگ هر هر ۱۰۹ توکن glasscn در ۱۱ گروه، افکت شکست نور (Chromium) با فال‌بک diffuse، کامپوننت‌های داده و تخمین خوانایی؛ ۸۷ کامپوننت وب + ۷ بلاک glasscn در ۸ گروه، با جستجو و دموی زنده.
 روی هر کامپوننت کلیک کنی گونه، اندازه و برچسبش را عوض می‌کنی و به دستور نصب اضافه می‌شود.
 
 ## معماری ماژولار
@@ -62,3 +62,8 @@ live catalog, ~60 advanced tokens behind a disclosure. Imported/stored config
 is sanitised, the working theme autosaves, and accessibility preferences
 survive look changes and reset.
 Single self-contained `index.html`, no build step.
+
+
+## منابع و مجوز
+
+برداشت از ریپوی رسمی [TimMikeladze/glasscn](https://github.com/TimMikeladze/glasscn) با مجوز MIT و ذکر منبع؛ پیاده‌سازی به‌صورت vanilla CSS/JS.
