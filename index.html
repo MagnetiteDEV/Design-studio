@@ -5691,6 +5691,12 @@ document.addEventListener("scroll",e=>{
    bar, a category renders on first open / on demand.
    ================================================================ */
 const EPR_SLUGS=["emoji-picker","sh-emoji-picker"];
+/* The only registry address for this component is upstream's own
+   (README: npx shadcn@latest add <this URL>). It is not a glasscn
+   or shadcn/ui registry item, so neither catalog registration may
+   emit a namespaced or invented registry name for it. */
+const EPR_REGISTRY_URL="https://ealush.com/emoji-picker-react/r/emoji-picker.json";
+const isEmojiPicker=c=>!!c&&(EPR_SLUGS.includes(c.slug)||c.nameEn==="emoji-picker");
 const EPR_CATS=[["recents","اخیرها","🕘"],["faces","چهره‌ها","😀"],["people","مردم","👋"],
   ["animals","حیوانات و طبیعت","🐶"],["food","خوراکی","🍎"],["activity","فعالیت","⚽"],
   ["travel","سفر و مکان","✈️"],["objects","اشیا","💡"],["symbols","نمادها","❤️"],["flags","پرچم‌ها","🏳️"]];
@@ -7250,7 +7256,7 @@ function exportInstall(){
     ...(S.type!=="default"?["type-"+S.type]:[])];
   const bySystem=sysId=>S.install
     .map(slug=>componentOf(slug))
-    .filter(c=>c&&(c.designSystem||"glasscn")===sysId&&!EPR_SLUGS.includes(c.slug))
+    .filter(c=>c&&(c.designSystem||"glasscn")===sysId&&!isEmojiPicker(c))
     .map(c=>registryName(c));
   const glassNames=bySystem("glasscn");
   const urls=(names,baseUrl)=>names.map(n=>baseUrl+n+".json").join(" ");
@@ -7266,7 +7272,7 @@ ${glassNames.length?pm+" shadcn@latest add "+urls(glassNames,"https://glasscn.ap
 ${pm} shadcn@latest add ${[...base,...glassNames].map(n=>"@glasscn-app/"+n).join(" ")}
 `;
   const shComps=S.install.map(slug=>componentOf(slug))
-    .filter(c=>c&&c.designSystem==="shadcn"&&!EPR_SLUGS.includes(c.slug));
+    .filter(c=>c&&c.designSystem==="shadcn"&&!isEmojiPicker(c));
   const shNames=shComps.filter(c=>c.code&&c.code.install).map(c=>c.code.install);
   const shDocsOnly=shComps.filter(c=>!(c.code&&c.code.install));
   if(shNames.length||shDocsOnly.length||S.designSystem==="shadcn"){
@@ -7304,7 +7310,7 @@ ${names.length?"# or install primitives individually:\n"+add+" "+names.map(rxPkg
 # https://github.com/ealush/emoji-picker-react · https://ealush.com/emoji-picker-react/
 ${add} emoji-picker-react
 # or as a shadcn registry item:
-${pm} shadcn@latest add https://ealush.com/emoji-picker-react/r/emoji-picker.json
+${pm} shadcn@latest add ${EPR_REGISTRY_URL}
 import EmojiPicker from "emoji-picker-react";
 <EmojiPicker onEmojiClick={emojiData => console.log(emojiData.emoji)} width={${v.width}} height={${v.height}} />
 # gauges: theme=${v.theme} search=${v.search} preview=${v.preview} skinTone=${v.skinTone} reactions=${v.reactions} columns=${v.columns} emojiSize=${v.emojiSize}px (upstream CSS vars: --epr-*)
