@@ -1711,31 +1711,55 @@ html[lang="en"] .dev-docs li{line-height:1.75}
    frame lands (data-glass-ready) the host drops its CSS glass, exactly
    like upstream's GLASS_CSS. Without WebGL2 none of this applies and
    the diffuse CSS material above remains the look. */
-/* The scene the glass bends: saturated palette colour concentrated
-   behind the chrome (top toolbar, bottom dock, edges), with a calmer
-   veil in the middle so page text stays readable. Derived from the
-   user's palette, so every palette/scheme keeps its own hues; the
-   snapshot painter mirrors these exact stops (paintAurora). */
+/* The scene the glass bends: rich pink/orange/violet/blue blobs in
+   the upstream homepage's spirit, concentrated in rows directly
+   behind the top toolbar and the bottom dock so saturated colour
+   shows THROUGH the chrome. The hues are fixed, not derived from
+   the saved palette — a pale mint/lavender palette must not wash
+   the scene out. A calmer veil sits only behind the content
+   column's middle (never behind the chrome) so page text stays
+   readable. The snapshot painter mirrors these exact stops
+   (paintAurora). --scene-1..4 stay palette-derived for tiles. */
 body{
   --scene-1:color-mix(in oklab,color-mix(in oklab,var(--aurora-1,#bcd8ff) 32%,var(--primary,#2563eb)) 84%,#fff);
   --scene-2:color-mix(in oklab,color-mix(in oklab,var(--aurora-2,#ffd9c2) 32%,var(--chart-2,#0d9488)) 84%,#fff);
   --scene-3:color-mix(in oklab,color-mix(in oklab,var(--aurora-3,#d9c8ff) 32%,var(--chart-3,#7c3aed)) 84%,#fff);
   --scene-4:color-mix(in oklab,color-mix(in oklab,var(--primary,#2563eb) 45%,var(--chart-3,#7c3aed)) 84%,#fff);
-  --scene-veil:52%}
+  --scene-pink:#f0567f;--scene-orange:#f58a3c;--scene-violet:#7a5af5;--scene-blue:#2f7fe0;
+  --scene-veil:56%}
 body[data-scheme="dark"]{
   --scene-1:color-mix(in oklab,var(--aurora-1,#1d4ed8) 30%,var(--primary,#3b82f6));
   --scene-2:color-mix(in oklab,var(--aurora-2,#0f766e) 30%,var(--chart-2,#2dd4bf));
   --scene-3:color-mix(in oklab,var(--aurora-3,#6d28d9) 30%,var(--chart-3,#c084fc));
   --scene-4:color-mix(in oklab,var(--primary,#3b82f6) 45%,var(--chart-3,#c084fc));
-  --scene-veil:26%}
-body::before{background:
-  radial-gradient(74% 58% at 50% 42%,color-mix(in oklab,var(--chrome-bg) var(--scene-veil),transparent),transparent 78%),
-  radial-gradient(64% 48% at 6% -8%,color-mix(in oklab,var(--scene-1) 92%,transparent),transparent 68%),
-  radial-gradient(60% 46% at 96% -4%,color-mix(in oklab,var(--scene-2) 88%,transparent),transparent 68%),
-  radial-gradient(70% 54% at 50% 114%,color-mix(in oklab,var(--scene-3) 90%,transparent),transparent 70%),
-  radial-gradient(48% 40% at 104% 86%,color-mix(in oklab,var(--scene-4) 76%,transparent),transparent 70%),
-  radial-gradient(46% 38% at -6% 80%,color-mix(in oklab,var(--scene-2) 68%,transparent),transparent 70%),
-  linear-gradient(160deg,color-mix(in oklab,var(--scene-1) 18%,var(--chrome-bg)),var(--chrome-bg) 46%,color-mix(in oklab,var(--scene-3) 20%,var(--chrome-bg)))}
+  --scene-pink:#d63d6e;--scene-orange:#dd7426;--scene-violet:#6440d8;--scene-blue:#2568c8;
+  --scene-veil:34%}
+body::before{background-color:var(--chrome-bg);background-image:
+  radial-gradient(min(600px,48vw) 32vh at 50% 54%,color-mix(in oklab,var(--chrome-bg) var(--scene-veil),transparent) 0,transparent 72%),
+  radial-gradient(52% 34vh at 6% -10%,color-mix(in oklab,var(--scene-pink) 88%,transparent) 0,transparent 72%),
+  radial-gradient(48% 32vh at 36% -14%,color-mix(in oklab,var(--scene-orange) 84%,transparent) 0,transparent 72%),
+  radial-gradient(50% 34vh at 66% -12%,color-mix(in oklab,var(--scene-violet) 86%,transparent) 0,transparent 72%),
+  radial-gradient(52% 34vh at 97% -8%,color-mix(in oklab,var(--scene-blue) 88%,transparent) 0,transparent 72%),
+  radial-gradient(52% 36vh at 4% 108%,color-mix(in oklab,var(--scene-violet) 86%,transparent) 0,transparent 72%),
+  radial-gradient(50% 34vh at 34% 114%,color-mix(in oklab,var(--scene-blue) 84%,transparent) 0,transparent 72%),
+  radial-gradient(52% 36vh at 66% 110%,color-mix(in oklab,var(--scene-pink) 88%,transparent) 0,transparent 72%),
+  radial-gradient(50% 34vh at 97% 104%,color-mix(in oklab,var(--scene-orange) 84%,transparent) 0,transparent 72%),
+  radial-gradient(40% 30vh at -12% 52%,color-mix(in oklab,var(--scene-blue) 42%,transparent) 0,transparent 72%),
+  radial-gradient(40% 30vh at 112% 48%,color-mix(in oklab,var(--scene-pink) 42%,transparent) 0,transparent 72%)}
+/* labels sit in the DOM above the lens; over saturated colour they
+   need full-strength ink and a soft halo, not muted grey */
+html.lg-webgl #topbar,html.lg-webgl #dock{
+  text-shadow:0 1px 10px color-mix(in oklab,var(--chrome-bg) 60%,transparent)}
+html.lg-webgl #dock button,html.lg-webgl .main-tabs button{
+  color:color-mix(in oklab,var(--chrome-text) 74%,var(--chrome-muted))}
+/* the travelling puck is a clear lens over the scene, not an opaque
+   primary pill, so the selected label takes chrome ink (dark in
+   light scheme, light in dark) instead of white */
+html.lg-webgl #dock button[aria-selected="true"]{color:var(--chrome-text)}
+html.lg-webgl .main-tabs button[aria-selected="true"]{color:var(--chrome-text)}
+/* lens canvases paint a few px past their hosts for shadow/rim;
+   clip (not hidden) keeps the sticky toolbar working */
+html,body{overflow-x:clip}
 [data-glass-host]{isolation:isolate}
 .lg-canvas{position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none}
 .lg-canvas.lg-fixed{position:fixed}
@@ -13150,30 +13174,31 @@ const LiquidGlassStudio=(()=>{
      Upstream's own numbers: button tint .6 / blur 0 (sharp bend),
      search+input tint .74 / blur 3.5, card tint .85 / blur 3,
      dialog tint .6 / blur 10.25. Chrome here sits over a saturated
-     scene and must read as a clear lens, so frost stays low and the
-     blur is a whisper — a heavy frost blur is what flattened the
-     bend into a pale wash before. The user's liquid-blur / liquid-
-     opacity tokens scale these (see lens()), defaults give exactly
-     the values below. */
+     scene and must read as a clear lens, so centre frost sits at
+     .10-.14 with blurCenter 0 — a heavy frost is what flattened
+     the bend into a milky wash before. The user's liquid-blur /
+     liquid-opacity tokens scale these (see lens()), but cap /
+     blurCap keep even a saved high-opacity palette from re-milking
+     the chrome; defaults give exactly the values below. */
   const RULES=[
-    {sel:"#topbar",kind:"clear",frost:.22,blur:1.6},
-    {sel:"#dock",kind:"clear",frost:.22,blur:1.6},
-    {sel:".main-tabs .puck,#dock .puck",kind:"lens",frost:.12},
+    {sel:"#topbar",kind:"clear",frost:.12,blur:.35,cap:.16,blurCap:.8},
+    {sel:"#dock",kind:"clear",frost:.12,blur:.35,cap:.16,blurCap:.8},
+    {sel:".main-tabs .puck,#dock .puck",kind:"lens",frost:.08,cap:.12},
     {sel:".copy-main",kind:"tinted",swell:true,pull:true,tintVar:"--primary"},
-    {sel:".lang-switch",kind:"clear",frost:.16,blur:1.1},
-    {sel:".searchbox",kind:"clear",frost:.27,blur:2.2},
-    {sel:".ds-seg",kind:"clear",frost:.27,blur:2.2},
-    {sel:".sheet",kind:"clear",frost:.44,blur:6,fixed:true},
+    {sel:".lang-switch",kind:"clear",frost:.10,blur:.3,cap:.14,blurCap:.7},
+    {sel:".searchbox",kind:"clear",frost:.16,blur:.8,cap:.22,blurCap:1.6},
+    {sel:".ds-seg",kind:"clear",frost:.16,blur:.8,cap:.22,blurCap:1.6},
+    {sel:".sheet",kind:"clear",frost:.40,blur:5,cap:.5,fixed:true},
     {sel:".toast span",kind:"tinted"},
     {sel:".lq-btn.prominent",kind:"tinted",swell:true,pull:true,tintVar:"--lq-accent"},
     {sel:".g-prominent",kind:"tinted",swell:true,tintVar:"--primary"},
-    {sel:".lq-lens",kind:"lens",swell:true,frost:.10},
-    {sel:".c-seg .puck,.c-dock .puck,.grp .puck",kind:"lens",frost:.14},
-    {sel:".c-switch .knob,.mini-switch i",kind:"lens",frost:.16},
-    {sel:".lq-glass",kind:"clear",frost:.14,blur:.8},
-    {sel:".g-liquid,.g-clear",kind:"clear",frost:.16,blur:.9},
-    {sel:".lq-switch,.c-seg,.c-dock",kind:"clear",frost:.20,blur:1.2},
-    {sel:".lq-check",kind:"clear",swell:true,frost:.10,blur:.5},
+    {sel:".lq-lens",kind:"lens",swell:true,frost:.07,cap:.12},
+    {sel:".c-seg .puck,.c-dock .puck,.grp .puck",kind:"lens",frost:.09,cap:.14},
+    {sel:".c-switch .knob,.mini-switch i",kind:"lens",frost:.10,cap:.15},
+    {sel:".lq-glass",kind:"clear",frost:.10,blur:.3,cap:.16,blurCap:.8},
+    {sel:".g-liquid,.g-clear",kind:"clear",frost:.11,blur:.35,cap:.18,blurCap:.9},
+    {sel:".lq-switch,.c-seg,.c-dock",kind:"clear",frost:.14,blur:.5,cap:.20,blurCap:1.1},
+    {sel:".lq-check",kind:"clear",swell:true,frost:.07,blur:.2,cap:.12,blurCap:.6},
   ];
   const ruleFor=el=>{
     for(const r of RULES)if(el.matches(r.sel))return r;
@@ -13194,37 +13219,47 @@ const LiquidGlassStudio=(()=>{
   /* The scene the page sits on, painted into the lens picture so the
      rim has colour to bend even where the page itself is flat. The
      DOM snapshot cannot paint body::before (a pseudo-element), so
-     this mirrors its stops exactly: saturated --scene-* blobs behind
-     the chrome, calmer veil in the middle. */
+     this mirrors its stops exactly: fixed pink/orange/violet/blue
+     blob rows behind the toolbar and dock, calmer veil only behind
+     the content column's middle. Same centres, radii, alphas and
+     72% falloff as the CSS; drawn bottom layer first. */
   function paintAurora(ctx,ox,oy,w,h,dx=0,dy=0){
     const vw=innerWidth,vh=innerHeight;
     const base=cssVar(document.body,"--chrome-bg")||"#f2f2f5";
     ctx.fillStyle=base;ctx.fillRect(dx,dy,w,h);
-    const blob=(name,fx,fy,fr,alpha)=>{
-      const col=cssVar(document.body,name);if(!col)return;
+    const blob=(col,fx,fy,rx,ry,alpha)=>{
+      if(!col)return;
       const [r,g,b]=rgbOf(col);
-      const cx=fx*vw-ox+dx,cy=fy*vh-oy+dy,rad=Math.max(fr*vw,fr*vh);
-      const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
-      grad.addColorStop(0,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${alpha})`);
-      grad.addColorStop(.68,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${alpha*.45})`);
-      grad.addColorStop(1,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},0)`);
-      ctx.fillStyle=grad;ctx.fillRect(dx,dy,w,h);
+      const cx=fx*vw-ox+dx,cy=fy*vh-oy+dy;
+      const radX=rx*vw,radY=ry*vh;
+      ctx.save();
+      ctx.translate(cx,cy);ctx.scale(1,radY/Math.max(radX,1));
+      const grad=ctx.createRadialGradient(0,0,0,0,0,radX);
+      const rgb=`${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)}`;
+      grad.addColorStop(0,`rgba(${rgb},${alpha})`);
+      grad.addColorStop(.72,`rgba(${rgb},0)`);
+      grad.addColorStop(1,`rgba(${rgb},0)`);
+      ctx.fillStyle=grad;
+      ctx.fillRect(dx-cx,(dy-cy)*radX/Math.max(radY,1),w,h*radX/Math.max(radY,1));
+      ctx.restore();
     };
-    blob("--scene-1",.06,-.08,.64,.92);
-    blob("--scene-2",.96,-.04,.60,.88);
-    blob("--scene-3",.50,1.14,.70,.90);
-    blob("--scene-4",1.04,.86,.48,.76);
-    blob("--scene-2",-.06,.80,.46,.68);
-    /* centre veil, as in body::before */
+    const pink=cssVar(document.body,"--scene-pink"),orange=cssVar(document.body,"--scene-orange"),
+      violet=cssVar(document.body,"--scene-violet"),blue=cssVar(document.body,"--scene-blue");
+    /* side wisps, then dock row, then toolbar row (CSS lists top-first) */
+    blob(blue,-.12,.52,.40,.30,.42);
+    blob(pink,1.12,.48,.40,.30,.42);
+    blob(orange,.97,1.04,.50,.34,.84);
+    blob(pink,.66,1.10,.52,.36,.88);
+    blob(blue,.34,1.14,.50,.34,.84);
+    blob(violet,.04,1.08,.52,.36,.86);
+    blob(blue,.97,-.08,.52,.34,.88);
+    blob(violet,.66,-.12,.50,.34,.86);
+    blob(orange,.36,-.14,.48,.32,.84);
+    blob(pink,.06,-.10,.52,.34,.88);
+    /* centre veil, as in body::before: content column only */
     const veil=parseFloat(cssVar(document.body,"--scene-veil"))/100;
-    if(Number.isFinite(veil)&&veil>0){
-      const [r,g,b]=rgbOf(base);
-      const cx=.5*vw-ox+dx,cy=.42*vh-oy+dy,rad=Math.max(.74*vw,.58*vh);
-      const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
-      grad.addColorStop(0,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${veil})`);
-      grad.addColorStop(1,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},0)`);
-      ctx.fillStyle=grad;ctx.fillRect(dx,dy,w,h);
-    }
+    if(Number.isFinite(veil)&&veil>0)
+      blob(base,.5,.54,Math.min(600,.48*vw)/vw,.32,veil);
   }
   function attach(host,rule){
     if(attached.has(host)||attached.size>=MAX_VIEWS)return;
@@ -13299,15 +13334,17 @@ const LiquidGlassStudio=(()=>{
           shadowOffset:22*lerp(0.5,1,pc),
           strength:1,
           /* Adapter optics only (engine/shader untouched): a wider,
-             deeper bend zone and a thicker, brighter rim than the
-             token defaults alone gave, so edges visibly displace at
-             the lens edge instead of merely blurring. */
+             deeper bend zone and a thick, bright rim, so edges
+             visibly displace and catch light at the lens edge
+             instead of merely blurring. The specular floor keeps a
+             saved low-specular palette from thinning the rim away. */
           tune:{
-            rim:clamp(specular/88,0,1.6)*1.45,
-            rimWidth:1.7,
-            inner:1.35,
-            reflection:1.25,
-            caustic:1.4,
+            rim:clamp(specular/88,.55,1.6)*1.95,
+            rimWidth:2.7,
+            fresnel:2.4,
+            inner:1.5,
+            reflection:1.4,
+            caustic:1.6,
             saturation:clamp(saturate/100*1.12,0.4,2.4),
             bendDepth:clamp(bezelTok/12,0.2,2.5)*1.55,
             bendCurve:1.25,
@@ -13336,11 +13373,12 @@ const LiquidGlassStudio=(()=>{
             paint:back=>paintBackdrop(rec,back,padX,padTop),
             refract:lerp(58,48,pc)*clamp(refraction/14,0,2.2),
             magnify:0.05,dispersion:0.22,
-            blurCenter:0.12,blurEdge:1.5,
+            blurCenter:0,blurEdge:1.3,
             /* rule.frost/blur are the defaults; the user's liquid
-               opacity/blur tokens scale them around those defaults */
-            frost:clamp((rule.frost??0.2)*clamp(liquidOpacity/58,0.35,1.8),0,0.85),
-            blur:Math.min((rule.blur??0.9)*clamp(blurTok/18,0,2.5),16),
+               opacity/blur tokens scale them around those defaults,
+               capped per rule so a saved milky palette stays clear */
+            frost:clamp((rule.frost??0.12)*clamp(liquidOpacity/58,0.35,1.8),0,rule.cap??0.85),
+            blur:Math.min((rule.blur??0.35)*clamp(blurTok/18,0,2.5),rule.blurCap??16),
           };
         }
         return lens;
