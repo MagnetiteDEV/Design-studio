@@ -1636,6 +1636,73 @@ body.reduced-motion .rx *{animation:none!important;transition:none!important}
 .epr-tile .epr-bar>button{font-size:24px}
 .pv-emoji-wrap{display:flex;flex-direction:column;gap:8px}
 #view-builder .scr .pv-emoji-btn{font-size:28px;line-height:1}
+/* ---------- language switch + button alignment (FA/EN) ---------- */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;flex:none;
+  background:color-mix(in oklab,var(--chrome-text) 6%,transparent)}
+.lang-switch button{min-height:38px;min-width:52px;padding:6px 14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13.5px;font-weight:700;color:var(--chrome-muted);line-height:1.2;white-space:nowrap}
+.lang-switch button[aria-pressed="true"]{background:var(--chrome-panel2);color:var(--chrome-text);
+  font-weight:800;box-shadow:0 2px 10px rgba(20,24,60,.16)}
+/* every chrome button sits on the same baseline: equal height,
+   centred label, no baseline drift between neighbours */
+#topbar{align-items:center;padding-inline:10px}
+#topbar .icon-btn{width:44px;height:44px}
+.main-tabs{align-items:center}
+.main-tabs button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.2}
+.copy-main{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.2}
+.tbtn,.gchip,.pchip,.code-tab,.gauge-chips button,.ds-seg button{min-height:44px}.ds-seg button,.more-tags .gchip{
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.25;text-align:center}
+.tbtn,.gchip{min-height:44px}
+.code-tab{min-height:44px}
+.copybtn,.dlbtn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.2}
+#view-builder .bar{align-items:stretch}
+#view-builder .bar>*{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.25;text-align:center}
+#view-builder .bar select{min-height:44px}
+#view-builder .tabs{align-items:stretch}
+#view-builder .tiles .bx{text-align:center;line-height:1.3}
+#view-builder .row4 .bx{width:100%}
+#view-builder .pv-head{align-items:center}
+#view-builder .pv-head .bx{min-height:44px}
+.adv-tools{align-items:stretch}
+.adv-tools .tbtn,.adv-tools .prop select{min-height:48px}
+.stage-head{align-items:center}
+.stage-head .c-btn{min-height:40px}
+.cat-head .ds-seg{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.searchbox{align-items:center}
+.seg-big button,.c-seg button{display:inline-flex;align-items:center;justify-content:center;line-height:1.25}
+.gauge-toggle-row .mini-switch{flex:none}
+.sel-chip button{display:inline-flex;align-items:center;justify-content:center}
+.sheet-head{align-items:center}
+.sheet-head .icon-btn{width:44px;height:44px}
+/* English mode: true LTR, Latin type, logical alignment */
+html[lang="en"] body{--tool-font:"Inter","Manrope",system-ui,sans-serif;text-align:start}
+html[lang="en"] .hero h1,html[lang="en"] .cat-head h2,html[lang="en"] .code-hero h1{letter-spacing:-.02em}
+html[lang="en"] .note,html[lang="en"] .arch-lead,html[lang="en"] .dev-docs p,
+html[lang="en"] .dev-docs li{line-height:1.75}
+[dir="ltr"] .mini-switch[aria-checked="true"] i{transform:translateX(20px)}
+[dir="ltr"] .sh-switch[aria-checked="true"] i,
+[dir="ltr"] .rx-switch[aria-checked="true"] i{transform:translateX(20px)}
+[dir="ltr"] .sheet{box-shadow:24px 0 70px rgba(0,0,0,.3)}
+[dir="ltr"] .chev svg{transform:scaleX(-1)}
+[dir="ltr"] input[type=range]{direction:ltr}
+[dir="ltr"] .c-progress>i{background:linear-gradient(90deg,var(--chart-2),var(--primary))}
+[dir="ltr"] .tile{text-align:start}
+[dir="ltr"] .look-card,[dir="ltr"] .copy-card,[dir="ltr"] .adv-toggle{text-align:start}
+[dir="ltr"] .acc>button{text-align:start}
+[dir="ltr"] .epr-preview .en{text-align:start}
+@media(max-width:1080px){
+  #topbar{padding-inline:8px;gap:6px}
+  #topbar .brand{font-size:15px}
+  .lang-switch button{min-width:44px;padding:6px 10px;min-height:40px}
+  .copy-main{min-height:44px;padding:8px 16px}
+  #dock button{line-height:1.2}
+}
+@media(max-width:520px){
+  #topbar .brand .brand-name{display:none}
+  .lang-switch button{min-width:40px;padding:6px 8px}
+}
+
 </style>
 
 </head>
@@ -1682,7 +1749,779 @@ body.reduced-motion .rx *{animation:none!important;transition:none!important}
      GlassStudio.registerExporter({...})
    ================================================================ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const faNum=n=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2});
+/* ================================================================
+   Module 0 — Language (FA/EN). Persian is the source language of
+   every registration; English mode translates the chrome through
+   this dictionary + a MutationObserver, flips dir/lang/font, and
+   gives the builder English defaults. User text (builder frame,
+   screen names, preset names) is never translated. Switching back
+   restores the exact Persian originals kept in the maps below.
+   ================================================================ */
+let LANG=(()=>{try{return localStorage.getItem("glass-studio-lang")==="en"?"en":"fa"}catch{return "fa"}})();
+const isEn=()=>LANG==="en";
+const EN_DICT={
+/* shell / nav */
+"استودیوی شیشه":"Glass Studio","طراحی":"Design","ظاهر":"Appearance","کتابخانه":"Library",
+"خروجی تم":"Theme export","کپی کد":"Copy code","بخش‌های ابزار":"Studio sections",
+"تیره کن":"Switch to dark","روشن کن":"Switch to light","کامپوننت":"Component",
+"جزئیات کامپوننت":"Component details","بستن":"Close","ساختن ظاهر":"Build the look",
+"شیشه‌ی مایع،":"Liquid glass,","به سلیقه‌ی تو.":"your way.",
+"یک ظاهر آماده انتخاب کن، با چند اسلایدر ساده تنظیمش کن، بعد کدش را کپی کن و در پروژه‌ات بچسبان. همین.":
+"Pick a ready-made look, tune it with a few simple sliders, then copy the code into your project. That is it.",
+"گام یک":"Step one","گام دو":"Step two","گام سه":"Step three",
+"یک ظاهر انتخاب کن":"Pick a look","هر کارت یک ظاهر کامل است: رنگ، شیشه و گوشه‌ها با هم.":
+"Each card is a complete look: colour, glass and corners together.",
+"به سلیقه‌ی خودت تنظیمش کن":"Make it yours",
+"فقط همین چند تا؛ پیش‌نمایش همان لحظه عوض می‌شود.":
+"Just these few controls; the preview updates instantly.",
+"کدش رو بگیر":"Get the code","روی هر کارت بزن تا کدش کپی شود.":
+"Tap any card to copy its code.",
+"خروجی‌های بیشتر و کد کامل":"More exports and the full code",
+"تنظیمات پیشرفته":"Advanced settings",
+"همه‌ی توکن‌ها، پریست‌های شخصی و جزئیات ریز اینجاست؛ برای شروع لازمش نداری.":
+"All tokens, personal presets and fine details live here; you do not need them to start.",
+"جستجو در تنظیمات: بلور، سایه، فونت…":"Search settings: blur, shadow, font…",
+"جستجو در تنظیمات پیشرفته":"Search advanced settings",
+"پس‌زمینه‌ی پیش‌نمایش":"Preview backdrop","صحنه‌ی طبیعی":"Nature scene","مش رنگی":"Colour mesh",
+"نویز":"Noise","ساده":"Plain","عرض دسکتاپ":"Desktop width","عرض گوشی":"Phone width",
+"ظاهر شانسی":"Random look","بازنشانی همه‌چیز":"Reset everything",
+"پیش‌نمایش زنده":"Live preview","رنگ سفارشی":"Custom colour","تیره":"Dark","روشن":"Light",
+/* looks */
+"اقیانوس آرام":"Calm Ocean","روشن، آبی و تمیز؛ مثل خود glasscn":"Light, blue and clean; like glasscn itself",
+"غروب گرم":"Warm Sunset","تیره با نور نارنجی و بنفش":"Dark with orange and violet light",
+"نعنایی تازه":"Fresh Mint","روشن و سبز، گوشه‌های نرم":"Light and green, soft corners",
+"تیره‌ی مینیمال":"Minimal Dark","دودی و بی‌رنگ، برای تمرکز":"Smoky and colourless, for focus",
+"اسطوخودوس":"Lavender","بنفش ملایم با شیشه‌ی کریستالی":"Soft violet with crystal glass",
+"گیلاسی":"Cherry","تیره، قرمز و پررنگ":"Dark, red and vivid",
+"شن و کهربا":"Sand & Amber","گرم و مات، حس کاغذ و خاک":"Warm and matte, a paper-and-earth feel",
+"شانسی":"Random","یه ترکیب تصادفی بساز":"Build a random combination",
+/* theme gauges */
+"رنگ اصلی":"Accent colour","رنگ دکمه‌ها، نمودارها و نور پس‌زمینه از این می‌آید.":
+"Buttons, charts and the backdrop glow take their colour from this.",
+"بلور شیشه":"Glass blur","چقدر پشت کارت‌ها محو شود؛ بیشتر یعنی شیشه‌ی یخ‌زده‌تر.":
+"How much the backdrop blurs behind cards; more means frostier glass.",
+"شفافیت کارت‌ها":"Card transparency",
+"بیشتر یعنی پس‌زمینه از پشت کارت بیشتر دیده می‌شود.":
+"More means the backdrop shows through the cards more.",
+"گردی گوشه‌ها":"Corner radius","گوشه‌های کارت و دکمه چقدر گرد باشند.":
+"How round card and button corners are.",
+"سرعت حرکت":"Motion speed","انیمیشن دکمه‌ها و لغزش قرص‌ها چقدر تند باشد.":
+"How fast buttons animate and pills slide.",
+"اندازه‌ی کنترل‌ها":"Control size","دکمه‌ها و ردیف‌ها چقدر بزرگ و راحت باشند.":
+"How large and comfortable buttons and rows are.",
+"روشن یا تیره؟":"Light or dark?","حالت کلی صفحه؛ کد هر دو حالت را با هم می‌دهد.":
+"The overall scheme; the code ships both together.",
+"پس‌زمینه":"Backdrop","شیشه روی پس‌زمینه زنده می‌شود؛ روی رنگ خالی فقط یک باکس خاکستری است.":
+"Glass comes alive over a backdrop; on a flat colour it is just a grey box.",
+"آرورا":"Aurora","قرمز":"Red","نارنجی":"Orange","زرد":"Yellow","سبز":"Green",
+"فیروزه‌ای":"Teal","آبی":"Blue","بنفش":"Violet","صورتی":"Pink",
+"کم":"Low","متوسط":"Medium","زیاد":"High","کم (مات‌تر)":"Low (more matte)",
+"زیاد (شفاف‌تر)":"High (more transparent)","تیز":"Sharp","گرد":"Round","آرام":"Calm",
+"سریع و فنری":"Fast & springy","فشرده":"Compact","معمولی":"Regular","راحت و بزرگ":"Roomy & large",
+"راحت":"Comfortable","پیش‌فرض":"Default","روشن است":"On","خاموش است":"Off",
+"روشن":"Light","خاموش":"Off","متن دلخواه":"Custom text",
+/* legibility */
+"خوانایی متن روی شیشه":"Text legibility on glass","تخمین خوانایی":"Legibility estimate",
+"تخمین خوانایی (بدترین حالت روی آرورا)":"Legibility estimate (worst case over aurora)",
+"متن روی پنل ملایم":"Text on subtle panel","متن روی پنل پیش‌فرض":"Text on default panel",
+"متن روی پنل قوی":"Text on strong panel","متن روی liquid":"Text on liquid",
+"متن دوم روی پنل":"Secondary text on panel","برچسب اکسنت":"Accent label",
+"اکسنت روی زمینه":"Accent on ground","برچسب prominent":"Prominent label",
+"دکمه‌ی tinted":"Tinted button","دکمه‌ی destructive":"Destructive button",
+/* exporters */
+"متغیرهای رنگ و شیشه":"Colour & glass variables","توکن‌های CSS برای هر پروژه‌ای.":
+"CSS tokens for any project.","برای React و shadcn":"For React & shadcn",
+"کد ThemeScope با همین ظاهر؛ در کامپوننتت بچسبان.":
+"ThemeScope code with this look; paste it into your component.",
+"کد React کپی شد":"React code copied","دستور نصب":"Install command",
+"دستور نصب کامپوننت‌ها":"Component install command",
+"در ترمینال پروژه‌ات اجرا کن تا کامپوننت‌های انتخابی بیایند.":
+"Run it in your project terminal to bring in the selected components.",
+"دستور نصب کپی شد؛ در ترمینال اجراش کن":"Install command copied; run it in your terminal",
+"CSS آماده‌ی استفاده":"Ready-to-use CSS","برای سایت معمولی (CSS)":"For a plain site (CSS)",
+"کلاس‌های آماده‌ی شیشه؛ در فایل CSS پروژه‌ات بچسبان.":
+"Ready glass classes; paste them into your project CSS file.",
+"کد CSS کپی شد؛ در فایل استایل پروژه‌ات بچسبان":"CSS copied; paste it into your stylesheet",
+"پیکربندی (JSON)":"Configuration (JSON)",
+"همه‌ی تنظیمات و گیج‌ها؛ برای ذخیره و وارد کردن دوباره.":
+"All settings and gauges, for saving and re-importing.",
+"اندروید (Compose)":"Android (Compose)","رنگ و گردی برای Material 3.":
+"Colour and radius for Material 3.","رنگ‌های روشن و تیره و یک کارت شیشه‌ای.":
+"Light and dark colours plus a glass card.",
+"توکن‌ها با رنگ hex برای ابزارهای دیگر.":"Tokens with hex colours for other tools.",
+"آیتم تم shadcn (registry)":"shadcn theme item (registry)",
+"registry:theme با هر 109 توکن؛ با shadcn add نصبش کن.":
+"registry:theme with all 109 tokens; install it with shadcn add.",
+"کد اشتراک تم":"Theme share code",
+"این کد را بفرست؛ گیرنده در تنظیمات پیشرفته واردش می‌کند و همان تم را می‌گیرد.":
+"Send this code; the recipient pastes it in advanced settings and gets the same theme.",
+"کد اشتراک تم کپی شد":"Theme share code copied","کپی کن":"Copy","کپی شد ✓":"Copied ✓",
+"کدت آماده‌ست.":"Your code is ready.",
+"هر تغییری که در «ظاهر» دادی همین حالا در این کد هست. یکی را انتخاب کن و کپی کن.":
+"Every change you made in Appearance is already in this code. Pick one and copy it.",
+"خروجی‌های بیشتر":"More exports",
+"برای وقتی جزئیات بیشتری می‌خواهی: همه‌ی قالب‌ها، دانلود فایل و وارد کردن پیکربندی.":
+"For when you want more detail: every format, file download and config import.",
+"نوع خروجی":"Export type","مجموعه‌ی کامل توکن‌ها":"Full token set",
+"خاموش: فقط توکن‌هایی که تغییر داده‌ای.":"Off: only the tokens you changed.",
+"مدیر بسته":"Package manager","از کاتالوگ کامپوننت انتخاب کن.":"Pick components from the catalog.",
+"دانلود":"Download","کد خروجی":"Exported code",
+"وارد کردن پیکربندی (JSON را بچسبان)":"Import configuration (paste JSON)",
+"JSON ورودی":"Input JSON","اعمال پیکربندی":"Apply configuration",
+"پیکربندی اعمال شد":"Configuration applied",
+"JSON معتبر نیست؛ خروجی همین ابزار را بچسبان":"Not valid JSON; paste this studio's own export",
+"کد در کلیپ‌بورد کپی شد":"Code copied to clipboard","کد صفحه کپی شد":"Page code copied",
+"کد کپی شد":"Code copied",
+/* library */
+"کامپوننت‌ها":"Components",
+"آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.":
+"ready, all in the look you built. Tap any of them to see it large, tune its gauges and add it to your code.",
+"سیستم طراحی":"Design system",
+"جستجو در همه‌ی دسته‌ها: دکمه، نمودار، dock…":"Search every group: button, chart, dock…",
+"جستجوی کامپوننت":"Search components","دسته‌ها":"Groups",
+"منوی دسته‌های کامپوننت":"Component group menu","همه‌ی کامپوننت‌ها":"All components",
+"همه":"All","فرم‌ها":"Forms","نمایش":"Display","ناوبری":"Navigation","پنجره و منو":"Overlays & menus",
+"داده و نمودار":"Data & charts","چت و هوش مصنوعی":"Chat & AI","بلاک‌ها":"Blocks",
+"ابزارهای کمکی":"Utilities","سطوح و شیشه":"Surfaces & glass","تایپوگرافی":"Typography",
+"کنترل‌ها":"Controls","لایه‌های شناور":"Floating layers","چت":"Chat",
+"بلاک‌ها (صفحه کامل)":"Blocks (full page)","در کد":"In code",
+"از کد بردار":"Remove from code","افزودن به کد":"Add to code","مستندات":"Docs",
+"صحنه‌ی کامپوننت انتخابی":"Selected component stage","بازنشانی گیج‌ها":"Reset gauges",
+"هر گیج را حرکت بده؛ همین کامپوننت، پیش‌نمایش و همه‌ی خروجی‌های کد همان لحظه به‌روز می‌شوند.":
+"Move any gauge; this component, the preview and every code export update instantly.",
+"گونه":"Variant","شکل آماده‌ی این کامپوننت.":"The ready-made shape of this component.",
+"اندازه":"Size","اندازه‌ی کلی کامپوننت.":"The overall size of the component.",
+"کوچک":"Small","بزرگ":"Large","برچسب":"Label","متن دلخواه روی کامپوننت.":
+"Custom text on the component.","غیرفعال":"Disabled",
+"حالت خاموش و غیرقابل کلیک را ببین.":"Preview the off, unclickable state.",
+"گیج‌های این کامپوننت به پیش‌فرض برگشتند":"This component's gauges are back to defaults",
+"به کد اضافه شد؛ در «گرفتن کد» دستور نصبش هست":"Added to code; its install command is in Get the code",
+"از کد برداشته شد":"Removed from code",
+/* shadcn / radix panels */
+"درباره‌ی Radix Primitives":"About Radix Primitives",
+"بدون ظاهر؛ رفتار و دسترس‌پذیری":"Headless: behaviour & accessibility",
+"Radix خودش هیچ ظاهری ندارد: کیبورد، مدیریت فوکوس و WAI-ARIA آماده است و ظاهر را تو می‌سازی. ظاهر دموهای این صفحه مال همین استودیوست و با گیج‌های هر کامپوننت عوض می‌شود. پایه‌ی رفتار shadcn/ui هم همین پریمیتیوهاست؛ آنجا ظاهر آماده رویشان نشسته، اینجا خودِ رفتار را می‌بینی.":
+"Radix ships no look of its own: keyboard, focus management and WAI-ARIA are ready, and you build the appearance. The demo skin on this page is the studio's own and changes with each component's gauges. shadcn/ui sits on these same primitives; there a ready look covers them, here you see the behaviour itself.",
+"نصب پیشنهادی:":"Recommended install:","مستندات Radix":"Radix docs","ریپو (MIT، © WorkOS)":"Repo (MIT, © WorkOS)",
+"انتخاب‌های ساده‌ی shadcn":"Simple shadcn choices","سه انتخاب ساده":"Three simple choices",
+"لازم نیست دستشان بزنی؛ پیش‌فرض‌ها برای بیشتر پروژه‌ها درست‌اند. هر انتخاب روی دموها و دستور نصب اثر می‌گذارد.":
+"You do not have to touch them; the defaults are right for most projects. Each choice affects the demos and the install command.",
+"پایه‌ی رفتار":"Behaviour base","سبک ظاهری":"Visual style","جهت متن":"Text direction",
+"برای فارسی راست‌به‌چپ؛ اگر پروژه‌ات انگلیسی است چپ‌به‌راست را بزن.":
+"Right-to-left for Persian; pick left-to-right if your project is in English.",
+"راست‌به‌چپ (فارسی)":"Right-to-left (Persian)","چپ‌به‌راست":"Left-to-right",
+"استاندارد":"Standard","سبک":"Lightweight","دسترس‌پذیر":"Accessible",
+"همان پایه‌ی همیشگی shadcn؛ اگر مطمئن نیستی همین را نگه دار.":
+"The usual shadcn base; keep it if you are unsure.",
+"پایه‌ی تازه‌تر و سبک‌تر؛ رفتار همان است، وابستگی کمتر.":
+"The newer, lighter base; same behaviour, fewer dependencies.",
+"برای کیبورد و صفحه‌خوان قوی‌ترین گزینه است.":"The strongest option for keyboard and screen readers.",
+"نوا (تازه)":"Nova (new)","گوشه‌های نرم‌تر و فاصله‌ی راحت‌تر؛ پیش‌فرض تازه‌ی shadcn.":
+"Softer corners and roomier spacing; shadcn's new default.",
+"وگا":"Vega","کمی جمع‌وجورتر و کلاسیک‌تر از نوا.":"A little tighter and more classic than Nova.",
+"نیویورک (کلاسیک)":"New York (classic)","سبک قدیمی: گوشه‌ی تیزتر و چگالی فشرده‌تر.":
+"The old style: sharper corners and denser spacing.",
+"مستندات همین پایه:":"Docs for this base:","سبک فعلی در components.json:":"Current style in components.json:",
+/* more sources */
+"منابع بیشتر":"More sources",
+"سیستم‌های طراحی معروف دیگری که هنوز در استودیو نیستند؛ برای ایده گرفتن و مقایسه، با لینک سایت رسمی هرکدام.":
+"Other well-known design systems that are not in the studio yet; for ideas and comparison, each with its official site.",
+"کامپوننت":"Component","لحن و متن":"Voice & tone","کیت طراح":"Designer kit","سورس باز":"Open source",
+"هنوز اضافه نشده":"Not added yet","سایت رسمی ↗":"Official site ↗",
+"چیزی با این جستجو پیدا نشد؛ کلمه‌ی دیگری امتحان کن.":
+"Nothing matched this search; try another word.",
+"این‌ها فقط لینک‌اند و داخل استودیو اجرا نمی‌شوند؛ هرکدام را باز کن، ببین و اگر خوشت آمد بگو تا به‌عنوان سیستم تازه اضافه‌اش کنیم. برچسب‌ها می‌گویند هر سیستم چه دارد: کامپوننت آماده، راهنمای لحن و متن، کیت طراح (فایل فیگما و مانندش) یا سورس باز.":
+"These are links only and do not run inside the studio; open any of them, and if you like it, ask to have it added as a new system. The tags say what each system offers: ready components, voice-and-tone guidance, a designer kit (Figma files and the like), or open source.",
+"در استودیو هست:":"Already in the studio:",
+"(shadcn/ui و Radix در فهرست منبع هم هستند)":"(shadcn/ui and Radix are in the source list too)",
+"جستجو: داشبورد، Tailwind، سازمانی…":"Search: dashboard, Tailwind, enterprise…",
+"جستجو در منابع بیشتر":"Search more sources","فیلتر برچسب":"Tag filter",
+"گزیده از فهرست":"Curated from the",
+"(alexpate، مجوز Unlicense)؛ فهرست کامل حدود 200 سیستم دارد و بیشترشان سیستم برند شرکت‌ها هستند، برای همین فقط معروف‌ترین و قابل‌استفاده‌ترین‌هایشان اینجا آمده‌اند.":
+"(alexpate, Unlicense); the full list has about 200 systems, mostly company brand systems, so only the best-known, reusable ones are shown here.",
+"کامپوننت‌های React کامل با هوک و فرم؛ برای داشبورد و پنل سریع.":
+"Complete React components with hooks and forms; for fast dashboards and panels.",
+"کامپوننت‌های React دسترس‌پذیر با ظاهر آماده و تم‌پذیر.":
+"Accessible React components with a ready, themeable look.",
+"کلاس‌های آماده روی Tailwind؛ سریع، ساده و بدون جاوااسکریپت اضافه.":
+"Ready classes on Tailwind; fast, simple, no extra JavaScript.",
+"کامپوننت‌های React خوش‌ظاهر با Tailwind و انیمیشن نرم.":
+"Good-looking React components with Tailwind and smooth animation.",
+"پیاده‌سازی متریال گوگل در React؛ از رایج‌ترین انتخاب‌ها.":
+"Google's Material implemented in React; one of the most common choices.",
+"پایه‌ی بدون ظاهر MUI؛ رفتار آماده است و ظاهر را خودت می‌سازی.":
+"MUI's headless base; behaviour is ready, you build the look.",
+"سیستم سازمانی علی‌بابا؛ جدول و فرم‌های پیچیده‌ی اداری.":
+"Alibaba's enterprise system; complex admin tables and forms.",
+"وب‌کامپوننت استاندارد؛ در هر فریم‌ورکی یا بدون فریم‌ورک کار می‌کند.":
+"Standard web components; works in any framework or none.",
+"زبان طراحی گیت‌هاب؛ تمیز و کاربردی برای ابزار توسعه‌دهنده.":
+"GitHub's design language; clean and practical for developer tools.",
+"برای ساخت اپ و پنل مدیریت فروشگاه‌های شاپیفای.":
+"For building Shopify store apps and admin panels.",
+"سیستم IBM برای محصولات سازمانی و داده‌محور.":
+"IBM's system for enterprise, data-heavy products.",
+"سیستم ادوبی برای نرم‌افزارهای خلاقانه‌ی حرفه‌ای.":
+"Adobe's system for professional creative software.",
+"سیستم مایکروسافت برای اپ‌های ویندوز و آفیس.":
+"Microsoft's system for Windows and Office apps.",
+"سیستم اتلسیان (جیرا و کانفلوئنس) برای ابزارهای تیمی.":
+"Atlassian's system (Jira and Confluence) for team tools.",
+"استاندارد دولت بریتانیا؛ نمونه‌ی سادگی و دسترس‌پذیری.":
+"The UK government standard; a model of simplicity and accessibility.",
+"سیستم ردهت برای پنل‌های سازمانی و ابری.":
+"Red Hat's system for enterprise and cloud panels.",
+"برای داشبوردهای داده و جستجو، مثل کیبانا.":
+"For data and search dashboards, like Kibana.",
+"کامپوننت‌های داده‌محور پالانتیر برای اپ‌های دسکتاپ پیچیده.":
+"Palantir's data-dense components for complex desktop apps.",
+"سیستم سگمنت؛ ساده و آماده برای پنل‌های وب.":
+"Segment's system; simple and ready for web panels.",
+"سیستم اوبر؛ کامپوننت React با تم‌پذیری بالا.":
+"Uber's system; highly themeable React components.",
+"سیستم سیلزفورس برای CRM و اپ‌های سازمانی.":
+"Salesforce's system for CRM and enterprise apps.",
+"سیستم بایت‌دنس؛ کامل، تم‌پذیر و مناسب محصول سازمانی.":
+"ByteDance's system; complete, themeable, suited to enterprise products.",
+"سیستم بایت‌دنس برای React و Vue با کیت طراحی.":
+"ByteDance's system for React and Vue, with a design kit.",
+"سیستم تنسنت؛ چندفریم‌ورکی و سازمانی.":
+"Tencent's system; multi-framework and enterprise-grade.",
+};
+Object.assign(EN_DICT,{
+/* builder */
+"صفحه‌ساز":"Page builder","طراحی صفحه":"Design a page","رنگ و ظاهر":"Colour & look",
+"▶ امتحان کن":"▶ Try it","امتحان کن":"Try it","+ صفحه":"+ Screen","صفحه‌ها":"Screens",
+"افزودن":"Add","قالب آماده":"Ready templates","تیتر":"Heading","متن":"Text","دکمه":"Button",
+"ورودی":"Input","سوییچ":"Switch","کارت":"Card","جداکننده":"Divider","ایموجی":"Emoji",
+"ورود":"Login","پروفایل":"Profile","تنظیمات":"Settings","اندروید":"Android","وب":"Web",
+"یک جزء یا قالب آماده اضافه کن.":"Add a component or a ready template.",
+"+ افزودن جزء":"+ Add component","بستن":"Close","گرفتن کد":"Get the code",
+"ساده":"Simple","صفحه و پروژه":"Screen & project","تغییر نام صفحه":"Rename screen",
+"حذف صفحه":"Delete screen","دانلود پروژه":"Download project","باز کردن پروژه":"Open project",
+"ساخت جزء سفارشی":"Build a custom component",
+"به جای متن، {text} بگذار. فقط HTML لازم است.":"Put {text} where the text goes. Only HTML is required.",
+"نام":"Name","ثبت جزء":"Register component",
+"روی یک جزء در صفحه بزن تا ویرایشش کنی.":"Tap a component on the page to edit it.",
+"رفتن به صفحه":"Go to screen","هیچ‌کدام":"None","کپی":"Copy","حذف":"Delete","تمام":"Done",
+"بالا":"Up","پایین":"Down","برگشت":"Undo","دوباره":"Redo","بازگشت":"Back",
+"→ بازگشت":"← Back","خروج از پیش‌نمایش":"Exit preview","این صفحه خالی است.":"This screen is empty.",
+"این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها، سوییچ‌ها و انتخابگر ایموجی کار می‌کنند.":
+"This preview is live; linked buttons take you to other screens, and inputs, switches and the emoji picker work.",
+"این دکمه به صفحه‌ای وصل نیست":"This button is not linked to a screen",
+"ذخیره نشد؛ پروژه را دانلود کن":"Could not save; download the project",
+"نام و HTML لازم است":"Name and HTML are required","فایل پروژه معتبر نیست":"Not a valid project file",
+"انتخاب ایموجی":"Pick an emoji","خانه":"Home","خوش آمدی":"Welcome","ایمیل":"Email","ادامه":"Continue",
+"عنوان صفحه":"Page title","یک توضیح کوتاه":"A short description","اعلان‌ها":"Notifications",
+"محتوای کارت":"Card content",
+/* advanced settings chrome */
+"رنگ و پریست‌ها":"Colour & presets","رنگ (Colour)":"Colour","شیشه‌ی محتوا (Material)":"Content glass (Material)",
+"دکمه‌های شناور (Liquid)":"Floating buttons (Liquid)","لبه و نور (Rim)":"Rim & light",
+"عمق و سایه (Depth)":"Depth & shadow","گوشه‌ها (Shape)":"Corners (Shape)",
+"چگالی و لمس (Density)":"Density & touch","حرکت (Motion)":"Motion",
+"پس‌زمینه‌ی آرورا (Aurora)":"Aurora backdrop","فونت‌ها (Fonts)":"Fonts","نوشته‌ها (Type)":"Type",
+"دسترس‌پذیری و خوانایی":"Accessibility & legibility","بازنشانی":"Reset",
+"حالت رنگ (scheme)":"Colour scheme","پالت (13 پالت سند)":"Palette (13 documented palettes)",
+"رنگ سفارشی — hue":"Custom colour — hue","hue سفارشی":"Custom hue","شدت رنگ (chroma)":"Colour intensity (chroma)",
+"هارمونی رنگ":"Colour harmony","متریال":"Material","فرم گوشه‌ها":"Corner shape","حرکت":"Motion",
+"چگالی":"Density","تایپ":"Type","فونت بوم (فارسی)":"Canvas font (Persian)",
+"کپی کد اشتراک":"Copy share code","کد اشتراک را اینجا بچسبان…":"Paste the share code here…",
+"کد اشتراک ورودی":"Incoming share code","اعمال کد":"Apply code",
+"هر 109 توکن glasscn در گروه‌های زیر هست؛ رنگ‌ها از پالت می‌آیند مگر خودت عوضشان کنی.":
+"All 109 glasscn tokens are in the groups below; colours come from the palette unless you change them.",
+"پریست‌های من":"My presets","نام پریست من…":"My preset name…","نام پریست":"Preset name",
+"ذخیره":"Save","بارگذاری":"Load","حذف":"Delete",
+"هنوز پریستی ذخیره نکرده‌ای؛ تنظیمات فعلی را با یک نام نگه دار.":
+"No presets saved yet; keep the current settings under a name.",
+"کاهش شفافیت":"Reduce transparency","هر پنل تقریباً مات می‌شود؛ clarity کف 0.9 می‌گیرد.":
+"Every panel becomes almost opaque; clarity gets a 0.9 floor.",
+"کاهش برق‌های تند":"Reduce harsh highlights","لبه‌های روشن و فلش فشار حذف می‌شوند.":
+"Bright rims and the press flash are removed.",
+"نمایش حاشیه‌ی کنترل‌ها":"Show control borders","لبه‌ی کنترل‌های شناور واضح‌تر می‌شود.":
+"Floating control edges become clearer.",
+"اپتیک شکست نور":"Refraction optics","فقط Chromium؛ Safari و Firefox نسخه‌ی diffuse را می‌گیرند.":
+"Chromium only; Safari and Firefox get the diffuse version.",
+"نور دنبال‌کننده‌ی اشاره‌گر":"Pointer-following light",
+"زاویه‌ی نور لبه با حرکت اشاره‌گر روی بوم می‌چرخد.":
+"The rim light angle rotates with the pointer over the canvas.",
+"کاهش حرکت":"Reduce motion","رانش آرورا و گذارها ساکن می‌شوند.":
+"Aurora drift and transitions become still.",
+"حروف تیتر":"Heading case","همان‌طور که نوشته شده":"As written","بزرگ (UPPERCASE)":"Uppercase",
+"اعداد":"Numerals","جدولی (tabular)":"Tabular","متناسب":"Proportional",
+"قدیمی (oldstyle)":"Oldstyle","صفر خط‌دار":"Slashed zero",
+"گروه بازنشانی شد":"Group reset","توکن به پیش‌فرض برگشت":"Token is back to its default",
+"تم اشتراکی اعمال شد":"Shared theme applied","این کد اشتراک خوانا نیست":"That share code is not readable",
+"تم اشتراکی بارگذاری شد":"Shared theme loaded","این پریست خوانا نیست":"That preset is not readable",
+"ذخیره نشد؛ حافظه‌ی مرورگر در دسترس نیست":"Could not save; browser storage is unavailable",
+"همه‌چیز به ظاهر «اقیانوس آرام» برگشت":"Everything is back to the Calm Ocean look",
+"یه ظاهر شانسی ساخته شد؛ اگه دوستش داشتی کدش رو بگیر":
+"A random look was built; grab its code if you like it",
+"رنگ سفارشی تو":"Your custom colour","از پالت می‌آید":"From the palette",
+"برگرد به پالت":"Back to palette",
+/* palettes / materials / shapes / motions / types / fonts */
+"سیستم":"System","غروب":"Dusk","اقیانوس":"Ocean","رز":"Rose","مریم‌گلی":"Sage","کهربا":"Amber",
+"گرافیت":"Graphite","اسطوخودوس":"Lavender","نعناع":"Mint","گیلاس":"Cherry","تالاب":"Lagoon",
+"شن":"Sand","نیمه‌شب":"Midnight","مشابه":"Analogous","سه‌گانه":"Triadic","مکمل":"Complementary",
+"مکمل شکافته":"Split complementary","تک‌رنگ":"Monochrome","یخ‌زده":"Frosted","زنده":"Vivid",
+"کریستال":"Crystal","دودی":"Smoked","مات":"Matte","بخار":"Vapor","نئون":"Neon","نرم":"Soft",
+"مربع":"Square","فنری":"Springy","چابک":"Snappy","ساکن":"Still","سیستمی":"System",
+"مدرن":"Modern","تحریریه‌ای":"Editorial","دوستانه":"Friendly","فنی":"Technical",
+"کلاسیک":"Classic","گروتسک":"Grotesque","وزیرمتن":"Vazirmatn","IBM Plex عربی":"IBM Plex Arabic",
+"نوتو کوفی":"Noto Kufi",
+/* token labels */
+"شفافیت پنل پیش‌فرض":"Default panel opacity","شفافیت قوی (دیالوگ و منو)":"Strong opacity (dialogs & menus)",
+"شفافیت ملایم":"Subtle opacity","شفافیت ضخیم":"Thick opacity","بلور پس‌زمینه (frost)":"Backdrop blur (frost)",
+"اشباع رنگ پشت شیشه":"Saturation behind glass","روشنایی پشت شیشه":"Brightness behind glass",
+"وضوح (clear ↔ tinted)":"Clarity (clear ↔ tinted)","برق سطحی (sheen)":"Surface sheen",
+"زاویه‌ی برق":"Sheen angle","شفافیت fill کنترل‌ها":"Control fill opacity",
+"شفافیت fill قوی":"Strong fill opacity","شفافیت جداکننده":"Separator opacity",
+"قدرت رنگ متن اکسنت":"Accent text colour strength","شفافیت liquid regular":"Liquid regular opacity",
+"بلور liquid":"Liquid blur","اشباع liquid":"Liquid saturation",
+"شفافیت liquid clear":"Liquid clear opacity","تیرگی زیر clear (dim)":"Dim under clear",
+"بلور clear":"Clear blur","شکست نور لبه (فقط Chromium)":"Edge refraction (Chromium only)",
+"پهنای لبه‌ی شکست (bezel)":"Refraction bezel width","فروست عمق اضافی":"Extra depth frost",
+"بلور عمق اضافی":"Extra depth blur","نور فشار انگشت":"Finger press light",
+"قدرت حالت غیرفعال پنجره":"Inactive window strength","شفافیت حاشیه":"Border opacity",
+"ضخامت حاشیه":"Border width","هایلایت لبه‌ی بالا":"Top rim highlight",
+"برق لبه‌ی نورگیر (specular)":"Specular rim shine","سایه‌ی لبه‌ی داخلی":"Inner rim shade",
+"زاویه‌ی نور مجازی":"Virtual light angle","فاصله‌ی سایه":"Shadow offset","نرمی سایه":"Shadow softness",
+"قدرت سایه":"Shadow strength","اسکریم پشت دیالوگ":"Dialog scrim","درخشش اکسنت داخل پنل":"Accent glow in panel",
+"عمق سایه روی محتوا":"Shadow depth over content","شعاع سطح (کارت و شیت)":"Surface radius (card & sheet)",
+"شعاع کنترل (ورودی و منو)":"Control radius (input & menu)",
+"شعاع دکمه (999 = کپسول)":"Button radius (999 = capsule)","شعاع نشان":"Badge radius",
+"ضخامت حلقه‌ی فوکوس":"Focus ring width","چگالی (ارتفاع و فاصله)":"Density (height & spacing)",
+"حداقل ناحیه‌ی لمس":"Minimum touch target","مدت گذار":"Transition duration",
+"فشردگی هنگام فشار":"Press squeeze","کشسانی فشار":"Press stretch","رشد liquid هنگام فشار":"Liquid press grow",
+"لنز شدن دستگیره":"Knob lensing","شفافیت حباب‌های آرورا":"Aurora blob opacity",
+"اندازه‌ی حباب‌ها":"Blob size","سرعت رانش آرورا":"Aurora drift speed","بلور اضافی آرورا":"Extra aurora blur",
+"مقیاس متن":"Text scale","نسبت رشد تیترها":"Heading growth ratio","ارتفاع خط متن":"Body line height",
+"فاصله‌ی حروف متن (em×100)":"Body letter spacing (em×100)","وزن متن":"Body weight",
+"وزن تیتر":"Heading weight","فاصله‌ی حروف تیتر (em×1000)":"Heading letter spacing (em×1000)",
+"ارتفاع خط تیتر":"Heading line height","وزن اعداد بزرگ":"Display numeral weight",
+"فاصله‌ی حروف اعداد (em×1000)":"Display letter spacing (em×1000)","طول خط متن بلند (ch)":"Long text line length (ch)",
+"فاصله‌ی زیرخط لینک (em×100)":"Link underline offset (em×100)",
+"رنگ اصلی (اکسنت)":"Primary colour (accent)","متن روی اکسنت":"Text on accent","حلقه‌ی فوکوس":"Focus ring",
+"رنگ نمودار 1":"Chart colour 1","رنگ نمودار 2":"Chart colour 2","رنگ نمودار 3":"Chart colour 3",
+"رنگ نمودار 4":"Chart colour 4","رنگ نمودار 5":"Chart colour 5","رنگ نمودار 6":"Chart colour 6",
+"رنگ نمودار 7":"Chart colour 7","رنگ نمودار 8 (دیگر)":"Chart colour 8 (other)",
+"حباب آرورا 1":"Aurora blob 1","حباب آرورا 2":"Aurora blob 2","حباب آرورا 3":"Aurora blob 3",
+"موفقیت":"Success","متن روی موفقیت":"Text on success","هشدار":"Warning","متن روی هشدار":"Text on warning",
+"اطلاع":"Info","متن روی اطلاع":"Text on info","زمینه‌ی صفحه":"Page background",
+"رنگ خود شیشه (frost)":"Glass tint (frost)","بافت دانه‌ای روی شیشه":"Grain texture on glass",
+"بدون بافت":"No texture","ریز":"Fine","درشت":"Coarse","سنگین":"Heavy",
+"رنگ fill کنترل‌ها":"Control fill colour","دستگیره‌ی سگمنت":"Segment thumb",
+"متن روی شیشه":"Text on glass","متن دوم روی شیشه":"Secondary text on glass",
+"متن سوم (placeholder)":"Tertiary text (placeholder)","متن چهارم (واترمارک)":"Quaternary text (watermark)",
+"دستگیره‌ی سوییچ و اسلایدر":"Switch & slider knob","رنگ لبه‌ی پنل":"Panel rim colour",
+"رنگ برق لبه و نور فشار":"Rim shine & press light colour","رنگ سایه":"Shadow colour",
+"منحنی حرکت (easing)":"Motion curve (easing)","خطی":"Linear","فونت متن":"Body font",
+"فونت تیتر":"Heading font","فونت اعداد بزرگ":"Display font","فونت کد":"Code font",
+"بزرگ (UPPER)":"Uppercase (UPPER)","حرف اول بزرگ":"Capitalize","شکست خط تیتر":"Heading line wrap",
+"متعادل (balance)":"Balanced (balance)","زیبا (pretty)":"Pretty (pretty)","معمولی":"Normal",
+"خط‌تیره‌ی خودکار":"Automatic hyphenation","خاموش (manual)":"Off (manual)","روشن (auto)":"On (auto)",
+"سبک اعداد":"Numeral style","جدولی با صفر خط‌دار":"Tabular with slashed zero",
+"ویژگی‌های OpenType":"OpenType features","ست سبکی 1 (ss01)":"Stylistic set 1 (ss01)",
+"اعداد جایگزین (cv11)":"Alternate numerals (cv11)","بدون لیگاتور":"No ligatures",
+/* dev docs + system switcher */
+"ظاهرها، توکن‌ها و کامپوننت‌ها از سیستم فعال ساخته می‌شوند؛ سیستم تازه با یک ثبت به این فهرست اضافه می‌شود.":
+"Looks, tokens and components are built from the active system; a new system joins this list with one registration.",
+"برای توسعه‌دهنده":"For developers",
+"این پلتفرم ماژولار است: افزودن قابلیت یعنی یک ثبت در رجیستری، بدون دست‌کاری هسته.":
+"This platform is modular: adding a capability means one registry entry, with no core changes.",
+"رجیستری، زمان‌بند rAF، استور و ذخیره‌سازی پریست‌ها.":"Registry, rAF scheduler, store and preset storage.",
+"اسکیمای کنترلی اعلامی؛ گیج تم و کامپوننت یک رندرر دارند.":
+"Declarative control schema; theme and component gauges share one renderer.",
+"اسکیمای توکن، اعمال CSS variable و پریست‌های نام‌دار.":
+"Token schema, CSS variable application and named presets.",
+"سیستم طراحی فعال، ظاهرها و گروه‌های کاتالوگ را تعیین می‌کند.":
+"The active design system defines looks and catalog groups.",
+"کاتالوگ، جستجو، شیت و نصب از ثبت کامپوننت ساخته می‌شود.":
+"Catalog, search, sheet and install are built from component registrations.",
+"بوم مرکب، صحنه‌ی کامپوننت و پس‌زمینه‌ها.":"Composite canvas, component stage and backdrops.",
+"نمای کد، کپی و دانلود از ثبت خروجی ساخته می‌شود.":
+"Code view, copy and download are built from exporter registrations.",
+"کامپوننت تازه:":"New component:","سیستم طراحی تازه:":"New design system:",
+"گیج تازه:":"New gauge:","خروجی تازه:":"New exporter:","ریپو":"Repo",
+"مثال کامل و آماده‌ی کپی:":"A complete, copy-ready example:",
+"کپی مثال ثبت کامپوننت":"Copy the component registration example",
+"مثال ثبت کامپوننت کپی شد":"Component registration example copied",
+"شیشه‌ی مایع (glasscn)":"Liquid glass (glasscn)",
+"لایه‌های material و liquid روی پس‌زمینه‌ی زنده؛ مدل مستند glasscn.app.":
+"Material and liquid layers over a living backdrop; the documented glasscn.app model.",
+});
+Object.assign(EN_DICT,{
+/* component gauges */
+"چرخش رنگ":"Hue rotation","رنگ این کامپوننت را نسبت به رنگ اصلی بچرخان.":
+"Rotate this component's colour relative to the accent.",
+"درجه":"deg","شفاف‌تر":"More transparent","مات‌تر":"More matte","کوچک‌تر":"Smaller","بزرگ‌تر":"Larger",
+"گوشه‌های این سطح چقدر گرد باشند.":"How round this surface's corners are.",
+"پشت این سطح چقدر محو شود.":"How much blurs behind this surface.",
+"ماتی سطح":"Surface opacity","بیشتر یعنی پس‌زمینه کمتر از پشتش دیده شود.":
+"More means less backdrop shows through it.",
+"ارتفاع و سایه":"Elevation & shadow","چقدر از صفحه فاصله گرفته به نظر برسد.":
+"How far above the page it appears to float.",
+"چسبیده":"Flat","شناور":"Floating","خیلی شناور":"Very floating",
+"گوشه‌های این کنترل چقدر گرد باشند.":"How round this control's corners are.",
+"کل کامپوننت چقدر بزرگ دیده شود.":"How large the whole component appears.",
+"واکنش و لغزش این کنترل چقدر تند باشد.":"How fast this control reacts and slides.",
+"از مربع تا کپسول کامل.":"From square to a full capsule.",
+"فاصله‌ی داخلی":"Inner padding","متن دکمه چقدر از لبه‌ها فاصله داشته باشد.":
+"How far the button text sits from the edges.",
+"جمع‌وجور":"Compact","پهن":"Wide","ارتفاع دکمه":"Button height",
+"برای لمس راحت‌تر، بلندترش کن.":"Make it taller for easier tapping.",
+"پشت دکمه‌ی شیشه‌ای چقدر محو شود.":"How much blurs behind the glass button.",
+"قدرت رنگ":"Colour strength","دکمه‌ی اصلی چقدر پررنگ باشد.":"How saturated the primary button is.",
+"فشردگی هنگام فشار":"Press squeeze","زیر انگشت چقدر جمع شود.":"How much it squeezes under the finger.",
+"کشسان":"Elastic","ملایم":"Gentle","بدون فشردگی":"No squeeze",
+"گوشه‌های کارت چقدر گرد باشند.":"How round the card's corners are.",
+"ماتی کارت":"Card opacity","بیشتر یعنی پس‌زمینه کمتر از پشت کارت دیده شود.":
+"More means less backdrop shows through the card.",
+"کارت چقدر شناور به نظر برسد.":"How floating the card appears.",
+"پشت کارت چقدر محو شود.":"How much blurs behind the card.",
+"محتوای کارت چقدر از لبه‌ها فاصله داشته باشد.":"How far card content sits from the edges.",
+"باز و راحت":"Open & roomy","اندازه‌ی دستگیره":"Thumb size","دایره‌ای که می‌کشی چقدر بزرگ باشد.":
+"How large the circle you drag is.","ضخامت ریل":"Track thickness","خط زیر دستگیره چقدر کلفت باشد.":
+"How thick the line under the thumb is.","باریک":"Thin","کلفت":"Thick",
+"ارتفاع ناحیه‌ی لمس":"Touch area height","کشیدن روی گوشی چقدر راحت باشد.":
+"How easy dragging is on a phone.","دستگیره چقدر نرم دنبال انگشت بیاید.":
+"How smoothly the thumb follows the finger.","پهنای سوییچ":"Switch width",
+"کپسول سوییچ چقدر پهن باشد.":"How wide the switch capsule is.","ارتفاع سوییچ":"Switch height",
+"سوییچ چقدر بلند باشد.":"How tall the switch is.","سرعت فنر":"Spring speed",
+"دستگیره چقدر تند به سمت دیگر بپرد.":"How fast the knob jumps to the other side.",
+"پهنای هر مقصد":"Width per destination","هر دکمه‌ی داک چقدر جا بگیرد.":
+"How much room each dock button takes.","ارتفاع داک":"Dock height","نوار شناور چقدر بلند باشد.":
+"How tall the floating bar is.","بلند":"Tall","دکمه‌ها چقدر از لبه‌ی کپسول فاصله داشته باشند.":
+"How far buttons sit from the capsule edge.","پشت داک چقدر محو شود.":"How much blurs behind the dock.",
+"سرعت لغزش قرص":"Pill slide speed","قرص انتخاب چقدر تند جابه‌جا شود.":
+"How fast the selection pill moves.","برچسب زیر آیکن‌ها":"Labels under icons",
+"اسم هر مقصد زیر آیکنش دیده شود.":"Show each destination's name under its icon.",
+"ارتفاع سگمنت":"Segment height","هر بخش چقدر بلند و قابل لمس باشد.":
+"How tall and tappable each segment is.","از مستطیل نرم تا کپسول کامل.":
+"From a soft rectangle to a full capsule.","سرعت لغزش":"Slide speed",
+"قرص انتخاب چقدر تند بلغزد.":"How fast the selection pill slides.",
+"ارتفاع تب‌ها":"Tab height","هر تب چقدر بلند باشد.":"How tall each tab is.",
+"گردی قرص":"Pill radius","قرص تب انتخابی چقدر گرد باشد.":"How round the selected tab pill is.",
+"قرص چقدر تند بین تب‌ها برود.":"How fast the pill moves between tabs.",
+"نشان چقدر کپسولی باشد.":"How capsule-like the badge is.",
+"متن نشان چقدر از لبه‌ها فاصله داشته باشد.":"How far badge text sits from the edges.",
+"گوشه‌های فیلد چقدر گرد باشند.":"How round the field's corners are.",
+"ارتفاع فیلد":"Field height","برای تایپ راحت‌تر، بلندترش کن.":"Make it taller for easier typing.",
+"قدرت پس‌زمینه":"Background strength","فیلد چقدر از شیشه جدا دیده شود.":
+"How distinct the field looks from the glass.","ضخامت نوار":"Bar thickness",
+"نوار پیشرفت چقدر کلفت باشد.":"How thick the progress bar is.",
+"اندازه‌ی آواتار":"Avatar size","دایره‌ی عکس چقدر بزرگ باشد.":"How large the photo circle is.",
+"گردی تولبار":"Toolbar radius","پشت تولبار چقدر محو شود.":"How much blurs behind the toolbar.",
+"کل تولبار چقدر بزرگ دیده شود.":"How large the whole toolbar appears.",
+"حلقه‌ی حرکت":"Move ring","بالای 100٪ دور دوم می‌زند.":"Above 100% it laps a second time.",
+"حلقه‌ی ورزش":"Exercise ring","حلقه‌ی ایستادن":"Stand ring","پیشرفت":"Progress",
+"ضخامت حلقه":"Ring thickness","تعداد نقطه‌ها":"Point count","ارتفاع نمودار":"Chart height",
+"مقدار":"Value","روند":"Trend","منفی یعنی افت.":"Negative means a drop.",
+"مقدار شاخص":"KPI value","تعداد هفته‌ها":"Week count","اندازه‌ی خانه":"Cell size",
+"تعداد ردیف‌ها":"Row count","مقدار گیج":"Gauge value","تیک هدف":"Target tick",
+"تعداد روزها":"Day count","جای نشانگر":"Marker position","گردی ویجت":"Widget radius",
+"بلور کپسول مشترک":"Shared capsule blur","سرعت نشانگر لغزنده":"Sliding indicator speed",
+"بلور خوشه":"Cluster blur","سرعت ادغام و جدا شدن":"Merge & split speed","سرعت مورف":"Morph speed",
+"گردی باکس":"Box radius","گردی حباب":"Bubble radius","گردی خانه‌ها":"Cell radius",
+"ارتفاع ایستگاه میانی":"Middle detent height","میزان جمع‌شدن":"Fold amount",
+"ارتفاع ریل":"Rail height","ارتفاع ناحیه":"Area height","پهنای حالت باز":"Expanded width",
+"بزرگ‌نمایی لنز":"Lens magnification","بزرگ‌نمایی وسط":"Centre magnification",
+"ارتفاع ردیف":"Row height","پهنای سایدبار":"Sidebar width","مدت چرخش صفحه":"Page turn duration",
+/* emoji picker */
+"انتخابگر ایموجی":"Emoji picker","ری‌اکشن سریع":"Quick reactions","همه‌ی ایموجی‌ها":"All emojis",
+"جستجو: قلب، گربه، pizza…":"Search: heart, cat, pizza…","جستجوی ایموجی":"Search emojis",
+"رنگ پوست":"Skin tone","دسته‌های ایموجی":"Emoji categories","فهرست ایموجی‌ها":"Emoji list",
+"اخیرها":"Recents","چهره‌ها":"Faces","مردم":"People","حیوانات و طبیعت":"Animals & nature",
+"خوراکی":"Food","فعالیت":"Activity","سفر و مکان":"Travel & places","اشیا":"Objects",
+"نمادها":"Symbols","پرچم‌ها":"Flags","خنده‌ی خوشحال":"Grinning face",
+"رنگ پوست پیش‌فرض":"Default skin tone","رنگ پوست روشن":"Light skin tone",
+"رنگ پوست روشن‌متوسط":"Medium-light skin tone","رنگ پوست متوسط":"Medium skin tone",
+"رنگ پوست تیره‌متوسط":"Medium-dark skin tone","رنگ پوست تیره":"Dark skin tone",
+"برای این جستجو ایموجی‌ای پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن.":
+"No emoji matched this search; try another word.",
+"هنوز ایموجی‌ای انتخاب نکرده‌ای؛ هرچه انتخاب کنی اینجا می‌ماند.":
+"You have not picked an emoji yet; whatever you pick stays here.",
+"این دسته خالی است.":"This category is empty.","اخیر":"Recent",
+"عرض انتخابگر":"Picker width","پنجره‌ی ایموجی چقدر پهن باشد.":"How wide the emoji window is.",
+"ارتفاع فهرست":"List height","ناحیه‌ی ایموجی‌ها چقدر بلند باشد و اسکرول بخورد.":
+"How tall the emoji area is before it scrolls.",
+"کوتاه":"Short","اندازه‌ی ایموجی":"Emoji size","هر ایموجی چقدر بزرگ دیده شود.":
+"How large each emoji appears.","ریز":"Tiny","درشت":"Large","ستون‌ها":"Columns",
+"در هر ردیف چند ایموجی بنشیند.":"How many emojis sit in each row.",
+"روشن / تیره / خودکار":"Light / dark / auto",
+"خودکار یعنی با ظاهر فعلی استودیو هماهنگ می‌شود.":"Auto follows the studio's current look.",
+"خودکار":"Auto","نمایش جستجو":"Show search","کادر جستجو با کلیدواژه‌ی فارسی و انگلیسی.":
+"Search box with Persian and English keywords.","نمایش پیش‌نمایش":"Show preview",
+"خط پایین پنجره: ایموجی انتخابی و اسمش.":"The window's bottom line: the picked emoji and its name.",
+"روی دست‌ها و آدم‌ها اعمال می‌شود؛ داخل خود انتخابگر هم عوض می‌شود.":
+"Applies to hands and people; it can also change inside the picker.",
+"حالت ری‌اکشن":"Reactions mode",
+"اول فقط یک نوار کوچک ری‌اکشن؛ با «همه» پنجره‌ی کامل باز می‌شود.":
+"Just a small reactions bar first; “All” opens the full window.",
+/* composite preview + common demo labels */
+"صفحه‌ی نمونه‌ی مرکب":"Composite sample screen","ژورنال":"Journal","جستجو":"Search",
+"امروز":"Today","هفته":"Week","ماه":"Month","زنجیره‌ی نوشتن":"Writing streak","حلقه":"Ring",
+"یادآوری عصر":"Evening reminder","یک تکان آرام، هر شب ساعت 21:00":"A gentle nudge, every night at 21:00",
+"فروست شیشه":"Glass frost","ترکیب هفته":"Week mix","نوشتن":"Writing","خواندن":"Reading",
+"عادت‌ها":"Habits","نوشتن صبحگاهی":"Morning writing","پیاده‌روی":"Walking",
+"آرام":"Calm","پیش‌نویس":"Draft","حساب و عصر":"Account & evening",
+"هشدار درون‌خطی":"Inline alert",
+"رنگ وضعیت از توکن‌های success و warning و info می‌آید.":
+"Status colour comes from the success, warning and info tokens.",
+"باشه":"OK","آکاردئون نمونه":"Sample accordion","همگام‌سازی سرتاسری رمزنگاری‌شده":
+"End-to-end encrypted sync","ورودی‌ها روی همه‌ی دستگاه‌های واردشده همگام می‌شوند.":
+"Entries sync across every signed-in device.",
+"#شکرگزاری #سفر #خانواده":"#gratitude #travel #family",
+"کنترل clear روی صحنه":"Clear control over a scene","سیرا نوادا":"Sierra Nevada",
+"پسندیدن عکس":"Like photo","اطلاعات عکس":"Photo info","قبلی":"Previous","پخش":"Play",
+"مکث":"Pause","بعدی":"Next",
+"خوانایی خطرناک است: dim زیر شیشه‌ی clear کم و شفافیتش پایین است؛ متن سفید روی صحنه‌ی روشن خوانده نمی‌شود. dim را بالا ببر.":
+"Legibility is at risk: the dim under clear glass is low and its opacity is thin; white text will not read over a bright scene. Raise the dim.",
+"نمایش اسکوپ تم اجباری":"Forced theme scope demo","ThemeScope اجباری":"Forced ThemeScope",
+"فقط این کارت":"Only this card","پالت اسکوپ":"Scope palette","روشن اجباری":"Forced light",
+"تیره اجباری":"Forced dark","فرم":"Shape",
+"این کارت scheme و پالت و گوشه‌های خودش را دارد؛ بقیه‌ی بوم دست نمی‌خورد. نمودارش هم همراهش رنگ می‌گیرد.":
+"This card has its own scheme, palette and corners; the rest of the canvas is untouched. Its chart recolours with it.",
+"اکشن اسکوپ":"Scope action","نشان":"Badge","چت نمونه":"Sample chat","حالت خالی نمونه":"Sample empty state",
+"داک":"Dock","آمار":"Stats",
+"خانه":"Home","تنظیمات":"Settings",
+/* frequent demo words */
+"ارسال":"Send","لغو":"Cancel","تأیید":"Confirm","انجام شد":"Done","ادامه":"Continue",
+"شروع":"Start","بعدی":"Next","قبلی":"Previous","باز کردن":"Open","بستن":"Close",
+"نشان بده":"Show","پنهان کن":"Hide","ویرایش":"Edit","افزودن":"Add",
+"انتخاب":"Select","انتخاب شد":"Selected","نام کاربری":"Username","رمز عبور":"Password",
+"شماره تماس":"Phone number","آدرس":"Address","توضیحات":"Description","عنوان":"Title",
+"جستجو کن":"Search","فیلتر":"Filter","مرتب‌سازی":"Sort","همه‌ی موارد":"All items",
+"موفق":"Success","خطا":"Error","هشدار":"Warning","اطلاعات":"Info","پیام":"Message",
+"اعلان":"Notification","کاربر":"User","مهمان":"Guest","مدیر":"Admin","خروج":"Sign out",
+"ورود":"Login","ثبت‌نام":"Sign up","فراموش کردم":"Forgot it","یادم بماند":"Remember me",
+"قبول دارم":"I agree","شرایط":"Terms","حریم خصوصی":"Privacy","کمک":"Help","پشتیبانی":"Support",
+"درباره":"About","تماس":"Contact","صفحه‌ی اصلی":"Home page","بازگشت به خانه":"Back home",
+"در حال بارگذاری":"Loading","لطفاً صبر کن":"Please wait","تلاش دوباره":"Try again",
+"دوباره امتحان کن":"Try again","کپی شد":"Copied","ذخیره شد":"Saved","حذف شد":"Deleted",
+"به‌روز شد":"Updated","جدید":"New","قدیمی":"Old","فعال":"Active","غیرفعال":"Disabled",
+"آنلاین":"Online","آفلاین":"Offline","متصل":"Connected","قطع":"Disconnected",
+"قیمت":"Price","مبلغ":"Amount","تعداد":"Count","مجموع":"Total","تخفیف":"Discount",
+"خرید":"Buy","فروش":"Sell","سبد خرید":"Cart","پرداخت":"Pay","سفارش":"Order",
+"تاریخ":"Date","زمان":"Time","روز":"Day","شب":"Night","صبح":"Morning","عصر":"Evening",
+"دیروز":"Yesterday","فردا":"Tomorrow","الان":"Now","بعداً":"Later",
+"برداشت از ریپوی رسمی":"Adapted from the official",
+"با مجوز MIT (© 2026 Tim Mikeladze): هر 109 توکن در 11 گروه، پالت‌ها و پریست‌ها، افکت‌های شیشه و کامپوننت‌های داده به وانيلا CSS/JS ترجمه شده‌اند. شکست نور لبه فقط در Chromium رندر می‌شود؛ در Safari و Firefox متریال diffuse کامل مبناست و بدون backdrop-filter فال‌بک 92٪ مات اعمال می‌شود. شیشه‌ی clear فقط روی عکس و ویدیو و با dim زیرش؛ هرگز liquid داخل liquid نگذار.":"repo under the MIT licence (© 2026 Tim Mikeladze): all 109 tokens in 11 groups, palettes and presets, glass effects and data components translated to vanilla CSS/JS. Edge refraction renders only in Chromium; in Safari and Firefox the full diffuse material is the baseline, with a 92% opaque fallback without backdrop-filter. Clear glass only over photos and video with a dim under it; never put liquid inside liquid.",
+"دو سیستم دیگر هم با مجوز MIT برداشت شده‌اند:":"Two more systems are adapted under MIT:",
+"(© 2026 Bilal Abdullah Gürşen؛ لنز WebGL2 و فنرهایش اینجا با لنز SVG در Chromium و متریال diffuse در بقیه تقریب زده شده) و":"(© 2026 Bilal Abdullah Gürşen; its WebGL2 lens and springs are approximated here with an SVG lens in Chromium and diffuse material elsewhere) and",
+"(© 2026 Vivek Sahu؛ لنز displacement فقط هنگام فشار/کشش فعال است و در استراحت هزینه‌ای ندارد). از کتابخانه بین پنج سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.":"(© 2026 Vivek Sahu; the displacement lens is active only while pressing/dragging and costs nothing at rest). Switch between the five systems in the library; theme, builder project and selections survive the switch.",
+"سیستم چهارم":"The fourth system is",
+"است (مجوز MIT، © 2023 shadcn): 66 کامپوننت تخت و تمیز با منوی گروهی مستنداتش، به وانيلا CSS/JS ترجمه شده‌اند. پایه‌ی رفتار (Radix / Base UI / React Aria)، سبک (نوا / وگا / نیویورک) و جهت متن در کتابخانه با سه انتخاب ساده عوض می‌شود و روی دموها، لینک مستندات و دستور نصب اثر می‌گذارد.":"(MIT, © 2023 shadcn): 66 flat, clean components with its grouped docs menu, translated to vanilla CSS/JS. Behaviour base (Radix / Base UI / React Aria), style (Nova / Vega / New York) and text direction change with three simple choices in the library and affect demos, docs links and the install command.",
+"سیستم پنجم":"The fifth system is",
+"است (مجوز MIT، © 2022-present WorkOS): 30 کامپوننت و 5 ابزار بدون ظاهر؛ فقط رفتار، کیبورد، فوکوس و دسترس‌پذیری (WAI-ARIA) را می‌دهد و ظاهر را خودت می‌سازی — ظاهر دموهای اینجا مال همین استودیوست و با گیج‌ها عوض می‌شود. پایه‌ی رفتار shadcn/ui هم همین پریمیتیوهاست. نصب پیشنهادی پکیج یکپارچه‌ی":"(MIT, © 2022-present WorkOS): 30 headless components and 5 utilities; it gives behaviour, keyboard, focus and accessibility (WAI-ARIA) only, and you build the look — the demo skin here is the studio's own and changes with the gauges. shadcn/ui's behaviour base is these same primitives. The recommended install is the unified",
+"است؛ مستندات:":"package; docs:",
+"انتخابگر ایموجی از":"The emoji picker is from",
+"است (مجوز MIT، © ealush؛ دمو:":"(MIT, © ealush; demo:",
+"): سیستم تازه نیست، یک کامپوننت است و در کتابخانه‌ی glasscn و shadcn/ui هر دو هست. اینجا زیرمجموعه‌ی 396 ایموجی بومی یونیکد در 9 دسته با جستجوی فارسی/انگلیسی، رنگ پوست، اخیرها و حالت ری‌اکشن به وانيلا ترجمه شده؛ نسخه‌ی کامل با":"): it is not a new system, it is one component present in both the glasscn and shadcn/ui libraries. Here a 396 native-unicode emoji subset in 9 categories, with Persian/English search, skin tones, recents and reactions mode, is translated to vanilla; the full version installs with",
+"یا رجیستری shadcn خودش نصب می‌شود و دستورش در خروجی نصب می‌آید.":"or its own shadcn registry, and its command appears in the install export.",
+"بخش «منابع بیشتر» در کتابخانه گزیده‌ای از فهرست":"The “More sources” section in the library is curated from the",
+"است (مجوز Unlicense): حدود 200 سیستم طراحی با برچسب کامپوننت / لحن و متن / کیت طراح / سورس باز. آن فهرست فقط دایرکتوری لینک است، نه کامپوننت؛ برای همین همه‌اش وارد استودیو نشد و فقط 24 سیستم معروف و قابل‌استفاده که هنوز اینجا نیستند، با لینک سایت رسمی و همان برچسب‌ها آمده‌اند. shadcn/ui و Radix هم در آن فهرست هستند و در استودیو داریمشان.":"list (Unlicense): about 200 design systems tagged component / voice & tone / designer kit / open source. That list is a link directory, not components, so not all of it entered the studio — only 24 well-known, reusable systems that are not here yet, with official links and the same tags. shadcn/ui and Radix are in that list and already in the studio.",
+"ادامه بده":"Continue","کشویی":"Dropdown","بنویس…":"Write…",
+"71٪ از 311 شب حفظ شده؛ داده رنگ خودش را ندارد و از پالت پیروی می‌کند.":"71% of 311 nights kept; data has no colour of its own and follows the palette.",
+});
+const EN_PATTERNS=[
+ [/^(\d+) کامپوننت و (\d+) بلاک$/,"$1 components and $2 blocks"],
+ [/^(\d+) کامپوننت از (.+)$/,"$1 components from $2"],
+ [/^(\d+) سیستم از (\d+) منبع گزیده$/,"$1 of $2 curated sources"],
+ [/^نتیجه‌ی جستجو \((\d+) تا\)$/,"Search results ($1)"],
+ [/^برای «(.+)» چیزی پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن\.$/,"Nothing found for “$1”; try another word."],
+ [/^حداکثر (\d+) صفحه$/,"Maximum $1 screens"],
+ [/^حداکثر (\d+) جزء در هر صفحه$/,"Maximum $1 components per screen"],
+ [/^ایموجی (.+) کپی شد$/,"Emoji $1 copied"],
+ [/^ظاهر «(.+)» اعمال شد؛ پیش‌نمایش و کد به‌روز شدند$/,"Look “$1” applied; preview and code updated"],
+ [/^سیستم طراحی «(.+)» فعال شد$/,"Design system “$1” activated"],
+ [/^پریست «(.+)» بارگذاری شد$/,"Preset “$1” loaded"],
+ [/^پریست «(.+)» ذخیره شد$/,"Preset “$1” saved"],
+ [/^«(.+)» انتخاب شد$/,"“$1” selected"],
+ [/^رفتی به «(.+)»$/,"You went to “$1”"],
+ [/^حذف (.+) از نصب$/,"Remove $1 from install"],
+ [/^بازنشانی (.+)$/,"Reset $1"],
+ [/^ری‌اکشن (.+)$/,"Reaction: $1"],
+ [/^انتخاب (.+) \((.+)\)$/,"Select $1 ($2)"],
+ [/^گیج‌های (.+)$/,"$1 gauges"],
+ [/^(\d+) تا$/,"$1 items"],
+ [/^(\d+) کامپوننت$/,"$1 components"],
+ [/^(\d+) ستون$/,"$1 columns"],
+ [/^(\d+) درجه$/,"$1 deg"],
+ [/^(\d+) شب$/,"$1 nights"],
+ [/^زنجیره‌ی (\d+) شبه$/,"$1-night streak"],
+ [/^(\d+) برچسب روی این ورودی$/,"$1 tags on this entry"],
+ [/^پریست (\d+)$/,"Preset $1"],
+ [/^صفحه (\d+)$/,"Screen $1"],
+];
+const faDigitsToLatin=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
+const EN_KEY_RES=new Map();
+function enKeyRe(key){
+  let re=EN_KEY_RES.get(key);
+  if(!re){const esc=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    re=new RegExp("(?<![\\u0600-\\u06FF\\u200c])"+esc+"(?![\\u0600-\\u06FF\\u200c])","g");
+    EN_KEY_RES.set(key,re)}
+  re.lastIndex=0;return re;
+}
+function trText(s){
+  if(!isEn()||typeof s!=="string"||!/[\u0600-\u06FF]/.test(s))return s;
+  const lead=(s.match(/^\s*/)||[""])[0],trail=(s.match(/\s*$/)||[""])[0];
+  let core=faDigitsToLatin(s.trim().replace(/\s+/g," "));
+  if(EN_DICT[core])return lead+EN_DICT[core]+trail;
+  for(const[re,rep]of EN_PATTERNS)core=core.replace(re,rep);
+  if(!/[\u0600-\u06FF]/.test(core))return lead+core+trail;
+  /* ezafe / plural suffixes so word lookup can land */
+  core=core.replace(/\u200cی(?=\s|$)/g,"").replace(/\u200cها(?=\s|$)/g,"");
+  for(const key of EN_KEYS){
+    if(key.length<2||!core.includes(key))continue;
+    core=core.replace(enKeyRe(key),EN_DICT[key]);
+    if(!/[\u0600-\u06FF]/.test(core))break;
+  }
+  core=core.replace(/٪/g,"%").replace(/،/g,",").replace(/؛/g,";")
+    .replace(/«/g,"“").replace(/»/g,"”").replace(/؟/g,"?")
+    .replace(/\u200c/g,"").replace(/\s+([,.;:!?])/g,"$1");
+  return lead+core+trail;
+}
+const enName=c=>{
+  const raw=(c&&(c.nameEn||c.slug))||"";
+  return raw.split(/[-_\s]+/).filter(Boolean)
+    .map(w=>w.length<=3&&/^(otp|kpi|ai|ui|ios)$/i.test(w)?w.toUpperCase()
+      :w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+};
+const compName=c=>isEn()?enName(c):c.nameFa;
+const compDesc=c=>isEn()
+  ?enName(c)+" component — tap to tune its gauges and add it to your code."
+  :(c.descriptionFa||"");
+/* --- DOM translation with exact restore --- */
+const origText=new Map(),origAttr=new Map();
+let translating=false;
+const I18N_SKIP="pre,code,textarea,.dev-example,#view-builder .frame,#view-builder .pv-name,"+
+  "#view-builder .nav-badge,[data-b='screen'],.preset-row .nm,.lang-switch,"+
+  "[data-b='add'][data-type^='x']";
+function i18nSkip(el){return !el||!el.closest||!!el.closest(I18N_SKIP)}
+function translateNode(node){
+  if(!isEn()||!node)return;
+  if(node.nodeType===3){
+    if(i18nSkip(node.parentElement))return;
+    const cur=node.nodeValue;
+    if(!/[\u0600-\u06FF]/.test(cur))return;
+    if(origText.get(node)!==cur)origText.set(node,cur);
+    const out=trText(cur);
+    if(out!==cur)node.nodeValue=out;
+    return;
+  }
+  if(node.nodeType!==1)return;
+  if(node.tagName==="TEXTAREA"){
+    const v=node.getAttribute("placeholder");
+    if(v&&/[\u0600-\u06FF]/.test(v)){
+      let rec=origAttr.get(node);if(!rec){rec={};origAttr.set(node,rec)}
+      if(rec.placeholder!==v)rec.placeholder=v;
+      const out=trText(v);if(out!==v)node.setAttribute("placeholder",out);
+    }return}
+  if(i18nSkip(node))return;
+  for(const attr of["placeholder","aria-label","title","alt"]){
+    const v=node.getAttribute&&node.getAttribute(attr);
+    if(v&&/[\u0600-\u06FF]/.test(v)){
+      let rec=origAttr.get(node);if(!rec){rec={};origAttr.set(node,rec)}
+      if(rec[attr]!==v)rec[attr]=v;
+      const out=trText(v);if(out!==v)node.setAttribute(attr,out);
+    }
+  }
+  if(node.dataset&&node.dataset.epr!==undefined)node.dir="ltr";
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+  texts.forEach(translateNode);
+  node.querySelectorAll&&node.querySelectorAll("[placeholder],[aria-label],[title],[alt],[data-epr]")
+    .forEach(el=>{if(el.tagName==="TEXTAREA"){translateNode(el);return}
+      if(i18nSkip(el))return;
+      if(el.dataset&&el.dataset.epr!==undefined)el.dir="ltr";
+      for(const attr of["placeholder","aria-label","title","alt"]){
+        const v=el.getAttribute(attr);
+        if(v&&/[\u0600-\u06FF]/.test(v)){
+          let rec=origAttr.get(el);if(!rec){rec={};origAttr.set(el,rec)}
+          if(rec[attr]!==v)rec[attr]=v;
+          const out=trText(v);if(out!==v)el.setAttribute(attr,out);
+        }}});
+}
+function translateDOM(root){
+  if(!isEn())return;
+  translating=true;
+  try{translateNode(root||document.body)}finally{translating=false}
+}
+function restoreDOM(){
+  translating=true;
+  try{
+    origText.forEach((v,node)=>{if(node.isConnected)node.nodeValue=v});
+    origAttr.forEach((rec,el)=>{if(el.isConnected)
+      for(const[k,v]of Object.entries(rec))el.setAttribute(k,v)});
+    document.querySelectorAll("[data-epr]").forEach(el=>el.dir="rtl");
+  }finally{translating=false}
+  origText.clear();origAttr.clear();
+}
+let i18nObserver=null;
+function startI18nObserver(){
+  if(i18nObserver||typeof MutationObserver==="undefined")return;
+  i18nObserver=new MutationObserver(muts=>{
+    if(translating||!isEn())return;
+    translating=true;
+    try{for(const m of muts){
+      if(m.type==="characterData")translateNode(m.target);
+      else if(m.type==="attributes")translateNode(m.target);
+      else m.addedNodes.forEach(n=>translateNode(n));
+    }}finally{translating=false}
+  });
+  i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,
+    attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
+}
+function applyLanguage(lang,opts={}){
+  LANG=lang==="en"?"en":"fa";
+  try{localStorage.setItem("glass-studio-lang",LANG)}catch{}
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=isEn()?"ltr":"rtl";
+  document.title=isEn()?"Glass Studio — UI design tool":"ابزار طراحی UI با glasscn";
+  if(document.body)document.body.dataset.lang=LANG;
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>
+    b.setAttribute("aria-pressed",String(b.dataset.langBtn===LANG)));
+  if(typeof S!=="undefined"&&S){
+    S.lang=LANG;
+    if(opts.fromToggle){S.canvasDir=isEn()?"ltr":"rtl";S.shadcnDir=isEn()?"ltr":"rtl"}
+  }
+  if(!opts.rerender){if(isEn())translateDOM(document.body);return}
+  if(!isEn())restoreDOM();
+  /* rebuild generated subtrees from source strings, then translate */
+  try{
+    catalogBuilt=false;settingsBuilt=false;codeBuilt=false;previewBuilt=false;
+    ["#cat-list","#group-chips","#cat-side","#arch-panel","#settings-body","#code-body"]
+      .forEach(sel=>{const el=$(sel);if(el)el.innerHTML=""});
+    renderEasy();refreshCopyCards();renderDesignSystemSwitcher();updateCatalogCount();
+    renderPreview();syncChrome();syncAll();
+    const adv=$("#adv-body");
+    if(adv&&!adv.hidden){renderSettings();renderDevDocs()}
+    if(currentView==="components")ensureCatalog();
+    if(currentView==="code"){ensureCode();flushCode()}
+    if($("#sheet-wrap")&&$("#sheet-wrap").classList.contains("open"))renderSheet();
+    if(typeof Builder!=="undefined")Builder.draw();
+    const pvDir=$("#pv-dir");
+    if(pvDir){pvDir.textContent=S.canvasDir==="rtl"?"LTR":"RTL";
+      pvDir.setAttribute("aria-pressed",String(S.canvasDir==="ltr"))}
+    const pvW=$("#pv-width");
+    if(pvW)pvW.textContent=S.canvasWide?"عرض گوشی":"عرض دسکتاپ";
+  }catch(e){console.error(e)}
+  if(isEn())translateDOM(document.body);
+  requestAnimationFrame(()=>{positionNavPucks();
+    if(typeof positionPucks==="function")positionPucks($("#view-"+currentView))});
+  try{Persistence.saveDraft(S)}catch{}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-lang-btn]");
+  if(!b||b.dataset.langBtn===LANG)return;
+  applyLanguage(b.dataset.langBtn,{rerender:true,fromToggle:true});
+  toast(isEn()?"Language: English — layout is now left-to-right"
+    :"زبان: فارسی — چیدمان راست‌به‌چپ شد");
+});
+
+const faNum=n=>Number(n).toLocaleString(isEn()?"en-US":"fa-IR",{maximumFractionDigits:2});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ================================================================
@@ -2241,7 +3080,7 @@ function freshState(){return{
   optics:true,followLight:false,reducedMotion:false,reduceTransparency:false,reduceHighlights:false,showBorders:false,
   scopePalette:"ocean",scopeScheme:"light",scopeShape:"sharp",
   codeTab:"css",fullCss:false,pm:"pnpm",
-  designSystem:"glasscn",compGauges:{},shadcnBase:"radix",shadcnStyle:"nova",shadcnDir:"rtl",
+  designSystem:"glasscn",compGauges:{},shadcnBase:"radix",shadcnStyle:"nova",shadcnDir:"rtl",lang:"fa",
 }}
 let S=freshState();
 const T=()=>S[S.scheme];
@@ -2257,7 +3096,7 @@ function sanitizeState(st){
   const ids=a=>a.map(x=>x[0]);
   pick("designSystem",Registry.list("designSystems").map(x=>x.id));
   pick("shadcnBase",["radix","base","aria"]);pick("shadcnStyle",["nova","vega","new-york"]);
-  pick("shadcnDir",["rtl","ltr"]);
+  pick("shadcnDir",["rtl","ltr"]);pick("lang",["fa","en"]);
   pick("scheme",["light","dark"]);pick("scopeScheme",["light","dark"]);
   pick("palette",["system",...ids(PALETTES)]);pick("scopePalette",ids(PALETTES));
   pick("harmony",Object.keys(HARMONIES));
@@ -2321,7 +3160,7 @@ const a11yPrefs=()=>Object.fromEntries(A11Y_KEYS.map(k=>[k,S[k]]));
 function applyLook(look){
   const keep={...a11yPrefs(),selected:S.selected,install:S.install,variant:S.variant,compSize:S.compSize,
     compLabel:S.compLabel,compDisabled:S.compDisabled,codeTab:S.codeTab,pm:S.pm,
-    designSystem:S.designSystem,compGauges:S.compGauges,shadcnBase:S.shadcnBase,shadcnStyle:S.shadcnStyle,shadcnDir:S.shadcnDir};
+    designSystem:S.designSystem,compGauges:S.compGauges,shadcnBase:S.shadcnBase,shadcnStyle:S.shadcnStyle,shadcnDir:S.shadcnDir,lang:S.lang,canvasDir:S.canvasDir};
   Store.replace({...freshState(),...keep},"look");
   S.scheme=look.scheme;S.palette=look.palette;S.material=look.material;S.shape=look.shape;
   S.motion=look.motion;S.density=look.density;S.backdrop=look.backdrop;S.look=look.id;
@@ -5827,7 +6666,7 @@ function eprPickerHtml(opts={}){
   return `<div class="epr" data-epr data-epr-id="${id}" data-epr-slug="${slug}"
     data-epr-cat="faces" data-epr-tone="${escHtml(v.skinTone)}" data-theme="${escHtml(v.theme)}"
     ${opts.builderIndex!==undefined?`data-epr-builder="${opts.builderIndex}"`:""}${style}
-    dir="rtl" aria-label="انتخابگر ایموجی">
+    dir="${isEn()?"ltr":"rtl"}" aria-label="انتخابگر ایموجی">
     ${reactions?eprBarHtml(true):""}
     <div class="epr-full" data-epr-full ${reactions?"hidden":""}>
       <div class="epr-tools">
@@ -5878,7 +6717,7 @@ function eprRenderGrid(root){
 function eprSetPreview(root,glyph,name,en){
   const pv=root.querySelector("[data-epr-preview]");if(!pv)return;
   pv.innerHTML=`<span class="big">${escHtml(glyph)}</span><span>
-    <span class="nm" style="display:block">${escHtml(name||"")}</span>
+    <span class="nm" style="display:block">${escHtml(isEn()?(en||name||""):(name||""))}</span>
     <span class="en">${escHtml(en||"")}</span></span>`;
 }
 function eprPick(root,btn){
@@ -6472,12 +7311,13 @@ const tool=$("#tool");
 const VIEWS=[["builder","طراحی","layout"],["appearance","ظاهر","star"],["components","کتابخانه","book"],["code","خروجی تم","copy"]];
 tool.innerHTML=`
 <header id="topbar">
-  <span class="brand"><span class="orb" aria-hidden="true"></span>استودیوی شیشه</span>
+  <span class="brand"><span class="orb" aria-hidden="true"></span><span class="brand-name">استودیوی شیشه</span></span>
   <span class="spacer"></span>
   <nav class="main-tabs" aria-label="بخش‌های ابزار"><span class="puck" aria-hidden="true"></span>
     ${VIEWS.map((v,i)=>`<button type="button" data-view="${v[0]}" aria-selected="${i===0}">${v[1]}</button>`).join("")}
   </nav>
   <span class="spacer"></span>
+  <span class="lang-switch" role="group" aria-label="زبان / Language"><button type="button" data-lang-btn="fa" aria-pressed="true">فارسی</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></span>
   <button type="button" class="icon-btn" id="btn-scheme" aria-label="تیره کن"></button>
   <button type="button" class="copy-main" id="btn-copy-top">کپی کد</button>
 </header>
@@ -6609,7 +7449,7 @@ tool.innerHTML=`
 <div class="toast" id="toast" role="status" aria-live="polite"><span></span></div>`;
 
 let toastTimer;
-function toast(msg){const t=$("#toast");t.querySelector("span").textContent=msg;t.classList.add("show");
+function toast(msg){const t=$("#toast");t.querySelector("span").textContent=trText(msg);t.classList.add("show");
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
 
 /* ---------- catalog ---------- */
@@ -6655,7 +7495,7 @@ function renderCatSidebar(){
       <div class="side-items">${items.map(c=>
         `<button type="button" data-side-select="${escHtml(c.slug)}"
           data-search="${escHtml((c.slug+" "+(c.nameEn||"")+" "+c.nameFa).toLowerCase())}"
-          aria-current="${S.selected===c.slug}">${escHtml(c.nameFa)}
+          aria-current="${S.selected===c.slug}">${escHtml(compName(c))}
           <span class="en">${escHtml(c.nameEn||c.slug)}</span></button>`).join("")}
       </div></div>`}).join("");
 }
@@ -6713,9 +7553,11 @@ function updateCatalogCount(){
   const el=$("#cat-count");if(!el)return;
   const all=componentsOfSystem(),blocks=all.filter(c=>c.group==="blocks").length;
   const sys=activeDesignSystem();
-  el.textContent=blocks
-    ?faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک"
-    :faNum(all.length)+" کامپوننت از "+(sys?sys.nameEn||sys.nameFa:"");
+  el.textContent=isEn()
+    ?(blocks?faNum(all.length-blocks)+" components and "+faNum(blocks)+" blocks"
+      :faNum(all.length)+" components from "+(sys?sys.nameEn||sys.nameFa:""))
+    :(blocks?faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک"
+      :faNum(all.length)+" کامپوننت از "+(sys?sys.nameEn||sys.nameFa:""));
 }
 function renderGroupChips(){
   const el=$("#group-chips");if(!el)return;
@@ -6735,11 +7577,11 @@ function tileHtml(c){
     +" "+(c.sourceLabel||"glasscn")+" "+(c.designSystem||"glasscn"))
     .toLowerCase().replace(/"/g,"");
   return `<div class="tile" data-select="${escHtml(c.slug)}" data-system="${escHtml(c.designSystem||"glasscn")}" data-search="${escHtml(search)}"
-    role="button" tabindex="0" aria-label="انتخاب ${escHtml(c.nameFa)} (${escHtml(c.slug)})" aria-pressed="false">
+    role="button" tabindex="0" aria-label="${escHtml(isEn()?"Select "+enName(c)+" ("+c.slug+")":"انتخاب "+c.nameFa+" ("+c.slug+")")}" aria-pressed="false">
     <span class="demo" data-demo="${escHtml(c.slug)}"></span>
-    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
+    <span class="meta"><span class="fa">${escHtml(compName(c))}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
     ${sourceBadge(c)}</span>
-    <span class="desc" style="display:block">${escHtml(c.descriptionFa||"")}</span></div>`;
+    <span class="desc" style="display:block">${escHtml(compDesc(c))}</span></div>`;
 }
 function observeDemo(el){
   if(demoObserver)demoObserver.observe(el);else fillDemo(el);
@@ -6881,16 +7723,16 @@ function renderStage(){
   const gauges=[...commonGauges(c),...(c.gauges||[])];
   const docs=(c.code&&c.code.docs)||(c.designSystem==="shadcn"?shDocsUrl(c.nameEn||c.slug):null);
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
-    <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
+    <div class="stage-head"><span class="fa h-title">${escHtml(compName(c))}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
       ${sourceBadge(c)}
       <span style="flex:1"></span>
       <button type="button" class="c-btn sm ${S.install.includes(c.slug)?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c.slug)}">
       ${S.install.includes(c.slug)?"از کد بردار":"افزودن به کد"}</button>
       ${docs?`<a class="c-btn sm tinted pressable" style="text-decoration:none" href="${escHtml(docs)}" target="_blank" rel="noopener">مستندات</a>`:""}
-      <span class="desc">${escHtml(c.descriptionFa||"")}</span></div>
+      <span class="desc">${escHtml(compDesc(c))}</span></div>
     <div class="stage-demo" data-comp="${escHtml(c.slug)}" data-comp-labels="${String((S.compGauges[c.slug]||{}).labels!==false)}" style="${escHtml(compGaugeStyle(c.slug))}">${renderComponentDemo(c.slug,true)}</div>
     <div class="stage-gauges">
-      <div class="stage-gauges-head"><h3>گیج‌های ${escHtml(c.nameFa)}</h3>
+      <div class="stage-gauges-head"><h3>${escHtml(isEn()?enName(c)+" gauges":"گیج‌های "+c.nameFa)}</h3>
         <span style="flex:1"></span>
         <button type="button" class="tbtn" data-reset-gauges="${escHtml(c.slug)}">بازنشانی گیج‌ها</button>
         <p>هر گیج را حرکت بده؛ همین کامپوننت، پیش‌نمایش و همه‌ی خروجی‌های کد همان لحظه به‌روز می‌شوند.</p></div>
@@ -7881,7 +8723,7 @@ $("#pv-dir").addEventListener("click",e=>{S.canvasDir=S.canvasDir==="rtl"?"ltr":
   e.currentTarget.setAttribute("aria-pressed",String(S.canvasDir==="ltr"));
   e.currentTarget.textContent=S.canvasDir==="rtl"?"LTR":"RTL";updatePreviewChrome();
   requestAnimationFrame(()=>positionPucks($("#canvas-inner")))});
-$("#btn-reset").addEventListener("click",()=>{const keep={...a11yPrefs(),selected:S.selected,install:S.install};
+$("#btn-reset").addEventListener("click",()=>{const keep={...a11yPrefs(),selected:S.selected,install:S.install,lang:S.lang,canvasDir:S.canvasDir,shadcnDir:S.shadcnDir};
   Store.replace({...freshState(),...keep},"reset");syncAll();
   toast("همه‌چیز به ظاهر «اقیانوس آرام» برگشت")});
 $("#btn-random").addEventListener("click",randomize);
@@ -8385,14 +9227,23 @@ const C={
   t=>`Text(${q(t)}).padding().frame(maxWidth: .infinity).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))`,
   t=>`Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(${qd(t)})))`],
  divider:["جداکننده","","",()=>"<hr>",()=>"<hr />",()=>"HorizontalDivider()",()=>"Divider()",()=>"const Divider()"],
- emoji:["ایموجی","😀","text",t=>`<button class="btn" type="button" data-emoji-picker aria-label="انتخاب ایموجی">${e(t)}</button>`,
+ emoji:["ایموجی","😀","text",t=>`<button class="btn" type="button" data-emoji-picker aria-label="${isEn()?"Pick an emoji":"انتخاب ایموجی"}">${e(t)}</button>`,
   (t,v,s)=>`<>{/* emoji-picker-react (MIT, ealush): <EmojiPicker onEmojiClick={emojiData => ${s}(emojiData.emoji)} /> */}<button className="btn" type="button">{${v} || ${q(t)}}</button></>`,
   (t,v,s)=>`Button(onClick = { /* open emoji picker, then ${s} */ }, modifier = Modifier.fillMaxWidth()) { Text(${v}.ifEmpty { ${qd(t)} }) }`,
   (t,v)=>`Button(${v}.wrappedValue.isEmpty ? ${q(t)} : ${v}.wrappedValue) { /* open emoji picker */ }`,
   (t,v,s)=>`FilledButton(onPressed: () { /* open emoji picker, then call the setter */ }, child: Text(${v}.isEmpty ? ${qd(t)} : ${v}))`],
 };
 const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
-const fresh=()=>({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
+const fresh=()=>isEn()
+  ?({screens:[{id:"s1",name:"Home",nodes:[{type:"title",text:"Welcome"},{type:"input",text:"Email"},{type:"button",text:"Continue"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"})
+  :({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
+const EN_NODE_TEXT={title:"Page title",text:"A short description",button:"Continue",
+  input:"Email",toggle:"Notifications",card:"Card content",divider:"",emoji:"😀"};
+const EN_TEMPLATES=[
+  {name:"Login",nodes:[["title","Welcome back"],["input","Email"],["input","Password"],["button","Log in"],["text","No account? Sign up"]]},
+  {name:"Profile",nodes:[["title","My profile"],["card","User name and photo"],["input","Name"],["input","Phone number"],["button","Save"]]},
+  {name:"Settings",nodes:[["title","Settings"],["toggle","Notifications"],["toggle","Dark mode"],["divider",""],["button","Sign out"]]},
+];
 const str=(v,n)=>typeof v==="string"?v.slice(0,n):"";
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 /* ورودی ذخیره‌شده یا واردشده غیرقابل‌اعتماد است */
@@ -8464,13 +9315,13 @@ function screenCode(si,multi){
   const{body,st,ev}=screenBody(si,multi);
   const L=(a,f,j="\n")=>a.map(f).join(j), pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
   const val=(k,l)=>k==="bool"?"false":l==="swift"?'""':l==="compose"?'""':"''";
-  if(T==="html")return `<!doctype html>\n<html lang="fa" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:Vazirmatn,system-ui}${CSS}</style>\n<main class="scr">\n${pad(body,2)}\n</main>`;
+  if(T==="html")return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:${isEn()?"Inter,system-ui":"Vazirmatn,system-ui"}}${CSS}</style>\n<main class="scr">\n${pad(body,2)}\n</main>`;
   if(T==="react"){
     const hooks=L(st,([i,k])=>`  const [${i}, set${cap(i)}] = useState(${val(k)});`);
     const rImp=multi?"":`import { ${A==="mvi"?"useReducer":"useState"} } from "react";\n\n`,rExp=multi?"":"export default ",rSig=multi?"{ go }":"";
-    if(A==="simple")return `${rImp}${rExp}function ${N}(${rSig}) {\n${hooks}\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    if(A==="mvvm")return `${rImp}// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\n${rExp}function ${N}(${rSig}) {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="rtl">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    if(A==="simple")return `${rImp}${rExp}function ${N}(${rSig}) {\n${hooks}\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    if(A==="mvvm")return `${rImp}// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\n${rExp}function ${N}(${rSig}) {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
   }
   if(T==="compose"){
     const imp=multi?"":"import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
@@ -8512,12 +9363,12 @@ function code(){
   const cmt=s=>s.name.replace(/[\r\n]+/g," ");
   if(T==="html"){
     const secs=P.screens.map((s,i)=>`  <section class="scr" data-screen="${s.id}" aria-label="${e(s.name)}"${i?" hidden":""}>\n${pad(screenBody(i,true).body,4)}\n  </section>`).join("\n");
-    return `<!doctype html>\n<html lang="fa" dir="rtl">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:Vazirmatn,system-ui}[hidden]{display:none!important}${CSS}</style>\n<button class="btn" data-back hidden>بازگشت</button>\n${secs}\n<script>\nconst stack=[];let cur=${q(P.screens[0].id)};\nconst show=id=>{document.querySelectorAll("[data-screen]").forEach(s=>s.hidden=s.dataset.screen!==id);cur=id;document.querySelector("[data-back]").hidden=!stack.length};\ndocument.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]");if(nav){stack.push(cur);show(nav.dataset.nav);return}if(ev.target.closest("[data-back]")&&stack.length)show(stack.pop())});\n<\/script>`;
+    return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:${isEn()?"Inter,system-ui":"Vazirmatn,system-ui"}}[hidden]{display:none!important}${CSS}</style>\n<button class="btn" data-back hidden>${isEn()?"Back":"بازگشت"}</button>\n${secs}\n<script>\nconst stack=[];let cur=${q(P.screens[0].id)};\nconst show=id=>{document.querySelectorAll("[data-screen]").forEach(s=>s.hidden=s.dataset.screen!==id);cur=id;document.querySelector("[data-back]").hidden=!stack.length};\ndocument.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]");if(nav){stack.push(cur);show(nav.dataset.nav);return}if(ev.target.closest("[data-back]")&&stack.length)show(stack.pop())});\n<\/script>`;
   }
   const screens=P.screens.map((s,i)=>`// ${cmt(s)}\n${screenCode(i,true)}`).join("\n\n");
-  if(T==="react")return `import { useState${A==="mvi"?", useReducer":""} } from "react";\n\n${screens}\n\nexport default function App() {\n  const [screen, setScreen] = useState(0);\n  const [stack, setStack] = useState([]);\n  const go = t => { setStack(s => [...s, screen]); setScreen(t); };\n  const back = () => { if (!stack.length) return; setScreen(stack[stack.length - 1]); setStack(stack.slice(0, -1)); };\n  return (\n    <div dir="rtl">\n      {stack.length > 0 && <button className="btn" onClick={back}>بازگشت</button>}\n${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).join("\n")}\n    </div>\n  );\n}`;
-  if(T==="compose")return `import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("بازگشت") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
-  if(T==="swift")return `import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("بازگشت") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
+  if(T==="react")return `import { useState${A==="mvi"?", useReducer":""} } from "react";\n\n${screens}\n\nexport default function App() {\n  const [screen, setScreen] = useState(0);\n  const [stack, setStack] = useState([]);\n  const go = t => { setStack(s => [...s, screen]); setScreen(t); };\n  const back = () => { if (!stack.length) return; setScreen(stack[stack.length - 1]); setStack(stack.slice(0, -1)); };\n  return (\n    <div dir="${isEn()?"ltr":"rtl"}">\n      {stack.length > 0 && <button className="btn" onClick={back}>${isEn()?"Back":"بازگشت"}</button>}\n${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).join("\n")}\n    </div>\n  );\n}`;
+  if(T==="compose")return `import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("${isEn()?"Back":"بازگشت"}") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
+  if(T==="swift")return `import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("${isEn()?"Back":"بازگشت"}") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
   return `import 'package:flutter/material.dart';\n\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
 }
 
@@ -8528,7 +9379,7 @@ const select=(k,opts)=>`<select data-bs="${k}" aria-label="${k}">${opts.map(([v,
 function previewHtml(n){
   if(!has(P.custom,n.type))return C[n.type][3](n.text);
   /* sandbox خالی: هیچ اسکریپتی در HTML کاربر اجرا نمی‌شود */
-  const doc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body dir="rtl" style="margin:0;font-family:system-ui">${P.custom[n.type].html.split("{text}").join(e(n.text))}`;
+  const doc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body dir="${isEn()?"ltr":"rtl"}" style="margin:0;font-family:system-ui">${P.custom[n.type].html.split("{text}").join(e(n.text))}`;
   return `<iframe sandbox="" title="${e(P.custom[n.type].name)}" srcdoc="${e(doc)}"></iframe>`;
 }
 const targetName=id=>{const s=P.screens.find(x=>x.id===id);return s?s.name:""};
@@ -8545,7 +9396,7 @@ function drawPreview(){
   const s=P.screens[preview.cur];
   view.innerHTML=`<h1>صفحه‌ساز</h1>
 <div class="pv-head">${preview.stack.length?btn("pvBack","→ بازگشت"):""}<span class="pv-name">${e(s.name)}</span>${btn("exitPreview","خروج از پیش‌نمایش")}</div>
-<div class="frame live ${P.device}"><div class="scr">${s.nodes.map((x,i)=>liveNode(x,i)).join("")||"<p>این صفحه خالی است.</p>"}</div></div>
+<div class="frame live ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${s.nodes.map((x,i)=>liveNode(x,i)).join("")||"<p>این صفحه خالی است.</p>"}</div></div>
 <p class="hint">این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها، سوییچ‌ها و انتخابگر ایموجی کار می‌کنند.</p>`;
 }
 /* ماژول قالب‌ها: افزودن قالب تازه = یک ثبت با registerTemplate */
@@ -8577,7 +9428,7 @@ function draw(){
 <h2>قالب آماده</h2><div class="tiles">${TEMPLATES.map((t,i)=>btn("tpl",e(t.name),`data-i="${i}"`)).join("")}</div></aside>
 <div class="stage">
 <div class="bar seg">${[["android","اندروید"],["ios","iOS"],["web","وب"]].map(([k,l])=>btn("device",l,`data-v="${k}" aria-pressed="${P.device===k}"`)).join("")}</div>
-<div class="frame ${P.device}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${previewHtml(x)}</div>`).join("")||"<p>یک جزء یا قالب آماده اضافه کن.</p>"}</div></div>
+<div class="frame ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${previewHtml(x)}</div>`).join("")||"<p>یک جزء یا قالب آماده اضافه کن.</p>"}</div></div>
 ${btn("adding",ui.adding?"بستن":"+ افزودن جزء",'data-fab')}</div>
 <aside class="inspect ${n?"open":""}">${inspector(n)}</aside>
 </div>
@@ -8611,7 +9462,8 @@ view.addEventListener("click",ev=>{
   else if(a==="screen"){P.cur=+t.dataset.i;P.sel=-1;draw()}
   else if(a==="device")change(()=>{P.device=t.dataset.v});
   else if((a==="addScreen"||a==="tpl"&&s.nodes.length)&&P.screens.length>=30)toast("حداکثر ۳۰ صفحه");
-  else if(a==="tpl")change(()=>{const tp=TEMPLATES[+t.dataset.i],nodes=tp.nodes.map(x=>({...x}));
+  else if(a==="tpl")change(()=>{const src=isEn()&&EN_TEMPLATES[+t.dataset.i]?EN_TEMPLATES[+t.dataset.i]:TEMPLATES[+t.dataset.i];
+    const tp={name:src.name,nodes:src.nodes.map(x=>Array.isArray(x)?{type:x[0],text:x[1]}:{...x})},nodes=tp.nodes.map(x=>({...x}));
     if(s.nodes.length){P.screens.push({id:uid(),name:tp.name,nodes});P.cur=P.screens.length-1}else s.nodes=nodes;
     P.sel=-1;ui.adding=false});
   else if((a==="add"||a==="dup")&&s.nodes.length>=100)toast("حداکثر ۱۰۰ جزء در هر صفحه");
@@ -8619,11 +9471,11 @@ view.addEventListener("click",ev=>{
   else if(a==="exitPreview"){pvVals=preview.vals;P.cur=preview.cur;
     if(P.sel>=P.screens[P.cur].nodes.length)P.sel=-1;preview=null;draw()}
   else if(a==="pvBack"){if(preview.stack.length){preview.cur=preview.stack.pop();draw()}}
-  else if(a==="add")change(()=>{const k=t.dataset.type;s.nodes.push({type:k,text:has(C,k)?C[k][1]:"متن"});P.sel=s.nodes.length-1;ui.adding=false});
+  else if(a==="add")change(()=>{const k=t.dataset.type;s.nodes.push({type:k,text:has(C,k)?(isEn()?(EN_NODE_TEXT[k]??C[k][1]):C[k][1]):(isEn()?"Text":"متن")});P.sel=s.nodes.length-1;ui.adding=false});
   else if(a==="del")change(()=>{s.nodes.splice(i,1);P.sel=-1});
   else if(a==="dup")change(()=>{s.nodes.splice(i+1,0,{...s.nodes[i]})});
   else if(a==="up"||a==="down"){const j=i+(a==="up"?-1:1);if(s.nodes[j])change(()=>{[s.nodes[i],s.nodes[j]]=[s.nodes[j],s.nodes[i]];P.sel=j})}
-  else if(a==="addScreen")change(()=>{P.screens.push({id:uid(),name:"صفحه "+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
+  else if(a==="addScreen")change(()=>{P.screens.push({id:uid(),name:(isEn()?"Screen ":"صفحه ")+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
   else if(a==="rename"){const inp=document.createElement("input");inp.className="bx";inp.value=s.name;t.replaceWith(inp);inp.focus();
     inp.onchange=()=>change(()=>{s.name=inp.value.slice(0,30)})}
   else if(a==="delScreen"&&P.screens.length>1)change(()=>{const gone=P.screens[P.cur].id;
@@ -8679,7 +9531,8 @@ window.GlassStudio={
 /* init: only the appearance view is built up front; the catalog, advanced
    settings and code export build lazily on first open. */
 const draft=Persistence.loadDraft();
-if(draft){draft.reducedMotion||=S.reducedMotion;S=draft}
+if(draft){draft.reducedMotion||=S.reducedMotion;S=draft;
+  if(S.lang==="en"||S.lang==="fa")LANG=S.lang}
 let sharedTheme=false;
 try{
   const m=/(?:^|[#&])theme=([A-Za-z0-9_-]+)/.exec(location.hash||"");
@@ -8690,6 +9543,8 @@ applyVars();renderPreview();renderEasy();syncChrome();
 GlassEffects.start();
 if(sharedTheme)setTimeout(()=>toast("تم اشتراکی بارگذاری شد"),350);
 renderDesignSystemSwitcher();updateCatalogCount();showView("builder");
+startI18nObserver();
+applyLanguage(LANG,{rerender:isEn()});
 requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
   positionNavPucks();positionPucks($("#canvas-inner"))});

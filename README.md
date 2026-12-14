@@ -77,3 +77,5 @@ Single self-contained `index.html`, no build step.
 انتخابگر ایموجی: [emoji-picker-react](https://github.com/ealush/emoji-picker-react) (MIT) — در کتابخانه‌ی glasscn و shadcn/ui و نود «ایموجی» صفحه‌ساز؛ دموی داخلی زیرمجموعه‌ی ۳۹۶ ایموجی بومی است و مجموعه‌ی کامل با نصب پکیج می‌آید.
 
 بخش «منابع بیشتر» کتابخانه از فهرست [awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (Unlicense) گزیده شده: ۲۴ سیستم معروف هنوز اضافه‌نشده با لینک رسمی.
+
+استودیو دو زبانه است: دکمه‌ی «فارسی | EN» رابط را بین فارسی راست‌چین و انگلیسی چپ‌چین عوض می‌کند؛ متن پیش‌فرض جزءها و قالب‌های صفحه‌ساز و جهت خروجی HTML از زبان پیروی می‌کنند.
