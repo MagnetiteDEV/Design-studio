@@ -1131,6 +1131,41 @@ body.reduced-motion .lq *{transition:none!important;animation:none!important}
 .arch-panel .arch-docs a{color:var(--chrome-accent);font-weight:700}
 .src-badge.c{background:color-mix(in oklab,var(--chrome-text) 88%,transparent);
   color:var(--chrome-bg);border-color:transparent}
+/* more design-system sources: curated discovery directory */
+.more-src{margin-top:44px}
+.more-src .adv-toggle .chev{flex:none}
+.more-body{margin-top:14px;border:1px solid var(--chrome-line);border-radius:18px;
+  background:var(--chrome-panel);padding:16px 18px}
+.more-body .arch-lead{margin:0 0 12px;color:var(--chrome-muted);font-size:13px;line-height:1.8}
+.more-here{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;
+  font-size:12.5px;color:var(--chrome-muted)}
+.more-here .here-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;
+  border-radius:99px;font-weight:700;color:var(--chrome-text);
+  background:color-mix(in oklab,var(--chrome-accent) 14%,transparent);
+  border:1px solid color-mix(in oklab,var(--chrome-accent) 35%,transparent)}
+.more-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.more-tools .searchbox{margin-top:0;flex:1;min-width:min(220px,100%);box-shadow:none}
+.more-tags{display:flex;gap:6px;flex-wrap:wrap}
+.more-count{margin:12px 0 0;font-size:12.5px;color:var(--chrome-muted)}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));
+  gap:12px;margin-top:12px}
+.more-card{border:1px solid var(--chrome-line);border-radius:14px;padding:14px;
+  background:var(--chrome-panel2);display:flex;flex-direction:column;gap:7px;min-width:0}
+.more-card .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.more-card .name{font-weight:900;font-size:14.5px;direction:ltr;unicode-bidi:embed}
+.more-card .status{margin-inline-start:auto;font-size:11px;font-weight:700;
+  color:var(--chrome-muted);border:1px dashed color-mix(in oklab,var(--chrome-text) 30%,transparent);
+  padding:2px 9px;border-radius:99px;white-space:nowrap}
+.more-card p{margin:0;color:var(--chrome-muted);font-size:12.5px;line-height:1.75;flex:1}
+.more-card .tags{display:flex;gap:5px;flex-wrap:wrap}
+.more-card .tag{font-size:11px;font-weight:600;color:var(--chrome-muted);
+  background:color-mix(in oklab,var(--chrome-text) 6%,transparent);
+  padding:2px 9px;border-radius:99px}
+.more-card a{color:var(--chrome-accent);font-weight:800;font-size:13px;
+  display:inline-flex;align-items:center;gap:5px;min-height:32px}
+.more-empty{margin-top:12px;color:var(--chrome-muted);font-size:13px}
+.more-credit{margin:16px 0 0;font-size:12.5px;color:var(--chrome-muted);line-height:1.8}
+.more-credit a{color:var(--chrome-accent);font-weight:700}
 .tile[data-system="shadcn"]{background:var(--chrome-panel2);border-radius:16px;
   box-shadow:0 1px 3px rgba(20,22,40,.07)}
 .tile[data-system="shadcn"]:hover{transform:none;border-color:color-mix(in oklab,var(--chrome-text) 28%,transparent)}
@@ -6519,6 +6554,12 @@ tool.innerHTML=`
           اینجا زیرمجموعه‌ی ۳۹۶ ایموجی بومی یونیکد در ۹ دسته با جستجوی فارسی/انگلیسی، رنگ پوست، اخیرها و حالت ری‌اکشن به وانيلا ترجمه شده؛
           نسخه‌ی کامل با <span dir="ltr" style="font-family:'JetBrains Mono',monospace">pnpm add emoji-picker-react</span>
           یا رجیستری shadcn خودش نصب می‌شود و دستورش در خروجی نصب می‌آید.</p>
+          <p class="note">بخش «منابع بیشتر» در کتابخانه گزیده‌ای از فهرست
+          <a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">alexpate/awesome-design-systems</a>
+          است (مجوز Unlicense): حدود ۲۰۰ سیستم طراحی با برچسب کامپوننت / لحن و متن / کیت طراح / سورس باز.
+          آن فهرست فقط دایرکتوری لینک است، نه کامپوننت؛ برای همین همه‌اش وارد استودیو نشد و فقط
+          ۲۴ سیستم معروف و قابل‌استفاده که هنوز اینجا نیستند، با لینک سایت رسمی و همان برچسب‌ها آمده‌اند.
+          shadcn/ui و Radix هم در آن فهرست هستند و در استودیو داریمشان.</p>
         </div>
       </section>
     </div>
@@ -6544,6 +6585,7 @@ tool.innerHTML=`
     <nav class="cat-side" id="cat-side" aria-label="منوی دسته‌های کامپوننت"></nav>
     <div id="cat-list"></div>
   </div>
+  <section class="more-src" id="more-sources" aria-label="منابع بیشتر"></section>
 </section>
 <section class="view" id="view-code" aria-label="گرفتن کد">
   <div class="code-hero"><h1>کدت آماده‌ست.</h1>
@@ -8082,6 +8124,117 @@ const GlassEffects=(()=>{
 })();
 
 /* ================================================================
+   منابع بیشتر — curated discovery directory of design systems that
+   are NOT in the studio yet. Shortlist + tags + official links from
+   alexpate/awesome-design-systems (Unlicense); the full list has
+   ~200 entries, mostly brand systems, so only the notable,
+   reusable ones are shown. Plain links only, no runtime requests;
+   the list renders lazily on first open.
+   Tags: c=کامپوننت v=لحن و متن k=کیت طراح s=سورس باز (from the list)
+   ================================================================ */
+const MORE_SRC_TAGS={c:"کامپوننت",v:"لحن و متن",k:"کیت طراح",s:"سورس باز"};
+const MORE_SOURCES=[
+ ["Mantine","کامپوننت‌های React کامل با هوک و فرم؛ برای داشبورد و پنل سریع.","cs","https://mantine.dev/"],
+ ["Chakra UI","کامپوننت‌های React دسترس‌پذیر با ظاهر آماده و تم‌پذیر.","cs","https://chakra-ui.com/"],
+ ["daisyUI","کلاس‌های آماده روی Tailwind؛ سریع، ساده و بدون جاوااسکریپت اضافه.","cs","https://daisyui.com/"],
+ ["HeroUI","کامپوننت‌های React خوش‌ظاهر با Tailwind و انیمیشن نرم.","cks","https://heroui.com/"],
+ ["MUI: Material UI","پیاده‌سازی متریال گوگل در React؛ از رایج‌ترین انتخاب‌ها.","cks","https://mui.com/material-ui/"],
+ ["MUI: Base UI","پایه‌ی بدون ظاهر MUI؛ رفتار آماده است و ظاهر را خودت می‌سازی.","cs","https://base-ui.com/"],
+ ["Alibaba Ant Design","سیستم سازمانی علی‌بابا؛ جدول و فرم‌های پیچیده‌ی اداری.","cvks","https://ant.design"],
+ ["Shoelace","وب‌کامپوننت استاندارد؛ در هر فریم‌ورکی یا بدون فریم‌ورک کار می‌کند.","cs","https://shoelace.style"],
+ ["GitHub Primer","زبان طراحی گیت‌هاب؛ تمیز و کاربردی برای ابزار توسعه‌دهنده.","cks","https://primer.style/"],
+ ["Shopify Polaris","برای ساخت اپ و پنل مدیریت فروشگاه‌های شاپیفای.","cvk","https://polaris.shopify.com"],
+ ["IBM Carbon","سیستم IBM برای محصولات سازمانی و داده‌محور.","cvks","https://www.carbondesignsystem.com/"],
+ ["Adobe Spectrum","سیستم ادوبی برای نرم‌افزارهای خلاقانه‌ی حرفه‌ای.","cvks","https://spectrum.adobe.com"],
+ ["Fluent UI","سیستم مایکروسافت برای اپ‌های ویندوز و آفیس.","cvks","https://developer.microsoft.com/en-us/fluentui#/"],
+ ["Atlassian Design System","سیستم اتلسیان (جیرا و کانفلوئنس) برای ابزارهای تیمی.","cvks","https://atlassian.design"],
+ ["GOV.UK Design System","استاندارد دولت بریتانیا؛ نمونه‌ی سادگی و دسترس‌پذیری.","cs","https://www.gov.uk/design-system"],
+ ["Red Hat PatternFly","سیستم ردهت برای پنل‌های سازمانی و ابری.","cvks","https://www.patternfly.org/"],
+ ["Elastic UI Framework","برای داشبوردهای داده و جستجو، مثل کیبانا.","cvks","https://elastic.github.io/eui/"],
+ ["Blueprint","کامپوننت‌های داده‌محور پالانتیر برای اپ‌های دسکتاپ پیچیده.","cks","https://blueprintjs.com/"],
+ ["Evergreen","سیستم سگمنت؛ ساده و آماده برای پنل‌های وب.","cs","https://evergreen.surge.sh"],
+ ["Uber's Base Web","سیستم اوبر؛ کامپوننت React با تم‌پذیری بالا.","cs","https://baseweb.design/"],
+ ["Salesforce Lightning","سیستم سیلزفورس برای CRM و اپ‌های سازمانی.","cvk","https://www.lightningdesignsystem.com"],
+ ["Semi Design","سیستم بایت‌دنس؛ کامل، تم‌پذیر و مناسب محصول سازمانی.","cks","https://semi.design/en-US"],
+ ["ByteDance Arco Design","سیستم بایت‌دنس برای React و Vue با کیت طراحی.","cks","https://arco.design/"],
+ ["Tencent TDesign","سیستم تنسنت؛ چندفریم‌ورکی و سازمانی.","cks","https://tdesign.tencent.com/"],
+];
+const MORE_HERE=["glasscn","Liquid Glass UI","Liquid UI","shadcn/ui","Radix Primitives"];
+(function initMoreSources(){
+  const host=$("#more-sources");if(!host)return;
+  let built=false,query="",tag="all";
+  host.innerHTML=`
+    <button type="button" class="adv-toggle" id="more-toggle" aria-expanded="false">
+      <span><span class="t">منابع بیشتر</span>
+      <span class="d" style="display:block">سیستم‌های طراحی معروف دیگری که هنوز در استودیو نیستند؛
+      برای ایده گرفتن و مقایسه، با لینک سایت رسمی هرکدام.</span></span>
+      <span class="chev">${icon("chev",19)}</span></button>
+    <div class="more-body" id="more-body" hidden></div>`;
+  function cards(){
+    const q=query.trim().toLowerCase();
+    return MORE_SOURCES.filter(([name,note,tags])=>
+      (tag==="all"||tags.includes(tag))&&
+      (!q||(name+" "+note).toLowerCase().includes(q)));
+  }
+  function renderList(){
+    const list=cards(),grid=$("#more-grid"),count=$("#more-count");
+    if(!grid)return;
+    count.textContent=faNum(list.length)+" سیستم از "+faNum(MORE_SOURCES.length)+" منبع گزیده";
+    grid.innerHTML=list.length?list.map(([name,note,tags,url])=>`
+      <article class="more-card">
+        <div class="top"><span class="name">${escHtml(name)}</span>
+          <span class="status">هنوز اضافه نشده</span></div>
+        <p>${escHtml(note)}</p>
+        <div class="tags">${[...tags].map(t=>
+          `<span class="tag">${escHtml(MORE_SRC_TAGS[t]||t)}</span>`).join("")}</div>
+        <a href="${escHtml(url)}" target="_blank" rel="noopener">سایت رسمی ↗</a>
+      </article>`).join("")
+      :`<p class="more-empty">چیزی با این جستجو پیدا نشد؛ کلمه‌ی دیگری امتحان کن.</p>`;
+  }
+  function build(){
+    $("#more-body").innerHTML=`
+      <p class="arch-lead">این‌ها فقط لینک‌اند و داخل استودیو اجرا نمی‌شوند؛
+      هرکدام را باز کن، ببین و اگر خوشت آمد بگو تا به‌عنوان سیستم تازه اضافه‌اش کنیم.
+      برچسب‌ها می‌گویند هر سیستم چه دارد: کامپوننت آماده، راهنمای لحن و متن،
+      کیت طراح (فایل فیگما و مانندش) یا سورس باز.</p>
+      <div class="more-here"><span>در استودیو هست:</span>
+        ${MORE_HERE.map(n=>`<span class="here-chip">${icon("check",13)}${escHtml(n)}</span>`).join("")}
+        <span>(shadcn/ui و Radix در فهرست منبع هم هستند)</span></div>
+      <div class="more-tools">
+        <div class="searchbox">${icon("search",18)}<input id="more-search" type="search"
+          placeholder="جستجو: داشبورد، Tailwind، سازمانی…" aria-label="جستجو در منابع بیشتر"></div>
+        <div class="more-tags" role="group" aria-label="فیلتر برچسب">
+          ${[["all","همه"],...Object.entries(MORE_SRC_TAGS)].map(([k,v])=>
+            `<button type="button" class="gchip" data-more-tag="${k}"
+              aria-pressed="${tag===k}">${escHtml(v)}</button>`).join("")}
+        </div>
+      </div>
+      <p class="more-count" id="more-count" role="status"></p>
+      <div class="more-grid" id="more-grid"></div>
+      <p class="more-credit">گزیده از فهرست
+        <a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">awesome-design-systems</a>
+        (alexpate، مجوز Unlicense)؛ فهرست کامل حدود ۲۰۰ سیستم دارد و بیشترشان سیستم برند شرکت‌ها هستند،
+        برای همین فقط معروف‌ترین و قابل‌استفاده‌ترین‌هایشان اینجا آمده‌اند.</p>`;
+    $("#more-search").addEventListener("input",e=>{query=e.target.value;renderList()});
+    renderList();
+  }
+  host.addEventListener("click",e=>{
+    const chip=e.target.closest&&e.target.closest("[data-more-tag]");
+    if(chip){tag=chip.dataset.moreTag;
+      $$("[data-more-tag]",host).forEach(b=>
+        b.setAttribute("aria-pressed",String(b.dataset.moreTag===tag)));
+      renderList();return}
+    if(e.target.closest("#more-toggle")){
+      const body=$("#more-body"),open=body.hidden;
+      if(open&&!built){build();built=true}
+      body.hidden=!open;
+      $("#more-toggle").setAttribute("aria-expanded",String(open));
+      $("#more-toggle .chev").style.transform=open?"rotate(90deg) scaleX(-1)":"";
+    }
+  });
+})();
+
+/* ================================================================
    برای توسعه‌دهنده — extension docs + public API.
    Future components / design systems / exporters register through
    window.GlassStudio from an extra script; core stays untouched.
@@ -8168,6 +8321,10 @@ function renderDevDocs(){
     </ul>
     <ul>${Registry.list("designSystems").map(sys=>`<li><b>${escHtml(sys.nameEn||sys.nameFa)}</b> —
       ${escHtml(sys.descriptionFa||"")}${sys.repo?` <a href="${escHtml(sys.repo)}" target="_blank" rel="noopener">ریپو</a>`:""}${sys.docs?` · <a href="${escHtml(sys.docs)}" target="_blank" rel="noopener">مستندات</a>`:""}</li>`).join("")}</ul>
+    <p>فهرست «منابع بیشتر» در کتابخانه از
+    <a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">alexpate/awesome-design-systems</a>
+    (Unlicense) گزیده شده: ۲۴ سیستم معروفِ هنوزاضافه‌نشده با برچسب‌های خود فهرست و لینک رسمی؛
+    افزودن هرکدام به استودیو یعنی یک <code>registerDesignSystem</code> تازه، نه کپی از آن ریپو.</p>
     <p>مثال کامل و آماده‌ی کپی:</p>
     <pre class="dev-example" dir="ltr">${escHtml(DEV_EXAMPLE)}</pre>
     <button type="button" class="tbtn primary" data-copy-example>کپی مثال ثبت کامپوننت</button>
