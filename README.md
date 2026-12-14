@@ -83,3 +83,5 @@ Single self-contained `index.html`, no build step.
 جلوه‌ی Liquid Glass از کد اصلی [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT) است: `engine.ts` و `dom-snapshot.ts` عیناً داخل تک‌فایل آمده‌اند (شیدر WebGL2 بایت‌به‌بایت) و لایه‌ی React با آداپتر وانیلا جایگزین شده؛ بدون WebGL2 متریال CSS جایگزین می‌شود.
 
 خروجی React صفحه‌ساز کامپوننت واقعی سیستم فعال را ایمپورت می‌کند و دستور نصب دقیق همان‌ها را بالای کد می‌گذارد؛ خروجی HTML موتور لنز را داخل فایل می‌برد؛ خروجی‌های Compose/SwiftUI/Flutter معادل نیتیو هستند.
+
+چیدمان تودرتو: جزءهای ردیف، ستون و شبکه (۲ یا ۳ ستون) تا سه لایه، با قالب داشبورد و خروجی برای HTML، React، Compose، SwiftUI و Flutter؛ پروژه‌های قبلی بدون تغییر باز می‌شوند.

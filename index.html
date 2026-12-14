@@ -1793,6 +1793,13 @@ html.lg-webgl .lq-lens[data-lensing="1"]{-webkit-backdrop-filter:none;backdrop-f
   .lg-canvas{display:none}
 }
 
+#view-builder .box{display:grid;gap:12px;align-items:start}
+#view-builder .box.row{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#view-builder .box.grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+#view-builder .box:not(.live){padding:6px;min-height:44px;border:1px dashed #8886;border-radius:10px}
+#view-builder .node>.box{pointer-events:auto}
+#view-builder .node,#view-builder .box>*{min-width:0}
+#view-builder .box .field{width:100%;box-sizing:border-box}
 </style>
 
 </head>
@@ -2085,6 +2092,7 @@ const EN_DICT={
 };
 Object.assign(EN_DICT,{
 /* builder */
+"چیدمان":"Layout","ردیف":"Row","ستون":"Column","شبکه":"Grid","خالی":"Empty","تعداد ستون":"Columns","+ افزودن داخل این":"+ Add inside","داشبورد":"Dashboard","فروش امروز":"Today's sales","سفارش‌ها":"Orders","کاربران":"Users","پیام‌ها":"Messages","گزارش":"Report","سفارش تازه":"New order",
 "صفحه‌ساز":"Page builder","طراحی صفحه":"Design a page","رنگ و ظاهر":"Colour & look",
 "▶ امتحان کن":"▶ Try it","امتحان کن":"Try it","+ صفحه":"+ Screen","صفحه‌ها":"Screens",
 "افزودن":"Add","قالب آماده":"Ready templates","تیتر":"Heading","متن":"Text","دکمه":"Button",
@@ -10162,6 +10170,53 @@ document.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]")
   return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${e(P.screens[P.cur].name)}</title>\n<style>${css}</style>\n${sections.length>1?`<button class="btn" data-back hidden>${e(backLabel)}</button>\n`:""}${sections.join("\n")}\n${nav}${engineScript}`;
 }
 
+/* ---------- چیدمان تودرتو: ردیف، ستون، شبکه ---------- */
+const BOXES={row:"ردیف",column:"ستون",grid:"شبکه"},MAX_DEPTH=3;
+/* پیمایش پیش‌ترتیب؛ شماره‌ی هر جزء در انتخاب، پیش‌نمایش و کد یکی است */
+function flat(list,depth=1,out=[]){list.forEach((n,i)=>{out.push({n,list,i,depth});if(n.items)flat(n.items,depth+1,out)});return out}
+function cleanNodes(list,custom,budget,depth){
+  const out=[];
+  for(const n of Array.isArray(list)?list:[]){
+    const box=has(BOXES,n.type);
+    if(budget.left<1||!(box?depth<=MAX_DEPTH:has(C,n.type)||has(custom,n.type)))continue;
+    budget.left--;
+    const node={type:n.type,text:str(n.text,200)};
+    if(box){node.items=cleanNodes(n.items,custom,budget,depth+1);if(n.type==="grid")node.cols=n.cols===3?3:2}
+    else if((n.type==="button"||has(custom,n.type))&&typeof n.nav==="string")node.nav=n.nav;
+    out.push(node);
+  }
+  return out;
+}
+function boxCode(T,n,kids){
+  const ind=x=>x.replace(/^/gm,"  "),c=n.cols||2,join=a=>a.map(ind).join("\n");
+  if(T==="html"||T==="react"){
+    const css={display:"grid",gap:"12px",alignItems:"start",
+      ...(n.type==="row"?{gridAutoFlow:"column",gridAutoColumns:"minmax(0,1fr)"}:{}),
+      ...(n.type==="grid"?{gridTemplateColumns:`repeat(${c},minmax(0,1fr))`}:{})};
+    const style=T==="react"?`style={${"{"+Object.entries(css).map(([k,v])=>`${k}: ${q(v)}`).join(", ")+"}"}}`
+      :`style="${Object.entries(css).map(([k,v])=>k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+":"+v).join(";")}"`;
+    return `<div ${style}>\n${join(kids)}\n</div>`;
+  }
+  const rows=[];for(let i=0;i<kids.length;i+=c)rows.push(kids.slice(i,i+c));
+  if(T==="compose"){
+    const sp="Arrangement.spacedBy(12.dp)";
+    const col=a=>`Column(verticalArrangement = ${sp}) {\n${join(a)}\n}`;
+    const row=(a,size)=>`Row(horizontalArrangement = ${sp}) {\n${join([...a.map(k=>`Column(Modifier.weight(1f)) {\n${ind(k)}\n}`),...Array(size-a.length).fill("Spacer(Modifier.weight(1f))")])}\n}`;
+    return n.type==="column"?col(kids):n.type==="row"?row(kids,kids.length):col(rows.map(r=>row(r,c)));
+  }
+  if(T==="swift"){
+    const stack=(head,a)=>`${head} {\n${join(a)}\n}`;
+    if(n.type==="column")return stack("VStack(spacing: 12)",kids);
+    if(n.type==="grid")return stack(`LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: ${c}), spacing: 12)`,kids);
+    return stack("HStack(alignment: .top, spacing: 12)",kids.map(k=>`Group {\n${ind(k)}\n}.frame(maxWidth: .infinity)`));
+  }
+  /* Flutter 3.27+ (spacing) */
+  const safe=k=>k.startsWith("//")?`const SizedBox() /* ${k.slice(2).replace(/\*\//g,"").trim()} */`:k;
+  const list=(head,a)=>`${head}spacing: 12, children: [\n${join(a.map(x=>x+","))}\n])`;
+  const col=a=>list("Column(crossAxisAlignment: CrossAxisAlignment.stretch, ",a);
+  const row=(a,size)=>list("Row(crossAxisAlignment: CrossAxisAlignment.start, ",[...a.map(k=>`Expanded(child:\n${ind(safe(k))}\n)`),...Array(size-a.length).fill("const Expanded(child: SizedBox())")]);
+  return n.type==="column"?col(kids.map(safe)):n.type==="row"?row(kids,kids.length):col(rows.map(r=>row(r,c)));
+}
 const fresh=()=>isEn()
   ?({screens:[{id:"s1",name:"Home",nodes:[{type:"title",text:"Welcome"},{type:"input",text:"Email"},{type:"button",text:"Continue"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true})
   :({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true});
@@ -10185,13 +10240,9 @@ function clean(p){
     let id=typeof s.id==="string"&&/^s[a-z0-9]{1,20}$/i.test(s.id)&&!used.has(s.id)?s.id:"";
     if(!id){let k=i+1;while(used.has("s"+k))k++;id="s"+k}
     used.add(id);
-    return{id,name:str(s.name,30),nodes:(s.nodes||[]).slice(0,100)
-      .filter(n=>has(C,n.type)||has(o.custom,n.type))
-      .map(n=>{const node={type:n.type,text:str(n.text,200)};
-        if((n.type==="button"||has(o.custom,n.type))&&typeof n.nav==="string")node.nav=n.nav;
-        return node})}});
+    return{id,name:str(s.name,30),nodes:cleanNodes(s.nodes,o.custom,{left:100},1)}});
   if(!o.screens.length)throw new Error("empty");
-  for(const s of o.screens)for(const n of s.nodes)if(n.nav&&!used.has(n.nav))delete n.nav;
+  for(const s of o.screens)for(const{n}of flat(s.nodes))if(n.nav&&!used.has(n.nav))delete n.nav;
   if(Number.isInteger(p.cur)&&p.cur>=0&&p.cur<o.screens.length)o.cur=p.cur;
   for(const[k,l]of[["device",["android","ios","web"]],["target",["html","react","compose","swift","flutter"]],["arch",["simple","mvvm","mvi"]]])
     if(l.includes(p[k]))o[k]=p[k];
@@ -10212,7 +10263,10 @@ const IDX={html:3,react:4,compose:5,swift:6,flutter:7};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function screenBody(si,multi,used){
   const T=P.target,A=P.arch,S_=P.screens[si],st=[],ev=[];
-  const body=S_.nodes.map((n,i)=>{
+  let count=0;
+  const emit=n=>{
+    const i=count++;
+    if(n.items)return boxCode(T,n,n.items.map(emit));
     if(has(P.custom,n.type)){const d=P.custom[n.type],t=d[T];
       const lit=T==="html"?e(n.text):T==="compose"||T==="flutter"?qd(n.text):q(n.text);
       const out=t?t.split("{text}").join(lit):(T==="html"||T==="react"?`<!-- ${d.name.replace(/[<>]/g,"")}: no ${T} template -->`:`// no ${T} template for ${n.type}`).replace(/^<!-- (.*) -->$/,T==="react"?"{/* $1 */}":"<!-- $1 -->");
@@ -10236,7 +10290,8 @@ function screenBody(si,multi,used){
       s=A==="simple"?(T==="compose"?`{ ${id} = it }`:T==="flutter"?`(x) => setState(() => ${id} = x!)`:"set"+cap(id))
        :A==="mvi"?(T==="react"?`v => dispatch({ type: "${id}", v })`:T==="compose"?`{ onIntent(Intent.${cap(id)}(it)) }`:`(x) => onIntent(${cap(id)}(x!))`)
        :T==="compose"?`{ on${cap(id)}(it) }`:T==="flutter"?`(x) => on${cap(id)}(x!)`:"set"+cap(id)}
-    return T==="react"?reactNode(n,n.text,v,s,used):c[IDX[T]](n.text,v,s)});
+    return T==="react"?reactNode(n,n.text,v,s,used):c[IDX[T]](n.text,v,s)};
+  const body=S_.nodes.map(emit);
   return{body,st,ev};
 }
 function screenCode(si,multi,used){
@@ -10288,7 +10343,7 @@ function screenCode(si,multi,used){
    state-based، بدون هیچ کتابخانه‌ی اضافه‌ای. */
 function code(){
   const T=P.target,A=P.arch;
-  const linked=P.screens.some(s=>s.nodes.some(n=>n.nav&&P.screens.some(x=>x.id===n.nav)));
+  const linked=P.screens.some(s=>flat(s.nodes).some(({n})=>n.nav&&P.screens.some(x=>x.id===n.nav)));
   const pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
   const cmt=s=>s.name.replace(/[\r\n]+/g," ");
   if(T==="html"){
@@ -10341,6 +10396,7 @@ function previewHtml(n){
   return `<iframe sandbox="" title="${e(P.custom[n.type].name)}" srcdoc="${e(doc)}"></iframe>`;
 }
 const targetName=id=>{const s=P.screens.find(x=>x.id===id);return s?s.name:""};
+function liveTree(list,all){return list.map(n=>n.items?`<div class="box live ${n.type}" style="--cols:${n.cols||2}">${liveTree(n.items,all)}</div>`:liveNode(n,all.findIndex(a=>a.n===n))).join("")}
 function liveNode(n,i){
   const key=preview.cur+":"+i,v=preview.vals[key];
   if(n.type==="button")return `<button type="button" class="btn" data-pv="${i}">${e(n.text)}</button>`;
@@ -10354,21 +10410,25 @@ function drawPreview(){
   const s=P.screens[preview.cur];
   view.innerHTML=`<h1>صفحه‌ساز</h1>
 <div class="pv-head">${preview.stack.length?btn("pvBack","→ بازگشت"):""}<span class="pv-name">${e(s.name)}</span>${btn("exitPreview","خروج از پیش‌نمایش")}</div>
-<div class="frame live ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${s.nodes.map((x,i)=>liveNode(x,i)).join("")||"<p>این صفحه خالی است.</p>"}</div></div>
+<div class="frame live ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${liveTree(s.nodes,flat(s.nodes))||"<p>این صفحه خالی است.</p>"}</div></div>
 <p class="hint">این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها، سوییچ‌ها و انتخابگر ایموجی کار می‌کنند.</p>`;
 }
 /* ماژول قالب‌ها: افزودن قالب تازه = یک ثبت با registerTemplate */
 const TEMPLATES=[];
-function registerTemplate(name,nodes){TEMPLATES.push({name:str(name,30),nodes:nodes.map(([type,text])=>({type,text}))})}
+function registerTemplate(name,nodes){const build=([type,text,kids])=>({type,text,...(has(BOXES,type)?{items:(kids||[]).map(build),...(type==="grid"?{cols:2}:{})}:{})});
+  TEMPLATES.push({name:str(name,30),nodes:nodes.map(build)})}
 registerTemplate("ورود",[["title","خوش برگشتی"],["input","ایمیل"],["input","رمز عبور"],["button","ورود"],["text","حساب نداری؟ ثبت‌نام کن"]]);
 registerTemplate("پروفایل",[["title","پروفایل من"],["card","نام و عکس کاربر"],["input","نام"],["input","شماره تماس"],["button","ذخیره"]]);
 registerTemplate("تنظیمات",[["title","تنظیمات"],["toggle","اعلان‌ها"],["toggle","حالت تیره"],["divider",""],["button","خروج از حساب"]]);
+registerTemplate("داشبورد",[["title","داشبورد"],["grid","",[["card","فروش امروز"],["card","سفارش‌ها"],["card","کاربران"],["card","پیام‌ها"]]],["row","",[["button","گزارش"],["button","سفارش تازه"]]]]);
 const ui={adding:false,code:false,custom:false,project:false};
 const panel=(k,title,body)=>`<details class="panel" data-ui="${k}" ${ui[k]?"open":""}><summary>${title}</summary>${body}</details>`;
 const ICONS={title:"T",text:"≡",button:"▭",input:"⌶",toggle:"◉",card:"▢",divider:"—",emoji:"😀"};
 function inspector(n){
   if(!n)return `<p class="hint">روی یک جزء در صفحه بزن تا ویرایشش کنی.</p>`;
   const link=(n.type==="button"||has(P.custom,n.type))?`<label>رفتن به صفحه<select class="bx" data-bs="nav"><option value="">هیچ‌کدام</option>${P.screens.filter((x,i)=>i!==P.cur).map(x=>`<option value="${x.id}" ${n.nav===x.id?"selected":""}>${e(x.name)}</option>`).join("")}</select></label>`:"";
+  if(n.items)return `<strong>${BOXES[n.type]}</strong>${n.type==="grid"?`<label>تعداد ستون<select class="bx" data-bs="cols">${[2,3].map(c=>`<option ${n.cols===c?"selected":""}>${c}</option>`).join("")}</select></label>`:""}
+  ${btn("adding","+ افزودن داخل این")}<div class="row4">${btn("up","↑",'aria-label="بالا"')}${btn("down","↓",'aria-label="پایین"')}${btn("dup","کپی")}${btn("del","حذف")}</div>${btn("unpick","تمام")}`;
   return `${n.type==="divider"?"":`<label>متن<input class="bx" data-bs="text" value="${e(n.text)}"></label>`}${link}
   <div class="row4">${btn("up","↑",'aria-label="بالا"')}${btn("down","↓",'aria-label="پایین"')}${btn("dup","کپی")}${btn("del","حذف")}</div>${btn("unpick","تمام")}`;
 }
@@ -10376,19 +10436,23 @@ function draw(){
   built=true;
   if(preview){drawPreview();return}
   P.cur=Math.min(P.cur,P.screens.length-1);
-  const s=P.screens[P.cur],n=s.nodes[P.sel];
+  const s=P.screens[P.cur],all=flat(s.nodes),n=all[P.sel]?.n;
+  const tree=list=>list.map(x=>{const i=all.findIndex(a=>a.n===x);
+    const inner=x.items?`<div class="box ${x.type}" style="--cols:${x.cols||2}">${tree(x.items)||"<small>خالی</small>"}</div>`:previewHtml(x);
+    return `<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button" ${x.items?`aria-label="${BOXES[x.type]}"`:""}>${inner}</div>`}).join("");
   const parts=[...Object.entries(C).map(([k,c])=>[k,c[0]]),...Object.entries(P.custom).map(([k,d])=>[k,d.name])];
   view.innerHTML=`<header class="top"><h1>طراحی صفحه</h1>
 <div class="bar">${btn("undo","↶",'aria-label="برگشت"')}${btn("redo","↷",'aria-label="دوباره"')}<button type="button" class="bx" data-goto="appearance">رنگ و ظاهر</button>${btn("preview","▶ امتحان کن")}</div></header>
 <nav class="tabs" aria-label="صفحه‌ها">${P.screens.map((x,i)=>btn("screen",e(x.name),`data-i="${i}" aria-current="${i===P.cur}"`)).join("")}${btn("addScreen","+ صفحه")}</nav>
 <div class="work">
 <aside class="add ${ui.adding?"open":""}"><h2>افزودن</h2><div class="tiles">${parts.map(([k,l])=>btn("add",`<i aria-hidden="true">${ICONS[k]||"✦"}</i>${e(l)}`,`data-type="${k}"`)).join("")}</div>
+<h2>چیدمان</h2><div class="tiles">${Object.entries(BOXES).map(([k,l])=>btn("add",l,`data-type="${k}"`)).join("")}</div>
 <h2>قالب آماده</h2><div class="tiles">${TEMPLATES.map((t,i)=>btn("tpl",e(t.name),`data-i="${i}"`)).join("")}</div></aside>
 <div class="stage">
 <div class="bar seg">${[["android","اندروید"],["ios","iOS"],["web","وب"]].map(([k,l])=>btn("device",l,`data-v="${k}" aria-pressed="${P.device===k}"`)).join("")}</div>
-<div class="frame ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${s.nodes.map((x,i)=>`<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button">${previewHtml(x)}</div>`).join("")||"<p>یک جزء یا قالب آماده اضافه کن.</p>"}</div></div>
+<div class="frame ${P.device}" dir="${isEn()?"ltr":"rtl"}"><div class="scr">${tree(s.nodes)||"<p>یک جزء یا قالب آماده اضافه کن.</p>"}</div></div>
 ${btn("adding",ui.adding?"بستن":"+ افزودن جزء",'data-fab')}</div>
-<aside class="inspect ${n?"open":""}">${inspector(n)}</aside>
+<aside class="inspect ${n&&!ui.adding?"open":""}">${inspector(n)}</aside>
 </div>
 ${panel("code","گرفتن کد",`<div class="bar">${select("target",[["html","HTML"],["react","React"],["compose","Jetpack Compose"],["swift","SwiftUI"],["flutter","Flutter"]])}${P.target==="html"?"":select("arch",[["simple","ساده"],["mvvm","MVVM"],["mvi","MVI"]])}${btn("copy","کپی کد")}</div>${P.target==="react"?`<p class="code-note">خروجی React کامپوننت واقعی ${e(activeDesignSystem().nameEn)} است؛ دستور نصب و ایمپورت‌ها بالای کد می‌آیند.</p>`:""}${P.target==="html"?`<label class="code-note"><input type="checkbox" data-bs="engine" ${P.engine!==false?"checked":""}> موتور شیشه داخل خروجی (لنز واقعی WebGL2، حدود ۱۴۰KB؛ خاموش = شیشه‌ی CSS)</label>`:""}${["compose","swift","flutter"].includes(P.target)?`<p class="code-note">معادل نیتیو، نه خود کامپوننت وب؛ با توکن‌های تم استودیو.</p>`:""}${ui.code?`<pre>${e(code())}</pre>`:""}`)}
 ${panel("project","صفحه و پروژه",`<div class="bar">${btn("rename","تغییر نام صفحه")}${btn("delScreen","حذف صفحه")}${btn("export","دانلود پروژه")}<label class="bx">باز کردن پروژه <input type="file" accept=".json" data-bs="file"></label></div>`)}
@@ -10407,7 +10471,7 @@ view.addEventListener("click",ev=>{
           const inp=root.querySelector("[data-epr-search]");if(inp)inp.focus()}}}
     return}
   const pv=preview&&ev.target.closest("[data-pv]");
-  if(pv){const node=P.screens[preview.cur].nodes[+pv.dataset.pv];
+  if(pv){const node=flat(P.screens[preview.cur].nodes)[+pv.dataset.pv]?.n;
     const ti=node&&node.nav?P.screens.findIndex(x=>x.id===node.nav):-1;
     if(ti>=0){preview.stack.push(preview.cur);preview.cur=ti;draw()}
     else toast("این دکمه به صفحه‌ای وصل نیست");
@@ -10416,29 +10480,42 @@ view.addEventListener("click",ev=>{
   const a=t.dataset.b,s=P.screens[P.cur],i=P.sel;
   if(a==="pick"){P.sel=+t.dataset.i;ui.adding=false;draw()}
   else if(a==="unpick"){P.sel=-1;draw()}
-  else if(a==="adding"){ui.adding=!ui.adding;P.sel=-1;draw()}
+  else if(a==="adding"){ui.adding=!ui.adding;draw()}
   else if(a==="screen"){P.cur=+t.dataset.i;P.sel=-1;draw()}
   else if(a==="device")change(()=>{P.device=t.dataset.v});
   else if((a==="addScreen"||a==="tpl"&&s.nodes.length)&&P.screens.length>=30)toast("حداکثر ۳۰ صفحه");
   else if(a==="tpl")change(()=>{const src=isEn()&&EN_TEMPLATES[+t.dataset.i]?EN_TEMPLATES[+t.dataset.i]:TEMPLATES[+t.dataset.i];
-    const tp={name:src.name,nodes:src.nodes.map(x=>Array.isArray(x)?{type:x[0],text:x[1]}:{...x})},nodes=tp.nodes.map(x=>({...x}));
+    const tp={name:src.name,nodes:src.nodes.map(x=>Array.isArray(x)?{type:x[0],text:x[1]}:{...x})},nodes=structuredClone(tp.nodes);
     if(s.nodes.length){P.screens.push({id:uid(),name:tp.name,nodes});P.cur=P.screens.length-1}else s.nodes=nodes;
     P.sel=-1;ui.adding=false});
-  else if((a==="add"||a==="dup")&&s.nodes.length>=100)toast("حداکثر ۱۰۰ جزء در هر صفحه");
+  else if(["add","dup","del","up","down"].includes(a)){
+    const all=flat(s.nodes),cur=all[i],k=t.dataset.type;
+    const into=a==="add"&&cur?.n.items,list=into?cur.n.items:cur?cur.list:s.nodes;
+    const select=node=>{P.sel=flat(s.nodes).findIndex(x=>x.n===node)};
+    if(a==="add"){
+      const box=has(BOXES,k),depth=cur?cur.depth+(into?1:0):1;
+      if(all.length>=100)toast("حداکثر ۱۰۰ جزء در هر صفحه");
+      else if(box&&depth>MAX_DEPTH)toast("چیدمان بیشتر از سه لایه نمی‌شود");
+      else change(()=>{const node={type:k,text:has(C,k)?(isEn()?(EN_NODE_TEXT[k]??C[k][1]):C[k][1]):box?"":isEn()?"Text":"متن",...(box?{items:[]}:{}),...(k==="grid"?{cols:2}:{})};
+        list.splice(into||!cur?list.length:cur.i+1,0,node);ui.adding=false;select(node)});
+    }else if(!cur)return;
+    else if(a==="del")change(()=>{list.splice(cur.i,1);P.sel=-1});
+    else if(a==="dup"){
+      if(all.length+1+flat(cur.n.items||[]).length>100)toast("حداکثر ۱۰۰ جزء در هر صفحه");
+      else change(()=>{list.splice(cur.i+1,0,structuredClone(cur.n))});
+    }else{const j=cur.i+(a==="up"?-1:1);
+      if(list[j])change(()=>{[list[cur.i],list[j]]=[list[j],list[cur.i]];select(cur.n)})}
+  }
   else if(a==="preview"){preview={cur:P.cur,stack:[],vals:pvVals};draw()}
   else if(a==="exitPreview"){pvVals=preview.vals;P.cur=preview.cur;
-    if(P.sel>=P.screens[P.cur].nodes.length)P.sel=-1;preview=null;draw()}
+    if(P.sel>=flat(P.screens[P.cur].nodes).length)P.sel=-1;preview=null;draw()}
   else if(a==="pvBack"){if(preview.stack.length){preview.cur=preview.stack.pop();draw()}}
-  else if(a==="add")change(()=>{const k=t.dataset.type;s.nodes.push({type:k,text:has(C,k)?(isEn()?(EN_NODE_TEXT[k]??C[k][1]):C[k][1]):(isEn()?"Text":"متن")});P.sel=s.nodes.length-1;ui.adding=false});
-  else if(a==="del")change(()=>{s.nodes.splice(i,1);P.sel=-1});
-  else if(a==="dup")change(()=>{s.nodes.splice(i+1,0,{...s.nodes[i]})});
-  else if(a==="up"||a==="down"){const j=i+(a==="up"?-1:1);if(s.nodes[j])change(()=>{[s.nodes[i],s.nodes[j]]=[s.nodes[j],s.nodes[i]];P.sel=j})}
   else if(a==="addScreen")change(()=>{P.screens.push({id:uid(),name:(isEn()?"Screen ":"صفحه ")+faNum(P.screens.length+1),nodes:[]});P.cur=P.screens.length-1;P.sel=-1});
   else if(a==="rename"){const inp=document.createElement("input");inp.className="bx";inp.value=s.name;t.replaceWith(inp);inp.focus();
     inp.onchange=()=>change(()=>{s.name=inp.value.slice(0,30)})}
   else if(a==="delScreen"&&P.screens.length>1)change(()=>{const gone=P.screens[P.cur].id;
     P.screens.splice(P.cur,1);
-    for(const s of P.screens)for(const n of s.nodes)if(n.nav===gone)delete n.nav;
+    for(const s of P.screens)for(const{n}of flat(s.nodes))if(n.nav===gone)delete n.nav;
     P.cur=0;P.sel=-1});
   else if(a==="undo")travel(past,future);
   else if(a==="redo")travel(future,past);
@@ -10451,8 +10528,9 @@ view.addEventListener("click",ev=>{
 view.addEventListener("change",async ev=>{
   const t=ev.target,k=t.dataset.bs;if(!k)return;
   if(k==="file"){try{const next=clean(JSON.parse(await t.files[0].text()));change(()=>{P=next})}catch{toast("فایل پروژه معتبر نیست")}}
-  else if(k==="text")change(()=>{P.screens[P.cur].nodes[P.sel].text=t.value.slice(0,200)});
-  else if(k==="nav")change(()=>{const node=P.screens[P.cur].nodes[P.sel];
+  else if(k==="text")change(()=>{flat(P.screens[P.cur].nodes)[P.sel].n.text=t.value.slice(0,200)});
+  else if(k==="cols")change(()=>{flat(P.screens[P.cur].nodes)[P.sel].n.cols=+t.value===3?3:2});
+  else if(k==="nav")change(()=>{const node=flat(P.screens[P.cur].nodes)[P.sel].n;
     if(t.value)node.nav=t.value;else delete node.nav});
   else if(k==="cur"){P.cur=+t.value;P.sel=-1;draw()}
   else if(k==="engine")change(()=>{P.engine=t.checked});
