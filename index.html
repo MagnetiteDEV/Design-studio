@@ -775,6 +775,313 @@ body.reduced-motion .ring-arc,body.reduced-motion .bar-fill,body.reduced-motion 
 .cluster .g-liquid{z-index:1}
 .morph-box{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
 .morph-box .g-liquid{padding:12px 20px;font-weight:800}
+/* ---------- harvest: Liquid Glass UI + Liquid UI (MIT, see source) ---------- */
+.src-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+  border-radius:99px;padding:2px 8px;direction:ltr;unicode-bidi:embed;white-space:nowrap;
+  background:color-mix(in oklab,var(--glass-label) 10%,transparent);color:var(--glass-label-secondary);
+  border:1px solid color-mix(in oklab,var(--glass-label) 14%,transparent)}
+.src-badge.a{background:color-mix(in oklab,#3291ff 20%,transparent);color:color-mix(in oklab,#3291ff 72%,var(--glass-label))}
+.src-badge.b{background:color-mix(in oklab,#0a8ad0 20%,transparent);color:color-mix(in oklab,#0a8ad0 72%,var(--glass-label))}
+.ds-seg{display:flex;gap:4px;flex-wrap:wrap;margin-top:18px;padding:4px;border-radius:999px;width:fit-content;max-width:100%;
+  background:var(--chrome-panel);border:1px solid var(--chrome-line);box-shadow:var(--chrome-shadow)}
+.ds-seg button{min-height:40px;padding:6px 16px;border-radius:999px;font-size:13.5px;font-weight:700;
+  color:var(--chrome-muted);white-space:nowrap;transition:background .25s,color .25s}
+.ds-seg button[aria-pressed="true"]{background:var(--chrome-text);color:var(--chrome-bg);font-weight:800}
+.lq{--lq-accent:var(--primary);--lq-spring:cubic-bezier(.22,1.28,.36,1);
+  color:var(--glass-label);max-width:100%;font-size:14px}
+.lq-a{--lq-accent:#3291ff}
+.lq-b{--lq-accent:#0a8ad0;--lq-spring:linear(0,.049,.168,.323,.487,.642,.776,.886,.968,1.026,1.061,1.079,1.083,1.079,1.068,1.055,1.042,1.029,1.018,1.009,1.002,.998,.995,.993,.993,.993,.994,.995,.997,.998,.999,.999,1)}
+body[data-scheme="dark"] .lq-b{--lq-accent:#69d7ff}
+.stage-demo .lq{filter:hue-rotate(var(--comp-hue,0deg))}
+.lq-glass{position:relative;color:var(--glass-label);
+  background:linear-gradient(160deg,color-mix(in oklab,#fff 22%,transparent),transparent 55%),
+    color-mix(in oklab,var(--glass-tint) var(--eff-liquid,58%),transparent);
+  -webkit-backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
+  backdrop-filter:blur(var(--glass-liquid-blur)) saturate(var(--glass-liquid-saturate));
+  border:1px solid color-mix(in oklab,var(--glass-highlight-color) var(--glass-border-opacity),transparent);
+  box-shadow:0 var(--glass-shadow-y) var(--glass-shadow-blur) color-mix(in oklab,var(--glass-shadow-color) var(--glass-shadow-opacity),transparent),
+    inset 0 1px 0 color-mix(in oklab,#fff var(--glass-highlight-opacity),transparent)}
+html.lq-refract .lq-lens[data-lensing="1"]{
+  -webkit-backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%);
+  backdrop-filter:url(#lq-lens) blur(1.5px) saturate(175%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .lq-glass{background:color-mix(in oklab,var(--glass-tint) 92%,transparent)}}
+@media(prefers-reduced-transparency:reduce){
+  .lq-glass{background:color-mix(in oklab,var(--glass-tint) 92%,transparent);
+    -webkit-backdrop-filter:none;backdrop-filter:none}}
+.lq-btn{min-height:var(--comp-height,44px);padding:8px 22px;border-radius:var(--comp-radius,999px);
+  font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;
+  transition:transform var(--comp-duration,320ms) var(--lq-spring)}
+.lq-a .lq-btn:hover{transform:scale(1.05,1.09)}
+.lq-btn:active{transform:scale(1.09,1.13)}
+.lq-btn.prominent{background:color-mix(in oklab,var(--lq-accent) 86%,transparent);color:#fff}
+.lq-btn[disabled]{opacity:.45;pointer-events:none}
+.lq-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.lq-col{display:flex;flex-direction:column;gap:10px;align-items:center;width:min(340px,100%)}
+.lq-note{font-size:12px;color:var(--glass-label-secondary);text-align:center;line-height:1.8}
+.lq-fill{background:color-mix(in oklab,var(--glass-fill-tint) var(--glass-fill-opacity-strong),transparent)}
+/* slide to confirm */
+.lq-slide{position:relative;width:min(320px,100%);height:var(--comp-height,58px);border-radius:999px;
+  overflow:hidden;touch-action:none;user-select:none}
+.lq-slide .fillbar{position:absolute;inset:0;width:0;background:color-mix(in oklab,var(--lq-accent) 78%,transparent)}
+.lq-slide .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-weight:800;pointer-events:none}
+.lq-slide .thumb{position:absolute;top:4px;inset-inline-start:4px;width:calc(var(--comp-height,58px) - 8px);
+  height:calc(var(--comp-height,58px) - 8px);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in oklab,#fff 88%,transparent);color:#123;cursor:grab;box-shadow:0 4px 14px rgba(10,20,50,.28);z-index:2}
+.lq-slide.done .lbl{color:#fff}
+/* tabs with travelling lens */
+.lq-tabs{position:relative;display:flex;padding:4px;border-radius:999px;gap:2px;max-width:100%}
+.lq-tabs .lens{position:absolute;top:4px;bottom:4px;border-radius:999px;z-index:0;
+  background:color-mix(in oklab,var(--lq-accent) 26%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 14px color-mix(in oklab,var(--lq-accent) 34%,transparent);
+  transition:transform var(--comp-duration,420ms) var(--lq-spring),width var(--comp-duration,420ms) var(--lq-spring)}
+.lq-tabs button{position:relative;z-index:1;min-height:40px;padding:6px 18px;border-radius:999px;
+  font-weight:700;color:var(--glass-label-secondary);white-space:nowrap}
+.lq-tabs button[aria-selected="true"]{color:var(--glass-label);font-weight:900}
+/* switch with draggable tracker */
+.lq-switch{position:relative;width:var(--comp-width,64px);height:var(--comp-height,38px);border-radius:999px;
+  flex:none;touch-action:none;transition:background .3s}
+.lq-switch .tracker{position:absolute;top:3px;inset-inline-start:3px;width:calc(var(--comp-height,38px) - 6px);
+  height:calc(var(--comp-height,38px) - 6px);border-radius:50%;cursor:grab;
+  background:color-mix(in oklab,#fff 92%,transparent);box-shadow:0 3px 10px rgba(10,20,50,.3);
+  transition:transform var(--comp-duration,420ms) var(--lq-spring),width .25s var(--lq-spring)}
+.lq-switch[aria-checked="true"]{background:var(--lq-accent)}
+.lq-switch:active .tracker{width:calc(var(--comp-height,38px) + 8px)}
+/* slider with lens thumb */
+.lq-slider{position:relative;width:min(300px,100%);height:44px;touch-action:none;user-select:none}
+.lq-slider .track{position:absolute;top:50%;inset-inline:0;height:var(--comp-track,8px);transform:translateY(-50%);
+  border-radius:99px;background:color-mix(in oklab,var(--glass-fill-tint) 30%,transparent);overflow:hidden}
+.lq-slider .range{position:absolute;inset:0;width:50%;background:var(--lq-accent);border-radius:99px}
+.lq-slider .thumb{position:absolute;top:50%;width:var(--comp-thumb,34px);height:var(--comp-thumb,34px);
+  border-radius:50%;transform:translate(50%,-50%);cursor:grab;z-index:2;
+  background:color-mix(in oklab,#fff 55%,transparent);
+  box-shadow:0 4px 14px rgba(10,20,50,.3),inset 0 1px 0 rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(2px) saturate(170%);backdrop-filter:blur(2px) saturate(170%)}
+.lq-slider .thumb:active{transform:translate(50%,-50%) scale(1.18)}
+.lq-slider .val{position:absolute;top:-4px;inset-inline-end:0;font-weight:900;font-variant-numeric:tabular-nums}
+/* checkbox tick */
+.lq-check{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
+  border:1.5px solid color-mix(in oklab,var(--glass-label) 30%,transparent);transition:background .25s,transform .2s var(--lq-spring)}
+.lq-check:active{transform:scale(.88)}
+.lq-check[aria-checked="true"]{background:var(--lq-accent);border-color:var(--lq-accent);color:#fff}
+.lq-check svg path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s var(--lq-spring)}
+.lq-check[aria-checked="true"] svg path{stroke-dashoffset:0}
+/* badge flow */
+.lq-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;font-weight:900;
+  background:linear-gradient(100deg,color-mix(in oklab,var(--lq-accent) 30%,transparent),
+    color-mix(in oklab,#fff 42%,transparent),color-mix(in oklab,var(--lq-accent) 30%,transparent));
+  background-size:220% 100%;animation:lqflow 3.2s linear infinite}
+@keyframes lqflow{from{background-position:120% 0}to{background-position:-120% 0}}
+/* action button droplet merge */
+.lq-action{position:relative;overflow:visible}
+.lq-action .drop{position:absolute;inset-inline-end:-14px;top:50%;width:30px;height:30px;border-radius:50%;
+  transform:translateY(-50%);display:flex;align-items:center;justify-content:center;color:#fff;
+  background:var(--lq-accent);transition:transform .55s var(--lq-spring),opacity .3s}
+.lq-action[data-state="busy"] .drop,.lq-action[data-state="done"] .drop{
+  transform:translate(18px,-50%) scale(.4);opacity:0}
+.lq-action .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid color-mix(in oklab,var(--glass-label) 25%,transparent);
+  border-top-color:var(--lq-accent);animation:lqspin .7s linear infinite;display:none}
+.lq-action[data-state="busy"] .spin{display:block}
+@keyframes lqspin{to{transform:rotate(360deg)}}
+/* card hold + rim light */
+.lq-card{width:min(300px,100%);padding:18px;border-radius:var(--comp-radius,26px);text-align:start;
+  transition:transform .35s var(--lq-spring)}
+.lq-card:active{transform:scale(.985)}
+.lq-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%),
+    color-mix(in oklab,#fff 34%,transparent),transparent 65%);transition:opacity .3s}
+.lq-card:hover::after,.lq-card:active::after{opacity:1}
+/* button group / toolbar fuse */
+.lq-group{display:inline-flex;padding:4px;border-radius:999px;gap:2px;max-width:100%;flex-wrap:wrap;justify-content:center;
+  transition:gap .45s var(--lq-spring)}
+.lq-group button{min-height:40px;padding:6px 16px;border-radius:999px;font-weight:700;color:var(--glass-label-secondary)}
+.lq-group button[aria-pressed="true"]{background:color-mix(in oklab,var(--lq-accent) 24%,transparent);color:var(--glass-label);font-weight:900}
+.lq-group .sep{width:1px;align-self:stretch;margin:8px 2px;background:color-mix(in oklab,var(--glass-label) 18%,transparent)}
+.lq-fuse{display:flex;align-items:center;gap:26px;transition:gap .55s var(--lq-spring);max-width:100%}
+.lq-fuse.fused{gap:2px}
+.lq-fuse .capsule{display:flex;padding:4px;border-radius:999px;gap:2px}
+.lq-fuse .capsule button{width:42px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--glass-label)}
+.lq-bridge{position:relative;display:flex;align-items:center;gap:34px;transition:gap .55s var(--lq-spring)}
+.lq-bridge.merged{gap:6px}
+.lq-bridge .blob{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.lq-bridge .neck{position:absolute;top:50%;left:50%;width:44px;height:26px;transform:translate(-50%,-50%) scaleX(.2);
+  border-radius:99px;opacity:0;transition:transform .55s var(--lq-spring),opacity .3s;z-index:-1}
+.lq-bridge.merged .neck{transform:translate(-50%,-50%) scaleX(1);opacity:1}
+/* popups: menu / popover / dropdown / select / tooltip / dialog / alert */
+.lq-popwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(320px,100%)}
+.lq-pop{min-width:216px;max-width:100%;padding:6px;border-radius:20px;transform-origin:top center;
+  animation:lqgrow var(--comp-duration,420ms) var(--lq-spring)}
+@keyframes lqgrow{from{opacity:0;transform:scale(.72) translateY(-8px)}to{opacity:1;transform:none}}
+.lq-pop button,.lq-pop .mi{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;
+  font-weight:600;color:var(--glass-label);text-align:start;min-height:42px}
+.lq-pop button:hover{background:color-mix(in oklab,var(--lq-accent) 16%,transparent)}
+.lq-pop .danger{color:var(--destructive)}
+.lq-pop .sub{margin-inline-start:auto;color:var(--glass-label-tertiary)}
+.lq-scrim{position:absolute;inset:-6px;border-radius:26px;background:rgba(8,10,24,.42);
+  display:flex;align-items:center;justify-content:center;padding:14px;z-index:5;animation:lqfade .3s}
+@keyframes lqfade{from{opacity:0}}
+.lq-dialog{width:min(280px,100%);padding:20px;border-radius:26px;text-align:center;
+  animation:lqrise var(--comp-duration,480ms) var(--lq-spring)}
+@keyframes lqrise{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
+.lq-stagebox{position:relative;width:min(340px,100%);min-height:190px;border-radius:26px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  background:linear-gradient(150deg,color-mix(in oklab,var(--aurora-1) 70%,transparent),
+    color-mix(in oklab,var(--aurora-3) 65%,transparent)),var(--aurora-base)}
+.lq-tip{position:relative}
+.lq-tip .bubble2{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px) scale(.9);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;
+  pointer-events:none;transition:opacity .3s,transform .4s var(--lq-spring);z-index:4}
+.lq-tip:hover .bubble2,.lq-tip:focus-visible .bubble2,.lq-tip[data-open="1"] .bubble2{
+  opacity:1;transform:translate(-50%,0) scale(1)}
+/* accordion part */
+.lq-acc{width:min(320px,100%);display:flex;flex-direction:column;gap:6px;transition:gap .45s var(--lq-spring)}
+.lq-acc[data-open] {gap:14px}
+.lq-acc .item{border-radius:18px;overflow:hidden}
+.lq-acc .head{width:100%;display:flex;align-items:center;gap:8px;padding:13px 16px;font-weight:800;
+  color:var(--glass-label);min-height:48px;text-align:start}
+.lq-acc .body{overflow:hidden;max-height:0;transition:max-height .5s var(--lq-spring)}
+.lq-acc .body p{margin:0;padding:0 16px 14px;color:var(--glass-label-secondary);line-height:1.9;font-size:13px}
+.lq-acc .chev2{margin-inline-start:auto;transition:transform .4s var(--lq-spring);color:var(--glass-label-tertiary)}
+.lq-acc .item[data-open="1"] .chev2{transform:rotate(180deg)}
+/* toaster */
+.lq-toasts{width:min(320px,100%);min-height:118px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.lq-toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;font-weight:700;
+  animation:lqarrive .55s var(--lq-spring)}
+.lq-toast.leaving{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .3s}
+@keyframes lqarrive{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
+/* date reel + wheel picker */
+.lq-reel{display:flex;gap:6px;direction:rtl}
+.lq-wheel{position:relative;height:calc(var(--lq-row-h,38px) * 3.4);overflow-y:auto;scroll-snap-type:y mandatory;
+  scrollbar-width:none;border-radius:18px;padding:calc(var(--lq-row-h,38px) * 1.2) 0;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.lq-wheel::-webkit-scrollbar{display:none}
+.lq-wheel button{display:flex;align-items:center;justify-content:center;width:100%;height:var(--lq-row-h,38px);
+  scroll-snap-align:center;font-weight:600;color:var(--glass-label-tertiary);padding:0 14px;white-space:nowrap;
+  transition:transform .25s,color .25s;transform-origin:center}
+.lq-wheel button.sel{color:var(--glass-label);font-weight:900;transform:scale(var(--lq-mag,1.28))}
+.lq-reelbox{position:relative;padding:8px;border-radius:24px}
+.lq-reelbox::after{content:"";position:absolute;inset-inline:10px;top:50%;height:var(--lq-row-h,38px);
+  transform:translateY(-50%);border-radius:12px;pointer-events:none;
+  background:color-mix(in oklab,var(--lq-accent) 15%,transparent);
+  border:1px solid color-mix(in oklab,var(--lq-accent) 30%,transparent)}
+/* search droplets */
+.lq-search{position:relative;width:min(320px,100%)}
+.lq-search .field{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 16px;border-radius:999px}
+.lq-search input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--glass-label);
+  font-size:14.5px;min-height:40px}
+.lq-search input::placeholder{color:var(--glass-label-tertiary)}
+.lq-search .clear{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:var(--lq-accent);color:#fff;transform:scale(0);transition:transform .45s var(--lq-spring)}
+.lq-search[data-has="1"] .clear{transform:scale(1)}
+.lq-search .sugs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.lq-search .sugs button{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+  animation:lqdrop .5s var(--lq-spring) both}
+@keyframes lqdrop{from{opacity:0;transform:translateY(-12px) scale(.7)}to{opacity:1;transform:none}}
+.lq-input{width:min(320px,100%)}
+.lq-input .field{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 16px;border-radius:var(--comp-radius,18px)}
+.lq-input input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--glass-label);min-height:42px;font-size:14.5px}
+/* sweep page transition */
+.lq-sweepbox{position:relative;width:min(320px,100%);height:196px;border-radius:26px;overflow:hidden}
+.lq-page{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;gap:8px;color:#fff}
+.lq-page h4{margin:0;font-size:20px;font-weight:900}
+.lq-page p{margin:0;font-size:13px;opacity:.92;line-height:1.9}
+.lq-sweepbox .veil{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+  background-size:250% 100%;background-position:120% 0}
+.lq-sweepbox.sweeping .veil{opacity:1;animation:lqsweep var(--lq-sweep-dur,700ms) ease-in-out}
+@keyframes lqsweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.lq-sweepbox .page-b{clip-path:inset(0 0 0 100%);transition:clip-path var(--lq-sweep-dur,700ms) cubic-bezier(.6,0,.2,1)}
+.lq-sweepbox[data-page="b"] .page-b{clip-path:inset(0 0 0 0)}
+/* dynamic island */
+.lq-islandbox{width:min(320px,100%);border-radius:30px;padding:14px 14px 22px;min-height:190px;
+  background:linear-gradient(165deg,color-mix(in oklab,var(--aurora-2) 75%,transparent),
+    color-mix(in oklab,var(--aurora-1) 70%,transparent)),var(--aurora-base);
+  display:flex;flex-direction:column;align-items:center;gap:16px}
+.lq-island{background:#0b0b10;color:#fff;border-radius:999px;min-height:38px;min-width:118px;max-width:100%;
+  display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 18px;overflow:hidden;
+  transition:min-width .6s var(--lq-spring),min-height .6s var(--lq-spring),border-radius .6s var(--lq-spring),padding .6s var(--lq-spring);
+  box-shadow:0 10px 30px rgba(5,8,30,.35)}
+.lq-island[data-state="music"]{min-width:min(var(--lq-island-w,272px),100%);min-height:64px;border-radius:32px}
+.lq-island[data-state="call"]{min-width:min(calc(var(--lq-island-w,272px) + 24px),100%);min-height:76px;border-radius:36px}
+.lq-island .wave{display:flex;gap:3px;align-items:center}
+.lq-island .wave i{width:3.5px;border-radius:99px;background:#69d7ff;animation:lqwave 1s ease-in-out infinite}
+@keyframes lqwave{0%,100%{height:8px}50%{height:20px}}
+.lq-island .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#69d7ff,#0a8ad0);font-weight:900}
+/* tab bar fold */
+.lq-phone{position:relative;width:min(300px,100%);height:230px;border-radius:30px;overflow:hidden;
+  background:linear-gradient(170deg,color-mix(in oklab,var(--aurora-1) 65%,transparent),var(--aurora-base))}
+.lq-phone .scroll{position:absolute;inset:0;overflow-y:auto;padding:16px 16px 96px;scrollbar-width:none}
+.lq-phone .scroll::-webkit-scrollbar{display:none}
+.lq-phone .rowcard{height:52px;border-radius:16px;margin-bottom:10px;padding:12px 14px;font-weight:700;font-size:13px}
+.lq-tabbar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:5px;
+  border-radius:999px;z-index:3;transition:transform .55s var(--lq-spring),opacity .3s;transform-origin:bottom center}
+.lq-tabbar button{width:54px;height:48px;border-radius:999px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;font-size:10px;font-weight:700;color:var(--glass-label-secondary);
+  transition:width .55s var(--lq-spring),height .55s var(--lq-spring)}
+.lq-tabbar button[aria-selected="true"]{background:color-mix(in oklab,var(--lq-accent) 26%,transparent);color:var(--glass-label)}
+.lq-phone.folded .lq-tabbar{transform:translateX(-50%) scale(var(--lq-fold,.8)) translateY(8px)}
+.lq-phone.folded .lq-tabbar button{width:44px;height:40px}
+.lq-phone.folded .lq-tabbar button span{display:none}
+/* page control / stepper / progress */
+.lq-pages{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px}
+.lq-pages button{height:10px;width:10px;border-radius:99px;padding:0;
+  background:color-mix(in oklab,var(--glass-label) 26%,transparent);
+  transition:width .5s var(--lq-spring),background .3s}
+.lq-pages button[aria-selected="true"]{width:30px;background:var(--lq-accent)}
+.lq-stepper{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px}
+.lq-stepper button{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--glass-label);font-size:20px;font-weight:800}
+.lq-stepper button:active{background:color-mix(in oklab,var(--lq-accent) 22%,transparent)}
+.lq-stepper .num{min-width:52px;text-align:center;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;
+  overflow:hidden;height:26px;line-height:26px}
+.lq-stepper .num b{display:block;transition:transform .45s var(--lq-spring)}
+.lq-prog{width:min(300px,100%);display:flex;flex-direction:column;gap:14px;align-items:center}
+.lq-prog .bar{width:100%;height:12px;border-radius:99px;overflow:hidden;
+  background:color-mix(in oklab,var(--glass-fill-tint) 28%,transparent)}
+.lq-prog .bar i{display:block;height:100%;border-radius:99px;background:var(--lq-accent);
+  transition:width .7s var(--lq-spring)}
+.lq-ring{transform:rotate(-90deg)}
+.lq-ring circle{fill:none;stroke-linecap:round}
+.lq-ring .bg{stroke:color-mix(in oklab,var(--glass-fill-tint) 30%,transparent)}
+.lq-ring .fg{stroke:var(--lq-accent);transition:stroke-dashoffset .8s var(--lq-spring)}
+/* drawer morph / context menu lift */
+.lq-drawerbox{position:relative;width:min(320px,100%);height:216px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(165deg,color-mix(in oklab,var(--aurora-3) 65%,transparent),var(--aurora-base))}
+.lq-drawer{position:absolute;inset-inline:10px;bottom:10px;border-radius:24px;padding:10px 18px 18px;
+  height:64px;transition:height .65s var(--lq-spring);overflow:hidden}
+.lq-drawer[data-detent="1"]{height:var(--lq-drawer-h,150px)}
+.lq-drawer[data-detent="2"]{height:196px}
+.lq-drawer .handle{width:44px;height:5px;border-radius:99px;margin:0 auto 10px;
+  background:color-mix(in oklab,var(--glass-label) 32%,transparent)}
+.lq-ctx .lift{transition:transform .5s var(--lq-spring),box-shadow .5s}
+.lq-ctx[data-open="1"] .lift{transform:scale(1.06) translateY(-6px)}
+/* video player */
+.lq-video{position:relative;width:min(340px,100%);aspect-ratio:16/10;border-radius:var(--comp-radius,24px);
+  overflow:hidden;background:#0b1020;color:#fff}
+.lq-video svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.lq-video .shade{position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,8,24,.55))}
+.lq-video .controls{position:absolute;inset-inline:12px;bottom:12px;display:flex;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:999px;color:#fff;
+  background:rgba(18,18,22,.38);border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+.lq-video .controls button{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.lq-video .scrub{flex:1;height:22px;display:flex;align-items:center;touch-action:none;cursor:pointer;min-width:40px}
+.lq-video .scrub .rail{position:relative;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.32)}
+.lq-video .scrub .played{position:absolute;inset:0;width:0;border-radius:99px;background:#fff}
+.lq-video .time{font-size:11.5px;font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap}
+.lq-video .bigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:rgba(18,18,22,.34);border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  transition:opacity .35s,transform .45s var(--lq-spring)}
+.lq-video[data-playing="1"] .bigplay{opacity:0;transform:translate(-50%,-50%) scale(1.25);pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .lq *,.lq *::before,.lq *::after{transition:none!important;animation:none!important}}
+body.reduced-motion .lq *{transition:none!important;animation:none!important}
+.lq-switch[aria-checked="true"] .tracker{transform:translateX(calc(var(--comp-height,38px) - var(--comp-width,64px)))}
 </style>
 </head>
 <body>
@@ -790,6 +1097,11 @@ body.reduced-motion .ring-arc,body.reduced-motion .bar-fill,body.reduced-motion 
    اسکیمای ۱۰۹ توکن، پالت‌ها/پریست‌ها، افکت‌های شیشه (شکست نور
    Chromium + متریال diffuse)، خوانایی و کامپوننت‌های داده از آن
    منبع به وانيلا CSS/JS ترجمه شده‌اند؛ کد React/Tailwind چسبانده نشده.
+   دو سیستم طراحی دیگر (هر دو MIT، ترجمه به وانيلا، بدون کپی سورس):
+   Liquid Glass UI — bilalgursen/liquid-glass @ ce60ac1
+     Copyright (c) 2026 Bilal Abdullah Gürşen
+   Liquid UI — vwakesahu/liquid-components @ b24a4ad
+     Copyright (c) 2026 Vivek Sahu
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -1558,6 +1870,12 @@ function activateDesignSystem(id){
   if(!sys)throw new Error("design-system: «"+id+"» ثبت نشده است");
   if(S.designSystem===id)return sys;
   S.designSystem=id;
+  catFilter="all";
+  const selComp=Registry.get("components",S.selected);
+  if(!selComp||(selComp.designSystem||"glasscn")!==id){
+    const first=componentsOfSystem(id)[0];
+    if(first){S.selected=first.slug;S.variant=(first.variants||["default"])[0]}
+  }
   for(const scheme of["light","dark"]){
     const def=TokenEngine.defaults(scheme);
     for(const[k,v]of Object.entries(def))if(S[scheme][k]==null)S[scheme][k]=v;
@@ -1566,7 +1884,7 @@ function activateDesignSystem(id){
   catalogBuilt=false;settingsBuilt=false;codeBuilt=false;
   const clear=sel=>{const el=$(sel);if(el)el.innerHTML=""};
   clear("#cat-list");clear("#group-chips");clear("#settings-body");clear("#code-body");
-  renderEasy();renderDesignSystemSwitcher();
+  renderEasy();renderDesignSystemSwitcher();updateCatalogCount();
   if(currentView==="components")ensureCatalog();
   if(currentView==="code")ensureCode();
   syncAll();Store.notify("design-system");
@@ -2993,6 +3311,971 @@ for(const[slug,nameFa,group,descriptionFa]of CATALOG){
   });
 }
 
+
+/* ================================================================
+   Harvest packs — two more design systems, registered like glasscn.
+   A) Liquid Glass UI (bilalgursen/liquid-glass, MIT,
+      Copyright (c) 2026 Bilal Abdullah Gürşen) @ ce60ac1
+      https://github.com/bilalgursen/liquid-glass
+      docs https://liquidglass.onemorethink.dev/
+      Upstream each control is a WebGL2 refracting lens with spring
+      physics (PRESS omega 16 zeta .6, hover swell 17/.42 + 12/.34)
+      and a CSS fallback. Here the lens is an SVG feDisplacementMap
+      backdrop filter in Chromium (only while pressed/dragging, so
+      idle cost is zero) over the diffuse material elsewhere; the
+      spring constants and accent tokens are upstream's.
+   B) Liquid UI (vwakesahu/liquid-components, MIT,
+      Copyright (c) 2026 Vivek Sahu) @ b24a4ad
+      https://github.com/vwakesahu/liquid-components
+      docs https://liquidcomponents.xyz/
+      Upstream bends controls with SVG displacement lens maps
+      (filter removed at rest), panels/groups use a glass engine
+      backdrop, Safari/Firefox fall back to blur+saturate, one
+      liquidSpring linear() easing (stiffness 260, damping 20),
+      --liquid-accent + panel/chrome/fill material tints.
+   React/Tailwind translated to vanilla CSS/JS; no source copied.
+   Theme tokens stay the studio's shared schema, so switching
+   systems never loses the theme, builder project or selections.
+   ================================================================ */
+const LQ_SPRING="linear(0,.049,.168,.323,.487,.642,.776,.886,.968,1.026,1.061,1.079,1.083,1.079,1.068,1.055,1.042,1.029,1.018,1.009,1.002,.998,.995,.993,.993,.993,.994,.995,.997,.998,.999,.999,1)";
+const lqReduced=()=>S.reducedMotion||matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Chromium bends the backdrop through the SVG lens; other engines
+   keep the diffuse material (upstream's own fallback split). */
+if(/Chrom(e|ium)|Edg\//.test(navigator.userAgent)&&!/OPR\//.test(navigator.userAgent))
+  document.documentElement.classList.add("lq-refract");
+document.body.insertAdjacentHTML("beforeend",
+ `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="lq-lens" x="-20%" y="-20%" width="140%" height="140%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs></svg>`);
+/* damped spring (upstream physics.ts stepSpring, translated) */
+function lqSpring(from,to,omega,zeta,onUpdate,onDone){
+  if(lqReduced()){onUpdate(to);if(onDone)onDone();return}
+  let x=from,v=0,last=performance.now(),raf=0;
+  const step=now=>{
+    const dt=Math.min(.05,(now-last)/1000);last=now;
+    const d=x-to;
+    if(zeta>.9995){const b=v+omega*d,e=Math.exp(-omega*dt);
+      x=to+(d+b*dt)*e;v=(v-omega*b*dt)*e}
+    else{const wd=omega*Math.sqrt(1-zeta*zeta),b=(v+zeta*omega*d)/wd;
+      const e=Math.exp(-zeta*omega*dt),c=Math.cos(wd*dt),s=Math.sin(wd*dt);
+      const xx=(d*c+b*s)*e;x=to+xx;v=e*wd*(b*c-d*s)-zeta*omega*xx}
+    if(Math.abs(x-to)<.0005*Math.max(1,Math.abs(to))&&Math.abs(v)<.005){
+      onUpdate(to);if(onDone)onDone();return}
+    onUpdate(x);raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+  return()=>cancelAnimationFrame(raf);
+}
+const lqG=(slug,key)=>{const c=componentOf(slug);
+  const g=c&&(c.gauges||[]).find(x=>x.key===key);
+  return g?effectiveGaugeValue(slug,g):undefined};
+const lqDur=(slug,def=420)=>gaugeSlider("duration","سرعت حرکت","واکنش و لغزش این کنترل چقدر تند باشد.",
+  80,900,10,"ms","--comp-duration",def,durationWord);
+const lqRadius=(def=999,max=36)=>gaugeSlider("radius","گردی گوشه‌ها","از مستطیل نرم تا کپسول کامل.",
+  0,max,1,"px","--comp-radius",def,radiusWord);
+
+/* ---------- Liquid Glass UI demos (source A) ---------- */
+const LG_DEMOS={
+ button:({label,disabled})=>`<div class="lq lq-a lq-row">
+   <button type="button" class="lq-btn lq-glass lq-lens live" data-lq="swell" ${disabled?"disabled":""}>${label||"فشارم بده"}</button>
+   <button type="button" class="lq-btn prominent lq-lens live" data-lq="swell" ${disabled?"disabled":""}>اصلی</button></div>`,
+ "action-button":({label})=>`<div class="lq lq-a" style="padding-inline-end:22px">
+   <button type="button" class="lq-btn lq-glass lq-action live" data-lq="action" data-state="idle">
+   <span class="spin" aria-hidden="true"></span><span data-lq-label>${label||"ارسال کن"}</span>
+   <span class="drop" aria-hidden="true">${icon("send",15)}</span></button></div>`,
+ tabs:({big})=>`<div class="lq lq-a"><div class="lq-tabs lq-glass" role="tablist" data-lq-tabs>
+   <span class="lens lq-lens" aria-hidden="true"></span>
+   ${["خانه","جستجو","پروفایل"].map((t,i)=>`<button type="button" role="tab" class="live" data-lq="tab" aria-selected="${i===0}">${t}</button>`).join("")}
+   </div>${big?`<p class="lq-note">لنز بزرگ‌نما روی تب‌ها سفر می‌کند؛ بکش یا بزن.</p>`:""}</div>`,
+ badge:({label})=>`<div class="lq lq-a lq-row"><span class="lq-badge lq-glass">${icon("flame",15)}${label||"پیشنهاد ویژه"}</span>
+   <span class="lq-badge lq-glass" style="animation-delay:-1.6s">جدید</span></div>`,
+ "slide-to-confirm":({big,label})=>`<div class="lq lq-a lq-col">
+   <div class="lq-slide lq-glass" data-lq-slide data-threshold="${lqG("lg-slide-to-confirm","threshold")??72}">
+     <span class="fillbar"></span><span class="lbl">${label||"برای تأیید بکش"}</span>
+     <span class="thumb lq-lens" data-lq-drag="slide" role="slider" aria-label="کشیدن برای تأیید"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">${icon("chev",20)}</span></div>
+   ${big?`<p class="lq-note" data-lq-status>دستگیره را تا انتها بکش؛ وسط راه رها کنی با فنر برمی‌گردد.</p>`:""}</div>`,
+ card:({big,label})=>`<div class="lq lq-a"><div class="lq-card lq-glass live" data-lq="card">
+   <b style="font-size:16px">${label||"کارت شیشه‌ای"}</b>
+   <p style="margin:6px 0 0;color:var(--glass-label-secondary);line-height:1.9;font-size:13px">
+   لبه‌ی کارت چیزی را که پشتش می‌لغزد خم می‌کند؛ نگهش دار تا نور لبه را ببینی.${big?" روی کارت حرکت کن؛ برق دنبال اشاره‌گر می‌آید.":""}</p>
+   <div class="lq-row" style="justify-content:flex-start;margin-top:12px">
+   <span class="lq-badge lq-glass">زنده</span><span class="muted" style="font-size:12.5px">۲۴ خرداد · ۷:۲۴</span></div></div></div>`,
+ "button-group":()=>`<div class="lq lq-a"><div class="lq-group lq-glass" role="group" aria-label="گروه دکمه">
+   ${[["bold","ضخیم"],["italic","ایتالیک"],["link","لینک"]].map((x,i)=>
+   `${i?'<span class="sep"></span>':""}<button type="button" class="live" data-lq="group" aria-pressed="${i===0}">${x[1]}</button>`).join("")}
+   </div></div>`,
+ "dropdown-menu":()=>`<div class="lq lq-a lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" aria-expanded="false">منوی کشویی ${icon("chev",15)}</button>
+   <div data-lq-slot></div></div>`,
+ popover:()=>`<div class="lq lq-a lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" data-kind="popover" aria-expanded="false">پاپ‌اور را باز کن</button>
+   <div data-lq-slot></div></div>`,
+ menu:()=>`<div class="lq lq-a lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" data-kind="menu" aria-expanded="false">منو با زیرمنو</button>
+   <div data-lq-slot></div></div>`,
+ dialog:()=>`<div class="lq lq-a"><div class="lq-stagebox">
+   <button type="button" class="lq-btn prominent live" data-lq="dialog">دیالوگ را نشان بده</button>
+   <div data-lq-slot></div></div></div>`,
+ accordion:({big})=>`<div class="lq lq-a"><div class="lq-acc" data-lq-acc>
+   ${[["شیشه چطور کار می‌کند؟","لنز شیشه‌ای پس‌زمینه را در لبه خم می‌کند و وسطش شفاف می‌ماند."],
+      ["در سافاری چه می‌شود؟","بدون شکست نور، متریال diffuse کامل جای آن را می‌گیرد."],
+      ["حرکت کم چطور؟","با کاهش حرکت، فنرها خاموش و تغییرها آنی می‌شوند."]]
+     .slice(0,big?3:2).map((r,i)=>`<div class="item lq-glass" data-open="${i===0?1:0}">
+     <button type="button" class="head live" data-lq="acc" aria-expanded="${i===0}">${r[0]}
+     <span class="chev2">${icon("chev",16)}</span></button>
+     <div class="body" ${i===0?'style="max-height:120px"':""}><p>${r[1]}</p></div></div>`).join("")}
+   </div></div>`,
+ toast:({big})=>`<div class="lq lq-a lq-col">
+   <div class="lq-toasts" data-lq-toasts></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="toast">یک توست نشان بده</button>
+   ${big?`<p class="lq-note">توست‌ها از پایین می‌رسند و خودشان می‌روند.</p>`:""}</div>`,
+ "date-reel":({big})=>{const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+   const wheel=(items,sel,name)=>`<div class="lq-wheel" data-lq-wheel="${name}" role="listbox" aria-label="${name}">
+     ${items.map((t,i)=>`<button type="button" class="live${i===sel?" sel":""}" data-lq="wheel-item" data-i="${i}"
+       role="option" aria-selected="${i===sel}">${t}</button>`).join("")}</div>`;
+   return `<div class="lq lq-a lq-col"><div class="lq-reelbox lq-glass"><div class="lq-reel">
+     ${wheel(Array.from({length:31},(_,i)=>faNum(i+1)),13,"روز")}
+     ${wheel(months,2,"ماه")}
+     ${wheel(Array.from({length:11},(_,i)=>faNum(1400+i)),5,"سال")}
+     </div></div>
+     <p class="lq-note" data-lq-reel-out>۱۴ خرداد ۱۴۰۵</p>
+     ${big?`<p class="lq-note">هر چرخ را بچرخان یا روی مقدار بزن؛ وسط چرخ بزرگ می‌شود.</p>`:""}</div>`},
+ sweep:({big})=>`<div class="lq lq-a lq-col">
+   <div class="lq-sweepbox" data-lq-sweep data-page="a">
+     <div class="lq-page" style="background:linear-gradient(150deg,#0a7fc2,#3291ff)">
+       <h4>صفحه‌ی اول</h4><p>گذار sweep کل صفحه را مثل ورق زدن می‌چرخاند.</p></div>
+     <div class="lq-page page-b" style="background:linear-gradient(150deg,#7b4dff,#c24dff)">
+       <h4>صفحه‌ی دوم</h4><p>موج شیشه‌ای از روی صفحه رد شد و صفحه عوض شد.</p></div>
+     <span class="veil" aria-hidden="true"></span></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="sweep">صفحه را بچرخان</button>
+   ${big?`<p class="lq-note">sweepPage در منبع یک تابع است، نه کامپوننت؛ اینجا دمویش را می‌بینی.</p>`:""}</div>`,
+ slider:({big})=>`<div class="lq lq-a lq-col">
+   <div class="lq-slider" data-lq-slider data-value="50">
+     <span class="val" data-lq-val>۵۰٪</span>
+     <span class="track"><span class="range"></span></span>
+     <span class="thumb lq-lens" data-lq-drag="slider" role="slider" aria-label="اسلایدر"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0" style="inset-inline-start:50%"></span></div>
+   ${big?`<p class="lq-note">دستگیره هنگام کشیدن لنز می‌شود و ریل را بزرگ نشان می‌دهد.</p>`:""}</div>`,
+ switch:({label})=>`<div class="lq lq-a lq-row"><span style="font-weight:700">${label||"اعلان‌ها"}</span>
+   <button type="button" class="lq-switch lq-fill live" data-lq="switch" role="switch" aria-checked="true"
+     aria-label="${label||"اعلان‌ها"}"><span class="tracker lq-lens" data-lq-drag="switch"></span></button></div>`,
+ checkbox:({label})=>`<div class="lq lq-a lq-row">
+   <button type="button" class="lq-check live" data-lq="check" role="checkbox" aria-checked="true" aria-label="پذیرش">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+     <path d="m4.5 12.5 5 5L19.5 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <span style="font-weight:700">${label||"قوانین را می‌پذیرم"}</span></div>`,
+ search:({big})=>`<div class="lq lq-a"><div class="lq-search" data-lq-search data-has="0">
+   <div class="field lq-glass">${icon("search",18)}
+     <input type="search" placeholder="جستجو کن…" aria-label="جستجو" data-lq-search-input>
+     <button type="button" class="clear live" data-lq="search-clear" aria-label="پاک کن">✕</button></div>
+   <div class="sugs" data-lq-sugs hidden>
+     ${["شیشه‌ی مایع","لنز","فنر","توست"].map((s,i)=>
+       `<button type="button" class="lq-glass live" data-lq="sug" style="animation-delay:${i*70}ms">${s}</button>`).join("")}
+   </div></div>${big?`<p class="lq-note">پیشنهادها مثل قطره می‌افتند؛ دکمه‌ی پاک‌کردن هم قطره است.</p>`:""}</div>`,
+ input:({label})=>`<div class="lq lq-a"><div class="lq-input" data-lq-search data-has="0">
+   <div class="field lq-glass">
+     <input type="text" placeholder="${label||"نامت را بنویس…"}" aria-label="ورودی" data-lq-search-input>
+     <button type="button" class="clear live" data-lq="search-clear" aria-label="پاک کن"
+       style="width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--lq-accent);color:#fff;transform:scale(0);transition:transform .45s var(--lq-spring)">✕</button>
+   </div></div></div>`,
+ select:()=>`<div class="lq lq-a lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" data-kind="select" aria-expanded="false">
+   <span data-lq-select-label>تهران</span> ${icon("chev",15)}</button>
+   <div data-lq-slot></div></div>`,
+};
+const LG_POP={
+ dropdown:`<div class="lq-pop lq-glass" role="menu">
+   <button type="button" class="live" data-lq="pop-item">${icon("star",16)} علاقه‌مندی‌ها</button>
+   <button type="button" class="live" data-lq="pop-item">${icon("gear",16)} تنظیمات</button>
+   <button type="button" class="live danger" data-lq="pop-item">${icon("trash",16)} حذف</button></div>`,
+ popover:`<div class="lq-pop lq-glass" style="padding:16px">
+   <b>پاپ‌اور شیشه‌ای</b><p style="margin:6px 0 10px;color:var(--glass-label-secondary);font-size:13px;line-height:1.9">
+   از دکمه‌اش باز می‌شود و یک بدن با آن می‌سازد.</p>
+   <button type="button" class="lq-btn prominent live" data-lq="pop-item" style="min-height:38px">فهمیدم</button></div>`,
+ menu:`<div class="lq-pop lq-glass" role="menu">
+   <button type="button" class="live" data-lq="pop-item">پرونده‌ی تازه <span class="sub">⌘N</span></button>
+   <button type="button" class="live" data-lq="submenu" aria-expanded="false">اشتراک‌گذاری <span class="sub">‹</span></button>
+   <div data-lq-sub hidden>
+     <button type="button" class="live" data-lq="pop-item" style="padding-inline-start:30px">پیام</button>
+     <button type="button" class="live" data-lq="pop-item" style="padding-inline-start:30px">ایمیل</button></div>
+   <button type="button" class="live danger" data-lq="pop-item">حذف</button></div>`,
+ select:`<div class="lq-pop lq-glass" role="listbox">
+   ${["تهران","مشهد","اصفهان","شیراز"].map(c=>
+     `<button type="button" class="live" data-lq="select-item" role="option">${c}</button>`).join("")}</div>`,
+};
+
+/* ---------- Liquid UI demos (source B) ---------- */
+const LU_DEMOS={
+ button:({label,disabled})=>`<div class="lq lq-b lq-row">
+   <button type="button" class="lq-btn lq-glass lq-lens live" data-lq="press" ${disabled?"disabled":""}>${label||"نگه دار"}</button>
+   <button type="button" class="lq-btn prominent lq-lens live" data-lq="press" ${disabled?"disabled":""}>اصلی</button></div>`,
+ switch:({label})=>`<div class="lq lq-b lq-row"><span style="font-weight:700">${label||"حالت پرواز"}</span>
+   <button type="button" class="lq-switch lq-fill live" data-lq="switch" role="switch" aria-checked="false"
+     aria-label="${label||"حالت پرواز"}"><span class="tracker lq-lens" data-lq-drag="switch"></span></button></div>`,
+ slider:({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-slider" data-lq-slider data-value="35" data-value2="78">
+     <span class="val" data-lq-val>۳۵–۷۸٪</span>
+     <span class="track"><span class="range" style="inset-inline-start:35%;width:43%"></span></span>
+     <span class="thumb lq-lens" data-lq-drag="slider2" data-thumb="0" role="slider" aria-label="کمینه"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" tabindex="0" style="inset-inline-start:35%"></span>
+     <span class="thumb lq-lens" data-lq-drag="slider2" data-thumb="1" role="slider" aria-label="بیشینه"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" tabindex="0" style="inset-inline-start:78%"></span></div>
+   ${big?`<p class="lq-note">دو دستگیره‌ی شکست‌نور؛ هر دو قابل کشیدن‌اند.</p>`:""}</div>`,
+ tabs:({big})=>`<div class="lq lq-b"><div class="lq-tabs lq-glass" role="tablist" data-lq-tabs>
+   <span class="lens lq-lens" aria-hidden="true"></span>
+   ${["همه","عکس","ویدیو"].map((t,i)=>`<button type="button" role="tab" class="live" data-lq="tab" aria-selected="${i===0}">${t}</button>`).join("")}
+   </div>${big?`<p class="lq-note">نشانگر را بکش؛ رها کنی روی نزدیک‌ترین تب می‌نشیند.</p>`:""}</div>`,
+ glass:({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-bridge" data-lq-bridge>
+     <span class="neck lq-glass" aria-hidden="true"></span>
+     <span class="blob lq-glass">${icon("heart",24)}</span>
+     <span class="blob lq-glass">${icon("star",24)}</span></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="bridge">پل مایع را بساز / بردار</button>
+   ${big?`<p class="lq-note">سطح شیشه‌ای و گروهش: دو کپسول با پل مایع یکی می‌شوند.</p>`:""}</div>`,
+ toolbar:({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-fuse" data-lq-fuse>
+     <span class="capsule lq-glass">
+       <button type="button" class="live" data-lq="noop" aria-label="خانه">${icon("home",19)}</button>
+       <button type="button" class="live" data-lq="noop" aria-label="جستجو">${icon("search",19)}</button></span>
+     <span class="capsule lq-glass">
+       <button type="button" class="live" data-lq="noop" aria-label="اعلان">${icon("bell",19)}</button>
+       <button type="button" class="live" data-lq="noop" aria-label="تنظیمات">${icon("gear",19)}</button></span></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="fuse">ادغام / جدا</button>
+   ${big?`<p class="lq-note">گروه‌های تولبار ذوب می‌شوند و دوباره جدا می‌شوند.</p>`:""}</div>`,
+ menu:()=>`<div class="lq lq-b lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" data-kind="menu" aria-expanded="false">منو</button>
+   <div data-lq-slot></div></div>`,
+ popover:()=>`<div class="lq lq-b lq-popwrap">
+   <button type="button" class="lq-btn lq-glass live" data-lq="pop" data-kind="popover" aria-expanded="false">پاپ‌اور</button>
+   <div data-lq-slot></div></div>`,
+ toast:({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-toasts" data-lq-toasts></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="toast">توست نشان بده</button>
+   ${big?`<p class="lq-note">توست مایع با فنر iOS می‌رسد.</p>`:""}</div>`,
+ stepper:({big,label})=>`<div class="lq lq-b lq-row"><span style="font-weight:700">${label||"تعداد مهمان"}</span>
+   <span class="lq-stepper lq-glass" data-lq-stepper data-value="2" data-step="${lqG("lu-stepper","step")??1}">
+     <button type="button" class="live" data-lq="step" data-d="-1" aria-label="کم کن">−</button>
+     <span class="num"><b data-lq-num>۲</b></span>
+     <button type="button" class="live" data-lq="step" data-d="1" aria-label="زیاد کن">+</button></span>
+   ${big?`<span class="lq-note">عدد روی درام می‌غلتد.</span>`:""}</div>`,
+ "wheel-picker":({big})=>{const items=["صبح","ظهر","عصر","غروب","شب","نیمه‌شب"];
+   return `<div class="lq lq-b lq-col"><div class="lq-reelbox lq-glass" style="width:min(220px,100%)">
+     <div class="lq-wheel" data-lq-wheel="زمان" role="listbox" aria-label="انتخاب زمان">
+     ${items.map((t,i)=>`<button type="button" class="live${i===2?" sel":""}" data-lq="wheel-item" data-i="${i}"
+       role="option" aria-selected="${i===2}">${t}</button>`).join("")}</div></div>
+     <p class="lq-note" data-lq-reel-out>عصر</p>
+     ${big?`<p class="lq-note">لنز ردیف وسط را بزرگ می‌کند؛ بچرخان یا بزن.</p>`:""}</div>`},
+ drawer:({big})=>`<div class="lq lq-b"><div class="lq-drawerbox">
+   <div class="lq-drawer lq-glass" data-lq-drawer data-detent="0">
+     <div class="handle"></div>
+     <b>دراور مایع</b>
+     <p style="margin:6px 0 0;color:var(--glass-label-secondary);font-size:13px;line-height:1.9">
+     ارتفاعش با فنر بین سه ایستگاه مورف می‌شود؛ روی دستگیره بزن.</p>
+     <button type="button" class="lq-btn prominent live" data-lq="drawer" style="min-height:38px;margin-top:10px">ایستگاه بعدی</button>
+   </div></div>${big?`<p class="lq-note">دکمه یا خود دراور را بزن تا قدش عوض شود.</p>`:""}</div>`,
+ alert:()=>`<div class="lq lq-b"><div class="lq-stagebox">
+   <button type="button" class="lq-btn prominent live" data-lq="alert">هشدار را نشان بده</button>
+   <div data-lq-slot></div></div></div>`,
+ "search-field":({big})=>`<div class="lq lq-b"><div class="lq-search" data-lq-search data-has="0">
+   <div class="field lq-glass">${icon("search",18)}
+     <input type="search" placeholder="برنامه‌ها را جستجو کن" aria-label="جستجو" data-lq-search-input>
+     <button type="button" class="clear live" data-lq="search-clear" aria-label="پاک کن">✕</button></div>
+   </div>${big?`<p class="lq-note">دکمه‌ی بستن مثل قطره از فیلد بیرون می‌زند.</p>`:""}</div>`,
+ island:({big})=>`<div class="lq lq-b"><div class="lq-islandbox">
+   <button type="button" class="lq-island live" data-lq="island" data-state="compact" aria-label="جزیره‌ی پویا">
+     <span data-lq-island-inner style="display:flex;align-items:center;gap:10px">
+     <span style="width:9px;height:9px;border-radius:50%;background:#69d7ff"></span>
+     <span style="font-size:12.5px;font-weight:700">۹:۴۱</span></span></button>
+   <span class="lq-note">روی جزیره بزن: موسیقی، تماس، برگشت.</span>
+   ${big?`<span class="lq-note">مورف Dynamic Island با همان فنر liquidSpring.</span>`:""}
+   </div></div>`,
+ "video-player":({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-video" data-lq-video data-playing="0" data-t="0">
+     ${SCENE}<span class="shade"></span>
+     <button type="button" class="bigplay live" data-lq="video-play" aria-label="پخش">${icon("play",26)}</button>
+     <div class="controls">
+       <button type="button" class="live" data-lq="video-play" aria-label="پخش یا مکث" data-lq-playbtn>${icon("play",18)}</button>
+       <span class="scrub" data-lq-drag="scrub" role="slider" aria-label="جای ویدیو"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+         <span class="rail"><span class="played"></span></span></span>
+       <span class="time" data-lq-time>0:00 / 1:24</span>
+     </div></div>
+   ${big?`<p class="lq-note">صحنه با CSS ساخته شده؛ کنترل‌ها شیشه‌ای‌اند و اسکراب قابل کشیدن است.</p>`:""}</div>`,
+ "tab-bar":({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-phone" data-lq-phone>
+     <div class="scroll" data-lq-scroll>
+       ${["عکس‌های امروز","آلبوم سفر","موردعلاقه‌ها","اشتراک‌گذاری","حذف‌شده‌ها","تنظیمات گالری"]
+         .map(t=>`<div class="rowcard lq-glass">${t}</div>`).join("")}
+     </div>
+     <nav class="lq-tabbar lq-glass" aria-label="تب‌بار">
+       ${[["home","خانه"],["search","جستجو"],["bell","اعلان"],["gear","تنظیمات"]].map((t,i)=>
+       `<button type="button" class="live" data-lq="tabbar" aria-selected="${i===0}">${icon(t[0],20)}<span>${t[1]}</span></button>`).join("")}
+     </nav></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="fold">جمعش کن / بازش کن</button>
+   ${big?`<p class="lq-note">داخل گوشی اسکرول کن؛ تب‌بار شناور هنگام اسکرول جمع می‌شود.</p>`:""}</div>`,
+ "context-menu":({big})=>`<div class="lq lq-b"><div class="lq-ctx lq-popwrap" data-lq-ctx data-open="0">
+   <div class="lift lq-card lq-glass live" data-lq="ctx" role="button" tabindex="0"
+     aria-label="نگه دار تا منوی زمینه باز شود" style="cursor:pointer">
+     <b>این کارت را نگه دار</b>
+     <p style="margin:6px 0 0;color:var(--glass-label-secondary);font-size:13px;line-height:1.9">
+     فشار طولانی کارت را بلند می‌کند و منو زیرش می‌نشیند.</p></div>
+   <div data-lq-slot></div>
+   ${big?`<p class="lq-note">کلیک هم کار می‌کند؛ نگه‌داشتن رفتار اصلی است.</p>`:""}</div></div>`,
+ tooltip:()=>`<div class="lq lq-b lq-row" style="padding-top:34px">
+   <button type="button" class="lq-btn lq-glass lq-tip live" data-lq="tip" aria-label="راهنما">
+     راهنما<span class="bubble2 lq-glass">تول‌تیپ شیشه‌ای</span></button></div>`,
+ progress:({big})=>{const v=lqG("lu-progress","value")??64;return `<div class="lq lq-b"><div class="lq-prog" data-lq-prog data-value="${v}">
+   <div class="lq-row">
+     <span style="position:relative;display:inline-flex">
+       <svg class="lq-ring" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+         <circle class="bg" cx="46" cy="46" r="38" stroke-width="10"/>
+         <circle class="fg" cx="46" cy="46" r="38" stroke-width="10"
+           stroke-dasharray="238.8" stroke-dashoffset="${238.8*(1-v/100)}"/></svg>
+       <b style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center" data-lq-prog-num>${faNum(v)}٪</b></span>
+     <span class="lq-col" style="width:auto;align-items:flex-start;gap:4px">
+       <b>فعالیت امروز</b><span class="muted" style="font-size:12.5px">حلقه، نوار و اسپینر</span></span>
+   </div>
+   <div class="bar"><i style="width:${v}%"></i></div>
+   <button type="button" class="lq-btn lq-glass live" data-lq="progress">مقدار تازه</button>
+   ${big?`<p class="lq-note">پیشرفت میله‌ای، حلقه‌ای و فعالیتی در یک کامپوننت.</p>`:""}</div></div>`},
+ "page-control":({big})=>`<div class="lq lq-b lq-col">
+   <div class="lq-pages lq-glass" role="tablist" aria-label="صفحه‌ها" data-lq-pages>
+     ${[0,1,2,3,4].map(i=>`<button type="button" class="live" data-lq="page" data-i="${i}"
+       role="tab" aria-selected="${i===1}" aria-label="صفحه‌ی ${faNum(i+1)}"></button>`).join("")}
+   </div>
+   ${big?`<p class="lq-note">قرص فعال بین نقطه‌ها می‌لغزد.</p>`:""}</div>`,
+};
+const LU_POP={
+ menu:`<div class="lq-pop lq-glass" role="menu">
+   <button type="button" class="live" data-lq="pop-item">${icon("copy",16)} کپی <span class="sub">⌘C</span></button>
+   <button type="button" class="live" data-lq="pop-item">${icon("send",16)} ارسال</button>
+   <button type="button" class="live danger" data-lq="pop-item">${icon("trash",16)} حذف</button></div>`,
+ popover:`<div class="lq-pop lq-glass" style="padding:16px">
+   <b>پاپ‌اور مایع</b><p style="margin:6px 0 10px;color:var(--glass-label-secondary);font-size:13px;line-height:1.9">
+   پنل با متریال panel و فنر liquidSpring باز می‌شود.</p>
+   <button type="button" class="lq-btn prominent live" data-lq="pop-item" style="min-height:38px">باشه</button></div>`,
+};
+
+/* ---------- registration: systems + components ---------- */
+const LQ_SYSTEMS=[
+ {id:"liquid-glass-ui",prefix:"lg",nameFa:"Liquid Glass UI",nameEn:"Liquid Glass UI",
+  sourceLabel:"Liquid Glass UI",badgeClass:"a",
+  descriptionFa:"هر کنترل یک لنز شکست‌نور با فیزیک فنری است؛ دکمه زیر اشاره‌گر باد می‌کند، تب‌ها با لنز سفر می‌کنند و تأیید با کشیدن است. منبع: bilalgursen/liquid-glass (MIT).",
+  docs:"https://liquidglass.onemorethink.dev/",repo:"https://github.com/bilalgursen/liquid-glass",
+  registryBase:"https://liquidglass.onemorethink.dev/r/",
+  vars:{light:[["--lg-accent","#3291FF"],["--lg-accent-deep","#02458f"],["--lg-surface","#dedfe2"],
+    ["--lg-track","#c6c5c9"],["--lg-frost-center","#f9fafc"],["--lg-frost-edge","#e2e4e9"],
+    ["--lg-text","#1d1d1f"],["--lg-text-muted","#6e6e75"],["--lg-well","rgba(0, 0, 0, 0.055)"]],
+   dark:[["--lg-accent","#3291FF"],["--lg-accent-deep","#02458f"],["--lg-surface","#17181c"],
+    ["--lg-track","#34353b"],["--lg-frost-center","#2a2c31"],["--lg-frost-edge","#1c1d21"],
+    ["--lg-text","#f5f5f7"],["--lg-text-muted","#8d8d95"],["--lg-well","rgba(255, 255, 255, 0.06)"]]}},
+ {id:"liquid-ui",prefix:"lu",nameFa:"Liquid UI",nameEn:"Liquid UI",
+  sourceLabel:"Liquid UI",badgeClass:"b",
+  descriptionFa:"الهام‌گرفته از Liquid Glass آیفون: جزیره‌ی پویا، چرخ انتخاب با لنز، تب‌بار شناور جمع‌شونده و یک فنر مشترک برای همه‌ی حرکت‌ها. منبع: vwakesahu/liquid-components (MIT).",
+  docs:"https://liquidcomponents.xyz/",repo:"https://github.com/vwakesahu/liquid-components",
+  registryBase:"https://liquidcomponents.xyz/r/",
+  vars:{light:[["--liquid-accent","#0a8ad0"],["--liquid-panel-tint","rgba(255,255,255,.66)"],
+    ["--liquid-chrome-tint","rgba(255,255,255,.5)"],["--liquid-fill-tint","rgba(118,118,128,.14)"],
+    ["--liquid-spring",LQ_SPRING]],
+   dark:[["--liquid-accent","#69d7ff"],["--liquid-panel-tint","rgba(30,29,36,.68)"],
+    ["--liquid-chrome-tint","rgba(40,39,48,.52)"],["--liquid-fill-tint","rgba(118,118,128,.26)"],
+    ["--liquid-spring",LQ_SPRING]]}},
+];
+for(const sys of LQ_SYSTEMS)registerDesignSystem({
+  id:sys.id,nameFa:sys.nameFa,nameEn:sys.nameEn,descriptionFa:sys.descriptionFa,
+  sourceLabel:sys.sourceLabel,badgeClass:sys.badgeClass,docs:sys.docs,repo:sys.repo,
+  registryBase:sys.registryBase,vars:sys.vars,
+  groups:GROUPS,tokens:TOKEN_SCHEMA,tokenGroups:SET_GROUPS,themeGauges:THEME_GAUGES,
+  presets:{looks:LOOKS,palettes:PALETTES,materials:MATERIALS,shapes:SHAPES,motions:MOTIONS,
+    densities:DENSITIES,types:TYPES,fonts:FONTS,harmonies:HARMONIES,backdrops:BACKDROPS},
+});
+/* accent/material variables of the active harvested system, for exports */
+function systemVarsCss(scheme){
+  const sys=activeDesignSystem();
+  if(!sys||!sys.vars)return"";
+  return sys.vars[scheme].map(([k,v])=>`  ${k}: ${v};`).join("\n")+"\n";
+}
+/* [slug, نام فارسی, گروه, توضیح, گونه‌ها, گیج‌ها] */
+const LG_CATALOG=[
+ ["button","دکمه‌ی لنزی","controls","زیر اشاره‌گر باد می‌کند و صفحه‌ی پشتش را خم می‌کند؛ گونه‌ی clear و tinted هم دارد.",
+  ["glass","prominent","clear"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",36,60,1,"px","--comp-height",44),lqDur("lg-button",340),gaugeHue()]],
+ ["action-button","دکمه‌ی اکشن قطره‌ای","controls","پیکانش قطره‌ای است که هنگام فشار ذوب می‌شود و می‌ماند؛ حالت async و تیک پایان.",
+  ["merge","sweep"],()=>[lqRadius(),lqDur("lg-action-button",560),gaugeHue()]],
+ ["tabs","تب با لنز سفرکننده","controls","انتخاب مثل یک لنز بزرگ‌نما روی تب‌ها سفر می‌کند؛ قابل کشیدن.",
+  ["lens","icons","vertical"],()=>[gaugeSlider("lens","بزرگ‌نمایی لنز","لنز چقدر از تب پهن‌تر باشد.",100,140,2,"%","--lq-lens-scale",112),lqDur("lg-tabs",440),gaugeHue()]],
+ ["badge","نشان جاری","controls","متن از میان شیشه جاری می‌شود؛ برق روی نشان راه می‌رود.",
+  ["flow","tint","dock"],()=>[lqRadius(),gaugeHue()]],
+ ["slide-to-confirm","کشیدن برای تأیید","controls","دستگیره‌ی شیشه‌ای را تا انتها بکش تا تأیید شود؛ وسط راه با فنر برمی‌گردد.",
+  ["drag","mirror","compact"],()=>[dataGauge("threshold","آستانه‌ی تأیید","از این درصد به بعد تأیید حساب می‌شود.",50,95,72),
+    gaugeSlider("height","ارتفاع ریل","",46,72,1,"px","--comp-height",58),gaugeHue()]],
+ ["card","کارت شیشه‌ای","surfaces","کارت شیشه: محتوا را نگه می‌دارد و لبه‌اش هرچه پشتش بلغزد خم می‌کند.",
+  ["hold","widgets"],()=>[lqRadius(26,44),gaugeSlider("blur","بلور شیشه","",0,52,1,"px","--comp-blur",()=>T()["glass-blur"],blurWord),
+    gaugeSlider("opacity","ماتی سطح","",8,98,1,"%","--comp-opacity",()=>T()["glass-opacity"],opacityWord)]],
+ ["button-group","گروه دکمه‌ی مشترک","controls","اکشن‌های مرتبط یک بدن شیشه‌ای مشترک دارند؛ افقی، عمودی یا جدا.",
+  ["share","split","vertical"],()=>[lqRadius(),lqDur("lg-button-group",380),gaugeHue()]],
+ ["dropdown-menu","منوی کشویی","overlays","منو از دکمه‌اش روی گردن شیشه‌ای باز می‌شود؛ گروه و کشش دارد.",
+  ["open","stretch"],()=>controlGauges()],
+ ["popover","پاپ‌اور بازشونده","overlays","محتوای شناور که از تریگرش باز می‌شود و یک بدن با آن می‌سازد.",
+  ["unfold","morph"],()=>controlGauges()],
+ ["menu","منوی رشدکننده","overlays","منویی که از کنترلش رشد می‌کند؛ زیرمنو و میانبر دارد.",
+  ["grow","submenus"],()=>controlGauges()],
+ ["dialog","دیالوگ برخاسته","overlays","دیالوگ شیشه‌ای روی اسکریم برمی‌خیزد؛ هشدار و پشته هم دارد.",
+  ["rise","alert","stack"],()=>[lqRadius(26,40),lqDur("lg-dialog",480)]],
+ ["accordion","آکاردئون جداشونده","surfaces","ردیف‌ها هنگام باز شدن از هم فاصله می‌گیرند؛ ساده یا کاشی‌ای.",
+  ["part","tiles"],()=>[lqRadius(18,32),lqDur("lg-accordion",460)]],
+ ["toast","توستر رسان","overlays","توست‌های شیشه‌ای که می‌رسند و می‌روند؛ گونه‌های موفقیت و خطا.",
+  ["arrive","types"],()=>[lqRadius(18,32),lqDur("lg-toast",520),gaugeHue()]],
+ ["date-reel","چرخ تاریخ","controls","چرخ‌های روز و ماه و سال می‌چرخند و مقدار وسط بزرگ می‌شود.",
+  ["spin","compact"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",30,52,1,"px","--lq-row-h",38),
+    gaugeSlider("mag","بزرگ‌نمایی وسط","",1,1.6,.02,"","--lq-mag",1.28),gaugeHue()]],
+ ["sweep","گذار sweep صفحه","navigation","تابع sweepPage: موج شیشه‌ای کل صفحه را می‌چرخاند و صفحه عوض می‌شود.",
+  ["turn","options"],()=>[gaugeSlider("sweepDur","مدت چرخش صفحه","",300,1400,20,"ms","--lq-sweep-dur",700,durationWord),gaugeHue()]],
+ ["slider","اسلایدر لنزی","controls","دستگیره هنگام کشیدن لنز می‌شود؛ عدد کنارش روی درام می‌غلتد.",
+  ["slide","colors"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",24,48,1,"px","--comp-thumb",34),
+    gaugeSlider("track","ضخامت ریل","",4,16,1,"px","--comp-track",8),gaugeHue()]],
+ ["switch","سوییچ برگردان","controls","کپسول با اکسنت پر می‌شود و دستگیره کش می‌آید و لنز می‌شود.",
+  ["flip","colors"],()=>[gaugeSlider("width","پهنای سوییچ","",48,84,1,"px","--comp-width",64),
+    gaugeSlider("height","ارتفاع سوییچ","",30,50,1,"px","--comp-height",38),lqDur("lg-switch",420),gaugeHue()]],
+ ["checkbox","چک‌باکس تیک‌زن","controls","باکس نرم که با اکسنت پر می‌شود و تیکش کشیده می‌شود.",
+  ["tick","colors"],()=>[lqDur("lg-checkbox",340),gaugeHue()]],
+ ["search","جستجوی قطره‌ای","navigation","پیشنهادها مثل قطره می‌افتند و پاک‌کردن یک قطره است.",
+  ["droplets","basic"],()=>[lqRadius(),lqDur("lg-search",460),gaugeHue()]],
+ ["input","ورودی قطره‌ای","controls","فیلد شیشه‌ای با پاک‌کردن قطره‌ای که از فیلد بیرون می‌زند.",
+  ["type","clear"],()=>[lqRadius(18,30),gaugeHue()]],
+ ["select","سلکت کشسان","controls","فهرست روی گردن کشسان از کنترل باز می‌شود.",
+  ["stretch","morph"],()=>controlGauges()],
+];
+const LU_CATALOG=[
+ ["button","دکمه‌ی مایع","controls","هنگام فشار شیشه‌ای می‌شود و زیر انگشت خم می‌شود؛ فیلتر در استراحت خاموش است.",
+  ["glass","prominent"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",36,60,1,"px","--comp-height",44),lqDur("lu-button",420),gaugeHue()]],
+ ["switch","سوییچ کشیدنی","controls","ترکر قابل کشیدن است و هنگام کشش کش می‌آید و لنز می‌شود.",
+  ["drag","tap"],()=>[gaugeSlider("width","پهنای سوییچ","",48,84,1,"px","--comp-width",64),
+    gaugeSlider("height","ارتفاع سوییچ","",30,50,1,"px","--comp-height",38),lqDur("lu-switch",460),gaugeHue()]],
+ ["slider","اسلایدر شکست‌نور","controls","اسلایدر با دستگیره‌های شکست‌نور؛ چنددستگیره‌ای هم می‌شود.",
+  ["refractive","multi-thumb"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",24,48,1,"px","--comp-thumb",34),
+    gaugeSlider("track","ضخامت ریل","",4,16,1,"px","--comp-track",8),gaugeHue()]],
+ ["tabs","تب با نشانگر کشیدنی","controls","نشانگر شیشه‌ای را بکش و روی تب رها کن؛ با فنر می‌نشیند.",
+  ["drag","tap"],()=>[lqDur("lu-tabs",480),gaugeHue()]],
+ ["glass","سطح شیشه و گروه","surfaces","سطح شیشه‌ای و گروهش با پل مایع به هم وصل می‌شوند؛ متریال panel/chrome/fill.",
+  ["panel","chrome","fill","group"],()=>[lqDur("lu-glass",560),gaugeHue()]],
+ ["toolbar","تولبار ذوب‌شونده","navigation","گروه‌های تولبار ذوب و یکی می‌شوند و دوباره جدا می‌شوند.",
+  ["fuse","split"],()=>[lqDur("lu-toolbar",560),gaugeHue()]],
+ ["menu","منوی مایع","overlays","منوی شیشه‌ای با میانبر و گونه‌ی حذف.",
+  ["glass","destructive"],()=>controlGauges()],
+ ["popover","پاپ‌اور مایع","overlays","پنل شناور با متریال panel و فنر مشترک باز می‌شود.",
+  ["panel","chrome"],()=>controlGauges()],
+ ["toast","توست مایع","overlays","توست شیشه‌ای که با فنر iOS می‌رسد و می‌رود.",
+  ["arrive","types"],()=>[lqRadius(18,32),lqDur("lu-toast",540),gaugeHue()]],
+ ["stepper","استپر غلتان","controls","جفت کپسول − / + با عددی که روی درام می‌غلتد.",
+  ["capsule","roll"],()=>[dataGauge("step","گام هر فشار","",1,10,1,""),lqDur("lu-stepper",460),gaugeHue()]],
+ ["wheel-picker","چرخ انتخاب لنزی","controls","لنز ردیف وسط چرخ را بزرگ می‌کند؛ بچرخان یا بزن.",
+  ["lens","snap"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",30,54,1,"px","--lq-row-h",40),
+    gaugeSlider("mag","بزرگ‌نمایی لنز","",1,1.7,.02,"","--lq-mag",1.34),gaugeHue()]],
+ ["drawer","دراور مورف‌شونده","overlays","ارتفاع دراور بین ایستگاه‌ها با فنر مورف می‌شود.",
+  ["detents","morph"],()=>[gaugeSlider("drawerH","ارتفاع ایستگاه میانی","",100,190,2,"px","--lq-drawer-h",150),
+    lqDur("lu-drawer",620)]],
+ ["alert","هشدار iOS","overlays","هشدار اپلی روی شیشه؛ گونه‌ی ورودی هم دارد.",
+  ["confirm","input"],()=>[lqRadius(26,40),lqDur("lu-alert",500)]],
+ ["search-field","فیلد جستجوی قطره‌ای","navigation","جستجوی کپسولی با دکمه‌ی بستن قطره‌ای.",
+  ["droplet","capsule"],()=>[lqRadius(),lqDur("lu-search-field",460),gaugeHue()]],
+ ["island","جزیره‌ی پویا","navigation","Dynamic Island: از کپسول کوچک به موسیقی و تماس مورف می‌شود.",
+  ["compact","music","call"],()=>[gaugeSlider("islandW","پهنای حالت باز","",200,320,2,"px","--lq-island-w",272),
+    lqDur("lu-island",600)]],
+ ["video-player","پخش‌کننده‌ی ویدیو","surfaces","کنترل‌های شیشه‌ای روی ویدیو؛ پخش، اسکراب و زمان.",
+  ["glass-controls","scrub"],()=>[lqRadius(24,40),gaugeHue()]],
+ ["tab-bar","تب‌بار شناور جمع‌شونده","navigation","تب‌بار قطره‌ای شناور که هنگام اسکرول جمع می‌شود.",
+  ["floating","fold"],()=>[gaugeSlider("fold","میزان جمع‌شدن","",.55,1,.01,"","--lq-fold",.8),
+    lqDur("lu-tab-bar",560),gaugeHue()]],
+ ["context-menu","منوی زمینه‌ی بلندشونده","overlays","فشار طولانی کارت را بلند می‌کند و منو زیرش می‌نشیند.",
+  ["press-hold","lift"],()=>[lqRadius(20,36),lqDur("lu-context-menu",500)]],
+ ["tooltip","تول‌تیپ شیشه‌ای","overlays","کپسول کوچک هنگام هاور و فوکوس با فنر باز می‌شود.",
+  ["hover","focus"],()=>controlGauges()],
+ ["progress","پیشرفت مایع","controls","نوار، حلقه و فعالیت در یک کامپوننت با اکسنت مایع.",
+  ["bar","ring","activity"],()=>[dataGauge("value","مقدار پیشرفت","",0,100,64),gaugeHue()]],
+ ["page-control","کنترل صفحه","navigation","قرص فعال بین نقطه‌های صفحه می‌لغزد.",
+  ["glide","dots"],()=>[lqDur("lu-page-control",520),gaugeHue()]],
+];
+function registerHarvestPack(sys,catalog,demos,installName,docsUrl){
+  for(const[slug,nameFa,group,descriptionFa,variants,gauges]of catalog){
+    const full=sys.prefix+"-"+slug;
+    registerComponent({
+      id:full,slug:full,nameFa,nameEn:slug,group,designSystem:sys.id,
+      sourceLabel:sys.sourceLabel,badgeClass:sys.badgeClass,descriptionFa,variants,
+      gauges:gauges(),
+      demo:args=>demos[slug](args),
+      code:{install:installName(slug),react:"<"+pascalName(slug)+" />",
+        vanilla:"."+sys.prefix+"-"+slug,docs:docsUrl(slug)},
+    });
+  }
+}
+registerHarvestPack(LQ_SYSTEMS[0],LG_CATALOG,LG_DEMOS,
+  slug=>slug,slug=>"https://liquidglass.onemorethink.dev/docs/"+slug);
+registerHarvestPack(LQ_SYSTEMS[1],LU_CATALOG,LU_DEMOS,
+  slug=>"liquid-"+slug,slug=>"https://liquidcomponents.xyz/docs/components/"+slug);
+
+/* ---------- harvest interactions: one delegation layer ---------- */
+function lqPositionLens(list){
+  if(!list)return;
+  const lens=list.querySelector(".lens"),
+    sel=list.querySelector('[aria-selected="true"]');
+  if(!lens||!sel)return;
+  lens.style.width=sel.offsetWidth+"px";
+  lens.style.left="0";lens.style.insetInlineStart="auto";
+  lens.style.transform=`translateX(${sel.offsetLeft}px)`;
+}
+new MutationObserver(muts=>{
+  for(const m of muts)for(const n of m.addedNodes){
+    if(n.nodeType!==1)continue;
+    if(n.matches&&n.matches("[data-lq-tabs]"))requestAnimationFrame(()=>lqPositionLens(n));
+    if(n.querySelectorAll){
+      n.querySelectorAll("[data-lq-tabs]")
+        .forEach(t=>requestAnimationFrame(()=>lqPositionLens(t)));
+      n.querySelectorAll("[data-lq-wheel]").forEach(w=>
+        requestAnimationFrame(()=>lqInitWheel(w)));
+    }
+  }
+}).observe(document.body,{childList:true,subtree:true});
+addEventListener("resize",()=>$$("[data-lq-tabs]").forEach(lqPositionLens));
+function lqInitWheel(w){
+  if(w.dataset.init)return;
+  const sel=w.querySelector("button.sel");if(!sel)return;
+  const rowH=sel.offsetHeight;if(!rowH)return;
+  w.dataset.init="1";
+  w.scrollTop=(+sel.dataset.i)*rowH;
+}
+const LQ_ISLAND={
+ compact:`<span style="width:9px;height:9px;border-radius:50%;background:#69d7ff"></span>
+   <span style="font-size:12.5px;font-weight:700">۹:۴۱</span>`,
+ music:`<span class="avatar">${icon("music",19)}</span>
+   <span style="flex:1;text-align:start;min-width:0"><b style="display:block;font-size:13.5px">ترانه‌ی شب</b>
+   <span style="font-size:11.5px;opacity:.75">در حال پخش</span></span>
+   <span class="wave" aria-hidden="true"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i></span>`,
+ call:`<span class="avatar">س</span>
+   <span style="flex:1;text-align:start;min-width:0"><b style="display:block;font-size:13.5px">سارا</b>
+   <span style="font-size:11.5px;opacity:.75">تماس ورودی…</span></span>
+   <span style="width:38px;height:38px;border-radius:50%;background:#30d158;display:flex;align-items:center;justify-content:center">${icon("send",16)}</span>
+   <span style="width:38px;height:38px;border-radius:50%;background:#ff453a;display:flex;align-items:center;justify-content:center;transform:rotate(135deg)">${icon("send",16)}</span>`,
+};
+let lqToastKind=0;
+function lqSpawnToast(box){
+  if(!box)return;
+  const kinds=[["check","ذخیره شد","var(--success)"],["bell","یادآوری تازه داری","var(--lq-accent)"],
+    ["warn","اتصال قطع شد","var(--destructive)"]];
+  const[kind,text,color]=kinds[lqToastKind++%kinds.length];
+  const el=document.createElement("div");
+  el.className="lq-toast lq-glass";el.setAttribute("role","status");
+  el.innerHTML=`<span style="color:${color};display:flex">${icon(kind==="check"?"star":kind,18)}</span>${text}`;
+  box.append(el);
+  while(box.children.length>3)box.firstElementChild.remove();
+  setTimeout(()=>{el.classList.add("leaving");
+    setTimeout(()=>el.remove(),lqReduced()?0:320)},2600);
+}
+function lqSetSwitch(sw,on){
+  sw.setAttribute("aria-checked",String(on));
+  const tr=sw.querySelector(".tracker");if(tr)tr.style.transform="";
+}
+function lqSlideSet(box,p){
+  const thumb=box.querySelector(".thumb"),fill=box.querySelector(".fillbar");
+  const max=box.clientWidth-thumb.offsetWidth-8;
+  thumb.style.transform=`translateX(${-p*max}px)`;
+  fill.style.width=(p*100)+"%";
+  thumb.setAttribute("aria-valuenow",String(Math.round(p*100)));
+  box.dataset.p=p;
+}
+function lqSliderSet(box,value,thumbIdx){
+  const thumbs=$$(".thumb",box),range=box.querySelector(".range"),val=box.querySelector("[data-lq-val]");
+  if(thumbIdx===undefined){
+    value=clamp(value,0,100);box.dataset.value=value;
+    thumbs[0].style.insetInlineStart=value+"%";
+    thumbs[0].setAttribute("aria-valuenow",String(Math.round(value)));
+    range.style.width=value+"%";range.style.insetInlineStart="0";
+    if(val)val.textContent=faNum(Math.round(value))+"٪";
+  }else{
+    let lo=+box.dataset.value,hi=+box.dataset.value2;
+    if(thumbIdx===0)lo=clamp(value,0,hi-2);else hi=clamp(value,lo+2,100);
+    box.dataset.value=lo;box.dataset.value2=hi;
+    thumbs[0].style.insetInlineStart=lo+"%";thumbs[1].style.insetInlineStart=hi+"%";
+    thumbs[0].setAttribute("aria-valuenow",String(Math.round(lo)));
+    thumbs[1].setAttribute("aria-valuenow",String(Math.round(hi)));
+    range.style.insetInlineStart=lo+"%";range.style.width=(hi-lo)+"%";
+    if(val)val.textContent=faNum(Math.round(lo))+"–"+faNum(Math.round(hi))+"٪";
+  }
+}
+function lqVideoSet(box,t){
+  t=clamp(t,0,84);box.dataset.t=t;
+  const played=box.querySelector(".played"),time=box.querySelector("[data-lq-time]"),
+    scrub=box.querySelector(".scrub");
+  if(played)played.style.width=(t/84*100)+"%";
+  const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+  if(time)time.textContent=fmt(t)+" / 1:24";
+  if(scrub)scrub.setAttribute("aria-valuenow",String(Math.round(t/84*100)));
+}
+let lqVideoTimer=null;
+function lqVideoToggle(box){
+  const playing=box.dataset.playing==="1";
+  box.dataset.playing=playing?"0":"1";
+  const btn=box.querySelector("[data-lq-playbtn]");
+  if(btn)btn.innerHTML=icon(playing?"play":"pause",18);
+  clearInterval(lqVideoTimer);lqVideoTimer=null;
+  if(!playing){
+    if(+box.dataset.t>=84)lqVideoSet(box,0);
+    lqVideoTimer=setInterval(()=>{
+      if(!document.contains(box)){clearInterval(lqVideoTimer);return}
+      const t=+box.dataset.t+.25;
+      lqVideoSet(box,t);
+      if(t>=84)lqVideoToggle(box);
+    },250);
+  }
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-lq]");if(!el)return;
+  const a=el.dataset.lq;
+  if(el.closest(".tile"))return; /* catalog tiles open the sheet instead */
+  if(a==="tab"){
+    const list=el.closest("[data-lq-tabs]");
+    if(list.dataset.dragged&&Date.now()-+list.dataset.dragged<250)return;
+    $$('[role="tab"]',list).forEach(b=>b.setAttribute("aria-selected",String(b===el)));
+    lqPositionLens(list);
+  }
+  else if(a==="group"){
+    $$('[data-lq="group"]',el.parentElement).forEach(b=>
+      b.setAttribute("aria-pressed",String(b===el)));
+  }
+  else if(a==="check"){
+    el.setAttribute("aria-checked",String(el.getAttribute("aria-checked")!=="true"));
+  }
+  else if(a==="switch"){
+    if(el.dataset.dragged&&Date.now()-+el.dataset.dragged<250)return;
+    lqSetSwitch(el,el.getAttribute("aria-checked")!=="true");
+  }
+  else if(a==="action"){
+    const st=el.dataset.state,label=el.querySelector("[data-lq-label]");
+    if(st==="idle"){
+      el.dataset.state="busy";label.textContent="در حال ارسال…";
+      setTimeout(()=>{if(!document.contains(el))return;
+        el.dataset.state="done";label.textContent="انجام شد ✓";
+        toast("قطره ذوب شد و کار انجام شد")},lqReduced()?60:950);
+    }else if(st==="done"){el.dataset.state="idle";label.textContent="ارسال کن"}
+  }
+  else if(a==="pop"){
+    const wrap=el.closest(".lq-popwrap"),slot=wrap.querySelector("[data-lq-slot]"),
+      open=slot.innerHTML!=="";
+    const isB=!!el.closest(".lq-b");
+    slot.innerHTML=open?"":(isB?LU_POP[el.dataset.kind||"menu"]
+      :LG_POP[el.dataset.kind||"dropdown"]);
+    el.setAttribute("aria-expanded",String(!open));
+  }
+  else if(a==="submenu"){
+    const sub=el.parentElement.querySelector("[data-lq-sub]");
+    if(sub){sub.hidden=!sub.hidden;
+      el.setAttribute("aria-expanded",String(!sub.hidden))}
+  }
+  else if(a==="pop-item"){
+    const wrap=el.closest(".lq-popwrap,.lq-ctx");
+    if(wrap){const slot=wrap.querySelector("[data-lq-slot]");if(slot)slot.innerHTML="";
+      wrap.dataset.open="0";
+      const btn=wrap.querySelector('[data-lq="pop"]');
+      if(btn)btn.setAttribute("aria-expanded","false")}
+  }
+  else if(a==="select-item"){
+    const wrap=el.closest(".lq-popwrap");
+    wrap.querySelector("[data-lq-select-label]").textContent=el.textContent.trim();
+    wrap.querySelector("[data-lq-slot]").innerHTML="";
+    wrap.querySelector('[data-lq="pop"]').setAttribute("aria-expanded","false");
+  }
+  else if(a==="dialog"||a==="alert"){
+    const box=el.closest(".lq-stagebox"),slot=box.querySelector("[data-lq-slot]");
+    slot.innerHTML=`<div class="lq-scrim"><div class="lq-dialog lq-glass" role="alertdialog" aria-label="دیالوگ">
+      <b style="font-size:16px">${a==="alert"?"حذف شود؟":"دیالوگ شیشه‌ای"}</b>
+      <p style="margin:8px 0 16px;color:var(--glass-label-secondary);font-size:13px;line-height:1.9">
+      ${a==="alert"?"این کار برگشت‌پذیر نیست.":"از دکمه‌اش برخاست و روی اسکریم نشست."}</p>
+      <div class="lq-row">
+        <button type="button" class="lq-btn lq-glass live" data-lq="dialog-close" style="min-height:40px">لغو</button>
+        <button type="button" class="lq-btn prominent live" data-lq="dialog-close" style="min-height:40px">${a==="alert"?"حذف":"باشه"}</button>
+      </div></div></div>`;
+  }
+  else if(a==="dialog-close"){
+    const slot=el.closest("[data-lq-slot]");if(slot)slot.innerHTML="";
+  }
+  else if(a==="acc"){
+    const acc=el.closest("[data-lq-acc]"),item=el.parentElement,
+      body=item.querySelector(".body"),open=item.dataset.open==="1";
+    $$(".item",acc).forEach(it=>{it.dataset.open="0";
+      it.querySelector(".body").style.maxHeight="0px";
+      it.querySelector(".head").setAttribute("aria-expanded","false")});
+    if(!open){item.dataset.open="1";body.style.maxHeight=body.scrollHeight+"px";
+      el.setAttribute("aria-expanded","true");acc.dataset.open="1"}
+    else delete acc.dataset.open;
+  }
+  else if(a==="toast"){
+    lqSpawnToast(el.closest(".lq").querySelector("[data-lq-toasts]"));
+  }
+  else if(a==="sweep"){
+    const box=el.closest(".lq").querySelector("[data-lq-sweep]");
+    box.classList.remove("sweeping");void box.offsetWidth;
+    box.classList.add("sweeping");
+    box.dataset.page=box.dataset.page==="b"?"a":"b";
+  }
+  else if(a==="search-clear"){
+    const wrap=el.closest("[data-lq-search]"),input=wrap.querySelector("input");
+    input.value="";wrap.dataset.has="0";
+    const sugs=wrap.querySelector("[data-lq-sugs]");if(sugs)sugs.hidden=true;
+    input.focus();
+  }
+  else if(a==="sug"){
+    const wrap=el.closest("[data-lq-search]"),input=wrap.querySelector("input");
+    input.value=el.textContent.trim();wrap.dataset.has="1";
+  }
+  else if(a==="wheel-item"){
+    const wheel=el.closest("[data-lq-wheel]"),rowH=el.offsetHeight||38;
+    wheel.scrollTo({top:+el.dataset.i*rowH,behavior:lqReduced()?"auto":"smooth"});
+  }
+  else if(a==="island"){
+    const order=["compact","music","call"];
+    const next=order[(order.indexOf(el.dataset.state)+1)%order.length];
+    el.dataset.state=next;
+    el.querySelector("[data-lq-island-inner]").innerHTML=LQ_ISLAND[next];
+  }
+  else if(a==="step"){
+    const box=el.closest("[data-lq-stepper]"),step=+box.dataset.step||1;
+    const v=clamp(+box.dataset.value+ +el.dataset.d*step,0,20);
+    box.dataset.value=v;
+    const num=box.querySelector("[data-lq-num]");
+    num.style.transform=`translateY(${+el.dataset.d>0?8:-8}px)`;
+    requestAnimationFrame(()=>{num.textContent=faNum(v);num.style.transform=""});
+  }
+  else if(a==="page"){
+    $$('[data-lq="page"]',el.parentElement).forEach(b=>
+      b.setAttribute("aria-selected",String(b===el)));
+  }
+  else if(a==="progress"){
+    const box=el.closest("[data-lq-prog]");
+    const v=[64,82,38,95][Math.floor(Math.random()*4)];
+    box.dataset.value=v;
+    box.querySelector(".bar i").style.width=v+"%";
+    box.querySelector(".fg").style.strokeDashoffset=238.8*(1-v/100);
+    box.querySelector("[data-lq-prog-num]").textContent=faNum(v)+"٪";
+  }
+  else if(a==="bridge"){
+    const box=el.closest(".lq").querySelector("[data-lq-bridge]");
+    box.classList.toggle("merged");
+    el.textContent=box.classList.contains("merged")?"پل را بردار":"پل مایع را بساز / بردار";
+  }
+  else if(a==="fuse"){
+    const box=el.closest(".lq").querySelector("[data-lq-fuse]");
+    box.classList.toggle("fused");
+  }
+  else if(a==="fold"){
+    el.closest(".lq").querySelector("[data-lq-phone]").classList.toggle("folded");
+  }
+  else if(a==="tabbar"){
+    $$('[data-lq="tabbar"]',el.parentElement).forEach(b=>
+      b.setAttribute("aria-selected",String(b===el)));
+  }
+  else if(a==="drawer"){
+    const d=el.closest(".lq").querySelector("[data-lq-drawer]");
+    d.dataset.detent=String((+d.dataset.detent+1)%3);
+  }
+  else if(a==="ctx"){
+    const wrap=el.closest("[data-lq-ctx]"),slot=wrap.querySelector("[data-lq-slot]");
+    const open=wrap.dataset.open==="1";
+    wrap.dataset.open=open?"0":"1";
+    slot.innerHTML=open?"":`<div class="lq-pop lq-glass" role="menu">
+      <button type="button" class="live" data-lq="pop-item">${icon("copy",16)} کپی</button>
+      <button type="button" class="live" data-lq="pop-item">${icon("send",16)} اشتراک‌گذاری</button>
+      <button type="button" class="live danger" data-lq="pop-item">${icon("trash",16)} حذف</button></div>`;
+  }
+  else if(a==="tip"){
+    el.dataset.open=el.dataset.open==="1"?"0":"1";
+  }
+  else if(a==="video-play"){
+    lqVideoToggle(el.closest("[data-lq-video]"));
+  }
+});
+document.addEventListener("input",e=>{
+  const input=e.target.closest&&e.target.closest("[data-lq-search-input]");
+  if(!input)return;
+  const wrap=input.closest("[data-lq-search]");
+  wrap.dataset.has=input.value?"1":"0";
+  const sugs=wrap.querySelector("[data-lq-sugs]");
+  if(sugs)sugs.hidden=!input.value;
+});
+document.addEventListener("pointermove",e=>{
+  const card=e.target.closest&&e.target.closest('[data-lq="card"]');
+  if(card){const r=card.getBoundingClientRect();
+    card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+    card.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%")}
+});
+/* press lens: filter exists only while pressed (idle cost zero) */
+document.addEventListener("pointerdown",e=>{
+  const lens=e.target.closest&&e.target.closest(".lq-lens");
+  if(lens)lens.dataset.lensing="1";
+});
+["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>{
+  $$('.lq-lens[data-lensing="1"]').forEach(l=>delete l.dataset.lensing);
+}));
+/* drag: slide-to-confirm, switch tracker, sliders, tabs, scrub */
+let lqDrag=null;
+document.addEventListener("pointerdown",e=>{
+  const handle=e.target.closest&&e.target.closest("[data-lq-drag]");
+  const tabs=e.target.closest&&e.target.closest("[data-lq-tabs]");
+  if(handle&&!handle.closest(".tile")){
+    lqDrag={kind:handle.dataset.lqDrag,handle,x0:e.clientX,
+      box:handle.closest("[data-lq-slide],[data-lq-slider],[data-lq-video]")||handle.closest(".lq-switch"),
+      p0:0,moved:false};
+    if(lqDrag.kind==="slide")lqDrag.p0=+(lqDrag.box.dataset.p||0);
+    if(lqDrag.kind==="switch"){
+      const sw=lqDrag.box,tr=sw.querySelector(".tracker");
+      lqDrag.p0=sw.getAttribute("aria-checked")==="true"?1:0;
+      lqDrag.max=sw.clientWidth-tr.offsetWidth-6;
+    }
+    handle.setPointerCapture&&e.pointerId!==undefined&&
+      handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  }else if(tabs&&!tabs.closest(".tile")){
+    lqDrag={kind:"tabs",box:tabs,x0:e.clientX,moved:false};
+  }
+});
+document.addEventListener("pointermove",e=>{
+  if(!lqDrag)return;
+  const dx=e.clientX-lqDrag.x0;
+  if(Math.abs(dx)>4)lqDrag.moved=true;
+  const{kind,box,handle}=lqDrag;
+  if(kind==="slide"){
+    const thumb=box.querySelector(".thumb");
+    const max=box.clientWidth-thumb.offsetWidth-8;
+    if(box.classList.contains("done"))return;
+    lqSlideSet(box,clamp(lqDrag.p0-dx/max,0,1));
+  }else if(kind==="switch"){
+    const tr=box.querySelector(".tracker");
+    const p=clamp(lqDrag.p0-dx/Math.max(1,lqDrag.max),0,1);
+    lqDrag.p=p;
+    tr.style.transition="none";
+    tr.style.transform=`translateX(${-p*lqDrag.max}px)`;
+  }else if(kind==="slider"||kind==="slider2"||kind==="scrub"){
+    const r=box.getBoundingClientRect();
+    const v=clamp((r.right-e.clientX)/r.width*100,0,100);
+    if(kind==="slider")lqSliderSet(box,v);
+    else if(kind==="slider2")lqSliderSet(box,v,+handle.dataset.thumb);
+    else lqVideoSet(box,v/100*84);
+  }else if(kind==="tabs"&&lqDrag.moved){
+    const lens=box.querySelector(".lens"),r=box.getBoundingClientRect();
+    const x=clamp(e.clientX-r.left-lens.offsetWidth/2,4,r.width-lens.offsetWidth-4);
+    lens.style.transition="none";
+    lens.style.transform=`translateX(${x}px)`;
+    lens.dataset.lensing="1";
+  }
+});
+document.addEventListener("pointerup",e=>{
+  if(!lqDrag)return;
+  const{kind,box,moved}=lqDrag;const drag=lqDrag;lqDrag=null;
+  if(kind==="slide"){
+    const p=+(box.dataset.p||0),threshold=(+box.dataset.threshold||72)/100;
+    const status=box.closest(".lq").querySelector("[data-lq-status]");
+    if(p>=threshold&&!box.classList.contains("done")){
+      box.classList.add("done");
+      lqSpring(p,1,16,.6,v=>lqSlideSet(box,v));
+      box.querySelector(".lbl").textContent="تأیید شد ✓";
+      if(status)status.textContent="تأیید شد؛ برای برگشت روی ریل بزن.";
+      toast("با کشیدن تأیید شد");
+      box.addEventListener("click",function reset(){
+        box.classList.remove("done");box.dataset.p=0;
+        box.querySelector(".lbl").textContent="برای تأیید بکش";
+        lqSpring(1,0,16,.6,v=>lqSlideSet(box,v));
+        if(status)status.textContent="دستگیره را تا انتها بکش؛ وسط راه رها کنی با فنر برمی‌گردد.";
+        box.removeEventListener("click",reset);
+      },{once:true});
+    }else if(!box.classList.contains("done")){
+      lqSpring(p,0,17,.42,v=>lqSlideSet(box,v));
+      if(status&&p>.05)status.textContent="وسط راه رها شد؛ فنر برش گرداند.";
+    }
+  }else if(kind==="switch"){
+    const tr=box.querySelector(".tracker");tr.style.transition="";
+    if(moved){box.dataset.dragged=Date.now();
+      lqSetSwitch(box,(drag.p??drag.p0)>.5)}
+    else tr.style.transform="";
+  }else if(kind==="tabs"){
+    const lens=box.querySelector(".lens");lens.style.transition="";
+    delete lens.dataset.lensing;
+    if(moved){
+      box.dataset.dragged=Date.now();
+      const r=box.getBoundingClientRect();
+      let best=null,bestD=1e9;
+      $$('[role="tab"]',box).forEach(b=>{
+        const c=r.left+b.offsetLeft+b.offsetWidth/2,d=Math.abs(c-e.clientX);
+        if(d<bestD){bestD=d;best=b}});
+      if(best){$$('[role="tab"]',box).forEach(b=>
+        b.setAttribute("aria-selected",String(b===best)));
+        lqPositionLens(box)}
+    }
+  }
+});
+document.addEventListener("keydown",e=>{
+  const handle=e.target.closest&&e.target.closest("[data-lq-drag]");
+  if(!handle)return;
+  const dir=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;
+  if(!dir)return;
+  e.preventDefault();
+  const kind=handle.dataset.lqDrag;
+  if(kind==="slide"){
+    const box=handle.closest("[data-lq-slide]");
+    lqSlideSet(box,clamp(+(box.dataset.p||0)+dir*.1,0,1));
+    if(+(box.dataset.p)>= (+box.dataset.threshold||72)/100)
+      box.dispatchEvent(new PointerEvent("pointerup",{bubbles:true}));
+  }else if(kind==="slider"){
+    const box=handle.closest("[data-lq-slider]");
+    lqSliderSet(box,+box.dataset.value+dir*5);
+  }else if(kind==="slider2"){
+    const box=handle.closest("[data-lq-slider]");
+    const cur=+handle.dataset.thumb===0?+box.dataset.value:+box.dataset.value2;
+    lqSliderSet(box,cur+dir*5,+handle.dataset.thumb);
+  }else if(kind==="scrub"){
+    const box=handle.closest("[data-lq-video]");
+    lqVideoSet(box,+box.dataset.t+dir*5);
+  }
+});
+/* wheels + tab-bar fold: scroll does not bubble, capture it */
+document.addEventListener("scroll",e=>{
+  const t=e.target;
+  if(t.matches&&t.matches("[data-lq-wheel]")){
+    const rows=$$("button",t);if(!rows.length)return;
+    const rowH=rows[0].offsetHeight||38;
+    const idx=clamp(Math.round(t.scrollTop/rowH),0,rows.length-1);
+    rows.forEach((r,i)=>{r.classList.toggle("sel",i===idx);
+      r.setAttribute("aria-selected",String(i===idx))});
+    const col=t.closest(".lq-col"),out=col&&col.querySelector("[data-lq-reel-out]");
+    if(out){
+      const wheels=$$("[data-lq-wheel]",col);
+      out.textContent=wheels.map(w=>{
+        const sel=w.querySelector("button.sel");
+        return sel?sel.textContent.trim():""}).join(" ");
+    }
+  }else if(t.matches&&t.matches("[data-lq-scroll]")){
+    const phone=t.closest("[data-lq-phone]");
+    if(phone){
+      const last=+phone.dataset.lastScroll||0;
+      if(t.scrollTop>last+6&&t.scrollTop>30)phone.classList.add("folded");
+      else if(t.scrollTop<last-6)phone.classList.remove("folded");
+      phone.dataset.lastScroll=t.scrollTop;
+    }
+  }
+},{capture:true,passive:true});
+/* press-and-hold for context menu */
+let lqHoldTimer=null;
+document.addEventListener("pointerdown",e=>{
+  const card=e.target.closest&&e.target.closest('[data-lq="ctx"]');
+  if(!card||card.closest(".tile"))return;
+  clearTimeout(lqHoldTimer);
+  lqHoldTimer=setTimeout(()=>{
+    const wrap=card.closest("[data-lq-ctx]");
+    if(wrap&&wrap.dataset.open!=="1")card.click();
+  },460);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>
+  document.addEventListener(ev,()=>clearTimeout(lqHoldTimer)));
+
 /* ================================================================
    Module 8 — Shell: the simple four-tab layout. Everything inside
    is generated by the modules above (looks, gauges, catalog, code).
@@ -3061,6 +4344,12 @@ tool.innerHTML=`
           شکست نور لبه فقط در Chromium رندر می‌شود؛ در Safari و Firefox متریال diffuse کامل مبناست و بدون backdrop-filter
           فال‌بک ۹۲٪ مات اعمال می‌شود.
           شیشه‌ی clear فقط روی عکس و ویدیو و با dim زیرش؛ هرگز liquid داخل liquid نگذار.</p>
+          <p class="note">دو سیستم دیگر هم با مجوز MIT برداشت شده‌اند:
+          <a href="https://github.com/bilalgursen/liquid-glass" target="_blank" rel="noopener">Liquid Glass UI</a>
+          (© 2026 Bilal Abdullah Gürşen؛ لنز WebGL2 و فنرهایش اینجا با لنز SVG در Chromium و متریال diffuse در بقیه تقریب زده شده) و
+          <a href="https://github.com/vwakesahu/liquid-components" target="_blank" rel="noopener">Liquid UI</a>
+          (© 2026 Vivek Sahu؛ لنز displacement فقط هنگام فشار/کشش فعال است و در استراحت هزینه‌ای ندارد).
+          از کتابخانه بین سه سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.</p>
         </div>
       </section>
     </div>
@@ -3076,6 +4365,7 @@ tool.innerHTML=`
 <section class="view" id="view-components" aria-label="کامپوننت‌ها">
   <div class="cat-head"><h2>کامپوننت‌ها</h2>
     <p><span id="cat-count">۸۷ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
+    <div class="ds-seg" id="ds-seg" role="group" aria-label="سیستم طراحی"></div>
     <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت"></div>
     <div class="groupchips" id="group-chips" role="group" aria-label="دسته‌ها"></div>
   </div>
@@ -3116,10 +4406,23 @@ function catalogGroups(){
     if(!groups[c.group])groups[c.group]=c.groupFa||c.group;
   return groups;
 }
+function renderDsSeg(){
+  const el=$("#ds-seg");if(!el)return;
+  el.innerHTML=Registry.list("designSystems").map(sys=>
+    `<button type="button" data-ds="${escHtml(sys.id)}" aria-pressed="${sys.id===S.designSystem}">${escHtml(sys.nameEn||sys.nameFa)}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-ds]");
+  if(b&&b.dataset.ds!==S.designSystem)activateDesignSystem(b.dataset.ds);
+});
 function updateCatalogCount(){
+  renderDsSeg();
   const el=$("#cat-count");if(!el)return;
   const all=componentsOfSystem(),blocks=all.filter(c=>c.group==="blocks").length;
-  el.textContent=faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک";
+  const sys=activeDesignSystem();
+  el.textContent=blocks
+    ?faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک"
+    :faNum(all.length)+" کامپوننت از "+(sys?sys.nameEn||sys.nameFa:"");
 }
 function renderGroupChips(){
   const el=$("#group-chips");if(!el)return;
@@ -3129,12 +4432,14 @@ function renderGroupChips(){
   $$(".gchip",el).forEach(b=>b.setAttribute("aria-pressed",String(catFilter===b.dataset.group)));
 }
 function tileHtml(c){
-  const search=(c.slug+" "+(c.nameEn||"")+" "+c.nameFa+" "+(c.descriptionFa||"")+" "+c.group)
+  const search=(c.slug+" "+(c.nameEn||"")+" "+c.nameFa+" "+(c.descriptionFa||"")+" "+c.group
+    +" "+(c.sourceLabel||"glasscn")+" "+(c.designSystem||"glasscn"))
     .toLowerCase().replace(/"/g,"");
   return `<div class="tile" data-select="${escHtml(c.slug)}" data-search="${escHtml(search)}"
     role="button" tabindex="0" aria-label="انتخاب ${escHtml(c.nameFa)} (${escHtml(c.slug)})" aria-pressed="false">
     <span class="demo" data-demo="${escHtml(c.slug)}"></span>
-    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span></span>
+    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
+    <span class="src-badge ${escHtml(c.badgeClass||"")}">${escHtml(c.sourceLabel||"glasscn")}</span></span>
     <span class="desc" style="display:block">${escHtml(c.descriptionFa||"")}</span></div>`;
 }
 function observeDemo(el){
@@ -3266,6 +4571,7 @@ function renderStage(){
   const docs=c.code&&c.code.docs;
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
     <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
+      <span class="src-badge ${escHtml(c.badgeClass||"")}">${escHtml(c.sourceLabel||"glasscn")}</span>
       <span style="flex:1"></span>
       <button type="button" class="c-btn sm ${S.install.includes(c.slug)?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c.slug)}">
       ${S.install.includes(c.slug)?"از کد بردار":"افزودن به کد"}</button>
@@ -3633,6 +4939,7 @@ function cssBlock(selector,scheme,full){
 function exportCss(){
   return `/* glasscn tokens — generated by the glass studio\n   palette: ${S.customPalette?`custom hue ${Math.round(S.hue)} / ${S.harmony}`:S.palette} · material: ${S.material} · shape: ${S.shape} · motion: ${S.motion} */\n`
     +cssBlock(":root","light",S.fullCss)+"\n\n"+cssBlock(".dark","dark",S.fullCss)+"\n"
+    +(systemVarsCss("light")?`/* ${activeDesignSystem().nameEn} accent/material variables (MIT) */\n:root {\n${systemVarsCss("light")}}\n.dark {\n${systemVarsCss("dark")}}\n`:"")
     +componentGaugeCss();
 }
 function exportThemeScope(){
@@ -3678,24 +4985,42 @@ function exportInstall(){
     ...(S.motion!=="spring"?["motion-"+S.motion]:[]),
     ...(S.density!=="default"?["density-"+S.density]:[]),
     ...(S.type!=="default"?["type-"+S.type]:[])];
-  const installNames=S.install.map(slug=>{
-    const c=componentOf(slug);return (c&&c.code&&c.code.install)||slug});
-  const urls=a=>a.map(n=>`https://glasscn.app/r/${n}.json`).join(" ");
-  return `# 1) foundation + palette + presets
-${pm} shadcn@latest add ${urls(base)}
+  const bySystem=sysId=>S.install
+    .map(slug=>componentOf(slug))
+    .filter(c=>c&&(c.designSystem||"glasscn")===sysId)
+    .map(c=>(c.code&&c.code.install)||c.slug);
+  const glassNames=bySystem("glasscn");
+  const urls=(names,baseUrl)=>names.map(n=>baseUrl+n+".json").join(" ");
+  let out=`# 1) glasscn foundation + palette + presets (MIT, Tim Mikeladze)
+${pm} shadcn@latest add ${urls(base,"https://glasscn.app/r/")}
 
-# 2) components (${S.install.length} selected in the catalog)
-${pm} shadcn@latest add ${urls(installNames)}
+# 2) glasscn components (${glassNames.length} selected in the catalog)
+${glassNames.length?pm+" shadcn@latest add "+urls(glassNames,"https://glasscn.app/r/")
+  :"# از کاتالوگ glasscn کامپوننت انتخاب کن."}
 
 # or by namespace, after adding to components.json:
 #   "registries": { "@glasscn-app": "https://glasscn.app/r/{name}.json" }
-${pm} shadcn@latest add ${[...base,...installNames].map(n=>"@glasscn-app/"+n).join(" ")}
-${componentGaugeComments()}`;
+${pm} shadcn@latest add ${[...base,...glassNames].map(n=>"@glasscn-app/"+n).join(" ")}
+`;
+  for(const sys of Registry.list("designSystems")){
+    if(!sys.registryBase)continue;
+    const names=bySystem(sys.id);
+    if(names.length)out+=`
+# ${sys.nameEn} components (${names.length} selected, MIT)
+${pm} shadcn@latest add ${urls(names,sys.registryBase)}
+`;
+    else if(S.designSystem===sys.id)out+=`
+# ${sys.nameEn} (MIT) — از کاتالوگ این سیستم کامپوننت انتخاب کن؛ نمونه:
+# ${pm} shadcn@latest add ${sys.registryBase}${sys.id==="liquid-ui"?"liquid-button":"button"}.json
+`;
+  }
+  return out+componentGaugeComments();
 }
 function exportVanilla(){
   const vars=scheme=>[
     ...TokenEngine.schema().map(tk=>`  --${tk.key}: ${primitiveValue(scheme,tk.key)};`),
     `  --destructive: ${paletteColors(scheme).destructive};`,
+    ...(systemVarsCss(scheme)?systemVarsCss(scheme).trimEnd().split("\n"):[]),
   ].join("\n");
   return `/* Vanilla glass — no React needed (PWA / WebView).
    All 109 glasscn primitives (MIT, Tim Mikeladze). Light is the
@@ -4507,6 +5832,8 @@ function renderDevDocs(){
       <li><b>خروجی تازه:</b> <code>GlassStudio.registerExporter({...})</code> با
       <code>generate(state, selected)</code>؛ تب، کپی و دانلودش خودکار ساخته می‌شود.</li>
     </ul>
+    <ul>${Registry.list("designSystems").map(sys=>`<li><b>${escHtml(sys.nameEn||sys.nameFa)}</b> —
+      ${escHtml(sys.descriptionFa||"")}${sys.repo?` <a href="${escHtml(sys.repo)}" target="_blank" rel="noopener">ریپو</a>`:""}${sys.docs?` · <a href="${escHtml(sys.docs)}" target="_blank" rel="noopener">مستندات</a>`:""}</li>`).join("")}</ul>
     <p>مثال کامل و آماده‌ی کپی:</p>
     <pre class="dev-example" dir="ltr">${escHtml(DEV_EXAMPLE)}</pre>
     <button type="button" class="tbtn primary" data-copy-example>کپی مثال ثبت کامپوننت</button>

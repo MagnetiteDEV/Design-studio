@@ -67,3 +67,5 @@ Single self-contained `index.html`, no build step.
 ## منابع و مجوز
 
 برداشت از ریپوی رسمی [TimMikeladze/glasscn](https://github.com/TimMikeladze/glasscn) با مجوز MIT و ذکر منبع؛ پیاده‌سازی به‌صورت vanilla CSS/JS.
+
+دو سیستم طراحی دیگر (MIT، با ذکر منبع): [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) و [Liquid UI](https://github.com/vwakesahu/liquid-components) — هرکدام ۲۱ کامپوننت با دموی زنده و گیج؛ سوییچر سه‌سیستمی در کتابخانه.
