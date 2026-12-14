@@ -96,7 +96,7 @@ button,input,select,textarea{font-family:inherit}
 .tile.selected{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in oklab,var(--primary) 55%,transparent)}
 .tile .demo{min-height:88px;display:flex;align-items:center;justify-content:center;padding:8px 4px 12px;pointer-events:none}
 .tile .demo .live{pointer-events:none}
-.tile .meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tile .meta{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
 .tile .fa{font-weight:800;font-size:15.5px;color:var(--glass-label)}
 .tile .slug{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--glass-label-secondary);direction:ltr}
 .tile .desc{font-size:12px;color:var(--glass-label-secondary);line-height:1.7;margin-top:2px}
@@ -341,9 +341,9 @@ body.tab-hidden .backdrop .blob{animation-play-state:paused}
   border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.8}
 .warnbox.show{display:flex}
 .scope-demo{padding:16px}
-.toast{position:fixed;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;
+.toast{position:fixed;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;
   display:flex;justify-content:center;z-index:80;pointer-events:none}
-.toast span{background:#22232e;color:#fff;border:1px solid #3a3b48;border-radius:99px;padding:10px 20px;
+.toast span{max-width:min(92vw,560px);text-align:center;background:#22232e;color:#fff;border:1px solid #3a3b48;border-radius:99px;padding:10px 20px;
   font-size:13.5px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);
   transition:opacity .25s,transform .25s var(--glass-ease,cubic-bezier(.2,.9,.25,1.2))}
 .toast.show span{opacity:1;transform:none}
@@ -440,9 +440,9 @@ textarea.import{width:100%;margin:0;min-height:90px;background:#0c0d12;color:#d7
   border:1px solid var(--chrome-line);border-radius:28px;padding:24px;box-shadow:var(--chrome-shadow)}
 .easy-ctl{padding:14px 0;border-bottom:1px solid var(--chrome-line)}
 .easy-ctl:first-child{padding-top:2px}.easy-ctl:last-child{border-bottom:none;padding-bottom:2px}
-.easy-head{display:flex;align-items:baseline;gap:10px}
-.easy-head label{font-size:16px;font-weight:800}
-.easy-head .word{margin-inline-start:auto;font-size:13.5px;font-weight:800;color:var(--primary);
+.easy-head{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.easy-head label{font-size:16px;font-weight:800;flex:1 1 auto;min-width:min(160px,100%)}
+.easy-head .word{margin-inline-start:auto;flex:none;font-size:13.5px;font-weight:800;color:var(--primary);
   background:color-mix(in oklab,var(--primary) 13%,transparent);border-radius:999px;padding:3px 13px;white-space:nowrap}
 .easy-hint{color:var(--chrome-muted);font-size:13px;line-height:1.75;margin-top:2px}
 .easy-ctl input[type=range]{width:100%;height:44px;accent-color:var(--primary);cursor:pointer;margin:0}
@@ -562,8 +562,9 @@ body.reduced-motion #view-builder .frame.live .scr{animation:none}
   .panel{padding:18px}
   .bg-chips{grid-template-columns:repeat(4,1fr);gap:6px}
   .tile-grid{grid-template-columns:1fr}
-  .sheet{top:auto;inset-inline:0;width:100%;max-height:88dvh;border-radius:30px 30px 0 0;
+  .sheet{top:auto;inset-inline:0;width:100%;max-height:88dvh;border-radius:30px 30px 0 0;padding-inline:14px;
     animation-name:sheetup}
+  .sheet .stage{padding:14px 12px}
   @keyframes sheetup{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
   .copy-card{padding:16px}
   .copy-card .cc-go{display:none}
@@ -776,7 +777,7 @@ body.reduced-motion .ring-arc,body.reduced-motion .bar-fill,body.reduced-motion 
 .morph-box{position:relative;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
 .morph-box .g-liquid{padding:12px 20px;font-weight:800}
 /* ---------- harvest: Liquid Glass UI + Liquid UI (MIT, see source) ---------- */
-.src-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
+.src-badge{display:inline-flex;flex:none;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
   border-radius:99px;padding:2px 8px;direction:ltr;unicode-bidi:embed;white-space:nowrap;
   background:color-mix(in oklab,var(--glass-label) 10%,transparent);color:var(--glass-label-secondary);
   border:1px solid color-mix(in oklab,var(--glass-label) 14%,transparent)}
@@ -3295,7 +3296,7 @@ function componentGaugeReact(){
 function componentGaugeComments(){
   const entries=storedGaugeEntries();if(!entries.length)return"";
   return "\n# component gauges\n"+entries.map(({component:c,gauges})=>
-    `# ${c.slug}: ${gauges.map(({gauge:g,value})=>g.key+"="+gaugeCssValue(g,value)).join(", ")}`
+    `# ${registryName(c)}: ${gauges.map(({gauge:g,value})=>g.key+"="+gaugeCssValue(g,value)).join(", ")}`
   ).join("\n")+"\n";
 }
 /* --- the glasscn pack: all 87 components + 7 blocks, registered --- */
@@ -3664,6 +3665,7 @@ const LQ_SYSTEMS=[
   sourceLabel:"Liquid Glass UI",badgeClass:"a",
   descriptionFa:"هر کنترل یک لنز شکست‌نور با فیزیک فنری است؛ دکمه زیر اشاره‌گر باد می‌کند، تب‌ها با لنز سفر می‌کنند و تأیید با کشیدن است. منبع: bilalgursen/liquid-glass (MIT).",
   docs:"https://liquidglass.onemorethink.dev/",repo:"https://github.com/bilalgursen/liquid-glass",
+  author:"bilalgursen / OneMoreThink (Bilal Abdullah Gürşen)",
   registryBase:"https://liquidglass.onemorethink.dev/r/",
   vars:{light:[["--lg-accent","#3291FF"],["--lg-accent-deep","#02458f"],["--lg-surface","#dedfe2"],
     ["--lg-track","#c6c5c9"],["--lg-frost-center","#f9fafc"],["--lg-frost-edge","#e2e4e9"],
@@ -3675,6 +3677,7 @@ const LQ_SYSTEMS=[
   sourceLabel:"Liquid UI",badgeClass:"b",
   descriptionFa:"الهام‌گرفته از Liquid Glass آیفون: جزیره‌ی پویا، چرخ انتخاب با لنز، تب‌بار شناور جمع‌شونده و یک فنر مشترک برای همه‌ی حرکت‌ها. منبع: vwakesahu/liquid-components (MIT).",
   docs:"https://liquidcomponents.xyz/",repo:"https://github.com/vwakesahu/liquid-components",
+  author:"vwakesahu (Vivek Sahu)",
   registryBase:"https://liquidcomponents.xyz/r/",
   vars:{light:[["--liquid-accent","#0a8ad0"],["--liquid-panel-tint","rgba(255,255,255,.66)"],
     ["--liquid-chrome-tint","rgba(255,255,255,.5)"],["--liquid-fill-tint","rgba(118,118,128,.14)"],
@@ -3685,7 +3688,7 @@ const LQ_SYSTEMS=[
 ];
 for(const sys of LQ_SYSTEMS)registerDesignSystem({
   id:sys.id,nameFa:sys.nameFa,nameEn:sys.nameEn,descriptionFa:sys.descriptionFa,
-  sourceLabel:sys.sourceLabel,badgeClass:sys.badgeClass,docs:sys.docs,repo:sys.repo,
+  sourceLabel:sys.sourceLabel,badgeClass:sys.badgeClass,docs:sys.docs,repo:sys.repo,author:sys.author,
   registryBase:sys.registryBase,vars:sys.vars,
   groups:GROUPS,tokens:TOKEN_SCHEMA,tokenGroups:SET_GROUPS,themeGauges:THEME_GAUGES,
   presets:{looks:LOOKS,palettes:PALETTES,materials:MATERIALS,shapes:SHAPES,motions:MOTIONS,
@@ -3810,10 +3813,21 @@ function registerHarvestPack(sys,catalog,demos,installName,docsUrl){
     });
   }
 }
+/* Upstream registry item names, verified against both registries:
+   Liquid Glass UI serves bare slugs (…/r/slide-to-confirm.json, set:
+   …/r/liquid-glass.json); Liquid UI serves liquid-<slug>
+   (…/r/liquid-island.json). Internal lg-/lu- slugs never reach a URL. */
 registerHarvestPack(LQ_SYSTEMS[0],LG_CATALOG,LG_DEMOS,
   slug=>slug,slug=>"https://liquidglass.onemorethink.dev/docs/"+slug);
 registerHarvestPack(LQ_SYSTEMS[1],LU_CATALOG,LU_DEMOS,
   slug=>"liquid-"+slug,slug=>"https://liquidcomponents.xyz/docs/components/"+slug);
+/* Registry name for any component, even if code.install is missing:
+   strip the internal lg-/lu- prefix, re-add Liquid UI's liquid-. */
+function registryName(c){
+  if(c.code&&c.code.install)return c.code.install;
+  const bare=c.slug.replace(/^(lg|lu)-/,"");
+  return c.designSystem==="liquid-ui"?"liquid-"+bare:bare;
+}
 
 /* ---------- harvest interactions: one delegation layer ---------- */
 function lqPositionLens(list){
@@ -4431,6 +4445,12 @@ function renderGroupChips(){
       `<button type="button" class="gchip" data-group="${escHtml(k)}" aria-pressed="${catFilter===k}">${escHtml(v)}</button>`).join("");
   $$(".gchip",el).forEach(b=>b.setAttribute("aria-pressed",String(catFilter===b.dataset.group)));
 }
+function sourceBadge(c){
+  const sys=Registry.get("designSystems",c.designSystem||"glasscn");
+  const label=c.sourceLabel||(sys&&(sys.sourceLabel||sys.nameEn))||"glasscn";
+  const cls=c.badgeClass||(sys&&sys.badgeClass)||"";
+  return `<span class="src-badge ${escHtml(cls)}">${escHtml(label)}</span>`;
+}
 function tileHtml(c){
   const search=(c.slug+" "+(c.nameEn||"")+" "+c.nameFa+" "+(c.descriptionFa||"")+" "+c.group
     +" "+(c.sourceLabel||"glasscn")+" "+(c.designSystem||"glasscn"))
@@ -4439,7 +4459,7 @@ function tileHtml(c){
     role="button" tabindex="0" aria-label="انتخاب ${escHtml(c.nameFa)} (${escHtml(c.slug)})" aria-pressed="false">
     <span class="demo" data-demo="${escHtml(c.slug)}"></span>
     <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
-    <span class="src-badge ${escHtml(c.badgeClass||"")}">${escHtml(c.sourceLabel||"glasscn")}</span></span>
+    ${sourceBadge(c)}</span>
     <span class="desc" style="display:block">${escHtml(c.descriptionFa||"")}</span></div>`;
 }
 function observeDemo(el){
@@ -4571,7 +4591,7 @@ function renderStage(){
   const docs=c.code&&c.code.docs;
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
     <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
-      <span class="src-badge ${escHtml(c.badgeClass||"")}">${escHtml(c.sourceLabel||"glasscn")}</span>
+      ${sourceBadge(c)}
       <span style="flex:1"></span>
       <button type="button" class="c-btn sm ${S.install.includes(c.slug)?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c.slug)}">
       ${S.install.includes(c.slug)?"از کد بردار":"افزودن به کد"}</button>
@@ -4988,7 +5008,7 @@ function exportInstall(){
   const bySystem=sysId=>S.install
     .map(slug=>componentOf(slug))
     .filter(c=>c&&(c.designSystem||"glasscn")===sysId)
-    .map(c=>(c.code&&c.code.install)||c.slug);
+    .map(c=>registryName(c));
   const glassNames=bySystem("glasscn");
   const urls=(names,baseUrl)=>names.map(n=>baseUrl+n+".json").join(" ");
   let out=`# 1) glasscn foundation + palette + presets (MIT, Tim Mikeladze)
@@ -5006,11 +5026,11 @@ ${pm} shadcn@latest add ${[...base,...glassNames].map(n=>"@glasscn-app/"+n).join
     if(!sys.registryBase)continue;
     const names=bySystem(sys.id);
     if(names.length)out+=`
-# ${sys.nameEn} components (${names.length} selected, MIT)
+# ${sys.nameEn} components (${names.length} selected, MIT — ${sys.author||""})
 ${pm} shadcn@latest add ${urls(names,sys.registryBase)}
 `;
     else if(S.designSystem===sys.id)out+=`
-# ${sys.nameEn} (MIT) — از کاتالوگ این سیستم کامپوننت انتخاب کن؛ نمونه:
+# ${sys.nameEn} (MIT — ${sys.author||""}) — از کاتالوگ این سیستم کامپوننت انتخاب کن؛ نمونه:
 # ${pm} shadcn@latest add ${sys.registryBase}${sys.id==="liquid-ui"?"liquid-button":"button"}.json
 `;
   }
@@ -5167,7 +5187,7 @@ function renderCode(){
   ${S.codeTab==="install"?`<div style="padding:12px 0 0"><div class="set-label">مدیر بسته</div>
     ${chipRow("pm",[["pnpm","pnpm"],["npm","npm"],["bun","bun"],["yarn","yarn"]],S.pm)}
     <div class="set-label">کامپوننت‌های انتخابی (${faNum(S.install.length)})</div></div>
-    <div class="sel-chips">${S.install.map(n=>`<span class="sel-chip">${n}<button type="button" data-uninstall="${n}" aria-label="حذف ${n} از نصب">✕</button></span>`).join("")||'<span style="color:var(--chrome-muted);font-size:12.5px">از کاتالوگ کامپوننت انتخاب کن.</span>'}</div>`:""}
+    <div class="sel-chips">${S.install.map(n=>{const c=componentOf(n);return `<span class="sel-chip">${escHtml(c?registryName(c):n)}<button type="button" data-uninstall="${n}" aria-label="حذف ${n} از نصب">✕</button></span>`}).join("")||'<span style="color:var(--chrome-muted);font-size:12.5px">از کاتالوگ کامپوننت انتخاب کن.</span>'}</div>`:""}
   ${tab.hintFa?`<p class="note" style="margin:12px 0 0">${escHtml(tab.hintFa)}</p>`:""}
   <div class="code-box"><div class="code-head"><span class="fn">${escHtml(tab.filename)}</span>
     <button type="button" class="dlbtn" id="code-download">دانلود</button>
