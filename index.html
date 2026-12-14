@@ -1548,6 +1548,59 @@ body.reduced-motion .sh *{animation:none!important;transition:none!important}
 .rx-revealed{outline:1.5px dashed var(--primary);outline-offset:3px;border-radius:6px;padding:2px 8px}
 @media(prefers-reduced-motion:reduce){.rx *,.rx *::before,.rx *::after{animation:none!important;transition:none!important}}
 body.reduced-motion .rx *{animation:none!important;transition:none!important}
+
+/* ---------- emoji picker pack: ealush/emoji-picker-react (MIT) ---------- */
+.src-badge.e{background:color-mix(in oklab,#f5b301 26%,transparent);
+  color:color-mix(in oklab,#b97e00 78%,var(--glass-label))}
+.epr{--epr-bg:var(--chrome-panel,#fff);--epr-fg:var(--chrome-text,#17171c);
+  --epr-muted:var(--chrome-muted,#6b6b76);--epr-line:var(--chrome-line,#e4e4ea);
+  --epr-soft:color-mix(in oklab,var(--epr-fg) 6%,transparent);
+  width:min(var(--epr-width,340px),100%);margin-inline:auto;box-sizing:border-box;
+  background:var(--epr-bg);color:var(--epr-fg);border:1px solid var(--epr-line);
+  border-radius:18px;padding:10px;font-family:inherit;text-align:start}
+.epr[data-theme="light"]{--epr-bg:#ffffff;--epr-fg:#17171c;--epr-muted:#6b6b76;
+  --epr-line:#e4e4ea;--epr-soft:#f2f2f6}
+.epr[data-theme="dark"]{--epr-bg:#1d1d24;--epr-fg:#f2f2f6;--epr-muted:#a7a7b3;
+  --epr-line:#34343f;--epr-soft:#2a2a33}
+.epr *{box-sizing:border-box}
+.epr button{font-family:inherit}
+.epr-bar{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:wrap}
+.epr-bar>button,.epr-grid>button{font-size:var(--epr-emoji-size,28px);background:none;
+  border:0;border-radius:10px;cursor:pointer;line-height:1.25;padding:4px;color:inherit}
+.epr-bar>button:hover,.epr-grid>button:hover{background:var(--epr-soft)}
+.epr button:focus-visible,.epr input:focus-visible{outline:2.5px solid var(--primary);outline-offset:1px}
+.epr .epr-expand{font-size:13.5px;font-weight:800;color:var(--epr-muted);
+  padding:8px 12px;border:1px solid var(--epr-line);border-radius:999px}
+.epr-full{margin-top:10px}
+.epr-full:first-child{margin-top:0}
+.epr-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.epr-search{flex:1;min-width:130px;min-height:42px;border:1px solid var(--epr-line);
+  border-radius:11px;background:var(--epr-soft);color:inherit;padding:0 12px;font:inherit}
+.epr-tones{display:flex;gap:1px;align-items:center}
+.epr-tones button{font-size:19px;padding:3px;background:none;cursor:pointer;line-height:1.2;
+  border:1px solid transparent;border-radius:9px}
+.epr-tones button[aria-pressed="true"]{border-color:var(--primary);background:var(--epr-soft)}
+.epr-tabs{display:flex;gap:1px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.epr-tabs::-webkit-scrollbar{display:none}
+.epr-tabs button{flex:none;font-size:20px;padding:5px 7px;border-radius:9px;border:0;
+  background:none;cursor:pointer;line-height:1.2;color:inherit}
+.epr-tabs button[aria-selected="true"]{background:var(--epr-soft);
+  box-shadow:inset 0 -2.5px 0 var(--primary)}
+.epr-cat-label{font-size:12px;font-weight:800;color:var(--epr-muted);margin:6px 2px 2px}
+.epr-grid{display:grid;grid-template-columns:repeat(var(--epr-cols,8),minmax(0,1fr));
+  gap:2px;height:var(--epr-height,360px);overflow-y:auto;align-content:start;padding:2px}
+.epr-grid>button{aspect-ratio:1;display:flex;align-items:center;justify-content:center;min-width:0}
+.epr-empty{grid-column:1/-1;text-align:center;color:var(--epr-muted);
+  padding:26px 8px;font-size:13.5px;line-height:1.9}
+.epr-preview{display:flex;gap:10px;align-items:center;border-top:1px solid var(--epr-line);
+  padding-top:8px;margin-top:6px;min-height:46px}
+.epr-preview .big{font-size:30px;line-height:1}
+.epr-preview .nm{font-weight:800;font-size:13.5px}
+.epr-preview .en{color:var(--epr-muted);font-size:12px;direction:ltr;text-align:start}
+.epr-tile{width:100%;padding:6px}
+.epr-tile .epr-bar>button{font-size:24px}
+.pv-emoji-wrap{display:flex;flex-direction:column;gap:8px}
+#view-builder .scr .pv-emoji-btn{font-size:28px;line-height:1}
 </style>
 
 </head>
@@ -1573,6 +1626,10 @@ body.reduced-motion .rx *{animation:none!important;transition:none!important}
      Copyright (c) 2023 shadcn
    Radix Primitives — radix-ui/primitives @ aec9701 (MIT)
      Copyright (c) 2022-present WorkOS
+   Emoji picker — ealush/emoji-picker-react @ 29e7f23 (MIT)
+     Copyright (c) ealush; demo https://ealush.com/emoji-picker-react/
+     One component (not a system), registered in glasscn + shadcn/ui;
+     native unicode subset here, full picker via npm / shadcn registry.
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -3724,6 +3781,10 @@ function setCompGauge(slug,key,rawValue,el){
   }
   if(!S.compGauges[slug])S.compGauges[slug]={};
   S.compGauges[slug][key]=value;
+  /* emoji-picker lives in two catalogs; its gauges stay in sync */
+  if(slug==="emoji-picker"||slug==="sh-emoji-picker"){
+    const twin=slug==="emoji-picker"?"sh-emoji-picker":"emoji-picker";
+    (S.compGauges[twin]||={})[key]=value;}
   const ctl=el&&el.closest(".gauge-ctl");
   if(ctl){const w=ctl.querySelector("[data-gauge-word]");
     if(w)w.textContent=Gauges.wordOf(g,value)}
@@ -3742,6 +3803,8 @@ function setCompGauge(slug,key,rawValue,el){
 }
 function resetCompGauges(slug){
   delete S.compGauges[slug];
+  if(slug==="emoji-picker")delete S.compGauges["sh-emoji-picker"];
+  if(slug==="sh-emoji-picker")delete S.compGauges["emoji-picker"];
   renderSheet();applyPreviewGaugeVars();scheduleCode();Store.notify("component-gauge");
   toast("گیج‌های این کامپوننت به پیش‌فرض برگشتند");
 }
@@ -5609,6 +5672,288 @@ document.addEventListener("scroll",e=>{
   thumb.style.top=(p*62)+"%";
 },true);
 
+
+/* ================================================================
+   Emoji picker pack — one component, not a sixth design system.
+   Source: https://github.com/ealush/emoji-picker-react @ 29e7f23
+   (MIT, Copyright (c) ealush); demo https://ealush.com/emoji-picker-react/
+   Upstream is a complete React picker: search, categories, skin
+   tones, recents, keyboard nav, reactions mode, custom emojis,
+   28 languages, native emoji by default (offline), --epr-* CSS
+   variables, unstyled primitives, and a shadcn registry item at
+   https://ealush.com/emoji-picker-react/r/emoji-picker.json
+   Here it is translated to vanilla JS with a generous native-
+   unicode subset (396 emojis, 9 categories, Persian + English
+   search keywords; no image CDN, no sprites). Registered in the
+   glasscn catalog and, via its registry path, in shadcn/ui too;
+   both registrations share gauges and one install-export section.
+   The grid is built lazily: catalog tiles show only a reactions
+   bar, a category renders on first open / on demand.
+   ================================================================ */
+const EPR_SLUGS=["emoji-picker","sh-emoji-picker"];
+const EPR_CATS=[["recents","اخیرها","🕘"],["faces","چهره‌ها","😀"],["people","مردم","👋"],
+  ["animals","حیوانات و طبیعت","🐶"],["food","خوراکی","🍎"],["activity","فعالیت","⚽"],
+  ["travel","سفر و مکان","✈️"],["objects","اشیا","💡"],["symbols","نمادها","❤️"],["flags","پرچم‌ها","🏳️"]];
+const EPR_TONES=["","🏻","🏼","🏽","🏾","🏿"];
+const EPR_TONE_NAMES=["رنگ پوست پیش‌فرض","رنگ پوست روشن","رنگ پوست روشن‌متوسط",
+  "رنگ پوست متوسط","رنگ پوست تیره‌متوسط","رنگ پوست تیره"];
+/* [emoji(* = skin-tone applicable) | کلیدواژه فارسی | english keywords] */
+const EPR_DATA={"faces": "😀|خنده خوشحال|smile happy grin;😁|خنده دندان|beaming teeth;😂|اشک خنده|laugh tears joy;🤣|روده‌بر|rofl rolling laugh;😊|لبخند خجالت|blush smile;😍|عاشق قلب|love heart eyes;😘|بوسه|kiss blow;😎|عینک آفتابی خفن|cool sunglasses;🤩|ستاره ذوق|star struck wow;🥳|جشن تولد|party celebrate;😴|خواب|sleep tired;🤔|فکر سوال|think hmm;😐|خنثی بی‌حس|neutral meh;🙄|چشم چرخاندن|eye roll;😏|پوزخند|smirk;😌|آرام راحت|relieved calm;😔|غمگین ناراحت|sad pensive;😢|گریه اشک|cry tear;😭|زار گریه شدید|sob crying;😱|ترس جیغ|scream fear scared;😡|عصبانی خشم|angry mad rage;🤯|انفجار مغز تعجب|mind blown explode;🥺|التماس خواهش|pleading puppy;😇|فرشته معصوم|angel halo;😈|شیطان شرور|devil evil;🤡|دلقک|clown;💀|جمجمه مرگ|skull dead;👻|روح|ghost boo;👽|فضایی|alien ufo;🤖|ربات|robot bot;🎃|کدو هالووین|pumpkin halloween;😺|گربه خندان|cat smile;🙈|میمون نبین|monkey see no evil;💩|مدفوع|poop;🤮|استفراغ تهوع|vomit sick;🤧|عطسه سرماخوردگی|sneeze sick;🥵|گرما داغ|hot heat;🥶|سرما یخ|cold freeze;😷|ماسک بیمار|mask sick;🤒|تب بیمار|fever sick;🥴|گیج مست|woozy drunk;😵|سرگیجه|dizzy;🤠|کابوی|cowboy hat;🥸|مبدل ناشناس|disguise incognito;🥱|خمیازه خواب‌آلود|yawn tired;😤|بخار پیروزی|triumph steam;🤗|بغل آغوش|hug;🫠|ذوب شدن|melt melting;🫡|سلام نظامی احترام|salute respect;😋|خوشمزه لذیذ|yummy tasty;🤤|آب دهان|drool craving;😜|چشمک زبان|wink tongue playful;🤪|دیوانه خل|crazy zany", "people": "👋*|دست تکان سلام|wave hello hi;🤚*|دست بالا|raised hand;✋*|دست ایست|hand stop high five;🖖*|سلام ولکان|vulcan spock;👌*|اوکی عالی|ok perfect;🤌*|ایتالیایی چه می‌خواهی|pinched fingers italian;✌️*|پیروزی صلح|victory peace;🤞*|شانس امید|crossed fingers luck;🤟*|دوستت دارم اشاره|love you gesture;🤘*|راک متال|rock metal horns;👈*|اشاره چپ|point left;👉*|اشاره راست|point right;👆*|اشاره بالا|point up;👇*|اشاره پایین|point down;👍*|لایک تأیید|thumbs up like yes;👎*|دیسلایک رد|thumbs down dislike no;👏*|تشویق دست|clap applause;🙌*|دست‌ها بالا جشن|hands up celebrate;🤲*|دعا کف دست|palms prayer;🙏*|ممنون دعا خواهش|pray thanks please;🤝|دست دادن توافق|handshake deal;💪*|بازو قدرت عضله|muscle strong arm;🧑*|آدم شخص|person;👩*|زن|woman female;👨*|مرد|man male;👧*|دختر|girl;👦*|پسر|boy;👶*|نوزاد بچه|baby;👵*|پیرزن مادربزرگ|old woman grandma;👴*|پیرمرد پدربزرگ|old man grandpa;🧕*|زن روسری حجاب|woman headscarf hijab;👮*|پلیس|police officer;🧑‍⚕️|پزشک دکتر|doctor health;👨‍💻|برنامه‌نویس توسعه‌دهنده|developer coder programmer;👩‍🎨|هنرمند نقاش|artist painter;🏃*|دویدن ورزش|run running;🚶*|راه رفتن پیاده|walk walking;💃*|رقص زن|dance woman dancing;🕺*|رقص مرد|dance man dancing;🏊*|شنا|swim swimming;🚴*|دوچرخه‌سواری|cycle cycling bike;🧘*|یوگا مدیتیشن|yoga meditate lotus;🤸*|ژیمناستیک چرخ‌وفلک|cartwheel gymnastics;🏋️*|وزنه‌برداری|weight lifting gym;⛹️*|بسکتبال توپ|basketball player;🤾*|هندبال|handball;🫶*|قلب دست دوست داشتن|heart hands love", "animals": "🐶|سگ|dog puppy;🐱|گربه|cat kitten;🐭|موش|mouse;🐹|همستر|hamster;🐰|خرگوش|rabbit bunny;🦊|روباه|fox;🐻|خرس|bear;🐼|پاندا|panda;🐨|کوالا|koala;🐯|ببر|tiger;🦁|شیر|lion king;🐮|گاو|cow;🐷|خوک|pig;🐸|قورباغه|frog;🐵|میمون|monkey;🐔|مرغ|chicken hen;🐧|پنگوئن|penguin;🐦|پرنده|bird;🦉|جغد|owl;🦄|تک‌شاخ|unicorn magic;🐴|اسب|horse;🐝|زنبور عسل|bee honey;🦋|پروانه|butterfly;🐌|حلزون|snail slow;🐞|کفشدوزک|ladybug;🐢|لاک‌پشت|turtle;🐍|مار|snake;🦎|مارمولک|lizard gecko;🐙|اختاپوس هشت‌پا|octopus;🦑|ماهی مرکب|squid;🦐|میگو|shrimp prawn;🐠|ماهی|fish tropical;🐬|دلفین|dolphin;🐳|نهنگ|whale;🦈|کوسه|shark;🐘|فیل|elephant;🦒|زرافه|giraffe;🦓|گورخر|zebra;🦘|کانگورو|kangaroo;🐾|ردپا پنجه|paw prints", "food": "🍎|سیب قرمز|apple red;🍐|گلابی|pear;🍊|پرتقال|orange;🍋|لیمو|lemon;🍉|هندوانه|watermelon;🍇|انگور|grape;🍓|توت‌فرنگی|strawberry;🫐|بلوبری|blueberry;🍒|گیلاس|cherry;🍑|هلو|peach;🥭|انبه|mango;🍍|آناناس|pineapple;🥥|نارگیل|coconut;🥝|کیوی|kiwi;🍅|گوجه‌فرنگی|tomato;🥑|آووکادو|avocado;🍆|بادمجان|eggplant aubergine;🥕|هویج|carrot;🌽|ذرت|corn;🥔|سیب‌زمینی|potato;🧄|سیر|garlic;🧅|پیاز|onion;🍞|نان|bread loaf;🥐|کروسان|croissant;🧀|پنیر|cheese;🍕|پیتزا|pizza;🍔|برگر همبرگر|burger hamburger;🍟|سیب‌زمینی سرخ‌کرده|fries french fries;🌭|هات‌داگ|hot dog;🌮|تاکو|taco;🍣|سوشی|sushi;🍜|نودل رامن|ramen noodle soup;🍚|برنج|rice;🍦|بستنی قیفی|ice cream soft;🍩|دونات|donut doughnut;🍪|کوکی بیسکویت|cookie;🎂|کیک تولد|birthday cake;🍫|شکلات|chocolate;☕|قهوه|coffee espresso;🍵|چای|tea matcha;🧋|بابل‌تی چای حبابی|bubble tea boba", "activity": "⚽|فوتبال|soccer football;🏀|بسکتبال|basketball;🏈|فوتبال آمریکایی|american football;⚾|بیسبال|baseball;🎾|تنیس|tennis;🏐|والیبال|volleyball;🏓|پینگ‌پنگ تنیس روی میز|ping pong table tennis;🏸|بدمینتون|badminton;🥊|بوکس|boxing glove;🏆|جام قهرمانی|trophy winner;🥇|مدال طلا|gold medal first;🎯|هدف دارت|target dart bullseye;🎲|تاس شانس|dice game;🎮|بازی ویدیویی دسته|video game controller gaming;🎸|گیتار|guitar music;🎹|پیانو|piano keyboard music;🎺|ترومپت|trumpet;🎻|ویولن|violin;🥁|طبل درام|drum;🎤|میکروفون خوانندگی|microphone sing karaoke;🎧|هدفون موسیقی|headphone music;🎨|نقاشی هنر پالت|art palette painting;🎭|تئاتر نمایش|theater theatre masks drama;🎬|فیلم سینما|movie film clapper cinema;📸|عکس دوربین فلش|camera photo flash;🎣|ماهیگیری|fishing;🏄|موج‌سواری|surf surfing;🏂|اسنوبورد|snowboard;⛷️|اسکی|ski skiing;🧗|صخره‌نوردی|climbing rock;🚣|قایقرانی پارو|rowing boat;🏇|اسب‌سواری مسابقه|horse racing jockey;🤺|شمشیربازی|fencing;🥋|هنرهای رزمی جودو|martial arts judo karate;🎳|بولینگ|bowling;⛳|گلف|golf hole", "travel": "🚗|ماشین خودرو|car automobile;🚕|تاکسی|taxi cab;🚌|اتوبوس|bus;🚎|ترولی‌بوس|trolleybus;🚑|آمبولانس|ambulance;🚓|ماشین پلیس|police car;🚲|دوچرخه|bicycle bike cycling;🛵|موتور اسکوتر|scooter motor;🏍️|موتورسیکلت|motorcycle;✈️|هواپیما پرواز سفر|airplane plane flight travel;🚀|موشک فضا|rocket space launch;🚁|هلیکوپتر|helicopter;🚢|کشتی|ship boat cruise;⛵|قایق بادبانی|sailboat sailing;🚂|قطار|train locomotive;🚇|مترو|metro subway train;🗺️|نقشه جهان|map world;🧭|قطب‌نما|compass direction;🏖️|ساحل دریا|beach sea;🏝️|جزیره|island desert;⛰️|کوه|mountain;🌋|آتشفشان|volcano eruption;🏕️|کمپ چادر طبیعت|camping tent;🏠|خانه منزل|home house;🏢|ساختمان اداره|office building;🏰|قلعه|castle;🗼|برج|tower tokyo;🎡|چرخ‌وفلک|ferris wheel;🎢|ترن هوایی|roller coaster;🌉|پل|bridge night;🌅|طلوع خورشید|sunrise dawn;🌇|غروب شهر|sunset city dusk;🌃|شب شهر ستاره|night city stars;🌍|زمین جهان کره|earth world globe europe africa;🌙|ماه هلال|moon crescent night;⭐|ستاره|star;☀️|خورشید آفتاب|sun sunny;🌈|رنگین‌کمان|rainbow;❄️|برف دانه برف|snow snowflake winter cold;🔥|آتش شعله داغ|fire flame hot lit", "objects": "⌚|ساعت مچی|watch time;📱|گوشی موبایل تلفن|phone mobile smartphone;💻|لپ‌تاپ کامپیوتر|laptop computer macbook;⌨️|کیبورد صفحه‌کلید|keyboard;🖥️|کامپیوتر دسکتاپ مانیتور|desktop computer monitor;🖨️|چاپگر پرینتر|printer print;📷|دوربین عکاسی|camera photo;📹|دوربین ویدیو|video camera camcorder;🔋|باتری شارژ|battery charge;🔌|پریز برق دوشاخه|plug electric power;💡|لامپ ایده|light bulb idea;🔦|چراغ‌قوه|flashlight torch;🕯️|شمع|candle;📚|کتاب‌ها کتابخانه|books library;📖|کتاب باز مطالعه|book open read;✏️|مداد|pencil write;🖊️|خودکار|pen write;📝|یادداشت نوشتن|note memo write;📌|پین سنجاق|pin pushpin;✂️|قیچی|scissors cut;🔒|قفل امنیت|lock secure private;🔑|کلید|key unlock;🔨|چکش ابزار|hammer tool;⚙️|چرخ‌دنده تنظیمات|gear settings cog;🧲|آهنربا|magnet attract;💎|الماس جواهر|diamond gem jewel;💰|پول کیسه پول|money bag rich;💳|کارت بانکی اعتباری|credit card payment;🎁|هدیه کادو|gift present birthday;🎈|بادکنک|balloon party;🎉|جشن مهمانی|party popper celebration congrats;✉️|نامه ایمیل|email envelope mail letter;📦|بسته جعبه پست|package box parcel;🛒|سبد خرید فروشگاه|shopping cart store;👕|تی‌شرت لباس|shirt tshirt clothes;👗|پیراهن لباس زنانه|dress clothes;👟|کفش کتانی|shoe sneaker running;🎒|کوله‌پشتی مدرسه|backpack school bag;👓|عینک|glasses eyeglasses;🕶️|عینک آفتابی|sunglasses cool;💄|رژ لب آرایش|lipstick makeup beauty;🧸|عروسک خرس|teddy bear toy;🪴|گیاه گلدان|plant potted green;🔭|تلسکوپ نجوم|telescope astronomy stars;🔬|میکروسکوپ آزمایشگاه|microscope science lab", "symbols": "❤️|قلب قرمز عشق|red heart love;🧡|قلب نارنجی|orange heart;💛|قلب زرد|yellow heart;💚|قلب سبز|green heart;💙|قلب آبی|blue heart;💜|قلب بنفش|purple heart;🖤|قلب سیاه|black heart;🤍|قلب سفید|white heart;💔|قلب شکسته|broken heart sad;💕|دو قلب|two hearts love;💖|قلب درخشان|sparkling heart;💯|صد کامل عالی|hundred perfect score;💢|خشم عصبانیت|anger symbol mad;💥|انفجار ترکیدن|boom explosion collision;💫|ستاره چرخان سرگیجه|dizzy star swirl;💦|قطره عرق آب|sweat droplets water;💨|باد سرعت|dash wind fast;💬|حباب گفتگو چت|speech bubble chat talk;🗯️|حباب خشم|anger bubble mad;💭|حباب فکر|thought bubble think;♠️|پیک ورق|spade suit cards;♥️|دل ورق|heart suit cards;♦️|خشت ورق|diamond suit cards;♣️|گشنیز ورق|club suit cards;🃏|جوکر ورق|joker card;🕐|ساعت یک زمان|clock one time;🕛|ساعت دوازده|clock twelve time;⏰|ساعت زنگ‌دار هشدار|alarm clock wake;⏳|ساعت شنی انتظار|hourglass waiting time;🌡️|دماسنج دما|thermometer temperature;☂️|چتر|umbrella rain;☔|چتر باران|umbrella rain drops;⚡|برق رعد انرژی|lightning zap thunder energy;☄️|دنباله‌دار شهاب|comet meteor;🔴|دایره قرمز|red circle;🟢|دایره سبز|green circle;🔵|دایره آبی|blue circle;🟡|دایره زرد|yellow circle;⬛|مربع سیاه|black square;⬜|مربع سفید|white square;✅|تیک انجام شد تأیید|check done yes ok;❌|ضربدر نه رد|cross no wrong cancel;⚠️|هشدار خطر|warning caution alert;♻️|بازیافت محیط زیست|recycle environment;🎵|نت موسیقی آهنگ|music note song;🎶|نت‌های موسیقی|music notes songs", "flags": "🇮🇷|ایران پرچم|iran flag;🇺🇸|آمریکا ایالات متحده|usa america united states;🇬🇧|بریتانیا انگلیس|uk britain england;🇫🇷|فرانسه|france french;🇩🇪|آلمان|germany german;🇮🇹|ایتالیا|italy italian;🇪🇸|اسپانیا|spain spanish;🇵🇹|پرتغال|portugal;🇳🇱|هلند|netherlands holland dutch;🇧🇪|بلژیک|belgium;🇨🇭|سوئیس|switzerland swiss;🇦🇹|اتریش|austria;🇸🇪|سوئد|sweden;🇳🇴|نروژ|norway;🇩🇰|دانمارک|denmark;🇫🇮|فنلاند|finland;🇮🇪|ایرلند|ireland irish;🇬🇷|یونان|greece greek;🇹🇷|ترکیه|turkey turkiye turkish;🇦🇪|امارات دبی|uae emirates dubai;🇸🇦|عربستان سعودی|saudi arabia;🇶🇦|قطر|qatar;🇰🇼|کویت|kuwait;🇮🇶|عراق|iraq;🇦🇫|افغانستان|afghanistan;🇵🇰|پاکستان|pakistan;🇮🇳|هند|india indian;🇨🇳|چین|china chinese;🇯🇵|ژاپن|japan japanese;🇰🇷|کره جنوبی|korea south korean;🇦🇺|استرالیا|australia;🇨🇦|کانادا|canada canadian;🇲🇽|مکزیک|mexico mexican;🇧🇷|برزیل|brazil;🇦🇷|آرژانتین|argentina;🇨🇱|شیلی|chile;🇿🇦|آفریقای جنوبی|south africa;🇪🇬|مصر|egypt;🇲🇦|مراکش|morocco;🇳🇬|نیجریه|nigeria;🇰🇪|کنیا|kenya;🇷🇺|روسیه|russia russian;🇺🇦|اوکراین|ukraine;🇵🇱|لهستان|poland polish;🏳️‍🌈|پرچم رنگین‌کمان|rainbow flag pride;🏴‍☠️|پرچم دزدان دریایی|pirate flag skull;🚩|پرچم قرمز|red flag;🏁|پرچم مسابقه پایان|checkered flag finish race"};
+const eprParsed={};
+function eprEntries(cat){
+  if(!eprParsed[cat])eprParsed[cat]=(EPR_DATA[cat]||"").split(";").filter(Boolean)
+    .map(row=>row.split("|"));
+  return eprParsed[cat];
+}
+let eprFlat=null;
+function eprAll(){
+  if(!eprFlat)eprFlat=Object.keys(EPR_DATA).flatMap(eprEntries);
+  return eprFlat;
+}
+const eprNorm=s=>String(s||"").toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک")
+  .replace(/[‌\s]+/g,"");
+function eprGlyph(entry,tone){
+  const raw=entry[0];
+  if(!raw.endsWith("*"))return raw;
+  const base=raw.slice(0,-1).replace(/️/g,"");
+  if(!tone)return base;
+  const chars=Array.from(base);
+  return chars[0]+EPR_TONES[tone]+chars.slice(1).join("");
+}
+const EPR_RECENT_KEY="glass-studio-emoji-recents";
+function eprRecents(){
+  try{const list=JSON.parse(localStorage.getItem(EPR_RECENT_KEY)||"[]");
+    return Array.isArray(list)?list.filter(x=>typeof x==="string"&&x.length<=16).slice(0,24):[]}
+  catch{return[]}
+}
+function eprRemember(glyph){
+  const list=[glyph,...eprRecents().filter(g=>g!==glyph)].slice(0,24);
+  try{localStorage.setItem(EPR_RECENT_KEY,JSON.stringify(list))}catch{}
+}
+function eprVals(slug){
+  const c=componentOf(slug||"emoji-picker"),out={};
+  for(const g of (c&&c.gauges)||[])out[g.key]=effectiveGaugeValue(c.slug,g);
+  return{width:340,height:360,emojiSize:28,columns:8,theme:"auto",search:true,
+    preview:true,skinTone:"0",reactions:false,...out};
+}
+function eprGauges(){return[
+  gaugeSlider("width","عرض انتخابگر","پنجره‌ی ایموجی چقدر پهن باشد.",280,420,4,"px","--epr-width",340,
+    v=>v<320?"جمع‌وجور":v<380?"معمولی":"پهن"),
+  gaugeSlider("height","ارتفاع فهرست","ناحیه‌ی ایموجی‌ها چقدر بلند باشد و اسکرول بخورد.",220,520,10,"px","--epr-height",360,
+    v=>v<300?"کوتاه":v<440?"معمولی":"بلند"),
+  gaugeSlider("emojiSize","اندازه‌ی ایموجی","هر ایموجی چقدر بزرگ دیده شود.",20,40,1,"px","--epr-emoji-size",28,
+    v=>v<26?"ریز":v<33?"معمولی":"درشت"),
+  gaugeSlider("columns","ستون‌ها","در هر ردیف چند ایموجی بنشیند.",6,12,1,"","--epr-cols",8,
+    v=>faNum(v)+" ستون"),
+  {key:"theme",type:"segmented",labelFa:"روشن / تیره / خودکار",rebuild:true,
+   hintFa:"خودکار یعنی با ظاهر فعلی استودیو هماهنگ می‌شود.",
+   options:[["auto","خودکار"],["light","روشن"],["dark","تیره"]],defaultValue:()=>"auto"},
+  {key:"search",type:"toggle",labelFa:"نمایش جستجو",rebuild:true,
+   hintFa:"کادر جستجو با کلیدواژه‌ی فارسی و انگلیسی.",defaultValue:()=>true},
+  {key:"preview",type:"toggle",labelFa:"نمایش پیش‌نمایش",rebuild:true,
+   hintFa:"خط پایین پنجره: ایموجی انتخابی و اسمش.",defaultValue:()=>true},
+  {key:"skinTone",type:"segmented",labelFa:"رنگ پوست پیش‌فرض",rebuild:true,
+   hintFa:"روی دست‌ها و آدم‌ها اعمال می‌شود؛ داخل خود انتخابگر هم عوض می‌شود.",
+   options:EPR_TONES.map((t,i)=>[String(i),i===0?"پیش‌فرض":"✋"+t]),
+   defaultValue:()=>"0"},
+  {key:"reactions",type:"toggle",labelFa:"حالت ری‌اکشن",rebuild:true,
+   hintFa:"اول فقط یک نوار کوچک ری‌اکشن؛ با «همه» پنجره‌ی کامل باز می‌شود.",
+   defaultValue:()=>false},
+]}
+const EPR_REACTIONS=[["❤️","قلب قرمز","red heart"],["😂","اشک خنده","laugh"],
+  ["😮","تعجب","surprise"],["👍","لایک","thumbs up"],["🎉","جشن","party"]];
+function eprBarHtml(expandable){
+  return `<div class="epr-bar" role="group" aria-label="ری‌اکشن سریع">
+    ${EPR_REACTIONS.map(r=>`<button type="button" class="live" data-epr-pick="${r[0]}"
+      data-epr-name="${r[1]}" data-epr-en="${r[2]}" aria-label="ری‌اکشن ${r[1]}">${r[0]}</button>`).join("")}
+    ${expandable?`<button type="button" class="epr-expand live" data-epr-expand
+      aria-expanded="false">همه‌ی ایموجی‌ها</button>`:""}</div>`;
+}
+function eprTabsHtml(cat){
+  return `<div class="epr-tabs" role="tablist" aria-label="دسته‌های ایموجی">
+    ${EPR_CATS.map(c=>`<button type="button" role="tab" data-epr-cat-btn="${c[0]}"
+      aria-selected="${cat===c[0]}" aria-label="${c[1]}" title="${c[1]}">${c[2]}</button>`).join("")}
+  </div><div class="epr-cat-label" data-epr-cat-label>${
+    (EPR_CATS.find(c=>c[0]===cat)||EPR_CATS[1])[1]}</div>`;
+}
+let eprSeq=0;
+function eprPickerHtml(opts={}){
+  const slug=opts.slug||"emoji-picker",v=eprVals(slug);
+  const reactions=opts.variant==="reactions"||!!v.reactions;
+  const id="epr"+(++eprSeq);
+  const style=opts.inlineVars
+    ?` style="--epr-width:${v.width}px;--epr-height:${v.height}px;--epr-emoji-size:${v.emojiSize}px;--epr-cols:${v.columns}"`:"";
+  return `<div class="epr" data-epr data-epr-id="${id}" data-epr-slug="${slug}"
+    data-epr-cat="faces" data-epr-tone="${escHtml(v.skinTone)}" data-theme="${escHtml(v.theme)}"
+    ${opts.builderIndex!==undefined?`data-epr-builder="${opts.builderIndex}"`:""}${style}
+    dir="rtl" aria-label="انتخابگر ایموجی">
+    ${reactions?eprBarHtml(true):""}
+    <div class="epr-full" data-epr-full ${reactions?"hidden":""}>
+      <div class="epr-tools">
+        ${v.search?`<input type="search" class="epr-search" data-epr-search
+          placeholder="جستجو: قلب، گربه، pizza…" aria-label="جستجوی ایموجی">`:""}
+        <div class="epr-tones" role="group" aria-label="رنگ پوست">
+          ${EPR_TONES.map((t,i)=>`<button type="button" data-epr-tone-btn="${i}"
+            aria-pressed="${String(v.skinTone)===String(i)}"
+            aria-label="${EPR_TONE_NAMES[i]}" title="${EPR_TONE_NAMES[i]}">✋${t}</button>`).join("")}
+        </div>
+      </div>
+      ${eprTabsHtml("faces")}
+      <div class="epr-grid" data-epr-grid role="grid" aria-label="فهرست ایموجی‌ها"></div>
+      ${v.preview?`<div class="epr-preview" data-epr-preview aria-live="polite">
+        <span class="big">😀</span><span><span class="nm" style="display:block">خنده‌ی خوشحال</span>
+        <span class="en">grinning face</span></span></div>`:""}
+    </div></div>`;
+}
+function eprRenderGrid(root){
+  const grid=root.querySelector("[data-epr-grid]");if(!grid)return;
+  const tone=+root.dataset.eprTone||0;
+  const input=root.querySelector("[data-epr-search]");
+  const q=eprNorm(input?input.value:"");
+  let entries,emptyFa;
+  if(q){
+    entries=eprAll().filter(en=>eprNorm(en[1]).includes(q)||eprNorm(en[2]).includes(q));
+    emptyFa="برای این جستجو ایموجی‌ای پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن.";
+  }else if(root.dataset.eprCat==="recents"){
+    const byGlyph=new Map(eprAll().map(en=>[eprGlyph(en,0),en]));
+    entries=eprRecents().map(g=>byGlyph.get(g.replace(/[\u{1F3FB}-\u{1F3FF}]/gu,""))
+      ||[g,"اخیر","recent"]);
+    emptyFa="هنوز ایموجی‌ای انتخاب نکرده‌ای؛ هرچه انتخاب کنی اینجا می‌ماند.";
+  }else{
+    entries=eprEntries(root.dataset.eprCat);
+    emptyFa="این دسته خالی است.";
+  }
+  grid.innerHTML=entries.length?entries.map((en,i)=>{
+    const glyph=eprGlyph(en,tone);
+    return `<button type="button" role="gridcell" data-epr-pick="${escHtml(glyph)}"
+      data-epr-name="${escHtml(en[1].split(" ")[0])}" data-epr-en="${escHtml(en[2])}"
+      aria-label="${escHtml(en[1])}" title="${escHtml(en[1])} · ${escHtml(en[2])}"
+      tabindex="${i===0?0:-1}">${glyph}</button>`}).join("")
+    :`<div class="epr-empty">${emptyFa}</div>`;
+  const label=root.querySelector("[data-epr-cat-label]");
+  if(label)label.textContent=q?"نتیجه‌ی جستجو ("+faNum(entries.length)+" تا)"
+    :(EPR_CATS.find(c=>c[0]===root.dataset.eprCat)||[])[1]||"";
+}
+function eprSetPreview(root,glyph,name,en){
+  const pv=root.querySelector("[data-epr-preview]");if(!pv)return;
+  pv.innerHTML=`<span class="big">${escHtml(glyph)}</span><span>
+    <span class="nm" style="display:block">${escHtml(name||"")}</span>
+    <span class="en">${escHtml(en||"")}</span></span>`;
+}
+function eprPick(root,btn){
+  const glyph=btn.dataset.eprPick;
+  eprRemember(glyph);
+  eprSetPreview(root,glyph,btn.dataset.eprName,btn.dataset.eprEn);
+  if(typeof copyText==="function")copyText(glyph);
+  toast("ایموجی "+glyph+" کپی شد");
+  if(root.dataset.eprBuilder!==undefined)
+    document.dispatchEvent(new CustomEvent("glass-emoji-pick",
+      {detail:{glyph,builderIndex:+root.dataset.eprBuilder}}));
+  else if(root.dataset.eprCat==="recents"&&!root.querySelector("[data-epr-search]")?.value)
+    eprRenderGrid(root);
+}
+document.addEventListener("click",e=>{
+  const root=e.target.closest&&e.target.closest("[data-epr]");if(!root)return;
+  const pick=e.target.closest("[data-epr-pick]");
+  if(pick){eprPick(root,pick);return}
+  const expand=e.target.closest("[data-epr-expand]");
+  if(expand){
+    const full=root.querySelector("[data-epr-full]");
+    const open=full.hidden;full.hidden=!open;
+    expand.setAttribute("aria-expanded",String(open));
+    expand.textContent=open?"بستن":"همه‌ی ایموجی‌ها";
+    if(open){eprRenderGrid(root);
+      const inp=root.querySelector("[data-epr-search]");
+      if(inp)inp.focus();}
+    return;
+  }
+  const catBtn=e.target.closest("[data-epr-cat-btn]");
+  if(catBtn){
+    root.dataset.eprCat=catBtn.dataset.eprCatBtn;
+    $$("[data-epr-cat-btn]",root).forEach(b=>
+      b.setAttribute("aria-selected",String(b===catBtn)));
+    const inp=root.querySelector("[data-epr-search]");if(inp)inp.value="";
+    eprRenderGrid(root);return;
+  }
+  const toneBtn=e.target.closest("[data-epr-tone-btn]");
+  if(toneBtn){
+    root.dataset.eprTone=toneBtn.dataset.eprToneBtn;
+    $$("[data-epr-tone-btn]",root).forEach(b=>
+      b.setAttribute("aria-pressed",String(b===toneBtn)));
+    eprRenderGrid(root);
+  }
+});
+document.addEventListener("input",e=>{
+  if(!e.target.matches||!e.target.matches("[data-epr-search]"))return;
+  const root=e.target.closest("[data-epr]");if(root)eprRenderGrid(root);
+});
+document.addEventListener("keydown",e=>{
+  const root=e.target.closest&&e.target.closest("[data-epr]");if(!root)return;
+  if(e.key==="Escape"){
+    if(root.dataset.eprBuilder!==undefined){
+      const i=root.dataset.eprBuilder;root.remove();
+      const btn=document.querySelector(`[data-pv-emoji="${i}"]`);
+      if(btn)btn.focus();
+    }else{
+      const full=root.querySelector("[data-epr-full]");
+      const expand=root.querySelector("[data-epr-expand]");
+      if(full&&expand&&!full.hidden){full.hidden=true;
+        expand.setAttribute("aria-expanded","false");
+        expand.textContent="همه‌ی ایموجی‌ها";expand.focus();}
+      else if(e.target.matches("[data-epr-search]")&&e.target.value){
+        e.target.value="";eprRenderGrid(root);}
+    }
+    return;
+  }
+  const cell=e.target.closest&&e.target.closest("[data-epr-grid] [data-epr-pick]");
+  if(!cell)return;
+  const cells=$$("[data-epr-grid] [data-epr-pick]",root);
+  const i=cells.indexOf(cell),cols=eprVals(root.dataset.eprSlug).columns||8;
+  /* RTL grid: ArrowLeft moves to the next item, ArrowRight back */
+  const next={"ArrowLeft":i+1,"ArrowRight":i-1,"ArrowDown":i+cols,
+    "ArrowUp":i-cols,"Home":0,"End":cells.length-1}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();
+  const target=cells[clamp(next,0,cells.length-1)];
+  if(target){cells.forEach(c=>c.tabIndex=-1);target.tabIndex=0;target.focus();
+    eprSetPreview(root,target.dataset.eprPick,target.dataset.eprName,target.dataset.eprEn);}
+});
+document.addEventListener("focusin",e=>{
+  const cell=e.target.closest&&e.target.closest("[data-epr-grid] [data-epr-pick]");
+  if(!cell)return;
+  const root=cell.closest("[data-epr]");
+  eprSetPreview(root,cell.dataset.eprPick,cell.dataset.eprName,cell.dataset.eprEn);
+});
+function eprDemo(slug,{big,variant,disabled}){
+  if(!big)return `<div class="epr epr-tile" data-epr data-epr-slug="${slug}"
+    data-theme="${escHtml(eprVals(slug).theme)}" dir="rtl" aria-label="انتخابگر ایموجی">
+    ${eprBarHtml(false)}</div>`;
+  const html=eprPickerHtml({slug,variant});
+  const id=/data-epr-id="([^"]+)"/.exec(html)[1];
+  /* lazy: the grid fills only once the sheet actually shows it */
+  requestAnimationFrame(()=>{
+    const root=document.querySelector(`[data-epr-id="${id}"]`);
+    if(root&&root.isConnected){
+      const full=root.querySelector("[data-epr-full]");
+      if(full&&!full.hidden)eprRenderGrid(root);
+    }});
+  return disabled?html.replace('class="epr"','class="epr" aria-disabled="true" style="opacity:.55;pointer-events:none"'):html;
+}
+const EPR_DESC="انتخابگر کامل ایموجی از emoji-picker-react: جستجوی فارسی و انگلیسی، ۹ دسته، رنگ پوست، اخیرها و حالت ری‌اکشن؛ اینجا زیرمجموعه‌ی ۳۹۶ ایموجی بومی یونیکد (بدون عکس و CDN) و نصب کاملش با npm یا رجیستری shadcn است. منبع: ealush/emoji-picker-react (MIT).";
+for(const reg of[
+  {slug:"emoji-picker",designSystem:"glasscn",group:"controls"},
+  {slug:"sh-emoji-picker",designSystem:"shadcn",group:"forms"},
+])registerComponent({
+  id:reg.slug,slug:reg.slug,nameFa:"انتخابگر ایموجی",nameEn:"emoji-picker",
+  group:reg.group,menuGroup:"forms",designSystem:reg.designSystem,
+  sourceLabel:"emoji-picker-react",badgeClass:"e",descriptionFa:EPR_DESC,
+  variants:["default","reactions"],gauges:eprGauges(),
+  demo:args=>eprDemo(reg.slug,args),
+  code:{install:null,installNote:"با npm یا رجیستری shadcn نصب می‌شود؛ دستورش در خروجی نصب است.",
+    react:'<EmojiPicker onEmojiClick={emojiData => console.log(emojiData.emoji)} />',
+    vanilla:".epr",docs:"https://ealush.com/emoji-picker-react/"},
+});
+
 /* Registry name for any component, even if code.install is missing:
    strip the internal lg-/lu- prefix, re-add Liquid UI's liquid-. */
 function registryName(c){
@@ -6162,6 +6507,12 @@ tool.innerHTML=`
           پایه‌ی رفتار shadcn/ui هم همین پریمیتیوهاست. نصب پیشنهادی پکیج یکپارچه‌ی
           <span dir="ltr" style="font-family:'JetBrains Mono',monospace">radix-ui</span> است؛
           مستندات: <a href="https://www.radix-ui.com/primitives" target="_blank" rel="noopener">radix-ui.com/primitives</a></p>
+          <p class="note">انتخابگر ایموجی از <a href="https://github.com/ealush/emoji-picker-react" target="_blank" rel="noopener">emoji-picker-react</a>
+          است (مجوز MIT، © ealush؛ دمو: <a href="https://ealush.com/emoji-picker-react/" target="_blank" rel="noopener">ealush.com/emoji-picker-react</a>):
+          سیستم تازه نیست، یک کامپوننت است و در کتابخانه‌ی glasscn و shadcn/ui هر دو هست.
+          اینجا زیرمجموعه‌ی ۳۹۶ ایموجی بومی یونیکد در ۹ دسته با جستجوی فارسی/انگلیسی، رنگ پوست، اخیرها و حالت ری‌اکشن به وانيلا ترجمه شده؛
+          نسخه‌ی کامل با <span dir="ltr" style="font-family:'JetBrains Mono',monospace">pnpm add emoji-picker-react</span>
+          یا رجیستری shadcn خودش نصب می‌شود و دستورش در خروجی نصب می‌آید.</p>
         </div>
       </section>
     </div>
@@ -6176,7 +6527,7 @@ tool.innerHTML=`
 </section>
 <section class="view" id="view-components" aria-label="کامپوننت‌ها">
   <div class="cat-head"><h2>کامپوننت‌ها</h2>
-    <p><span id="cat-count">۸۷ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
+    <p><span id="cat-count">۸۸ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
     <div class="ds-seg" id="ds-seg" role="group" aria-label="سیستم طراحی"></div>
     <div id="arch-panel"></div>
     <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو در همه‌ی دسته‌ها: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت">
@@ -6480,7 +6831,7 @@ function renderStage(){
   const vars=c.variants||["default"];
   if(!vars.includes(S.variant))S.variant=vars[0];
   const gauges=[...commonGauges(c),...(c.gauges||[])];
-  const docs=c.designSystem==="shadcn"?shDocsUrl(c.nameEn||c.slug):(c.code&&c.code.docs);
+  const docs=(c.code&&c.code.docs)||(c.designSystem==="shadcn"?shDocsUrl(c.nameEn||c.slug):null);
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
     <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
       ${sourceBadge(c)}
@@ -6899,7 +7250,7 @@ function exportInstall(){
     ...(S.type!=="default"?["type-"+S.type]:[])];
   const bySystem=sysId=>S.install
     .map(slug=>componentOf(slug))
-    .filter(c=>c&&(c.designSystem||"glasscn")===sysId)
+    .filter(c=>c&&(c.designSystem||"glasscn")===sysId&&!EPR_SLUGS.includes(c.slug))
     .map(c=>registryName(c));
   const glassNames=bySystem("glasscn");
   const urls=(names,baseUrl)=>names.map(n=>baseUrl+n+".json").join(" ");
@@ -6915,7 +7266,7 @@ ${glassNames.length?pm+" shadcn@latest add "+urls(glassNames,"https://glasscn.ap
 ${pm} shadcn@latest add ${[...base,...glassNames].map(n=>"@glasscn-app/"+n).join(" ")}
 `;
   const shComps=S.install.map(slug=>componentOf(slug))
-    .filter(c=>c&&c.designSystem==="shadcn");
+    .filter(c=>c&&c.designSystem==="shadcn"&&!EPR_SLUGS.includes(c.slug));
   const shNames=shComps.filter(c=>c.code&&c.code.install).map(c=>c.code.install);
   const shDocsOnly=shComps.filter(c=>!(c.code&&c.code.install));
   if(shNames.length||shDocsOnly.length||S.designSystem==="shadcn"){
@@ -6942,6 +7293,21 @@ ${add} radix-ui
 ${names.length?"import { "+names.map(rxImport).join(", ")+' } from "radix-ui";'
   :'# از کاتالوگ Radix کامپوننت انتخاب کن؛ نمونه: import { Dialog } from "radix-ui";'}
 ${names.length?"# or install primitives individually:\n"+add+" "+names.map(rxPkg).join(" "):""}
+`;
+  }
+  const eprSlug=S.install.find(n=>EPR_SLUGS.includes(n));
+  if(eprSlug){
+    const add={pnpm:"pnpm add",npm:"npm install",bun:"bun add",yarn:"yarn add"}[S.pm];
+    const v=eprVals(eprSlug);
+    out+=`
+# emoji-picker-react — انتخابگر ایموجی (MIT — ealush)
+# https://github.com/ealush/emoji-picker-react · https://ealush.com/emoji-picker-react/
+${add} emoji-picker-react
+# or as a shadcn registry item:
+${pm} shadcn@latest add https://ealush.com/emoji-picker-react/r/emoji-picker.json
+import EmojiPicker from "emoji-picker-react";
+<EmojiPicker onEmojiClick={emojiData => console.log(emojiData.emoji)} width={${v.width}} height={${v.height}} />
+# gauges: theme=${v.theme} search=${v.search} preview=${v.preview} skinTone=${v.skinTone} reactions=${v.reactions} columns=${v.columns} emojiSize=${v.emojiSize}px (upstream CSS vars: --epr-*)
 `;
   }
   for(const sys of Registry.list("designSystems")){
@@ -7851,6 +8217,11 @@ const C={
   t=>`Text(${q(t)}).padding().frame(maxWidth: .infinity).background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20))`,
   t=>`Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(${qd(t)})))`],
  divider:["جداکننده","","",()=>"<hr>",()=>"<hr />",()=>"HorizontalDivider()",()=>"Divider()",()=>"const Divider()"],
+ emoji:["ایموجی","😀","text",t=>`<button class="btn" type="button" data-emoji-picker aria-label="انتخاب ایموجی">${e(t)}</button>`,
+  (t,v,s)=>`<>{/* emoji-picker-react (MIT, ealush): <EmojiPicker onEmojiClick={emojiData => ${s}(emojiData.emoji)} /> */}<button className="btn" type="button">{${v} || ${q(t)}}</button></>`,
+  (t,v,s)=>`Button(onClick = { /* open emoji picker, then ${s} */ }, modifier = Modifier.fillMaxWidth()) { Text(${v}.ifEmpty { ${qd(t)} }) }`,
+  (t,v)=>`Button(${v}.wrappedValue.isEmpty ? ${q(t)} : ${v}.wrappedValue) { /* open emoji picker */ }`,
+  (t,v,s)=>`FilledButton(onPressed: () { /* open emoji picker, then call the setter */ }, child: Text(${v}.isEmpty ? ${qd(t)} : ${v}))`],
 };
 const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
 const fresh=()=>({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
@@ -7998,6 +8369,7 @@ function liveNode(n,i){
   if(n.type==="button")return `<button type="button" class="btn" data-pv="${i}">${e(n.text)}</button>`;
   if(n.type==="input")return `<input class="field" data-pv-input="${key}" value="${e(v??"")}" placeholder="${e(n.text)}" aria-label="${e(n.text)}">`;
   if(n.type==="toggle")return `<label class="row">${e(n.text)}<input type="checkbox" data-pv-toggle="${key}" ${v?"checked":""}></label>`;
+  if(n.type==="emoji")return `<div class="pv-emoji-wrap"><button type="button" class="btn pv-emoji-btn" data-pv-emoji="${i}" aria-label="انتخاب ایموجی">${e(v||n.text||"😀")}</button><div data-pv-emoji-slot="${i}"></div></div>`;
   if(has(P.custom,n.type)&&n.nav)return `<div class="pv-link" data-pv="${i}" role="button" tabindex="0">${previewHtml(n)}</div>`;
   return previewHtml(n);
 }
@@ -8006,7 +8378,7 @@ function drawPreview(){
   view.innerHTML=`<h1>صفحه‌ساز</h1>
 <div class="pv-head">${preview.stack.length?btn("pvBack","→ بازگشت"):""}<span class="pv-name">${e(s.name)}</span>${btn("exitPreview","خروج از پیش‌نمایش")}</div>
 <div class="frame live ${P.device}"><div class="scr">${s.nodes.map((x,i)=>liveNode(x,i)).join("")||"<p>این صفحه خالی است.</p>"}</div></div>
-<p class="hint">این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها و سوییچ‌ها کار می‌کنند.</p>`;
+<p class="hint">این پیش‌نمایش زنده است؛ دکمه‌های وصل‌شده تو را به صفحه‌ی دیگر می‌برند و ورودی‌ها، سوییچ‌ها و انتخابگر ایموجی کار می‌کنند.</p>`;
 }
 /* ماژول قالب‌ها: افزودن قالب تازه = یک ثبت با registerTemplate */
 const TEMPLATES=[];
@@ -8016,7 +8388,7 @@ registerTemplate("پروفایل",[["title","پروفایل من"],["card","نا
 registerTemplate("تنظیمات",[["title","تنظیمات"],["toggle","اعلان‌ها"],["toggle","حالت تیره"],["divider",""],["button","خروج از حساب"]]);
 const ui={adding:false,code:false,custom:false,project:false};
 const panel=(k,title,body)=>`<details class="panel" data-ui="${k}" ${ui[k]?"open":""}><summary>${title}</summary>${body}</details>`;
-const ICONS={title:"T",text:"≡",button:"▭",input:"⌶",toggle:"◉",card:"▢",divider:"—"};
+const ICONS={title:"T",text:"≡",button:"▭",input:"⌶",toggle:"◉",card:"▢",divider:"—",emoji:"😀"};
 function inspector(n){
   if(!n)return `<p class="hint">روی یک جزء در صفحه بزن تا ویرایشش کنی.</p>`;
   const link=(n.type==="button"||has(P.custom,n.type))?`<label>رفتن به صفحه<select class="bx" data-bs="nav"><option value="">هیچ‌کدام</option>${P.screens.filter((x,i)=>i!==P.cur).map(x=>`<option value="${x.id}" ${n.nav===x.id?"selected":""}>${e(x.name)}</option>`).join("")}</select></label>`:"";
@@ -8047,6 +8419,16 @@ ${panel("custom","ساخت جزء سفارشی",`<p>به جای متن، {text} 
 }
 view.addEventListener("toggle",ev=>{const k=ev.target.dataset.ui;if(!k||ui[k]===ev.target.open)return;ui[k]=ev.target.open;if(k==="code"&&ui[k])draw()},true);
 view.addEventListener("click",ev=>{
+  const epb=preview&&ev.target.closest("[data-pv-emoji]");
+  if(epb){const i=+epb.dataset.pvEmoji;
+    const slot=view.querySelector(`[data-pv-emoji-slot="${i}"]`);
+    if(slot){
+      if(slot.innerHTML)slot.innerHTML="";
+      else{slot.innerHTML=eprPickerHtml({slug:"emoji-picker",builderIndex:i,inlineVars:true});
+        const root=slot.querySelector("[data-epr]");
+        if(root){eprRenderGrid(root);
+          const inp=root.querySelector("[data-epr-search]");if(inp)inp.focus()}}}
+    return}
   const pv=preview&&ev.target.closest("[data-pv]");
   if(pv){const node=P.screens[preview.cur].nodes[+pv.dataset.pv];
     const ti=node&&node.nav?P.screens.findIndex(x=>x.id===node.nav):-1;
@@ -8100,6 +8482,10 @@ view.addEventListener("change",async ev=>{
 view.addEventListener("input",ev=>{if(!preview)return;const t=ev.target;
   if(t.dataset.pvInput!==undefined)preview.vals[t.dataset.pvInput]=t.value;
   if(t.dataset.pvToggle!==undefined)preview.vals[t.dataset.pvToggle]=t.checked});
+document.addEventListener("glass-emoji-pick",ev=>{
+  if(!preview||ev.detail.builderIndex===undefined)return;
+  preview.vals[preview.cur+":"+ev.detail.builderIndex]=ev.detail.glyph;
+  draw()});
 view.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;
   if(ev.target.dataset.b==="pick"||ev.target.dataset.pv!==undefined)ev.target.click()});
 return{code,registerTemplate,get project(){return P},get preview(){return preview},draw,ensure:()=>{if(!built)draw()}};

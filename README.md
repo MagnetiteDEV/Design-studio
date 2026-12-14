@@ -73,3 +73,5 @@ Single self-contained `index.html`, no build step.
 سیستم چهارم: [shadcn/ui](https://github.com/shadcn-ui/ui) (MIT) — ۶۶ کامپوننت، منوی گروهی کتابخانه به سبک مستنداتش، معماری ساده‌شده در سه انتخاب (پایه‌ی رفتار، سبک، جهت متن).
 
 سیستم پنجم: [Radix Primitives](https://github.com/radix-ui/primitives) (MIT) — ۳۰ کامپوننت + ۵ ابزار کمکی، بدون ظاهر (رفتار و دسترس‌پذیری)؛ نصب با پکیج radix-ui.
+
+انتخابگر ایموجی: [emoji-picker-react](https://github.com/ealush/emoji-picker-react) (MIT) — در کتابخانه‌ی glasscn و shadcn/ui و نود «ایموجی» صفحه‌ساز؛ دموی داخلی زیرمجموعه‌ی ۳۹۶ ایموجی بومی است و مجموعه‌ی کامل با نصب پکیج می‌آید.
