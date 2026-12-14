@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:,">
-<title>ابزار طراحی UI با glasscn</title>
+<title>Glass Studio — UI design tool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -976,7 +976,7 @@ html.lq-refract:not(.lg-webgl) .lq-lens[data-lensing="1"]{
 .lq-toast.leaving{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .3s}
 @keyframes lqarrive{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
 /* date reel + wheel picker */
-.lq-reel{display:flex;gap:6px;direction:rtl}
+.lq-reel{display:flex;gap:6px;direction:ltr}
 .lq-wheel{position:relative;height:calc(var(--lq-row-h,38px) * 3.4);overflow-y:auto;scroll-snap-type:y mandatory;
   scrollbar-width:none;border-radius:18px;padding:calc(var(--lq-row-h,38px) * 1.2) 0;
   -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);
@@ -1715,6 +1715,13 @@ html[lang="en"] .dev-docs li{line-height:1.75}
 [dir="ltr"] .look-card,[dir="ltr"] .copy-card,[dir="ltr"] .adv-toggle{text-align:start}
 [dir="ltr"] .acc>button{text-align:start}
 [dir="ltr"] .epr-preview .en{text-align:start}
+/* Layout is always LTR (English is the base language). In Persian mode
+   components and gauges keep that LTR layout; only the Persian text
+   inside them is centre-aligned. */
+.tile .demo,.stage-demo,.gauge-grid{direction:ltr}
+body[data-lang="fa"] .fa-center{text-align:center!important}
+body[data-lang="fa"] input.fa-center::placeholder{text-align:center}
+body[data-lang="fa"] .tile .meta,body[data-lang="fa"] .tile .desc{text-align:center}
 @media(max-width:1080px){
   #topbar{padding-inline:8px;gap:6px}
   #topbar .brand{font-size:15px}
@@ -1890,7 +1897,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
    screen names, preset names) is never translated. Switching back
    restores the exact Persian originals kept in the maps below.
    ================================================================ */
-let LANG=(()=>{try{return localStorage.getItem("glass-studio-lang")==="en"?"en":"fa"}catch{return "fa"}})();
+let LANG=(()=>{try{return localStorage.getItem("glass-studio-lang")==="fa"?"fa":"en"}catch{return "en"}})();
 const isEn=()=>LANG==="en";
 const EN_DICT={
 /* shell / nav */
@@ -2460,6 +2467,518 @@ Object.assign(EN_DICT,{
 "ادامه بده":"Continue","کشویی":"Dropdown","بنویس…":"Write…",
 "71٪ از 311 شب حفظ شده؛ داده رنگ خودش را ندارد و از پالت پیروی می‌کند.":"71% of 311 nights kept; data has no colour of its own and follows the palette.",
 });
+Object.assign(EN_DICT,{
+/* component demos, sheets, sample data (full two-way translation) */
+"حالت شب":"Night mode","یادآوری":"Reminder","زنجیره":"Streak",
+"24 خرداد · 7:24 صبح — کنترل clear فقط روی مدیا":"24 Khordad · 7:24 AM — clear controls only over media",
+"سلام! طرح شیشه‌ای جدید رو دیدی؟":"Hi! Have you seen the new glass design?",
+"آره، قرص سگمنت خیلی نرم می‌لغزه.":"Yes, the segment pill glides really smoothly.",
+"هنوز ورودی‌ای نیست":"No entries yet",
+"اولین ورودی، زنجیره را شروع می‌کند.":"Your first entry starts the streak.",
+"بنویس":"Write",
+"معادل نیتیو، نه خود کامپوننت وب؛ با توکن‌های تم استودیو.":"Native equivalent, not the web component itself; with the studio theme tokens.",
+"هر پنل تقریباً مات می‌شود؛ clarity کف 0٫9 می‌گیرد.":"Every panel becomes almost opaque; clarity gets a 0.9 floor.",
+"این پلتفرم ماژولار است: افزودن قابلیت یعنی یک ثبت در رجیستری، بدون دست‌کاری هسته. الان 239 کامپوننت، 5 سیستم طراحی، 109 توکن و 10 خروجی ثبت شده‌اند.":
+"This platform is modular: adding a capability means one registry entry, with no core changes. Right now 239 components, 5 design systems, 109 tokens and 10 exporters are registered.",
+"با slug، نام فارسی، گروه،":"with slug, Persian name, group,",
+"و گیج‌ها؛ همان لحظه در کاتالوگ، جستجو، شیت و خروجی نصب ظاهر می‌شود.":
+"and gauges; it appears instantly in the catalog, search, sheet and install export.",
+"با گروه‌ها، اسکیمای توکن، گیج‌های تم و پریست‌ها؛ بعد از سوییچ بالای همین بخش فعالش کن.":
+"with groups, a token schema, theme gauges and presets; then activate it from the switcher above this section.",
+"یک آبجکت در آرایه‌ی":"One object in the",
+"کامپوننت با key، type، برچسب فارسی و":"array of the component, with key, type, a Persian label and",
+"؛ مقدارش خودکار به دمو، پیش‌نمایش و همه‌ی خروجی‌ها می‌رسد. نوع‌های آماده: slider، hue، segmented، chips، toggle، select، text.":
+"; its value reaches the demo, preview and every export automatically. Ready types: slider, hue, segmented, chips, toggle, select, text.",
+"با":"with",
+"؛ تب، کپی و دانلودش خودکار ساخته می‌شود.":"; its tab, copy and download are built automatically.",
+"— لایه‌های material و liquid روی پس‌زمینه‌ی زنده؛ مدل مستند glasscn.app.":
+"— material and liquid layers over a living backdrop; the documented glasscn.app model.",
+"— هر کنترل یک لنز شکست‌نور با فیزیک فنری است؛ دکمه زیر اشاره‌گر باد می‌کند، تب‌ها با لنز سفر می‌کنند و تأیید با کشیدن است. منبع: bilalgursen/liquid-glass (MIT).":
+"— every control is a refraction lens with spring physics; the button swells under the pointer, tabs travel with a lens, and confirmation is a slide. Source: bilalgursen/liquid-glass (MIT).",
+"— الهام‌گرفته از Liquid Glass آیفون: جزیره‌ی پویا، چرخ انتخاب با لنز، تب‌بار شناور جمع‌شونده و یک فنر مشترک برای همه‌ی حرکت‌ها. منبع: vwakesahu/liquid-components (MIT).":
+"— inspired by iPhone Liquid Glass: a dynamic island, a lens picker wheel, a collapsing floating tab bar and one shared spring for every motion. Source: vwakesahu/liquid-components (MIT).",
+"— کامپوننت‌های تخت و تمیز shadcn/ui با منوی گروهی مستنداتش؛ پایه‌ی رفتار (Radix / Base UI / React Aria) و سبک (نوا / وگا / نیویورک) با سه انتخاب ساده عوض می‌شود. منبع: shadcn-ui/ui (MIT، © 2023 shadcn).":
+"— shadcn/ui's flat, clean components with its grouped docs menu; behaviour base (Radix / Base UI / React Aria) and style (Nova / Vega / New York) change with three simple choices. Source: shadcn-ui/ui (MIT, © 2023 shadcn).",
+"— بدون ظاهر؛ رفتار و دسترس‌پذیری: کیبورد، فوکوس و WAI-ARIA آماده است و ظاهر را خودت می‌سازی. پایه‌ی رفتار shadcn/ui هم همین‌هاست. منبع: radix-ui/primitives (MIT، © WorkOS).":
+"— headless: behaviour and accessibility. Keyboard, focus and WAI-ARIA are ready and you build the look. shadcn/ui's behaviour base is these same primitives. Source: radix-ui/primitives (MIT, © WorkOS).",
+"فهرست «منابع بیشتر» در کتابخانه از":"The “More sources” list in the library is curated from",
+"(Unlicense) گزیده شده: 24 سیستم معروفِ هنوزاضافه‌نشده با برچسب‌های خود فهرست و لینک رسمی؛ افزودن هرکدام به استودیو یعنی یک":
+"(Unlicense): 24 well-known, not-yet-added systems with the list's own tags and official links; adding any of them to the studio means one",
+"تازه، نه کپی از آن ریپو.":"fresh registration, not a copy of that repo.",
+"جلوه‌ی Liquid Glass این سایت خودِ کد بالادست است:":"This site's Liquid Glass effect is the upstream code itself:",
+"و":"and","از":"from",
+"(MIT، کامیت ce60ac1) عیناً کپی شده‌اند — فقط تایپ‌های TypeScript برداشته شده تا فایل تک‌فایلی بماند؛ شیدر WebGL2، فنرها و نقاش اسنپ‌شات DOM دست‌نخورده‌اند و فقط لایه‌ی React با یک آداپتر وانیلا جایگزین شده است. بدون WebGL2 (سافاری قدیمی، WebView قدیمی اندروید) متریال شیشه‌ی CSS جایگزین می‌شود.":
+"(MIT, commit ce60ac1) are copied verbatim — only the TypeScript types were stripped to keep one file; the WebGL2 shader, springs and DOM-snapshot painter are untouched and only the React layer is replaced by a vanilla adapter. Without WebGL2 (old Safari, old Android WebView) CSS glass material takes over.",
+"در خط زمانی تو نشان داده می‌شود.":"Shown in your timeline.",
+"برو":"Go","نشان‌شده":"Shown","روزانه":"Daily","هفتگی":"Weekly","ماهانه":"Monthly",
+"آب":"Water","سه حباب، رانش آرام":"Three blobs, gentle drift","بدون یادآوری":"No reminder",
+"حال‌وهوا":"Mood","عادت‌های امروز":"Today's habits","پیاده‌روی بیرون":"Walk outside",
+"روز استراحت":"Rest day","فروست":"Frost","امشب چه مهم بود؟":"What mattered tonight?",
+"خود کامپوننت glasscn است؛ پایه‌ی glass-style/glass-effects و تم پالت هم در دستور نصب هست. ظاهر با توکن‌های همین استودیو تنظیم می‌شود.":
+"The glasscn component itself; the glass-style/glass-effects base and palette theme are in the install command too. The look is tuned with this studio's tokens.",
+"کامپوننت واقعی emoji-picker-react (MIT)؛ گیج‌های عرض/ارتفاع همین‌جا پراپ شده‌اند.":
+"The real emoji-picker-react component (MIT); the width/height gauges are its props here.",
+"زمینه برای شیشه":"Ground for glass","پنل شیشه‌ای":"Glass panel","لنز مایع":"Liquid lens",
+"جایی آرام‌تر":"Somewhere calmer",
+"کارت روی متریال شیشه با سربرگ، محتوا و فوتر.":"A card on glass material with header, content and footer.",
+"باز کن":"Open","اسکوپ صفحه":"Page scope","پالت فعلی ابزار":"Current tool palette",
+"اسکوپ جدا":"Separate scope","فقط همین کارت عوض شد":"Only this card changed",
+"تصویر زیر نوارها ادامه دارد.":"The image continues under the bars.",
+"واژه":"words","همه‌ی ورودی‌ها روی همه‌ی دستگاه‌ها همگام می‌شوند.":"All entries sync across every device.",
+"خروجی ژورنال":"Journal export","412 ورودی به‌صورت Markdown":"412 entries as Markdown",
+"خروجی":"Export","دستاوردهای کوچک، هر شب.":"Small wins, every night.",
+"نام ببر چه مهم بود و فردا چه تغییری می‌کند.":"Name what mattered and what changes tomorrow.",
+"روش":"Method",
+"بیشتر روزها فراموش‌شدنی‌اند، مگر اینکه چیزی از یکی به بعدی برسد.":
+"Most days are forgettable, unless something carries from one to the next.",
+"کوچک نگهش دار. بگذار انباشته شود.":"Keep it small. Let it accumulate.",
+"حمل می‌شود با":"Ships with","لینک خوانا":"Readable link","خوشه‌ی مشترک":"Shared cluster",
+"جدا کن / ادغام کن":"Split / merge","الف":"A","ب":"B","جابه‌جا کن":"Move",
+"هویت هر همسایه در درج، حذف و جابه‌جایی حفظ می‌شود.":
+"Each neighbour keeps its identity through insert, delete and move.",
+"کامپوننت‌های شیشه‌ای برای shadcn":"Glass components for shadcn","وضوح شیشه":"Glass clarity",
+"شفاف":"Clear","رنگی":"Tinted","در حال همگام‌سازی…":"Syncing…","سال":"Year",
+"دستگیره را بکش یا روی بخش‌ها بزن.":"Drag the handle or tap the segments.",
+"حال":"Now","5 از 7 شب نوشته شده.":"Written 5 of 7 nights.","نوشته شد":"Written",
+"پریروز":"Day before yesterday",
+"عنوان بزرگ با اسکرول کوچک می‌شود.":"The large title shrinks as you scroll.",
+"محتوای کنار سایدبار مایع.":"Content beside the liquid sidebar.",
+"تغییرها بلافاصله ذخیره می‌شوند.":"Changes save instantly.",
+"ورودی امشب":"Tonight's entry",
+"یک خط بنویس؛ زنجیره از همین‌جا ادامه پیدا می‌کند.":"Write one line; the streak continues from here.",
+"هر شب پاک شود؟":"Erase every night?",
+"311 شب از این دستگاه حذف می‌شود و برگشتی ندارد.":"311 nights will be deleted from this device, with no way back.",
+"پاک کن":"Erase","درباره‌ی زنجیره":"About the streak","زنجیره چطور کار می‌کند؟":"How does the streak work?",
+"هر شبی که بنویسی، یک حلقه اضافه می‌شود. یک شب استراحت، زنجیره را نمی‌شکند.":
+"Every night you write adds a ring. One rest night does not break the streak.",
+"18 شب پیاپی":"18 nights in a row","گزینه‌ها":"Options",
+/* months + weekdays */
+"فروردین":"Farvardin","اردیبهشت":"Ordibehesht","خرداد":"Khordad","تیر":"Tir","مرداد":"Mordad",
+"شهریور":"Shahrivar","مهر":"Mehr","آبان":"Aban","آذر":"Azar","دی":"Dey","بهمن":"Bahman","اسفند":"Esfand",
+"ش":"Sa","ی":"Su","د":"Mo","س":"Tu","چ":"We","پ":"Th","ج":"Fr",
+"نشان‌کردن":"Bookmark","واگرد":"Undo","یک توست دیگر نشان بده":"Show another toast",
+"دیدن آمار هفته":"See week stats","تغییر حالت شب":"Toggle night mode","ورزش":"Exercise",
+"ایستادن":"Stand","بالای 100٪ حلقه دور دوم می‌زند.":"Above 100% the ring laps a second time.",
+"از هدف":"of goal","میانگین خواب":"Average sleep",
+"آخرین نقطه روشن است؛ خط خودش را می‌کشد.":"The last point is lit; the line draws itself.",
+"حفظ‌شده":"Kept","از 311 شب گذشته":"of the last 311 nights","شب زنجیره":"streak nights",
+"کیلوکالری فعال":"Active kcal","39 از 30 دقیقه‌ی ورزش":"39 of 30 exercise minutes",
+"شنبه":"Saturday","یکشنبه":"Sunday","دوشنبه":"Monday","سه‌شنبه":"Tuesday",
+"چهارشنبه":"Wednesday","پنجشنبه":"Thursday","جمعه":"Friday",
+"خود کامپوننت glasscn است؛ پایه‌ی glass-style/glass-effects و تم پالت هم در دستور نصب هست. ظاهر با توکن‌های همین استودیو تنظیم می‌شود. برای این یکی نمونه‌ی مصرف تأییدشده از منبع نداریم؛ نصب و ایمپورت دقیق است و مصرفش در مستندات منبع است.":
+"The glasscn component itself; the glass-style/glass-effects base and palette theme are in the install command too. The look is tuned with this studio's tokens. For this one we have no verified upstream usage example; install and import are exact, and usage is in the upstream docs.",
+"پیاده‌روی 8 هزار قدم":"Walk 8,000 steps","خواندن 20 صفحه":"Read 20 pages",
+"بازیابی · هدف 85":"Recovery · target 85","آمادگی":"Readiness","منصفانه":"Fair",
+"خوب":"Good","اوج":"Peak","کمتر":"Less","دقیقه‌های فعال":"Active minutes",
+"ترکیب تمرین":"Workout mix","دویدن":"Running","قدرتی":"Strength","یوگا":"Yoga",
+"دیگر":"Other","جلسه":"Session","مدت":"Duration","حفظ":"Retention","دقیقه":"minutes",
+"برنامه‌ی ملایم هفته:":"Gentle week plan:","— یک خط پیش از خواب":"— one line before sleep",
+"— یک ورودی بلندتر":"— one longer entry","12 ثانیه فکر کرد":"Thought for 12 seconds",
+"ثانیه":"seconds","— زنجیره و میانگین خواب بررسی شد.":"— streak and average sleep reviewed.",
+"ابزار: خواندن فایل":"Tool: read file","رد":"Skip","24 خرداد · 7:24 صبح":"24 Khordad · 7:24 AM",
+"شب پیاپی":"nights in a row","خواب هفته":"Week sleep","دقیقه‌ی فعال":"active minutes",
+"بازیابی":"Recovery","خوش برگشتی":"Welcome back","برای ادامه وارد شو.":"Sign in to continue.",
+"ورود با Passkey":"Sign in with Passkey",
+/* upstream Liquid Glass UI demo labels */
+"فشارم بده":"Press me","اصلی":"Primary","ارسال کن":"Send","برای تأیید بکش":"Slide to Confirm",
+"ضخیم":"Bold","ایتالیک":"Italic","لینک":"Link",
+"خود کامپوننت Liquid Glass UI است (موتور WebGL2 و وابستگی‌هایش با همین دستور می‌آیند).":
+"The Liquid Glass UI component itself (the WebGL2 engine and its dependencies come with this command).",
+"دستگیره را تا انتها بکش؛ وسط راه رها کنی با فنر برمی‌گردد.":
+"Drag the handle to the end; release midway and it springs back.",
+"آستانه‌ی تأیید":"Confirm threshold",
+"از این درصد به بعد تأیید حساب می‌شود.":"Past this percentage it counts as confirmed.",
+"هر چرخ را بچرخان یا روی مقدار بزن؛ وسط چرخ بزرگ می‌شود.":
+"Spin each wheel or tap a value; the centre of the wheel magnifies.",
+"دستگیره هنگام کشیدن لنز می‌شود و ریل را بزرگ نشان می‌دهد.":
+"While dragging, the handle becomes a lens and magnifies the track.",
+"قوانین را می‌پذیرم":"I accept the terms","تهران":"Tehran","پیشنهاد ویژه":"Special offer",
+"کارت شیشه‌ای":"Glass card",
+"لبه‌ی کارت چیزی را که پشتش می‌لغزد خم می‌کند؛ نگهش دار تا نور لبه را ببینی. روی کارت حرکت کن؛ برق دنبال اشاره‌گر می‌آید.":
+"The card edge bends whatever slides behind it; hold it to see the rim light. Move over the card; the sheen follows the pointer.",
+"شیشه چطور کار می‌کند؟":"How does the glass work?",
+"لنز شیشه‌ای پس‌زمینه را در لبه خم می‌کند و وسطش شفاف می‌ماند.":
+"The glass lens bends the backdrop at the edge and stays clear in the middle.",
+"در سافاری چه می‌شود؟":"What happens in Safari?",
+"بدون شکست نور، متریال diffuse کامل جای آن را می‌گیرد.":
+"Without refraction, the full diffuse material takes its place.",
+"حرکت کم چطور؟":"What about reduced motion?",
+"با کاهش حرکت، فنرها خاموش و تغییرها آنی می‌شوند.":
+"With reduced motion, springs turn off and changes are instant.",
+"لنز بزرگ‌نما روی تب‌ها سفر می‌کند؛ بکش یا بزن.":
+"The magnifying lens travels over the tabs; drag or tap.",
+"لنز چقدر از تب پهن‌تر باشد.":"How much wider than the tab the lens is.",
+"صفحه‌ی اول":"First page",
+"گذار sweep کل صفحه را مثل ورق زدن می‌چرخاند.":"The sweep transition turns the whole page like a leaf.",
+"صفحه‌ی دوم":"Second page",
+"موج شیشه‌ای از روی صفحه رد شد و صفحه عوض شد.":"A glass wave swept over the page and the page changed.",
+"صفحه را بچرخان":"Turn the page",
+"sweepPage در منبع یک تابع است، نه کامپوننت؛ اینجا دمویش را می‌بینی.":
+"sweepPage is a function upstream, not a component; here you see its demo.",
+"در منبع sweepPage تابع است، نه کامپوننت؛ نمونه‌ی مصرفش از مستندات خودش است.":
+"Upstream, sweepPage is a function, not a component; its usage example is from its own docs.",
+"شیشه‌ی مایع":"Liquid glass","لنز":"Lens","فنر":"Spring","توست":"Toast",
+"پیشنهادها مثل قطره می‌افتند؛ دکمه‌ی پاک‌کردن هم قطره است.":
+"Suggestions drop like droplets; the clear button is a droplet too.",
+"منوی کشویی":"Dropdown menu","پاپ‌اور را باز کن":"Open the popover","منو با زیرمنو":"Menu with submenu",
+"دیالوگ را نشان بده":"Show the dialog","یک توست نشان بده":"Show a toast",
+"توست‌ها از پایین می‌رسند و خودشان می‌روند.":"Toasts arrive from below and leave on their own.",
+"نگه دار":"Hold","حالت پرواز":"Airplane mode",
+"خود کامپوننت Liquid UI است؛ متغیرهای --liquid-* تم را تنظیم می‌کنند.":
+"The Liquid UI component itself; the --liquid-* variables tune the theme.",
+"دو دستگیره‌ی شکست‌نور؛ هر دو قابل کشیدن‌اند.":"Two refraction handles; both are draggable.",
+"عدد روی درام می‌غلتد.":"The number rolls on the drum.","گام هر فشار":"Step per press",
+"ظهر":"Noon","لنز ردیف وسط را بزرگ می‌کند؛ بچرخان یا بزن.":
+"The lens magnifies the centre row; spin or tap.",
+"پل مایع را بساز / بردار":"Build / remove the liquid bridge",
+"سطح شیشه‌ای و گروهش: دو کپسول با پل مایع یکی می‌شوند.":
+"Glass surface and its group: two capsules merge with a liquid bridge.",
+"صحنه با CSS ساخته شده؛ کنترل‌ها شیشه‌ای‌اند و اسکراب قابل کشیدن است.":
+"The scene is built with CSS; the controls are glass and the scrubber is draggable.",
+"حلقه، نوار و اسپینر":"Ring, bar and spinner","مقدار تازه":"New value",
+"پیشرفت میله‌ای، حلقه‌ای و فعالیتی در یک کامپوننت.":
+"Bar, ring and activity progress in one component.",
+"عکس":"Photo","ویدیو":"Video",
+"نشانگر را بکش؛ رها کنی روی نزدیک‌ترین تب می‌نشیند.":
+"Drag the indicator; on release it settles on the nearest tab.",
+"ادغام / جدا":"Merge / split",
+"گروه‌های تولبار ذوب می‌شوند و دوباره جدا می‌شوند.":
+"Toolbar groups melt together and split apart again.",
+"دکمه‌ی بستن مثل قطره از فیلد بیرون می‌زند.":
+"The close button pops out of the field like a droplet.",
+"روی جزیره بزن: موسیقی، تماس، برگشت.":"Tap the island: music, call, back.",
+"مورف Dynamic Island با همان فنر liquidSpring.":"Dynamic Island morph with the same liquidSpring.",
+"عکس‌های امروز":"Today's photos","آلبوم سفر":"Trip album","موردعلاقه‌ها":"Favourites",
+"اشتراک‌گذاری":"Share","حذف‌شده‌ها":"Recently deleted","تنظیمات گالری":"Gallery settings",
+"جمعش کن / بازش کن":"Collapse / expand",
+"داخل گوشی اسکرول کن؛ تب‌بار شناور هنگام اسکرول جمع می‌شود.":
+"Scroll inside the phone; the floating tab bar collapses while scrolling.",
+"قرص فعال بین نقطه‌ها می‌لغزد.":"The active pill glides between the dots.",
+"منو":"Menu","پاپ‌اور":"Popover","توست نشان بده":"Show toast",
+"توست مایع با فنر iOS می‌رسد.":"The liquid toast arrives with an iOS spring.",
+"دراور مایع":"Liquid drawer",
+"ارتفاعش با فنر بین سه ایستگاه مورف می‌شود؛ روی دستگیره بزن.":
+"Its height morphs with a spring between three detents; tap the handle.",
+"ایستگاه بعدی":"Next detent",
+"دکمه یا خود دراور را بزن تا قدش عوض شود.":"Tap the button or the drawer itself to change its height.",
+"هشدار را نشان بده":"Show the alert","این کارت را نگه دار":"Hold this card",
+"فشار طولانی کارت را بلند می‌کند و منو زیرش می‌نشیند.":
+"A long press lifts the card and the menu settles under it.",
+"کلیک هم کار می‌کند؛ نگه‌داشتن رفتار اصلی است.":
+"Click works too; holding is the primary behaviour.",
+"راهنما":"Guide","تول‌تیپ شیشه‌ای":"Glass tooltip","دکمه‌ی اصلی":"Primary button",
+"ثانویه":"Secondary","شبح":"Ghost","از مربع تا کپسول.":"From square to capsule.",
+"برای لمس راحت‌تر بلندترش کن.":"Make it taller for easier tapping.",
+'shadcn/ui با پایه‌ی Radix، سبک radix-nova و جهت ltr؛ در components.json مقدار "style": "radix-nova" را بگذار.':
+'shadcn/ui with the Radix base, radix-nova style and ltr direction; set "style": "radix-nova" in components.json.',
+"برش":"Cut","چسباندن":"Paste",
+"گوشه‌های این کامپوننت چقدر گرد باشند.":"How round this component's corners are.",
+"محتوا چقدر از لبه‌ها فاصله داشته باشد.":"How far the content sits from the edges.",
+"کد را وارد کن؛ خانه‌ها خودکار جلو می‌روند.":"Enter the code; the boxes advance automatically.",
+"پیام تو":"Your message","دست‌کم 12 نویسه با عدد و نشانه.":"At least 12 characters with a number and a symbol.",
+"خبرنامه‌ی هفتگی":"Weekly newsletter","پیشنهادهای شخصی":"Personal suggestions",
+"ارسال عادی":"Standard delivery","3 تا 5 روز کاری":"3 to 5 business days",
+"ارسال فوری":"Express delivery","فردا می‌رسد":"Arrives tomorrow",
+"خودکار با غروب":"Automatic at sunset","یادآوری‌ها":"Reminders","فقط مهم‌ها":"Important only",
+"حجم صدا":"Volume","مقدار اسلایدر":"Slider value",
+"مشهد":"Mashhad","اصفهان":"Isfahan","شیراز":"Shiraz","تبریز":"Tabriz",
+"کشور":"Country","ایران":"Iran","ایتالیا":"Italy","آلمان":"Germany","هلند":"Netherlands",
+"خانه‌ی روز چقدر گرد باشد.":"How round the day cell is.",
+'shadcn/ui با پایه‌ی Radix، سبک radix-nova و جهت ltr؛ در components.json مقدار "style": "radix-nova" را بگذار. برای این یکی نمونه‌ی مصرف تأییدشده از منبع نداریم؛ نصب و ایمپورت دقیق است و مصرفش در مستندات منبع است.':
+'shadcn/ui with the Radix base, radix-nova style and ltr direction; set "style": "radix-nova" in components.json. For this one we have no verified upstream usage example; install and import are exact, and usage is in the upstream docs.',
+"راست":"Right","وسط":"Centre","چپ":"Left","پرسشنامه":"Questionnaire",
+"هدفت از یادگیری چیه؟":"What is your learning goal?","سفر":"Travel","کار":"Work",
+"سرگرمی":"Fun","روزی چقدر وقت داری؟":"How much time do you have per day?",
+"یک ساعت":"One hour","سطحت الان چقدره؟":"What is your level now?",
+"تازه‌کار":"Beginner","پیشرفته":"Advanced","تمام شد!":"Done!",
+"بر اساس جواب‌هایت برنامه‌ات آماده است.":"Based on your answers, your plan is ready.",
+"از اول":"Start over","تعداد سؤال‌ها":"Question count",
+"ارسال چقدر طول می‌کشد؟":"How long does delivery take?",
+"معمولاً 3 تا 5 روز کاری؛ ارسال فوری فردا می‌رسد.":
+"Usually 3 to 5 business days; express arrives tomorrow.",
+"امکان برگشت هست؟":"Can I return it?","تا 30 روز، بدون قید و شرط.":"Up to 30 days, no questions asked.",
+"پرداخت قسطی دارید؟":"Do you offer instalments?",
+"بله، در چهار قسط بدون بهره.":"Yes, in four interest-free instalments.",
+"به‌روزرسانی آماده است":"Update ready",
+"نسخه‌ی تازه را نصب کن تا قابلیت‌های جدید بیایند.":"Install the new version to get the new features.",
+"نسبت 16/9":"16/9 ratio","م":"M","مگنتیت":"Magnetite","حذف‌شده":"Deleted",
+"پروژه‌ی تازه":"New project",
+"یک کارت ساده و تمیز؛ سربرگ، متن و دکمه‌های پایینش.":
+"A simple, clean card; header, text and its footer buttons.",
+"بساز":"Create","جزئیات بیشتر":"More details",
+"این بخش با یک کلیک باز و بسته می‌شود؛ برای متن‌های فرعی عالی است.":
+"This section opens and closes with one click; great for secondary text.",
+"هنوز چیزی اینجا نیست":"Nothing here yet",
+"اولین موردت را بساز تا اینجا دیده شود.":"Create your first item to see it here.",
+"ساخت مورد تازه":"Create new item","یادآوری روزانه":"Daily reminder",
+"جلسه‌ی بعدی":"Next session","است و حتماً یادت نره.":"— and do not forget it.",
+"پیشرفت دوره":"Course progress","درس":"Lesson",
+"بخش اول":"First section","بخش دوم":"Second section","تیتر اصلی صفحه":"Main page heading",
+"متن راهنما زیر تیتر، کمی بزرگ‌تر و خاکستری‌تر.":
+"Lead text under the heading, a little larger and greyer.",
+"متن بدنه برای خواندن طولانی؛ فاصله‌ی خط‌ها باز است تا چشم خسته نشود.":
+"Body text for long reading; line spacing is open so eyes do not tire.",
+"«سادگی، نهایت پیچیدگی است.»":"“Simplicity is the ultimate sophistication.”",
+"کد درون‌خطی:":"Inline code:","پنل اول":"First panel","دستگیره‌ی وسط را بکش.":"Drag the middle handle.",
+"پنل دوم":"Second panel","اندازه‌اش با کشیدن عوض می‌شود.":"Its size changes as you drag.",
+"راست‌به‌چپ":"Right-to-left","این کارت الان راست‌به‌چپ است.":"This card is right-to-left now.",
+"جهت را عوض کن":"Change direction","محصولات":"Products",
+"همه‌ی آمار در یک نگاه":"All stats at a glance","خروجی و نمودار آماده":"Exports and charts ready",
+"پاسخ در کمتر از یک ساعت":"Reply in under an hour","فایل":"File","نما":"View",
+"استودیو":"Studio",
+"محتوای صفحه اینجا می‌آید؛ سایدبار را جمع کن تا فضا باز شود.":
+"Page content goes here; collapse the sidebar to open up space.",
+"حساب":"Account","حساب کاربری":"User account","نام و ایمیلت را اینجا عوض کن.":
+"Change your name and email here.",
+"حذف حساب":"Delete account","مطمئنی؟":"Are you sure?",
+"این کار برگشت ندارد و همه‌ی داده‌هایت پاک می‌شود.":
+"This cannot be undone and all your data will be deleted.",
+"بله، حذف کن":"Yes, delete","جستجوی فرمان…":"Search commands…","پیشنهادها":"Suggestions",
+"تقویم":"Calendar","روی این کارت بزن":"Tap this card",
+"منوی راست‌کلیک اینجا باز می‌شود.":"The right-click menu opens here.",
+"بازکردن دیالوگ":"Open dialog","نام نمایشی‌ات را عوض کن و ذخیره بزن.":
+"Change your display name and hit save.",
+"بازکردن دراور":"Open drawer","هدف تازه":"New goal",
+"برای امروزت یک هدف کوچک انتخاب کن.":"Pick a small goal for today.",
+"اعمال":"Apply","حساب من":"My account",
+"طراح رابط کاربری؛ عاشق شیشه‌ی مایع و فرم‌های تمیز.":
+"UI designer; lover of liquid glass and clean forms.",
+"انتخاب بازه":"Pick a range","ابعاد":"Dimensions","اندازه‌ی لایه را تنظیم کن.":
+"Adjust the layer size.","پهنا":"Width","ارتفاع":"Height","بازکردن شیت":"Open sheet",
+"فیلترها":"Filters","فقط موارد مهم را نشان بده.":"Show important items only.",
+"نشان‌دادن توست":"Show toast","تغییرات ذخیره شد.":"Changes saved.",
+"افزودن به کتابخانه":"Add to library","اشاره‌گر را نگه دار یا بزن.":"Hold the pointer or tap.",
+"بازدید هفته":"Week views","هفت روز گذشته":"Last seven days",
+"بلندی بلندترین میله":"Tallest bar height","وضعیت":"Status",
+"سارا محمدی":"Sara Mohammadi","رضا کریمی":"Reza Karimi","مریم احمدی":"Maryam Ahmadi",
+"علی رضایی":"Ali Rezaei","در انتظار":"Pending","تومان":"tomans",
+"کوهستان":"Mountains","هوای تازه و سکوت":"Fresh air and silence",
+"دریا":"Sea","موج و غروب":"Waves and sunset","جنگل":"Forest",
+"سایه و بوی خاک":"Shade and the smell of earth","شهر":"City","نور و حرکت":"Light and motion",
+"اسلاید":"Slide","تعداد اسلایدها":"Slide count",
+"گزارش-نهایی.pdf":"final-report.pdf","مگابایت":"MB","طرح-صفحه.png":"page-design.png",
+"کیلوبایت":"KB","سلام! طرح تازه رو دیدی؟":"Hi! Have you seen the new design?",
+"آره، خیلی تمیز شده.":"Yes, it came out really clean.",
+"پس همین را نهایی می‌کنیم.":"Then we will finalise this one.",
+"سارا":"Sara","فایل‌ها رو فرستادم، رسید؟":"I sent the files, did they arrive?",
+"من":"Me","رسید، ممنون!":"Got them, thanks!",
+"اول گفتگو":"Start of conversation","آخر گفتگو":"End of conversation",
+"اجرای عامل":"Agent run",
+"هر گام با زمانش؛ روی ردیف بزن تا جزئیات بیاید.":"Each step with its time; tap a row for details.",
+"جستجو در منابع":"Search sources","خواندن سه سند":"Reading three documents",
+"نوشتن پاسخ":"Writing the answer","جزئیات هر گام اینجا دیده می‌شود.":"Each step's details show here.",
+"شرایط را می‌پذیرم":"I accept the terms","حالت":"State",
+"یعنی بخشی انتخاب شده؛ با کلیک چرخه‌ی هر سه حالت را ببین. با":
+"means partly selected; click to cycle through all three states. It also changes with",
+"هم عوض می‌شود.":"too.",
+"Radix بدون ظاهر است: رفتار، کیبورد و WAI-ARIA آماده است و className را خودت می‌نویسی؛ ظاهر دموی اینجا مال استودیوست، نه Radix.":
+"Radix is headless: behaviour, keyboard and WAI-ARIA are ready and you write the className; the demo skin here is the studio's, not Radix's.",
+"خالی یا اشتباه بفرست؛ خطا خوانا اعلام می‌شود و فوکوس به فیلد برمی‌گردد.":
+"Submit empty or wrong; the error is announced clearly and focus returns to the field.",
+"ظاهر دمو دست توست؛ Radix خودش ظاهری ندارد.":
+"The demo look is yours; Radix itself has no look.",
+"نام نمایشی":"Display name",
+"کلیک روی برچسب فوکوس را به فیلد می‌برد.":"Clicking the label moves focus to the field.",
+"کد را وارد یا پیست کن؛ خانه‌ها خودکار جلو می‌روند.":
+"Enter or paste the code; the boxes advance automatically.",
+"دکمه‌ی چشم نوع فیلد را عوض می‌کند و وضعیتش را اعلام می‌کند.":
+"The eye button changes the field type and announces its state.",
+"حرکت کن؛ انتخاب همراه فوکوس می‌آید.":"Move; selection follows focus.",
+"یک میوه انتخاب کن":"Pick a fruit","سیب":"Apple","موز":"Banana","انگور":"Grapes","هلو":"Peach",
+"بازش کن و تایپ کن؛ مثلاً «گ» تو را به انگور می‌برد.":
+"Open it and type; for example “g” takes you to Grapes.",
+"می‌بندد.":"closes.","روی دستگیره":"on the handle","کار می‌کنند.":"work.",
+"حالت هواپیما":"Airplane mode","بولد":"Bold",
+"aria-pressed وضعیت را به صفحه‌خوان می‌گوید.":"aria-pressed tells the screen reader the state.",
+"چپ‌چین":"Align left","وسط‌چین":"Align centre","راست‌چین":"Align right",
+"بین گزینه‌ها حرکت کن؛ فقط یکی توقف Tab دارد.":
+"Move between options; only one is a Tab stop.",
+"Radix ظاهر دارد؟":"Does Radix have a look?",
+"نه؛ فقط رفتار و دسترس‌پذیری. ظاهر را با CSS خودت می‌سازی.":
+"No; only behaviour and accessibility. You build the look with CSS.",
+"با shadcn چه نسبتی دارد؟":"How does it relate to shadcn?",
+"پایه‌ی رفتار shadcn/ui همین پریمیتیوهاست؛ shadcn رویشان ظاهر آماده می‌گذارد.":
+"shadcn/ui's behaviour base is these primitives; shadcn puts a ready look on them.",
+"نصبش چطور است؟":"How is it installed?",
+"پکیج یکپارچه‌ی radix-ui یا هر پریمیتیو جدا با @radix-ui/react-…":
+"The unified radix-ui package, or each primitive separately with @radix-ui/react-…",
+"قاب نسبتش را نگه می‌دارد؛ عکس داخلش بدون پرش چیدمان می‌نشیند.":
+"The frame keeps its ratio; the photo inside sits without layout jump.",
+"س‌م":"SM","ع‌ر":"AR","م‌ک":"MK",
+"تا عکس برسد، حروف اول نام دیده می‌شود.":"Until the photo arrives, the name initials show.",
+"این بخش با انیمیشن ارتفاع باز و بسته می‌شود و وضعیتش با aria-expanded اعلام می‌شود.":
+"This section opens and closes with a height animation and announces its state with aria-expanded.",
+"دستگیره‌ی سفارشی روی همه‌ی مرورگرها یکسان است؛ با کیبورد هم اسکرول می‌شود.":
+"The custom handle is identical across browsers; it scrolls with the keyboard too.",
+"بخش اول متن اینجاست.":"The first section of text is here.",
+"بخش دوم بعد از جداکننده می‌آید.":"The second section comes after the separator.",
+"بین منوها و":"Between menus and","داخل منو حرکت کن.":"move inside the menu.",
+"پنل بازشونده‌ی منوی ناوبری؛ لینک‌ها با Tab و Escape مدیریت می‌شوند.":
+"The navigation menu dropdown panel; links are managed with Tab and Escape.",
+"همه‌ی محصولات":"All products","تازه‌ها":"New arrivals",
+"تنظیمات حساب و نام نمایشی اینجاست.":"Account settings and display name live here.",
+"بین تب‌ها حرکت کن.":"Move between tabs.",
+"فقط یک توقف Tab؛ داخل تولبار با جهت‌دارها حرکت می‌کنی.":
+"One Tab stop only; inside the toolbar you move with arrow keys.",
+"این کار برگشت‌پذیر نیست و همه‌ی داده‌ها پاک می‌شوند.":
+"This is irreversible and all data will be deleted.",
+"انصراف":"Cancel","با کلیک بیرون بسته نمی‌شود؛":"It does not close on outside click;",
+"یا دکمه‌ها. فوکوس داخلش می‌ماند.":"or the buttons. Focus stays inside.",
+"اینجا راست‌کلیک کن":"Right-click here",
+"روی موبایل نگه دار، یا با کیبورد":"On mobile hold, or with the keyboard",
+"نام نمایشی‌ات را عوض کن و ذخیره کن.":"Change your display name and save.",
+"فوکوس داخل دیالوگ می‌ماند (Tab را بزن) و با":"Focus stays inside the dialog (press Tab) and with",
+"به دکمه برمی‌گردد.":"returns to the button.","بازش کن:":"Open it:",
+"، تایپ برای پرش،":", type to jump,","برای بستن.":"to close.",
+"ساخته‌ی":"Built by","است.":"is.",
+"پریمیتیوهای دسترس‌پذیر و بدون ظاهر":"Accessible, headless primitives",
+"اشاره‌گر را نگه دار یا با کیبورد رویش فوکوس کن.":
+"Hold the pointer or focus it with the keyboard.",
+"پهنا و ارتفاع را تنظیم کن.":"Adjust width and height.",
+"هنگام بازشدن فوکوس داخل پنل می‌رود و با":"On open, focus moves into the panel and with",
+"برمی‌گردد.":"it returns.","رویداد ساخته شد.":"Event created.",
+"هاور یا فوکوسش کن؛":"Hover or focus it;","تول‌تیپ را می‌بندد.":"closes the tooltip.",
+"پسندیدن":"Like",
+"آیکن به‌تنهایی برای صفحه‌خوان بی‌معناست؛ برچسب پنهانش را می‌خواند.":
+"An icon alone means nothing to a screen reader; it reads the hidden label.",
+"همه‌ی پریمیتیوها جهتشان را از اینجا می‌گیرند.":
+"All primitives take their direction from here.",
+"به پورتال بفرست":"Send to portal","بدنه‌ی صفحه (body)":"Page body (body)",
+"هنوز چیزی اینجا رندر نشده.":"Nothing rendered here yet.",
+"محتوا بیرون از درخت فعلی، ته body رندر می‌شود تا از برش و z-index والدها در امان باشد.":
+"Content renders outside the current tree, at the end of body, safe from parent clipping and z-index.",
+"دکمه‌ی واقعی":"Real button","همان ظاهر، ولی لینک (asChild)":"Same look, but a link (asChild)",
+"Slot پراپ‌های دکمه را روی فرزندش می‌نشاند؛ تگ عوض می‌شود، رفتار می‌ماند.":
+"Slot puts the button props on its child; the tag changes, the behaviour stays.",
+"(با احتساب مالیات)":"(tax included)","متن پنهان را نشان بده":"Show the hidden text",
+"«با احتساب مالیات» را فقط صفحه‌خوان می‌خواند؛ دکمه آشکارش می‌کند.":
+"Only the screen reader reads “tax included”; the button reveals it.",
+"فهرست گروهی":"Grouped list","scheme اسکوپ":"Scope scheme","فرم اسکوپ":"Scope shape",
+"در حال نوشتن":"Typing","حالت سبک؛ برای جلوه‌ی کامل بزن / Lite mode":"Lite mode; tap for full effects",
+"بازنشانی شیشه‌ی محتوا (Material)":"Reset content glass (Material)",
+"بازنشانی گوشه‌ها (Shape)":"Reset corners (Shape)",
+"بازنشانی فونت‌ها (Fonts)":"Reset fonts (Fonts)","بازنشانی نوشته‌ها (Type)":"Reset type (Type)",
+"جستجو در ورودی‌ها…":"Search entries…","کم کن":"Decrease","زیاد کن":"Increase",
+"قلب":"heart","تعجب":"surprise","لایک":"like","جشن":"party",
+/* emoji names (ealush picker data) */
+"خنده خوشحال":"Grinning face","خنده دندان":"Beaming face",
+"اشک خنده":"Face with tears of joy","روده‌بر":"Rolling on the floor laughing",
+"لبخند خجالت":"Smiling face with smiling eyes","عاشق قلب":"Smiling face with heart-eyes",
+"بوسه":"Face blowing a kiss","عینک آفتابی خفن":"Smiling face with sunglasses",
+"ستاره ذوق":"Star-struck","جشن تولد":"Partying face","خواب":"Sleepy face",
+"فکر سوال":"Thinking face","خنثی بی‌حس":"Neutral face",
+"چشم چرخاندن":"Face with rolling eyes","پوزخند":"Smirking face",
+"غمگین ناراحت":"Pensive face","گریه اشک":"Crying face",
+"زار گریه شدید":"Loudly crying face","ترس جیغ":"Face screaming in fear",
+"عصبانی خشم":"Angry face","انفجار مغز تعجب":"Exploding head",
+"التماس خواهش":"Pleading face","فرشته معصوم":"Smiling face with halo",
+"شیطان شرور":"Smiling face with horns","دلقک":"Clown face","جمجمه مرگ":"Skull",
+"روح":"Ghost","فضایی":"Alien","ربات":"Robot","کدو هالووین":"Jack-o-lantern",
+"گربه خندان":"Grinning cat","میمون نبین":"See-no-evil monkey","مدفوع":"Pile of poo",
+"استفراغ تهوع":"Face vomiting","عطسه سرماخوردگی":"Sneezing face",
+"گرما داغ":"Hot face","سرما یخ":"Cold face","ماسک بیمار":"Face with medical mask",
+"تب بیمار":"Face with thermometer","گیج مست":"Woozy face","سرگیجه":"Dizzy face",
+"کابوی":"Cowboy hat face","مبدل ناشناس":"Disguised face","خمیازه خواب‌آلود":"Yawning face",
+"بخار پیروزی":"Face with steam from nose","بغل آغوش":"Hugging face",
+"ذوب شدن":"Melting face","سلام نظامی احترام":"Saluting face",
+"خوشمزه لذیذ":"Face savoring food","آب دهان":"Drooling face",
+"چشمک زبان":"Winking face with tongue","دیوانه خل":"Zany face",
+"فهرست ورودی‌ها":"Entry list","گروه شیشه‌ای":"Glass group","بیشتر":"More",
+"سایدبار":"Sidebar","دیالوگ":"Dialog","شیت":"Sheet","ساعت یادآوری":"Reminder time",
+"پالت فرمان":"Command palette","فرمان یا جستجو…":"Command or search…","فرمان":"Command",
+"نمودار بازه‌ی دما":"Temperature range chart","بدون ورودی":"No entry",
+"نمودار دونات":"Donut chart","جستجو در جلسه‌ها…":"Search sessions…",
+"کشیدن برای تأیید":"Slide to confirm","گروه دکمه":"Button group","اسلایدر":"Slider",
+"پذیرش":"Accept","نامت را بنویس…":"Write your name…","کمینه":"Minimum","بیشینه":"Maximum",
+"پخش یا مکث":"Play or pause","جای ویدیو":"Video area",
+"برنامه‌ها را جستجو کن":"Search apps","جزیره‌ی پویا":"Dynamic island","تب‌بار":"Tab bar",
+"صفحه‌ی":"Page","نگه دار تا منوی زمینه باز شود":"Hold to open the context menu",
+"دنبال چی می‌گردی؟":"What are you looking for?","رقم":"Digit",
+"هرچی دوست داری بنویس…":"Write whatever you like…","مثلاً magnetite":"e.g. magnetite",
+"روش ارسال":"Delivery method","جستجوی شهر…":"Search city…","جستجوی شهر":"Search city",
+"چینش متن":"Text alignment","فهرست قابل اسکرول":"Scrollable list","تغییر اندازه":"Resize",
+"مسیر":"Breadcrumb","صفحه‌بندی":"Pagination","جمع‌کردن سایدبار":"Collapse sidebar",
+"تب‌ها":"Tabs","فرمان را بنویس…":"Type a command…","جستجوی فرمان":"Command search",
+"جستجوی نام…":"Search name…","جستجوی جدول":"Table search",
+"حذف گزارش-نهایی.pdf":"Delete final-report.pdf","حذف طرح-صفحه.png":"Delete page-design.png",
+"پذیرش شرایط":"Accept terms","روی برچسب بزن…":"Tap a tag…",
+"کد یک‌بارمصرف":"One-time code","نشان‌دادن رمز":"Show password","میوه‌ها":"Fruits",
+"تراز متن":"Text alignment","مریم کریمی":"Maryam Karimi","فهرست برچسب‌ها":"Tag list",
+"منوی برنامه":"App menu","ناوبری اصلی":"Main navigation","ابزار ویرایش":"Editing tools",
+"زیرخط":"Underline",
+"صفحه":"Page",
+"پسندیده شد":"Liked","در حال ارسال…":"Sending…","علاقه‌مندی‌ها":"Favourites",
+"پاپ‌اور شیشه‌ای":"Glass popover",
+"از دکمه‌اش باز می‌شود و یک بدن با آن می‌سازد.":"Opens from its button and builds one body with it.",
+"فهمیدم":"Got it","پرونده‌ی تازه":"New file","دیالوگ شیشه‌ای":"Glass dialog",
+"از دکمه‌اش برخاست و روی اسکریم نشست.":"Rose from its button and settled on the scrim.",
+"پل را بردار":"Remove the bridge","ترانه‌ی شب":"Night song","در حال پخش":"Now playing",
+"پاپ‌اور مایع":"Liquid popover",
+"پنل با متریال panel و فنر liquidSpring باز می‌شود.":"The panel opens with panel material and the liquidSpring spring.",
+"یادآوری تازه داری":"You have a new reminder","حذف شود؟":"Delete it?",
+"این کار برگشت‌پذیر نیست.":"This cannot be undone.",
+"محتوای تب «Account» اینجاست.":"The “Account” tab content is here.",
+"جدول بر اساس Amount مرتب شد":"Table sorted by amount",
+"پیوست Deleted":"Attachment deleted",
+"گام «Search sources» با موفقیت تمام شد.":"Step “Search sources” finished successfully.",
+"Select برداشته شد":"Selection removed",
+"این گره اینجا رندر شد، نه کنار دکمه‌اش.":"This node rendered here, not beside its button.",
+"به پورتال فرستاده شد":"Sent to the portal",
+"متن پنهان را مخفی کن":"Hide the hidden text","پنهان‌کردن رمز":"Hide password",
+"جدول بر اساس مبلغ مرتب شد":"Table sorted by amount","پیوست حذف شد":"Attachment deleted",
+"حالت نیمه‌انتخاب (mixed)":"Mixed state","انتخاب برداشته شد":"Selection removed",
+"فرم با موفقیت فرستاده شد":"Form sent successfully",
+"قطره ذوب شد و کار انجام شد":"The droplet melted and the job is done",
+"با کشیدن تأیید شد":"Confirmed by sliding","پسند برداشته شد":"Like removed",
+"توست شیشه‌ای نشان داده شد":"Glass toast shown",
+"چیدمان بیشتر از سه لایه نمی‌شود":"Layout cannot go deeper than three levels",
+"ذخیره‌ی تنظیم در این مرورگر ممکن نیست":"Cannot save settings in this browser",
+"بدترین حالت":"Worst case","روی":"on",
+"شفافیت کارت‌ها را کمتر یا وضوح را بیشتر کن.":"Lower card transparency or raise clarity.",
+"زنجیره حفظ شد":"Streak kept","18 شب پیاپی نوشته‌ای.":"You have written 18 nights in a row.",
+"حذف هر شب؟":"Delete every night?","311 شب از این دستگاه پاک می‌شود.":"311 nights will be erased from this device.",
+"بدون گوشی پیش از خواب":"No phone before sleep",
+"ایمیل ناقص":"incomplete@email","ایمیل درست نیست.":"That email is not valid.",
+"رمز خیلی کوتاه است؛ دست‌کم 12 نویسه.":"Password is too short; at least 12 characters.",
+"کدوم مهارت مهم‌تره؟":"Which skill matters most?","مکالمه":"Speaking",
+"یادآوری روزانه می‌خوای؟":"Want a daily reminder?","آره":"Yes","نه":"No",
+"فقط آخر هفته":"Weekends only","خطا در پرداخت":"Payment error",
+"کارتت رد شد؛ روش دیگری امتحان کن.":"Your card was declined; try another method.",
+"نام پروژه":"Project name","مثلاً سایت شخصی":"e.g. personal site",
+"زهرا حسینی":"Zahra Hosseini","امیر صادقی":"Amir Sadeghi",
+"کویر":"Desert","ستاره و آرامش":"Stars and calm","باغ":"Garden","رنگ و عطر":"Colour and scent",
+"دموی این کامپوننت.":"Demo of this component.","دموی این پریمیتیو.":"Demo of this primitive.",
+"جدول داده آیتم رجیستری ندارد؛ از table ساخته می‌شود.":
+"Data table has no registry item; it is built from table.",
+"توست با آیتم sonner نصب می‌شود.":"Toast installs with the sonner item.",
+"با npm یا رجیستری shadcn نصب می‌شود؛ دستورش در خروجی نصب است.":
+"Installs via npm or the shadcn registry; its command is in the install export.",
+"کد کامل شد؛ در حال بررسی…":"Code complete; verifying…",
+"نوار وضعیت":"Status bar","مینی‌مپ":"Minimap","خط‌کش":"Ruler","ترتیب فهرست":"List order",
+"تازه‌ترین":"Newest","قدیمی‌ترین":"Oldest","الفبایی":"Alphabetical",
+"جهت‌دارها هم فوکوس را می‌برند هم انتخاب را عوض می‌کنند.":
+"Arrow keys move focus and change selection.",
+"سبزی‌ها":"Vegetables","هویج":"Carrot","خیار":"Cucumber",
+"عکس لود نشد؛ جایگزین (حروف اول یا آیکن) نشان داده می‌شود.":
+"The photo did not load; the fallback (initials or icon) shows instead.",
+"در حال انجام":"In progress","مدت نامعلوم؛ نوار حرکت می‌کند.":
+"Unknown duration; the bar keeps moving.",
+"رمزت را اینجا عوض کن؛ بعد از تغییر از بقیه‌ی دستگاه‌ها خارج می‌شوی.":
+"Change your password here; afterwards you are signed out on other devices.",
+"انتخاب کن کدام اعلان‌ها برایت بیاید.":"Choose which notifications reach you.",
+"ایمیل معتبر وارد کن؛ مثل name@example.com":"Enter a valid email, like name@example.com",
+"ثبت شد ✓":"Submitted ✓","تأیید شد ✓":"Confirmed ✓",
+"تأیید شد؛ برای برگشت روی ریل بزن.":"Confirmed; tap the track to go back.",
+"وسط راه رها شد؛ فنر برش گرداند.":"Released midway; the spring brought it back.",
+"جلوه‌ی کامل؛ برای حالت سبک بزن / Full effects":"Full effects; tap for lite mode",
+"کامپوننت‌های انتخابی":"Selected components",
+"خروجی React کامپوننت واقعی":"React export imports the real",
+"است؛ دستور نصب و ایمپورت‌ها بالای کد می‌آیند.":
+"component; the install command and imports sit at the top of the code.",
+"موتور شیشه داخل خروجی (لنز واقعی WebGL2، حدود ۱۴۰KB؛ خاموش = شیشه‌ی CSS)":
+"Glass engine inside the export (real WebGL2 lens, about 140KB; off = CSS glass)",
+"حساب نداری؟ ثبت‌نام کن":"No account? Sign up","نام و عکس کاربر":"User name and photo",
+});
 const EN_PATTERNS=[
  [/^(\d+) کامپوننت و (\d+) بلاک$/,"$1 components and $2 blocks"],
  [/^(\d+) کامپوننت از (.+)$/,"$1 components from $2"],
@@ -2489,15 +3008,36 @@ const EN_PATTERNS=[
  [/^(\d+) برچسب روی این ورودی$/,"$1 tags on this entry"],
  [/^پریست (\d+)$/,"Preset $1"],
  [/^صفحه (\d+)$/,"Screen $1"],
+ [/^پیام شماره‌ی (\d+) در این گفتگو$/,"Message $1 in this conversation"],
+ [/^سؤال (\d+) از (\d+)$/,"Question $1 of $2"],
+ [/^(\d+) از (\d+) /,"$1 of $2 "],
+ [/^٪(\d+) انجام شده$/,"$1% complete"],
+ [/^پیشرفت (\d+) درصد$/,"Progress $1 percent"],
+ [/^گیج بازیابی (\d+) از (\d+)، هدف (\d+)$/,"Recovery gauge $1 of $2, target $3"],
+ [/^ردیاب (\d+) روز گذشته$/,"Tracker, last $1 days"],
+ [/^هیت‌مپ مشارکت (\d+) هفته$/,"Contribution heatmap, $1 weeks"],
+ [/^ورودی (\d+) (\S+)$/,"Entry — $1 $2"],
+ [/^هر شب ساعت (.+)$/,"Every night at $1"],
+ [/^یادآوری ساعت (.+) می‌رسد\.$/,"The reminder arrives at $1."],
+ [/^فردا ساعت (\d+)$/,"Tomorrow at $1:00"],
+ [/^امروز: (.+)$/,"Today: $1"],
+ [/^انتخاب: (.+)$/,"Selected: $1"],
+ [/^روز (\d+) از (\d+)$/,"Day $1 of $2"],
+ [/^سال (\d+) از (\d+)$/,"Year $1 of $2"],
+ [/^حفظ‌شده (\d+)%$/,"Kept $1%"],
+ [/^از (\d+)$/,"of $1"],
+ [/^(\d+) روز پیش$/,"$1 days ago"],
+ [/^گزینه‌ی (\d+) از سه$/,"Option $1 of three"],
 ];
 const faDigitsToLatin=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  .replace(/٫/g,".").replace(/٬/g,",");
 const EN_KEYS=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length);
 const EN_KEY_RES=new Map();
 function enKeyRe(key){
   let re=EN_KEY_RES.get(key);
   if(!re){const esc=key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-    re=new RegExp("(?<![\\u0600-\\u06FF\\u200c])"+esc+"(?![\\u0600-\\u06FF\\u200c])","g");
+    re=new RegExp("(?<![\\u0600-\\u06FF])"+esc+"(?![\\u0600-\\u06FF])","g");
     EN_KEY_RES.set(key,re)}
   re.lastIndex=0;return re;
 }
@@ -2517,7 +3057,8 @@ function trText(s){
   }
   core=core.replace(/٪/g,"%").replace(/،/g,",").replace(/؛/g,";")
     .replace(/«/g,"“").replace(/»/g,"”").replace(/؟/g,"?")
-    .replace(/\u200c/g,"").replace(/\s+([,.;:!?])/g,"$1");
+    .replace(/\u200c/g,"").replace(/\s+([,.;:!?])/g,"$1")
+    .replace(/\s{2,}/g," ").trim();
   return lead+core+trail;
 }
 const enName=c=>{
@@ -2533,66 +3074,91 @@ const compDesc=c=>isEn()
 /* --- DOM translation with exact restore --- */
 const origText=new Map(),origAttr=new Map();
 let translating=false;
-const I18N_SKIP="pre,code,textarea,.dev-example,#view-builder .frame,#view-builder .pv-name,"+
+const I18N_SKIP="script,style,pre,code,textarea,.dev-example,#view-builder .frame,#view-builder .pv-name,"+
   "#view-builder .nav-badge,[data-b='screen'],.preset-row .nm,.lang-switch,"+
   "[data-b='add'][data-type^='x']";
 function i18nSkip(el){return !el||!el.closest||!!el.closest(I18N_SKIP)}
+const FA_RE=/[\u0600-\u06FF]/;
+function trAttr(el,attr){
+  const v=el.getAttribute&&el.getAttribute(attr);
+  if(!v||!FA_RE.test(v))return;
+  let rec=origAttr.get(el);if(!rec){rec={};origAttr.set(el,rec)}
+  /* never overwrite the stored original with our own translation */
+  if(rec[attr]!==undefined&&v===trText(rec[attr]))return;
+  if(rec[attr]!==v)rec[attr]=v;
+  const out=trText(v);if(out!==v)el.setAttribute(attr,out);
+}
+function trInputValue(el){
+  if(!el||el.tagName!=="INPUT")return;
+  const t=(el.getAttribute("type")||"text").toLowerCase();
+  if(!["text","search","email","tel","url",""].includes(t))return;
+  const v=el.value;
+  if(!v||!FA_RE.test(v))return;
+  let rec=origAttr.get(el);if(!rec){rec={};origAttr.set(el,rec)}
+  if(rec.__value!==undefined&&v===trText(rec.__value))return;
+  rec.__value=v;
+  const out=trText(v);if(out!==v)el.value=out;
+}
 function translateNode(node){
   if(!isEn()||!node)return;
   if(node.nodeType===3){
     if(i18nSkip(node.parentElement))return;
     const cur=node.nodeValue;
-    if(!/[\u0600-\u06FF]/.test(cur))return;
-    if(origText.get(node)!==cur)origText.set(node,cur);
+    if(!FA_RE.test(cur))return;
+    const prev=origText.get(node);
+    if(prev!==undefined&&cur===trText(prev))return;
+    if(prev!==cur)origText.set(node,cur);
     const out=trText(cur);
     if(out!==cur)node.nodeValue=out;
     return;
   }
   if(node.nodeType!==1)return;
-  if(node.tagName==="TEXTAREA"){
-    const v=node.getAttribute("placeholder");
-    if(v&&/[\u0600-\u06FF]/.test(v)){
-      let rec=origAttr.get(node);if(!rec){rec={};origAttr.set(node,rec)}
-      if(rec.placeholder!==v)rec.placeholder=v;
-      const out=trText(v);if(out!==v)node.setAttribute("placeholder",out);
-    }return}
+  if(node.tagName==="TEXTAREA"){trAttr(node,"placeholder");return}
   if(i18nSkip(node))return;
-  for(const attr of["placeholder","aria-label","title","alt"]){
-    const v=node.getAttribute&&node.getAttribute(attr);
-    if(v&&/[\u0600-\u06FF]/.test(v)){
-      let rec=origAttr.get(node);if(!rec){rec={};origAttr.set(node,rec)}
-      if(rec[attr]!==v)rec[attr]=v;
-      const out=trText(v);if(out!==v)node.setAttribute(attr,out);
-    }
-  }
+  for(const attr of["placeholder","aria-label","title","alt","aria-valuetext"])trAttr(node,attr);
+  trInputValue(node);
   if(node.dataset&&node.dataset.epr!==undefined)node.dir="ltr";
   const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
   const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
   texts.forEach(translateNode);
-  node.querySelectorAll&&node.querySelectorAll("[placeholder],[aria-label],[title],[alt],[data-epr]")
-    .forEach(el=>{if(el.tagName==="TEXTAREA"){translateNode(el);return}
+  node.querySelectorAll&&node.querySelectorAll("[placeholder],[aria-label],[title],[alt],[aria-valuetext],[data-epr],input")
+    .forEach(el=>{if(el.tagName==="TEXTAREA"){trAttr(el,"placeholder");return}
       if(i18nSkip(el))return;
       if(el.dataset&&el.dataset.epr!==undefined)el.dir="ltr";
-      for(const attr of["placeholder","aria-label","title","alt"]){
-        const v=el.getAttribute(attr);
-        if(v&&/[\u0600-\u06FF]/.test(v)){
-          let rec=origAttr.get(el);if(!rec){rec={};origAttr.set(el,rec)}
-          if(rec[attr]!==v)rec[attr]=v;
-          const out=trText(v);if(out!==v)el.setAttribute(attr,out);
-        }}});
+      for(const attr of["placeholder","aria-label","title","alt","aria-valuetext"])trAttr(el,attr);
+      trInputValue(el)});
 }
 function translateDOM(root){
   if(!isEn())return;
   translating=true;
   try{translateNode(root||document.body)}finally{translating=false}
 }
+/* Persian mode: component/gauge layout never flips to RTL — it keeps
+   the original LTR layout and only the Persian text inside a component
+   or gauge is centre-aligned (tagged here, styled in CSS). */
+const FA_CENTER_SCOPE=".tile .demo,.stage-demo,.gauge-grid,.easy-ctl,#preview .canvas,.sheet .stage-demo";
+function tagFaCenter(root){
+  if(isEn()||!root||root.nodeType!==1)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const texts=[];while(walker.nextNode())texts.push(walker.currentNode);
+  for(const n of texts){
+    if(!FA_RE.test(n.nodeValue))continue;
+    const p=n.parentElement;
+    if(!p||/^(INPUT|TEXTAREA|SELECT|OPTION|SCRIPT|STYLE|PRE|CODE)$/.test(p.tagName))continue;
+    if(p.closest(FA_CENTER_SCOPE))p.classList.add("fa-center");
+  }
+  root.querySelectorAll&&root.querySelectorAll("input[placeholder]").forEach(el=>{
+    if(FA_RE.test(el.getAttribute("placeholder")||"")&&el.closest(FA_CENTER_SCOPE))
+      el.classList.add("fa-center")});
+}
 function restoreDOM(){
   translating=true;
   try{
     origText.forEach((v,node)=>{if(node.isConnected)node.nodeValue=v});
     origAttr.forEach((rec,el)=>{if(el.isConnected)
-      for(const[k,v]of Object.entries(rec))el.setAttribute(k,v)});
-    document.querySelectorAll("[data-epr]").forEach(el=>el.dir="rtl");
+      for(const[k,v]of Object.entries(rec)){
+        if(k==="__value")el.value=v;else el.setAttribute(k,v)}});
+    document.querySelectorAll("[data-epr]").forEach(el=>el.dir="ltr");
   }finally{translating=false}
   origText.clear();origAttr.clear();
 }
@@ -2600,31 +3166,36 @@ let i18nObserver=null;
 function startI18nObserver(){
   if(i18nObserver||typeof MutationObserver==="undefined")return;
   i18nObserver=new MutationObserver(muts=>{
-    if(translating||!isEn())return;
+    if(translating)return;
     translating=true;
     try{for(const m of muts){
-      if(m.type==="characterData")translateNode(m.target);
-      else if(m.type==="attributes")translateNode(m.target);
-      else m.addedNodes.forEach(n=>translateNode(n));
+      if(isEn()){
+        if(m.type==="characterData")translateNode(m.target);
+        else if(m.type==="attributes")translateNode(m.target);
+        else m.addedNodes.forEach(n=>translateNode(n));
+      }else{
+        if(m.type==="characterData")tagFaCenter(m.target.parentElement);
+        else m.addedNodes.forEach(n=>{if(n.nodeType===1)tagFaCenter(n)});
+      }
     }}finally{translating=false}
   });
   i18nObserver.observe(document.body,{childList:true,subtree:true,characterData:true,
-    attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]});
+    attributes:true,attributeFilter:["placeholder","aria-label","title","alt","aria-valuetext"]});
 }
 function applyLanguage(lang,opts={}){
   LANG=lang==="en"?"en":"fa";
   try{localStorage.setItem("glass-studio-lang",LANG)}catch{}
   document.documentElement.lang=LANG;
-  document.documentElement.dir=isEn()?"ltr":"rtl";
+  document.documentElement.dir="ltr"; /* layout never flips; only text language changes */
   document.title=isEn()?"Glass Studio — UI design tool":"ابزار طراحی UI با glasscn";
   if(document.body)document.body.dataset.lang=LANG;
   document.querySelectorAll("[data-lang-btn]").forEach(b=>
     b.setAttribute("aria-pressed",String(b.dataset.langBtn===LANG)));
   if(typeof S!=="undefined"&&S){
     S.lang=LANG;
-    if(opts.fromToggle){S.canvasDir=isEn()?"ltr":"rtl";S.shadcnDir=isEn()?"ltr":"rtl"}
+    if(opts.fromToggle){S.canvasDir="ltr";S.shadcnDir="ltr"}
   }
-  if(!opts.rerender){if(isEn())translateDOM(document.body);return}
+  if(!opts.rerender){if(isEn())translateDOM(document.body);else tagFaCenter(document.body);return}
   if(!isEn())restoreDOM();
   /* rebuild generated subtrees from source strings, then translate */
   try{
@@ -2645,7 +3216,7 @@ function applyLanguage(lang,opts={}){
     const pvW=$("#pv-width");
     if(pvW)pvW.textContent=S.canvasWide?"عرض گوشی":"عرض دسکتاپ";
   }catch(e){console.error(e)}
-  if(isEn())translateDOM(document.body);
+  if(isEn())translateDOM(document.body);else tagFaCenter(document.body);
   requestAnimationFrame(()=>{positionNavPucks();
     if(typeof positionPucks==="function")positionPucks($("#view-"+currentView))});
   try{Persistence.saveDraft(S)}catch{}
@@ -2654,8 +3225,8 @@ document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-lang-btn]");
   if(!b||b.dataset.langBtn===LANG)return;
   applyLanguage(b.dataset.langBtn,{rerender:true,fromToggle:true});
-  toast(isEn()?"Language: English — layout is now left-to-right"
-    :"زبان: فارسی — چیدمان راست‌به‌چپ شد");
+  toast(isEn()?"Language: English"
+    :"زبان: فارسی — چیدمان همان چپ‌به‌راست می‌ماند");
 });
 
 const faNum=n=>Number(n).toLocaleString(isEn()?"en-US":"fa-IR",{maximumFractionDigits:2});
@@ -3211,13 +3782,13 @@ function freshState(){return{
   material:"frosted",shape:"round",motion:"spring",density:"default",type:"default",font:"vazirmatn",
   ease:MOTIONS.spring.ease,headingCase:"none",numeric:"tabular-nums",
   light:defaultTokens("light"),dark:defaultTokens("dark"),
-  backdrop:"aurora",canvasWide:false,canvasDir:"rtl",
+  backdrop:"aurora",canvasWide:false,canvasDir:"ltr",
   selected:"button",install:["button","card","dock","segmented-control","switch"],
   variant:"prominent",compSize:"md",compDisabled:false,compLabel:"",
   optics:true,followLight:false,reducedMotion:false,reduceTransparency:false,reduceHighlights:false,showBorders:false,
   scopePalette:"ocean",scopeScheme:"light",scopeShape:"sharp",
   codeTab:"css",fullCss:false,pm:"pnpm",
-  designSystem:"glasscn",compGauges:{},shadcnBase:"radix",shadcnStyle:"nova",shadcnDir:"rtl",lang:"fa",
+  designSystem:"glasscn",compGauges:{},shadcnBase:"radix",shadcnStyle:"nova",shadcnDir:"ltr",lang:"en",
 }}
 let S=freshState();
 const T=()=>S[S.scheme];
@@ -6172,7 +6743,7 @@ const rxGauges=slug=>{
   };
   return rich[slug]||base;
 };
-const rxWrap=inner=>`<div class="rx" dir="rtl">${inner}</div>`;
+const rxWrap=inner=>`<div class="rx" dir="ltr">${inner}</div>`;
 const rxBtn=(t,cls="",attrs="")=>`<button type="button" class="rx-btn live ${cls}" ${attrs}>${t}</button>`;
 const rxMenuItems=(kind="plain")=>{
   const tick=on=>`<span class="tick">${on?icon("check",13):""}</span>`;
@@ -6830,7 +7401,7 @@ function eprPickerHtml(opts={}){
   return `<div class="epr" data-epr data-epr-id="${id}" data-epr-slug="${slug}"
     data-epr-cat="faces" data-epr-tone="${escHtml(v.skinTone)}" data-theme="${escHtml(v.theme)}"
     ${opts.builderIndex!==undefined?`data-epr-builder="${opts.builderIndex}"`:""}${style}
-    dir="${isEn()?"ltr":"rtl"}" aria-label="انتخابگر ایموجی">
+    dir="ltr" aria-label="انتخابگر ایموجی">
     ${reactions?eprBarHtml(true):""}
     <div class="epr-full" data-epr-full ${reactions?"hidden":""}>
       <div class="epr-tools">
@@ -6871,7 +7442,7 @@ function eprRenderGrid(root){
     const glyph=eprGlyph(en,tone);
     return `<button type="button" role="gridcell" data-epr-pick="${escHtml(glyph)}"
       data-epr-name="${escHtml(en[1].split(" ")[0])}" data-epr-en="${escHtml(en[2])}"
-      aria-label="${escHtml(en[1])}" title="${escHtml(en[1])} · ${escHtml(en[2])}"
+      aria-label="${escHtml(isEn()?en[2]:en[1])}" title="${escHtml(isEn()?en[2]:en[1]+" · "+en[2])}"
       tabindex="${i===0?0:-1}">${glyph}</button>`}).join("")
     :`<div class="epr-empty">${emptyFa}</div>`;
   const label=root.querySelector("[data-epr-cat-label]");
@@ -6970,7 +7541,7 @@ document.addEventListener("focusin",e=>{
 });
 function eprDemo(slug,{big,variant,disabled}){
   if(!big)return `<div class="epr epr-tile" data-epr data-epr-slug="${slug}"
-    data-theme="${escHtml(eprVals(slug).theme)}" dir="rtl" aria-label="انتخابگر ایموجی">
+    data-theme="${escHtml(eprVals(slug).theme)}" dir="ltr" aria-label="انتخابگر ایموجی">
     ${eprBarHtml(false)}</div>`;
   const html=eprPickerHtml({slug,variant});
   const id=/data-epr-id="([^"]+)"/.exec(html)[1];
