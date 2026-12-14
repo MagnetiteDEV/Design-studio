@@ -1793,13 +1793,16 @@ html.lg-webgl .lq-lens[data-lensing="1"]{-webkit-backdrop-filter:none;backdrop-f
   .lg-canvas{display:none}
 }
 
-#view-builder .box{display:grid;gap:12px;align-items:start}
+#view-builder .box{display:grid;gap:12px;align-items:start;justify-items:stretch}
 #view-builder .box.row{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #view-builder .box.grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
 #view-builder .box:not(.live){padding:6px;min-height:44px;border:1px dashed #8886;border-radius:10px}
 #view-builder .node>.box{pointer-events:auto}
-#view-builder .node,#view-builder .box>*{min-width:0}
-#view-builder .box .field{width:100%;box-sizing:border-box}
+#view-builder .node,#view-builder .box>*{min-width:0;width:100%;box-sizing:border-box}
+#view-builder .box .btn,#view-builder .box .field,#view-builder .box .card,
+#view-builder .box .row,#view-builder .box .pv-emoji-wrap{width:100%;box-sizing:border-box}
+#view-builder .tabs,#dock{scrollbar-width:none}
+#view-builder .tabs::-webkit-scrollbar,#dock::-webkit-scrollbar{display:none}
 </style>
 
 </head>
