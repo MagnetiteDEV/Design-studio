@@ -1083,6 +1083,311 @@ html.lq-refract .lq-lens[data-lensing="1"]{
   .lq *,.lq *::before,.lq *::after{transition:none!important;animation:none!important}}
 body.reduced-motion .lq *{transition:none!important;animation:none!important}
 .lq-switch[aria-checked="true"] .tracker{transform:translateX(calc(var(--comp-height,38px) - var(--comp-width,64px)))}
+/* ---------- grouped catalog menu (shadcn docs pattern, simplified) ---------- */
+.cat-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:30px;align-items:start}
+.cat-side{position:sticky;top:92px;max-height:calc(100dvh - 124px);overflow:auto;
+  padding:6px 2px 18px;scrollbar-width:thin}
+.cat-side .side-all{width:100%;text-align:start;min-height:38px;padding:7px 12px;border-radius:9px;
+  font-weight:800;font-size:14px;color:var(--chrome-text)}
+.cat-side .side-all[aria-pressed="true"]{background:color-mix(in oklab,var(--chrome-text) 8%,transparent)}
+.side-group{margin-top:16px}
+.side-group>button{width:100%;display:flex;align-items:center;gap:6px;text-align:start;
+  min-height:34px;padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--chrome-muted)}
+.side-group>button .n{margin-inline-start:auto;font-weight:600;font-size:11.5px}
+.side-group>button .chev{transition:transform .25s}
+.side-group.closed>button .chev{transform:rotate(90deg) scaleX(-1)}
+.side-group.closed .side-items{display:none}
+.side-items{display:flex;flex-direction:column}
+.side-items button{display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+  min-height:36px;padding:6px 12px;border-radius:9px;font-size:13.5px;color:var(--chrome-muted)}
+.side-items button:hover{color:var(--chrome-text);
+  background:color-mix(in oklab,var(--chrome-text) 5%,transparent)}
+.side-items button[aria-current="true"]{color:var(--chrome-text);font-weight:800;
+  background:color-mix(in oklab,var(--chrome-text) 9%,transparent)}
+.side-items button .en{margin-inline-start:auto;font-family:"JetBrains Mono",monospace;
+  font-size:10px;direction:ltr;opacity:.65}
+.searchbox .kbd-hint{flex:none;display:inline-flex;gap:3px;align-items:center}
+@media(min-width:1000px){#group-chips{display:none}}
+@media(max-width:999px){
+  .cat-layout{grid-template-columns:minmax(0,1fr)}
+  .cat-side{display:none}
+}
+/* architecture choices (shadcn only, plain Persian) */
+.arch-panel{margin-top:18px;border:1px solid var(--chrome-line);border-radius:18px;
+  background:var(--chrome-panel);padding:16px 18px;max-width:920px}
+.arch-panel h3{margin:0 0 4px;font-size:15.5px;font-weight:900}
+.arch-panel .arch-lead{margin:0 0 12px;color:var(--chrome-muted);font-size:13px;line-height:1.8}
+.arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.arch-grid{grid-template-columns:1fr}}
+.arch-choice .t{font-weight:800;font-size:13.5px;margin-bottom:2px}
+.arch-choice .d{color:var(--chrome-muted);font-size:12px;line-height:1.7;margin-bottom:8px}
+.arch-choice .opts{display:flex;gap:6px;flex-wrap:wrap}
+.arch-choice .opts button{min-height:40px;padding:6px 14px;border-radius:99px;font-size:13px;
+  font-weight:700;color:var(--chrome-muted);background:var(--chrome-panel2);
+  border:1px solid var(--chrome-line)}
+.arch-choice .opts button[aria-pressed="true"]{background:var(--chrome-text);
+  color:var(--chrome-bg);border-color:transparent;font-weight:800}
+.arch-panel .arch-docs{margin-top:12px;font-size:12.5px;color:var(--chrome-muted)}
+.arch-panel .arch-docs a{color:var(--chrome-accent);font-weight:700}
+.src-badge.c{background:color-mix(in oklab,var(--chrome-text) 88%,transparent);
+  color:var(--chrome-bg);border-color:transparent}
+.tile[data-system="shadcn"]{background:var(--chrome-panel2);border-radius:16px;
+  box-shadow:0 1px 3px rgba(20,22,40,.07)}
+.tile[data-system="shadcn"]:hover{transform:none;border-color:color-mix(in oklab,var(--chrome-text) 28%,transparent)}
+/* ---------- shadcn/ui pack: flat, clean, palette-driven (MIT) ---------- */
+.sh{--sh-radius:10px;--sh-pad:16px;--sh-gap:10px;--sh-h:40px;
+  --sh-bg:color-mix(in oklab,var(--glass-tint) 96%,transparent);
+  --sh-fg:var(--glass-label);--sh-muted:var(--glass-label-secondary);
+  --sh-line:color-mix(in oklab,var(--glass-label) 15%,transparent);
+  --sh-soft:color-mix(in oklab,var(--glass-label) 6%,transparent);
+  color:var(--sh-fg);font-size:14px;line-height:1.65;max-width:100%;
+  filter:hue-rotate(var(--comp-hue,0deg))}
+body[data-sh-style="vega"] .sh{--sh-radius:8px;--sh-pad:14px;--sh-h:38px}
+body[data-sh-style="new-york"] .sh{--sh-radius:6px;--sh-pad:12px;--sh-gap:8px;--sh-h:36px}
+.sh *{box-sizing:border-box}
+.sh-col{display:flex;flex-direction:column;gap:var(--sh-gap);width:min(420px,100%)}
+.sh-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh-center{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.sh-muted{color:var(--sh-muted);font-size:13px;line-height:1.75}
+.sh-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:var(--comp-height,var(--sh-h));padding:7px var(--comp-pad-x,16px);
+  border-radius:var(--comp-radius,var(--sh-radius));font-weight:600;font-size:14px;
+  background:var(--primary);color:var(--primary-foreground,#fff);border:1px solid transparent;
+  transition:background .15s,opacity .15s;white-space:nowrap}
+.sh-btn:hover{opacity:.9}.sh-btn:active{transform:translateY(1px)}
+.sh-btn[disabled]{opacity:.5;pointer-events:none}
+.sh-btn.secondary{background:var(--sh-soft);color:var(--sh-fg)}
+.sh-btn.outline{background:var(--sh-bg);color:var(--sh-fg);border-color:var(--sh-line)}
+.sh-btn.ghost{background:transparent;color:var(--sh-fg)}
+.sh-btn.ghost:hover,.sh-btn.secondary:hover{background:color-mix(in oklab,var(--glass-label) 11%,transparent);opacity:1}
+.sh-btn.destructive{background:var(--destructive);color:#fff}
+.sh-btn.link{background:none;color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.sh-btn.sm{min-height:34px;padding:5px 12px;font-size:13px}
+.sh-btn.lg{min-height:46px;padding:9px 22px;font-size:15px}
+.sh-btn.icon{width:var(--sh-h);padding:0}
+.sh-card{background:var(--sh-bg);border:1px solid var(--sh-line);
+  border-radius:calc(var(--comp-radius,var(--sh-radius)) + 4px);padding:var(--comp-pad,var(--sh-pad));
+  box-shadow:0 1px 3px rgba(20,22,40,.06);text-align:start;width:min(420px,100%)}
+.sh-card h4{margin:0 0 4px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.sh-card p{margin:0;color:var(--sh-muted);font-size:13.5px;line-height:1.75}
+.sh-input{width:100%;min-height:var(--comp-height,var(--sh-h));padding:8px 12px;
+  border-radius:var(--comp-radius,var(--sh-radius));border:1px solid var(--sh-line);
+  background:var(--sh-bg);color:var(--sh-fg);font-size:14px;outline:none}
+.sh-input::placeholder{color:var(--glass-label-tertiary)}
+.sh-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 26%,transparent)}
+.sh-input[aria-invalid="true"]{border-color:var(--destructive)}
+textarea.sh-input{min-height:84px;resize:vertical}
+select.sh-input{appearance:none}
+.sh-label{font-size:13.5px;font-weight:600;display:block;margin-bottom:6px}
+.sh-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;font-size:12px;
+  font-weight:600;border-radius:99px;background:var(--primary);color:var(--primary-foreground,#fff);
+  border:1px solid transparent}
+.sh-badge.secondary{background:var(--sh-soft);color:var(--sh-fg)}
+.sh-badge.outline{background:transparent;color:var(--sh-fg);border-color:var(--sh-line)}
+.sh-badge.destructive{background:var(--destructive);color:#fff}
+.sh-sep{border:none;border-top:1px solid var(--sh-line);margin:10px 0;width:100%}
+.sh-sep.v{border-top:none;border-inline-start:1px solid var(--sh-line);width:0;height:22px;margin:0 4px}
+.sh-avatar{width:var(--comp-size,40px);height:var(--comp-size,40px);border-radius:50%;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+  background:var(--sh-soft);color:var(--sh-fg);border:1px solid var(--sh-line);overflow:hidden}
+.sh-switch{position:relative;width:46px;height:26px;border-radius:99px;flex:none;padding:0;
+  background:color-mix(in oklab,var(--glass-label) 22%,transparent);transition:background .18s}
+.sh-switch i{position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .18s}
+.sh-switch[aria-checked="true"]{background:var(--primary)}
+.sh-switch[aria-checked="true"] i{transform:translateX(-20px)}
+[dir="ltr"] .sh-switch[aria-checked="true"] i{transform:translateX(20px)}
+.sh-check{width:20px;height:20px;border-radius:5px;flex:none;display:inline-flex;align-items:center;
+  justify-content:center;border:1.5px solid color-mix(in oklab,var(--glass-label) 38%,transparent);
+  color:#fff;padding:0;transition:background .15s}
+.sh-check[aria-checked="true"]{background:var(--primary);border-color:var(--primary)}
+.sh-radio{width:20px;height:20px;border-radius:50%;flex:none;display:inline-flex;align-items:center;
+  justify-content:center;border:1.5px solid color-mix(in oklab,var(--glass-label) 38%,transparent);padding:0}
+.sh-radio i{width:10px;height:10px;border-radius:50%;background:var(--primary);opacity:0;transition:opacity .15s}
+.sh-radio[aria-checked="true"]{border-color:var(--primary)}
+.sh-radio[aria-checked="true"] i{opacity:1}
+.sh-tabs{display:inline-flex;gap:2px;padding:3px;border-radius:calc(var(--sh-radius) + 2px);
+  background:var(--sh-soft);max-width:100%;flex-wrap:wrap}
+.sh-tabs button{min-height:34px;padding:5px 14px;border-radius:var(--sh-radius);
+  font-weight:600;font-size:13.5px;color:var(--sh-muted)}
+.sh-tabs button[aria-selected="true"]{background:var(--sh-bg);color:var(--sh-fg);
+  box-shadow:0 1px 3px rgba(20,22,40,.14)}
+.sh-progress{height:var(--comp-height,8px);border-radius:99px;overflow:hidden;width:min(340px,100%);
+  background:color-mix(in oklab,var(--glass-label) 14%,transparent)}
+.sh-progress i{display:block;height:100%;border-radius:99px;background:var(--primary);
+  transition:width .45s ease}
+.sh-skel{border-radius:8px;background:color-mix(in oklab,var(--glass-label) 11%,transparent);
+  animation:shpulse 1.6s ease-in-out infinite}
+@keyframes shpulse{50%{opacity:.45}}
+.sh-spinner{width:24px;height:24px;border-radius:50%;flex:none;
+  border:2.5px solid color-mix(in oklab,var(--glass-label) 18%,transparent);
+  border-top-color:var(--sh-fg);animation:spin .75s linear infinite}
+.sh-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  padding:0 6px;border-radius:6px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;
+  background:var(--sh-soft);border:1px solid var(--sh-line);color:var(--sh-muted);direction:ltr}
+.sh-alert{display:flex;gap:11px;padding:var(--sh-pad);border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);text-align:start;width:min(420px,100%)}
+.sh-alert.destructive{color:var(--destructive);border-color:color-mix(in oklab,var(--destructive) 45%,transparent)}
+.sh-alert b{display:block;font-size:14px;margin-bottom:2px}
+.sh-alert p{margin:0;font-size:13px;color:var(--sh-muted);line-height:1.7}
+.sh-alert.destructive p{color:color-mix(in oklab,var(--destructive) 78%,transparent)}
+.sh-menu{min-width:220px;max-width:100%;padding:5px;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);
+  box-shadow:0 10px 30px rgba(20,22,40,.14);text-align:start;animation:shpop .16s ease}
+@keyframes shpop{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.sh-menu button,.sh-menu .mi{display:flex;width:100%;align-items:center;gap:9px;min-height:38px;
+  padding:7px 10px;border-radius:7px;font-size:13.5px;color:var(--sh-fg);text-align:start}
+.sh-menu button:hover{background:var(--sh-soft)}
+.sh-menu .danger{color:var(--destructive)}
+.sh-menu .sub{margin-inline-start:auto;color:var(--glass-label-tertiary);font-size:12px}
+.sh-menu .head{padding:7px 10px 3px;font-size:12px;font-weight:700;color:var(--sh-muted)}
+.sh-popwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(420px,100%)}
+.sh-scrim{position:relative;width:min(420px,100%);min-height:210px;border-radius:16px;overflow:hidden;
+  background:color-mix(in oklab,#0b0c14 42%,transparent);display:flex;align-items:center;
+  justify-content:center;padding:16px;animation:shfade .18s ease}
+@keyframes shfade{from{opacity:0}}
+.sh-dialog{width:min(340px,100%);background:var(--sh-bg);border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 6px);padding:20px;text-align:start;
+  box-shadow:0 22px 50px rgba(10,12,30,.28);animation:shrise .22s ease}
+@keyframes shrise{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.sh-dialog h4{margin:0 0 6px;font-size:16.5px;font-weight:700}
+.sh-dialog p{margin:0 0 16px;color:var(--sh-muted);font-size:13.5px;line-height:1.75}
+.sh-tablewrap{width:min(460px,100%);overflow:hidden;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg)}
+.sh-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sh-table th{text-align:start;font-weight:600;color:var(--sh-muted);font-size:12.5px;
+  padding:10px 12px;border-bottom:1px solid var(--sh-line);white-space:nowrap}
+.sh-table td{padding:10px 12px;border-bottom:1px solid color-mix(in oklab,var(--glass-label) 8%,transparent)}
+.sh-table tr:last-child td{border-bottom:none}
+.sh-table tbody tr:hover td{background:var(--sh-soft)}
+.sh-cal{width:min(320px,100%);background:var(--sh-bg);border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 4px);padding:14px}
+.sh-cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.sh-cal .dow{font-size:11.5px;font-weight:600;color:var(--sh-muted);min-height:28px;
+  display:flex;align-items:center;justify-content:center}
+.sh-cal button.day{min-height:38px;border-radius:var(--sh-radius);font-size:13.5px;color:var(--sh-fg)}
+.sh-cal button.day:hover{background:var(--sh-soft)}
+.sh-cal button.day.today{border:1px solid var(--sh-line);font-weight:700}
+.sh-cal button.day[aria-selected="true"]{background:var(--primary);color:var(--primary-foreground,#fff);font-weight:700}
+.sh-cal button.day.dim{opacity:.38}
+.sh-otp{display:flex;gap:8px;direction:ltr}
+.sh-otp input{width:46px;height:54px;text-align:center;font-size:20px;font-weight:700;
+  border:1px solid var(--sh-line);border-radius:var(--sh-radius);background:var(--sh-bg);
+  color:var(--sh-fg);outline:none}
+.sh-otp input:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 26%,transparent)}
+.sh-command{width:min(440px,100%);background:var(--sh-bg);border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 6px);box-shadow:0 22px 50px rgba(10,12,30,.22);overflow:hidden;text-align:start}
+.sh-command .search{display:flex;align-items:center;gap:9px;padding:12px 14px;
+  border-bottom:1px solid var(--sh-line);color:var(--sh-muted)}
+.sh-command .search input{flex:1;min-width:0;border:none;outline:none;background:none;
+  color:var(--sh-fg);font-size:14.5px}
+.sh-command .list{padding:6px;max-height:250px;overflow:auto}
+.sh-carousel{width:min(420px,100%);text-align:center}
+.sh-carousel .view{overflow:hidden;border-radius:calc(var(--sh-radius) + 6px);
+  border:1px solid var(--sh-line);background:var(--sh-bg)}
+.sh-carousel .track{display:flex;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.sh-carousel .slide{flex:0 0 100%;min-height:168px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;padding:20px}
+.sh-carousel .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.sh-carousel .dots button{width:8px;height:8px;border-radius:99px;padding:0;
+  background:color-mix(in oklab,var(--glass-label) 26%,transparent);transition:width .3s,background .3s}
+.sh-carousel .dots button[aria-selected="true"]{width:24px;background:var(--primary)}
+.sh-sidebar{display:flex;width:min(440px,100%);min-height:230px;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 6px);overflow:hidden;background:var(--sh-bg);text-align:start}
+.sh-sidebar aside{width:var(--comp-width,168px);flex:none;border-inline-end:1px solid var(--sh-line);
+  padding:12px 8px;background:color-mix(in oklab,var(--glass-label) 3.5%,transparent);
+  transition:width .3s ease;overflow:hidden}
+.sh-sidebar.collapsed aside{width:58px}
+.sh-sidebar aside button{display:flex;align-items:center;gap:9px;width:100%;min-height:38px;
+  padding:7px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--sh-muted);white-space:nowrap}
+.sh-sidebar aside button[aria-current="true"]{background:var(--sh-soft);color:var(--sh-fg)}
+.sh-sidebar main{flex:1;min-width:0;padding:16px}
+.sh-bubble{max-width:82%;padding:9px 14px;border-radius:18px;font-size:13.5px;line-height:1.75;
+  background:var(--sh-soft);color:var(--sh-fg);width:fit-content}
+.sh-bubble.me{background:var(--primary);color:var(--primary-foreground,#fff);
+  margin-inline-start:auto;border-end-end-radius:6px}
+.sh-bubble.them{border-end-start-radius:6px}
+.sh-code{width:min(460px,100%);background:#0c0d12;color:#d7e3f4;border-radius:calc(var(--sh-radius) + 4px);
+  overflow:hidden;text-align:left;direction:ltr}
+.sh-code .head{display:flex;align-items:center;gap:8px;padding:8px 12px;
+  border-bottom:1px solid rgba(255,255,255,.12);font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.sh-code pre{margin:0;padding:14px;overflow:auto;font-family:"JetBrains Mono",monospace;
+  font-size:12px;line-height:1.7;white-space:pre}
+.sh-empty{width:min(420px,100%);border:1.5px dashed var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 6px);padding:28px 20px;text-align:center}
+.sh-item{display:flex;align-items:center;gap:12px;width:min(420px,100%);padding:12px 14px;
+  border:1px solid var(--sh-line);border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);text-align:start}
+.sh-item .grow{flex:1;min-width:0}
+.sh-scroll{width:min(380px,100%);height:190px;overflow-y:auto;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);padding:6px 14px;text-align:start}
+.sh-resize{display:flex;width:min(440px,100%);min-height:170px;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 4px);overflow:hidden;background:var(--sh-bg);text-align:start}
+.sh-resize .pane{padding:16px;min-width:0}
+.sh-resize .handle{width:14px;flex:none;cursor:col-resize;display:flex;align-items:center;
+  justify-content:center;background:var(--sh-soft);touch-action:none}
+.sh-resize .handle i{width:4px;height:34px;border-radius:99px;
+  background:color-mix(in oklab,var(--glass-label) 32%,transparent)}
+.sh-acc{width:min(420px,100%);text-align:start}
+.sh-acc .item{border-bottom:1px solid var(--sh-line)}
+.sh-acc .head{width:100%;display:flex;align-items:center;gap:8px;min-height:50px;
+  padding:12px 2px;font-weight:600;font-size:14.5px;color:var(--sh-fg);text-align:start}
+.sh-acc .head .chev{margin-inline-start:auto;color:var(--sh-muted);transition:transform .25s}
+.sh-acc .item[data-open="1"] .head .chev{transform:rotate(180deg)}
+.sh-acc .body{overflow:hidden;max-height:0;transition:max-height .32s ease}
+.sh-acc .body p{margin:0;padding:0 2px 14px;color:var(--sh-muted);font-size:13.5px;line-height:1.8}
+.sh-crumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13.5px;color:var(--sh-muted)}
+.sh-crumb button{color:var(--sh-muted);font-weight:600;padding:4px 2px}
+.sh-crumb button:hover{color:var(--sh-fg)}
+.sh-crumb [aria-current="page"]{color:var(--sh-fg);font-weight:700}
+.sh-page{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.sh-page button{min-width:38px;min-height:38px;padding:6px 10px;border-radius:var(--sh-radius);
+  font-weight:600;font-size:13.5px;color:var(--sh-muted)}
+.sh-page button:hover{background:var(--sh-soft);color:var(--sh-fg)}
+.sh-page button[aria-current="page"]{border:1px solid var(--sh-line);color:var(--sh-fg);background:var(--sh-bg)}
+.sh-group{display:inline-flex;max-width:100%;flex-wrap:wrap}
+.sh-group>*{border-radius:0!important;margin-inline-start:-1px}
+.sh-group>*:first-child{border-start-start-radius:var(--sh-radius)!important;
+  border-end-start-radius:var(--sh-radius)!important;margin-inline-start:0}
+.sh-group>*:last-child{border-start-end-radius:var(--sh-radius)!important;
+  border-end-end-radius:var(--sh-radius)!important}
+.sh-inputgroup{display:flex;align-items:stretch;width:min(400px,100%)}
+.sh-inputgroup .addon{display:flex;align-items:center;gap:6px;padding:0 12px;flex:none;
+  border:1px solid var(--sh-line);background:var(--sh-soft);color:var(--sh-muted);font-size:13px;
+  border-start-start-radius:var(--sh-radius);border-end-start-radius:var(--sh-radius)}
+.sh-inputgroup .sh-input{border-start-start-radius:0;border-end-start-radius:0}
+.sh-toggle{min-height:var(--sh-h);padding:7px 14px;border-radius:var(--sh-radius);
+  font-weight:600;font-size:13.5px;color:var(--sh-muted);border:1px solid transparent}
+.sh-toggle:hover{background:var(--sh-soft);color:var(--sh-fg)}
+.sh-toggle[aria-pressed="true"]{background:var(--sh-soft);color:var(--sh-fg);border-color:var(--sh-line)}
+.sh-slider{width:min(340px,100%);accent-color:var(--primary);height:36px;cursor:pointer}
+.sh-toastbox{position:relative;width:min(420px,100%);min-height:170px;border:1px solid var(--sh-line);
+  border-radius:calc(var(--sh-radius) + 6px);background:color-mix(in oklab,var(--glass-label) 3.5%,transparent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:hidden}
+.sh-toast{position:absolute;bottom:14px;inset-inline:14px;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);
+  border:1px solid var(--sh-line);box-shadow:0 14px 36px rgba(10,12,30,.2);font-size:13.5px;
+  font-weight:600;text-align:start;animation:shrise .25s ease}
+.sh-tip{position:relative}
+.sh-tip .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);
+  padding:6px 11px;border-radius:7px;background:var(--chrome-text);color:var(--chrome-bg);
+  font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;z-index:4}
+.sh-tip:hover .tip,.sh-tip:focus-visible .tip,.sh-tip[data-open="1"] .tip{
+  opacity:1;transform:translate(-50%,0)}
+.sh-chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:16px 6px 0;
+  border-bottom:1px solid var(--sh-line);width:min(420px,100%)}
+.sh-chart i{flex:1;border-radius:6px 6px 0 0;background:var(--chart-1);min-height:8px;
+  transition:height .5s ease}
+.sh-trace{width:min(440px,100%);text-align:start;font-size:13px}
+.sh-trace .row{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px}
+.sh-trace .row:hover{background:var(--sh-soft)}
+.sh-trace .bar{height:8px;border-radius:99px;background:var(--chart-2)}
+.sh-marker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;
+  background:color-mix(in oklab,var(--warning) 22%,transparent);font-size:12.5px;font-weight:700}
+.sh-attach{display:flex;align-items:center;gap:11px;width:min(400px,100%);padding:11px 13px;
+  border:1px solid var(--sh-line);border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);text-align:start}
+@media(prefers-reduced-motion:reduce){.sh *,.sh *::before,.sh *::after{animation:none!important;transition:none!important}}
+body.reduced-motion .sh *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -1103,6 +1408,8 @@ body.reduced-motion .lq *{transition:none!important;animation:none!important}
      Copyright (c) 2026 Bilal Abdullah Gürşen
    Liquid UI — vwakesahu/liquid-components @ b24a4ad
      Copyright (c) 2026 Vivek Sahu
+   shadcn/ui — shadcn-ui/ui @ c666d3c (MIT)
+     Copyright (c) 2023 shadcn
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -1679,7 +1986,7 @@ function freshState(){return{
   optics:true,followLight:false,reducedMotion:false,reduceTransparency:false,reduceHighlights:false,showBorders:false,
   scopePalette:"ocean",scopeScheme:"light",scopeShape:"sharp",
   codeTab:"css",fullCss:false,pm:"pnpm",
-  designSystem:"glasscn",compGauges:{},
+  designSystem:"glasscn",compGauges:{},shadcnBase:"radix",shadcnStyle:"nova",shadcnDir:"rtl",
 }}
 let S=freshState();
 const T=()=>S[S.scheme];
@@ -1694,6 +2001,8 @@ function sanitizeState(st){
   const pick=(k,list)=>{if(list.includes(st[k]))out[k]=st[k]};
   const ids=a=>a.map(x=>x[0]);
   pick("designSystem",Registry.list("designSystems").map(x=>x.id));
+  pick("shadcnBase",["radix","base","aria"]);pick("shadcnStyle",["nova","vega","new-york"]);
+  pick("shadcnDir",["rtl","ltr"]);
   pick("scheme",["light","dark"]);pick("scopeScheme",["light","dark"]);
   pick("palette",["system",...ids(PALETTES)]);pick("scopePalette",ids(PALETTES));
   pick("harmony",Object.keys(HARMONIES));
@@ -1757,7 +2066,7 @@ const a11yPrefs=()=>Object.fromEntries(A11Y_KEYS.map(k=>[k,S[k]]));
 function applyLook(look){
   const keep={...a11yPrefs(),selected:S.selected,install:S.install,variant:S.variant,compSize:S.compSize,
     compLabel:S.compLabel,compDisabled:S.compDisabled,codeTab:S.codeTab,pm:S.pm,
-    designSystem:S.designSystem,compGauges:S.compGauges};
+    designSystem:S.designSystem,compGauges:S.compGauges,shadcnBase:S.shadcnBase,shadcnStyle:S.shadcnStyle,shadcnDir:S.shadcnDir};
   Store.replace({...freshState(),...keep},"look");
   S.scheme=look.scheme;S.palette=look.palette;S.material=look.material;S.shape=look.shape;
   S.motion=look.motion;S.density=look.density;S.backdrop=look.backdrop;S.look=look.id;
@@ -1884,7 +2193,7 @@ function activateDesignSystem(id){
   /* generated subtrees rebuild from the new system definition */
   catalogBuilt=false;settingsBuilt=false;codeBuilt=false;
   const clear=sel=>{const el=$(sel);if(el)el.innerHTML=""};
-  clear("#cat-list");clear("#group-chips");clear("#settings-body");clear("#code-body");
+  clear("#cat-list");clear("#group-chips");clear("#cat-side");clear("#arch-panel");clear("#settings-body");clear("#code-body");
   renderEasy();renderDesignSystemSwitcher();updateCatalogCount();
   if(currentView==="components")ensureCatalog();
   if(currentView==="code")ensureCode();
@@ -2278,6 +2587,7 @@ function applyVars(){
   if(S.showBorders)setVar(root,"--glass-border-opacity","100%");
   if(!S.optics)setVar(root,"--glass-refraction","0px");
   document.body.classList.toggle("reduced-motion",S.reducedMotion);
+  document.body.dataset.shStyle=S.shadcnStyle||"nova";
   /* forced-scope demo card */
   const scope=$("#scope-demo");
   if(scope){const keep={hue:S.hue,chroma:S.chroma};
@@ -3821,11 +4131,697 @@ registerHarvestPack(LQ_SYSTEMS[0],LG_CATALOG,LG_DEMOS,
   slug=>slug,slug=>"https://liquidglass.onemorethink.dev/docs/"+slug);
 registerHarvestPack(LQ_SYSTEMS[1],LU_CATALOG,LU_DEMOS,
   slug=>"liquid-"+slug,slug=>"https://liquidcomponents.xyz/docs/components/"+slug);
+/* ================================================================
+   shadcn/ui pack — fourth design system (MIT).
+   Source: https://github.com/shadcn-ui/ui
+   commit c666d3cf934de461faf5ebfb24717cf06ab3bbd5
+   Copyright (c) 2023 shadcn — MIT License.
+   Docs: https://ui.shadcn.com/docs/components
+   React/Tailwind/Radix translated to vanilla CSS/JS; no source
+   copied. Flat clean look driven by the current palette tokens.
+   Verified 2026-12-14: docs live under /docs/components/{radix,
+   base,aria}/<name>; registry items under
+   /r/styles/{radix,base,aria}-{nova,vega,lyra,maia,mira,luma}/
+   <name>.json (62/66 names), legacy /r/styles/{new-york,default}/
+   also answers. data-table, date-picker and typography are
+   docs-only compositions (no registry item); toast installs as
+   the "sonner" item. Bare names install via the project config:
+   shadcn@latest add button.
+   ================================================================ */
+const SH_BASES={
+  radix:{fa:"استاندارد",en:"Radix",docs:"https://ui.shadcn.com/docs/components/radix/",
+    d:"همان پایه‌ی همیشگی shadcn؛ اگر مطمئن نیستی همین را نگه دار."},
+  base:{fa:"سبک",en:"Base UI",docs:"https://ui.shadcn.com/docs/components/base/",
+    d:"پایه‌ی تازه‌تر و سبک‌تر؛ رفتار همان است، وابستگی کمتر."},
+  aria:{fa:"دسترس‌پذیر",en:"React Aria",docs:"https://ui.shadcn.com/docs/components/aria/",
+    d:"برای کیبورد و صفحه‌خوان قوی‌ترین گزینه است."},
+};
+const SH_STYLES={
+  nova:{fa:"نوا (تازه)",d:"گوشه‌های نرم‌تر و فاصله‌ی راحت‌تر؛ پیش‌فرض تازه‌ی shadcn."},
+  vega:{fa:"وگا",d:"کمی جمع‌وجورتر و کلاسیک‌تر از نوا."},
+  "new-york":{fa:"نیویورک (کلاسیک)",d:"سبک قدیمی: گوشه‌ی تیزتر و چگالی فشرده‌تر."},
+};
+const shBase=()=>SH_BASES[S.shadcnBase]||SH_BASES.radix;
+const shDocsUrl=slug=>shBase().docs+slug;
+const shStyleId=()=>S.shadcnStyle==="new-york"?"new-york"
+  :(S.shadcnBase||"radix")+"-"+(S.shadcnStyle||"nova");
+registerDesignSystem({
+  id:"shadcn",nameFa:"shadcn/ui",nameEn:"shadcn/ui",
+  descriptionFa:"کامپوننت‌های تخت و تمیز shadcn/ui با منوی گروهی مستنداتش؛ پایه‌ی رفتار (Radix / Base UI / React Aria) و سبک (نوا / وگا / نیویورک) با سه انتخاب ساده عوض می‌شود. منبع: shadcn-ui/ui (MIT، © 2023 shadcn).",
+  sourceLabel:"shadcn/ui",badgeClass:"c",
+  docs:"https://ui.shadcn.com/docs/components",repo:"https://github.com/shadcn-ui/ui",
+  author:"shadcn (shadcn-ui/ui)",
+  groups:{forms:"فرم‌ها",display:"نمایش",navigation:"ناوبری",overlays:"پنجره و منو",
+    data:"داده و نمودار",chat:"چت و هوش مصنوعی",blocks:"بلاک‌ها"},
+  tokens:TOKEN_SCHEMA,tokenGroups:SET_GROUPS,themeGauges:THEME_GAUGES,
+  presets:{looks:LOOKS,palettes:PALETTES,materials:MATERIALS,shapes:SHAPES,motions:MOTIONS,
+    densities:DENSITIES,types:TYPES,fonts:FONTS,harmonies:HARMONIES,backdrops:BACKDROPS},
+});
+/* [slug, نام فارسی, گروه منو, توضیح ساده, گونه‌ها] */
+const SH_CATALOG=[
+["button","دکمه","forms","دکمه‌ی اصلی فرم و صفحه؛ شش گونه از پررنگ تا لینک.",["default","secondary","outline","ghost","destructive","link"]],
+["button-group","گروه دکمه","forms","چند دکمه‌ی چسبیده با گوشه‌های مشترک.",["joined","outline"]],
+["input","ورودی متن","forms","فیلد تک‌خطی تمیز با حلقه‌ی فوکوس.",["default","invalid","disabled"]],
+["input-group","گروه ورودی","forms","ورودی با پیشوند، واحد یا دکمه‌ی کنارش.",["addon","button"]],
+["input-otp","کد یک‌بارمصرف","forms","خانه‌های جدا برای کد پیامکی؛ خودکار جلو می‌رود.",["boxes","separated"]],
+["textarea","متن چندخطی","forms","ناحیه‌ی متن بلند برای پیام و توضیح.",["default","disabled"]],
+["label","برچسب","forms","برچسب دسترس‌پذیر بالای کنترل‌ها.",["default"]],
+["field","فیلد کامل","forms","برچسب، کنترل، راهنما و خطا در یک بسته.",["default","invalid"]],
+["checkbox","چک‌باکس","forms","باکس تیک‌خور برای انتخاب چندتایی.",["checked","unchecked"]],
+["radio-group","گروه رادیویی","forms","انتخاب یکی از چند گزینه با دایره.",["default","cards"]],
+["switch","سوییچ","forms","روشن/خاموش فوری، مثل تنظیمات گوشی.",["on","off"]],
+["slider","اسلایدر","forms","کشیدن برای انتخاب عدد در یک بازه.",["default","range"]],
+["select","سلکت","forms","فهرست کشویی سفارشی و تمیز.",["default","groups"]],
+["native-select","سلکت بومی","forms","سلکت خود مرورگر؛ ساده و مطمئن روی موبایل.",["default"]],
+["combobox","کامبوباکس","forms","سلکت قابل جستجو؛ تایپ کن، انتخاب کن.",["default","multi"]],
+["calendar","تقویم","forms","تقویم ماهانه برای انتخاب روز.",["single","range"]],
+["date-picker","انتخاب تاریخ","forms","دکمه‌ی تاریخ که تقویم را باز می‌کند.",["single","range"]],
+["toggle","تاگل","forms","دکمه‌ی دوحالته، مثل بولد در ویرایشگر.",["pressed","plain"]],
+["toggle-group","گروه تاگل","forms","چند تاگل کنار هم؛ یکی یا چندتا فعال.",["single","multiple"]],
+["questionnaire","پرسشنامه","forms","سؤال‌به‌سؤال با نوار پیشرفت؛ برای فرم‌های بلند.",["steps","single"]],
+["accordion","آکاردئون","display","ردیف‌های بازشونده برای سؤال‌های پرتکرار.",["single","multiple"]],
+["alert","هشدار","display","پیام مهم داخل صفحه؛ معمولی یا خطرناک.",["default","destructive"]],
+["aspect-ratio","نسبت تصویر","display","قاب با نسبت ثابت برای عکس و ویدیو.",["16/9","1/1","4/3"]],
+["avatar","آواتار","display","عکس یا حروف اول کاربر، تکی یا گروهی.",["initials","group"]],
+["badge","نشان","display","برچسب کوچک وضعیت یا دسته.",["default","secondary","outline","destructive"]],
+["card","کارت","display","جعبه‌ی محتوا با سربرگ و فوتر.",["default","form"]],
+["collapsible","جمع‌شونده","display","نمایش و پنهان‌کردن یک تکه محتوا.",["closed","open"]],
+["empty","حالت خالی","display","وقتی چیزی نیست: آیکن، متن و دکمه‌ی شروع.",["default","outline"]],
+["item","آیتم فهرست","display","ردیف مدیا، عنوان، توضیح و اکشن.",["default","outline"]],
+["kbd","کلید میانبر","display","نمایش کلیدهای صفحه‌کلید مثل ⌘K.",["single","combo"]],
+["marker","نشانگر متن","display","برجسته‌کردن تکه‌ای از متن یا وضعیت.",["highlight","status"]],
+["progress","نوار پیشرفت","display","چقدر از کار انجام شده.",["default"]],
+["scroll-area","ناحیه‌ی اسکرول","display","اسکرول تمیز با دستگیره‌ی ظریف.",["vertical"]],
+["separator","جداکننده","display","خط باریک بین بخش‌ها.",["horizontal","vertical"]],
+["skeleton","اسکلتون لودینگ","display","جای‌نگهدار خاکستری تا محتوا برسد.",["card","list"]],
+["spinner","اسپینر","display","نشانگر چرخان «در حال بارگذاری».",["default","button"]],
+["typography","تایپوگرافی","display","تیتر، متن، نقل‌قول و کد با مقیاس آماده.",["default"]],
+["resizable","پنل قابل تغییر اندازه","display","دو پنل با دستگیره‌ی کشیدنی وسطشان.",["horizontal"]],
+["direction","جهت متن","display","راست‌به‌چپ یا چپ‌به‌راست برای کل زیر‌درخت.",["rtl","ltr"]],
+["breadcrumb","مسیر راهنما","navigation","نشان می‌دهد کجای سایت هستی.",["default"]],
+["navigation-menu","منوی ناوبری","navigation","منوی بالای سایت با پنل بازشونده.",["default"]],
+["menubar","نوار منو","navigation","منوهای برنامه‌ای مثل فایل و ویرایش.",["default"]],
+["pagination","صفحه‌بندی","navigation","رفتن بین صفحه‌های فهرست بلند.",["default"]],
+["sidebar","سایدبار","navigation","منوی کناری برنامه؛ جمع‌شونده هم می‌شود.",["expanded","collapsed"]],
+["tabs","تب‌ها","navigation","چند بخش در یک قاب، با تب عوض می‌شوند.",["default"]],
+["alert-dialog","دیالوگ هشدار","overlays","تأیید کارهای برگشت‌ناپذیر، مثل حذف.",["destructive","plain"]],
+["command","پالت فرمان","overlays","جستجوی سریع فرمان‌ها با ⌘K.",["dialog","inline"]],
+["context-menu","منوی راست‌کلیک","overlays","منویی که با راست‌کلیک باز می‌شود.",["default"]],
+["dialog","دیالوگ","overlays","پنجره‌ی وسط صفحه برای یک کار کوتاه.",["form","plain"]],
+["drawer","دراور","overlays","شیت پایینی موبایل با دستگیره.",["bottom"]],
+["dropdown-menu","منوی کشویی","overlays","منوی اکشن‌های یک دکمه.",["default","checkbox"]],
+["hover-card","کارت هاور","overlays","پیش‌نمایش کوچک هنگام نگه‌داشتن اشاره‌گر.",["default"]],
+["popover","پاپ‌اور","overlays","پنل شناور چسبیده به دکمه.",["form","plain"]],
+["sheet","شیت کناری","overlays","پنل از لبه‌ی صفحه برای جزئیات و فرم.",["side","bottom"]],
+["toast","توست","overlays","پیام کوتاه گوشه‌ی صفحه که خودش می‌رود.",["default","action"]],
+["tooltip","تول‌تیپ","overlays","توضیح یک‌خطی هنگام هاور و فوکوس.",["default"]],
+["chart","نمودار","data","نمودار میله‌ای و خطی با رنگ‌های تم.",["bar","line"]],
+["table","جدول","data","جدول ساده و خوانا برای داده‌ها.",["default"]],
+["data-table","جدول داده","data","جدول کامل: جستجو، مرتب‌سازی و انتخاب ردیف.",["search","selection"]],
+["carousel","کاروسل","data","اسلایدهای پشت سر هم با دکمه و نقطه.",["default"]],
+["attachment","پیوست","chat","فایل پیوست پیام با حجم و حذف.",["file","image"]],
+["bubble","حباب پیام","chat","حباب گفتگو؛ من و طرف مقابل.",["me","them"]],
+["message","پیام","chat","پیام کامل با آواتار، نام و زمان.",["default","group"]],
+["message-scroller","اسکرول پیام‌ها","chat","فهرست پیام با پرش به اول و آخر.",["default"]],
+["code-block","بلوک کد","chat","کد با سربرگ فایل و دکمه‌ی کپی.",["default"]],
+["trace","ردیابی اجرا","chat","مراحل اجرای عامل هوش مصنوعی با زمان هر گام.",["default"]],
+];
+const shGauges=slug=>{
+  const base=[gaugeSlider("radius","گردی گوشه‌ها","گوشه‌های این کامپوننت چقدر گرد باشند.",0,24,1,"px","--comp-radius",10,radiusWord),
+    gaugeSlider("pad","فاصله‌ی داخلی","محتوا چقدر از لبه‌ها فاصله داشته باشد.",8,32,1,"px","--comp-pad",16),
+    gaugeHue()];
+  const rich={
+    button:[gaugeSlider("radius","گردی گوشه‌ها","از مربع تا کپسول.",0,28,1,"px","--comp-radius",10,radiusWord),
+      gaugeSlider("height","ارتفاع دکمه","برای لمس راحت‌تر بلندترش کن.",32,56,1,"px","--comp-height",40),
+      gaugeSlider("padX","فاصله‌ی داخلی","متن دکمه چقدر از لبه‌ها فاصله داشته باشد.",8,36,1,"px","--comp-pad-x",16),gaugeHue()],
+    input:[gaugeSlider("radius","گردی گوشه‌ها","",0,24,1,"px","--comp-radius",10,radiusWord),
+      gaugeSlider("height","ارتفاع فیلد","",34,58,1,"px","--comp-height",40),gaugeHue()],
+    calendar:[gaugeSlider("radius","گردی خانه‌ها","خانه‌ی روز چقدر گرد باشد.",0,20,1,"px","--comp-radius",10,radiusWord),gaugeHue()],
+    "data-table":[dataGauge("rows","تعداد ردیف‌ها","",2,6,4,""),...base],
+    carousel:[dataGauge("slides","تعداد اسلایدها","",2,6,4,""),...base],
+    sidebar:[gaugeSlider("width","پهنای سایدبار","",120,230,2,"px","--comp-width",168),...base],
+    "input-otp":[dataGauge("length","تعداد خانه‌ها","",4,8,6,""),...base],
+    questionnaire:[dataGauge("steps","تعداد سؤال‌ها","",2,5,3,""),...base],
+    progress:[dataGauge("value","مقدار پیشرفت","",0,100,64),...base],
+    chart:[dataGauge("value","بلندی بلندترین میله","",30,100,82),...base],
+    slider:[dataGauge("value","مقدار اسلایدر","",0,100,62),...base],
+    avatar:[gaugeSlider("size","اندازه‌ی آواتار","",28,64,1,"px","--comp-size",40),gaugeHue()],
+    message:[gaugeSlider("pad","فاصله‌ی داخلی","",8,28,1,"px","--comp-pad",14),gaugeHue()],
+    bubble:[gaugeSlider("radius","گردی حباب","",6,28,1,"px","--comp-radius",18,radiusWord),gaugeHue()],
+  };
+  return rich[slug]||base;
+};
+const shWrap=(inner,extra="")=>`<div class="sh" dir="${S.shadcnDir==="ltr"?"ltr":"rtl"}" ${extra}>${inner}</div>`;
+const shBtn=(t,cls="default",attrs="")=>`<button type="button" class="sh-btn live ${cls==="default"?"":cls}" ${attrs}>${t}</button>`;
+const shMenuItems=(danger=true)=>`
+  <button type="button" class="live" data-sh="menu-item">${icon("user",16)} پروفایل <span class="sub">⇧⌘P</span></button>
+  <button type="button" class="live" data-sh="menu-item">${icon("gear",16)} تنظیمات <span class="sub">⌘,</span></button>
+  <button type="button" class="live" data-sh="menu-item">${icon("star",16)} نشان‌کردن</button>
+  <hr class="sh-sep" style="margin:5px 8px">
+  ${danger?`<button type="button" class="live danger" data-sh="menu-item">${icon("trash",16)} حذف <span class="sub">⌫</span></button>`:""}`;
+function shCalendar(sel=14){
+  const dow=["ش","ی","د","س","چ","پ","ج"];
+  let cells=dow.map(d=>`<span class="dow">${d}</span>`).join("");
+  for(let i=1;i<=30;i++)
+    cells+=`<button type="button" class="day live ${i===14?"today":""} ${i<3?"dim":""}"
+      data-sh="cal-day" aria-selected="${i===sel}">${faNum(i)}</button>`;
+  return `<div class="sh-cal"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <b>آذر ۱۴۰۵</b><span class="sh-muted" data-sh-cal-label>انتخاب: ${faNum(sel)} آذر</span></div>
+    <div class="grid">${cells}</div></div>`;
+}
+function shDemo(slug,{big,variant,label,disabled}){
+  const v=variant,lbl=label||null,dis=disabled?"disabled":"";
+  const W=big?"min(460px,100%)":"min(400px,100%)";
+  switch(slug){
+  case "button":return shWrap(`<div class="sh-center">
+    ${shBtn(lbl||"دکمه‌ی اصلی",v,dis)}
+    ${big?shBtn("ثانویه","secondary")+shBtn("خطی","outline")+shBtn("شبح","ghost"):""}
+    </div>${big?`<div class="sh-center" style="margin-top:10px">${shBtn("کوچک","default",'style="min-height:34px;padding:5px 12px;font-size:13px"')}${shBtn("حذف","destructive")}${shBtn("لینک","link")}</div>`:""}`);
+  case "button-group":return shWrap(`<div class="sh-center"><div class="sh-group" role="group" aria-label="گروه دکمه">
+    ${["برش","کپی","چسباندن"].map((t,i)=>shBtn(t,v==="outline"?"outline":"secondary",`data-sh="group-btn" aria-pressed="${i===0}"`)).join("")}
+    </div></div>`);
+  case "input":return shWrap(`<div style="width:${W}"><label class="sh-label" for="">ایمیل</label>
+    <input class="sh-input live" type="email" dir="ltr" style="text-align:left" placeholder="you@example.com"
+      aria-label="ایمیل" ${v==="invalid"?'aria-invalid="true" value="ایمیل ناقص"':""} ${v==="disabled"||dis?"disabled":""}>
+    ${v==="invalid"?`<p class="sh-muted" style="color:var(--destructive);margin:6px 0 0">ایمیل درست نیست.</p>`:""}</div>`);
+  case "input-group":return shWrap(`<div class="sh-inputgroup"><span class="addon">${icon("search",16)} جستجو</span>
+    <input class="sh-input live" placeholder="دنبال چی می‌گردی؟" aria-label="جستجو">
+    ${v==="button"?shBtn("برو","default",'style="border-start-start-radius:0;border-end-start-radius:0"'):""}</div>`);
+  case "input-otp":{const n=compVal("sh-input-otp","length",6);
+    return shWrap(`<div class="sh-col" style="align-items:center;width:auto">
+    <div class="sh-otp" data-sh-otp>${Array.from({length:n},(_,i)=>
+      `<input class="live" inputmode="numeric" maxlength="1" aria-label="رقم ${faNum(i+1)}" value="${i<2?faNum(i+4):""}">`).join("")}</div>
+    <span class="sh-muted" data-sh-otp-status>کد را وارد کن؛ خانه‌ها خودکار جلو می‌روند.</span></div>`)}
+  case "textarea":return shWrap(`<div style="width:${W}"><label class="sh-label">پیام تو</label>
+    <textarea class="sh-input live" placeholder="هرچی دوست داری بنویس…" aria-label="پیام" ${v==="disabled"||dis?"disabled":""}></textarea></div>`);
+  case "label":return shWrap(`<div style="width:${W}"><label class="sh-label">${lbl||"نام کاربری"}</label>
+    <input class="sh-input live" placeholder="مثلاً magnetite" aria-label="نام کاربری"></div>`);
+  case "field":return shWrap(`<div style="width:${W}"><label class="sh-label">رمز عبور</label>
+    <input class="sh-input live" type="password" value="12345678" aria-label="رمز عبور" ${v==="invalid"?'aria-invalid="true"':""}>
+    <p class="sh-muted" style="margin:6px 0 0;${v==="invalid"?"color:var(--destructive)":""}">
+    ${v==="invalid"?"رمز خیلی کوتاه است؛ دست‌کم ۱۲ نویسه.":"دست‌کم ۱۲ نویسه با عدد و نشانه."}</p></div>`);
+  case "checkbox":return shWrap(`<div class="sh-col" style="width:auto">
+    ${[["خبرنامه‌ی هفتگی",v==="checked"],["پیشنهادهای شخصی",false]].map(([t,on])=>
+    `<label class="sh-row" style="cursor:pointer"><button type="button" class="sh-check live" role="checkbox"
+      aria-checked="${on}" data-sh="check" aria-label="${t}">${on?icon("check",13):""}</button>
+      <span style="font-weight:600">${t}</span></label>`).join("")}</div>`);
+  case "radio-group":return shWrap(`<div class="sh-col" role="radiogroup" aria-label="روش ارسال" style="width:${W}">
+    ${[["ارسال عادی","۳ تا ۵ روز کاری"],["ارسال فوری","فردا می‌رسد"]].map(([t,d],i)=>
+    v==="cards"?`<button type="button" class="sh-item live" data-sh="radio-card" role="radio" aria-checked="${i===0}" style="width:100%">
+      <span class="sh-radio" aria-hidden="true"><i></i></span>
+      <span class="grow"><b style="display:block">${t}</b><span class="sh-muted">${d}</span></span></button>`
+    :`<label class="sh-row" style="cursor:pointer"><button type="button" class="sh-radio live" role="radio"
+      aria-checked="${i===0}" data-sh="radio" aria-label="${t}"><i></i></button>
+      <span><b style="display:block">${t}</b><span class="sh-muted">${d}</span></span></label>`).join("")}</div>`);
+  case "switch":return shWrap(`<div class="sh-col" style="width:${W}">
+    ${[["حالت شب","خودکار با غروب",v==="on"],["یادآوری‌ها","فقط مهم‌ها",false]].map(([t,d,on])=>
+    `<div class="sh-row" style="justify-content:space-between"><span><b style="display:block">${t}</b>
+      <span class="sh-muted">${d}</span></span>
+      <button type="button" class="sh-switch live" role="switch" aria-checked="${on}" data-sh="switch" aria-label="${t}"><i></i></button></div>`).join("")}</div>`);
+  case "slider":{const val=compVal("sh-slider","value",62);
+    return shWrap(`<div style="width:${W}"><div class="sh-row" style="justify-content:space-between">
+    <label class="sh-label" style="margin:0">حجم صدا</label><b data-sh-slider-val>${faNum(val)}٪</b></div>
+    <input type="range" class="sh-slider live" min="0" max="100" value="${val}" data-sh-input="slider" aria-label="حجم صدا" style="width:100%"></div>`)}
+  case "select":case "combobox":return shWrap(`<div class="sh-popwrap" style="align-items:stretch">
+    <button type="button" class="sh-input live" data-sh="panel" aria-haspopup="listbox"
+      style="display:flex;align-items:center;justify-content:space-between;text-align:start">
+      <span data-sh-pick-label>تهران</span><span class="chev" style="transform:rotate(90deg) scaleX(-1)">${icon("chev",15)}</span></button>
+    <div class="sh-menu" data-sh-panel hidden role="listbox" style="width:100%">
+      ${slug==="combobox"?`<div style="padding:6px"><input class="sh-input live" placeholder="جستجوی شهر…" data-sh-input="combo" aria-label="جستجوی شهر"></div>`:""}
+      ${["تهران","مشهد","اصفهان","شیراز","تبریز"].map(c=>
+      `<button type="button" class="live" data-sh="pick" role="option">${c}</button>`).join("")}
+    </div></div>`);
+  case "native-select":return shWrap(`<div style="width:${W}"><label class="sh-label">کشور</label>
+    <select class="sh-input live" aria-label="کشور"><option>ایران</option><option>ایتالیا</option>
+    <option>آلمان</option><option>هلند</option></select></div>`);
+  case "calendar":return shWrap(`<div class="sh-center">${shCalendar()}</div>`);
+  case "date-picker":return shWrap(`<div class="sh-popwrap">
+    ${shBtn(icon("cal",16)+" ۱۴ آذر ۱۴۰۵","outline",'data-sh="panel"')}
+    <div data-sh-panel hidden>${shCalendar()}</div></div>`);
+  case "toggle":return shWrap(`<div class="sh-center">
+    ${["B","I","U"].map((t,i)=>`<button type="button" class="sh-toggle live" data-sh="toggle"
+      aria-pressed="${v==="pressed"&&i===0}" style="font-weight:900;${i===1?"font-style:italic":""}">${t}</button>`).join("")}
+    </div>`);
+  case "toggle-group":return shWrap(`<div class="sh-center"><div class="sh-group" role="group" aria-label="چینش متن">
+    ${["راست","وسط","چپ"].map((t,i)=>`<button type="button" class="sh-toggle live" data-sh="toggle-group"
+      data-multi="${v==="multiple"}" aria-pressed="${i===0}" style="border:1px solid var(--sh-line)">${t}</button>`).join("")}
+    </div></div>`);
+  case "questionnaire":{const steps=Math.min(compVal("sh-questionnaire","steps",3),5);
+    const qs=[["هدفت از یادگیری چیه؟",["سفر","کار","سرگرمی"]],["روزی چقدر وقت داری؟",["۱۰ دقیقه","۳۰ دقیقه","یک ساعت"]],
+      ["سطحت الان چقدره؟",["تازه‌کار","متوسط","پیشرفته"]],["کدوم مهارت مهم‌تره؟",["مکالمه","خواندن","نوشتن"]],
+      ["یادآوری روزانه می‌خوای؟",["آره","نه","فقط آخر هفته"]]].slice(0,steps);
+    return shWrap(`<div class="sh-card" data-sh-quest>
+    <div class="sh-row" style="justify-content:space-between"><span class="sh-muted" data-sh-quest-step>سؤال ۱ از ${faNum(steps)}</span>
+    <span class="sh-badge secondary">پرسشنامه</span></div>
+    <div class="sh-progress" style="width:100%;margin:10px 0 16px"><i data-sh-quest-bar style="width:${100/steps}%"></i></div>
+    ${qs.map(([q,opts],i)=>`<div data-sh-quest-panel ${i?"hidden":""}>
+      <h4>${q}</h4><div class="sh-col" style="margin-top:12px;width:100%">
+      ${opts.map(o=>`<button type="button" class="sh-item live" data-sh="quest-opt" style="width:100%">${o}</button>`).join("")}
+      </div></div>`).join("")}
+    <div data-sh-quest-done hidden><h4>تمام شد!</h4><p>بر اساس جواب‌هایت برنامه‌ات آماده است.</p>
+      <div style="margin-top:12px">${shBtn("از اول","outline",'data-sh="quest-reset"')}</div></div>
+    </div>`)}
+  case "accordion":return shWrap(`<div class="sh-acc">
+    ${[["ارسال چقدر طول می‌کشد؟","معمولاً ۳ تا ۵ روز کاری؛ ارسال فوری فردا می‌رسد."],
+       ["امکان برگشت هست؟","تا ۳۰ روز، بدون قید و شرط."],
+       ["پرداخت قسطی دارید؟","بله، در چهار قسط بدون بهره."]].map(([q,a],i)=>
+    `<div class="item" data-open="${i===0?1:0}"><button type="button" class="head live" data-sh="acc"
+      aria-expanded="${i===0}">${q}<span class="chev">${icon("chev",16)}</span></button>
+      <div class="body" style="max-height:${i===0?"90px":"0"}"><p>${a}</p></div></div>`).join("")}</div>`);
+  case "alert":return shWrap(`<div class="sh-alert ${v==="destructive"?"destructive":""}">
+    ${icon(v==="destructive"?"warn":"info",19)}<div><b>${v==="destructive"?"خطا در پرداخت":"به‌روزرسانی آماده است"}</b>
+    <p>${v==="destructive"?"کارتت رد شد؛ روش دیگری امتحان کن.":"نسخه‌ی تازه را نصب کن تا قابلیت‌های جدید بیایند."}</p></div></div>`);
+  case "aspect-ratio":return shWrap(`<div style="width:${W}">
+    <div style="aspect-ratio:${v.replace("/","/")};border-radius:calc(var(--sh-radius) + 4px);overflow:hidden;position:relative">
+    ${SCENE.replace('class="scene"','style="position:absolute;inset:0;width:100%;height:100%"')}</div>
+    <p class="sh-muted" style="margin:8px 0 0;text-align:center">نسبت ${v}</p></div>`);
+  case "avatar":return shWrap(`<div class="sh-center">
+    ${v==="group"?["م","س","ر","+"].map((t,i)=>`<span class="sh-avatar" style="margin-inline-start:${i?-12:0}px;background:var(--chart-${i+1});color:#fff;border:2px solid var(--sh-bg)">${t}</span>`).join("")
+    :`<span class="sh-avatar" style="background:var(--primary);color:var(--primary-foreground,#fff)">م</span>
+      <span style="text-align:start"><b style="display:block">${lbl||"مگنتیت"}</b><span class="sh-muted">آنلاین</span></span>`}
+    </div>`);
+  case "badge":return shWrap(`<div class="sh-center">
+    <span class="sh-badge ${v==="default"?"":v}">${lbl||"جدید"}</span>
+    ${big?`<span class="sh-badge secondary">ثانویه</span><span class="sh-badge outline">خطی</span><span class="sh-badge destructive">حذف‌شده</span>`:""}
+    </div>`);
+  case "card":return shWrap(`<article class="sh-card"><h4>${lbl||"پروژه‌ی تازه"}</h4>
+    <p>یک کارت ساده و تمیز؛ سربرگ، متن و دکمه‌های پایینش.</p>
+    ${v==="form"?`<div style="margin-top:14px"><label class="sh-label">نام پروژه</label>
+      <input class="sh-input live" placeholder="مثلاً سایت شخصی" aria-label="نام پروژه"></div>`:""}
+    <div class="sh-row" style="margin-top:16px;justify-content:flex-end">
+      ${shBtn("لغو","outline")}${shBtn("بساز","default")}</div></article>`);
+  case "collapsible":return shWrap(`<div style="width:${W}">
+    <button type="button" class="sh-btn outline live" data-sh="panel" style="width:100%;justify-content:space-between">
+      جزئیات بیشتر <span class="chev" style="transform:rotate(90deg) scaleX(-1)">${icon("chev",15)}</span></button>
+    <div data-sh-panel ${v==="open"?"":"hidden"} style="padding:12px 4px 0">
+      <p class="sh-muted" style="margin:0">این بخش با یک کلیک باز و بسته می‌شود؛ برای متن‌های فرعی عالی است.</p></div></div>`);
+  case "empty":return shWrap(`<div class="sh-empty">
+    <span class="sh-avatar" style="width:52px;height:52px;margin:0 auto 12px">${icon("book",22)}</span>
+    <b style="display:block;font-size:16px">هنوز چیزی اینجا نیست</b>
+    <p class="sh-muted" style="margin:6px 0 16px">اولین موردت را بساز تا اینجا دیده شود.</p>
+    ${shBtn(icon("plus",15)+" ساخت مورد تازه","default")}</div>`);
+  case "item":return shWrap(`<div class="sh-col">
+    ${[["bell","یادآوری روزانه","هر شب ساعت ۲۱"],["moon","حالت شب","خودکار"]].map(([ic,t,d])=>
+    `<div class="sh-item"><span class="sh-avatar">${icon(ic,18)}</span>
+      <span class="grow"><b style="display:block">${t}</b><span class="sh-muted">${d}</span></span>
+      <span class="chev" style="transform:scaleX(-1)">${icon("chev",16)}</span></div>`).join("")}</div>`);
+  case "kbd":return shWrap(`<div class="sh-center"><span class="sh-muted">جستجو:</span>
+    <span class="sh-kbd">⌘</span><span class="sh-kbd">K</span>
+    ${v==="combo"?`<span class="sh-muted">ذخیره:</span><span class="sh-kbd">Ctrl</span><span class="sh-kbd">S</span>`:""}
+    </div>`);
+  case "marker":return shWrap(`<div class="sh-card"><p style="color:var(--sh-fg)">
+    جلسه‌ی بعدی <span class="sh-marker">${icon("cal",13)} فردا ساعت ۱۰</span> است و
+    ${v==="status"?`<span class="sh-badge secondary">تأییدشده</span>`:"حتماً یادت نره."}</p></div>`);
+  case "progress":{const val=compVal("sh-progress","value",64);
+    return shWrap(`<div style="width:${W}"><div class="sh-row" style="justify-content:space-between;margin-bottom:8px">
+    <span style="font-weight:600">پیشرفت دوره</span><b>${faNum(val)}٪</b></div>
+    <div class="sh-progress" style="width:100%" role="progressbar" aria-valuenow="${val}"><i style="width:${val}%"></i></div></div>`)}
+  case "scroll-area":return shWrap(`<div class="sh-scroll" tabindex="0" aria-label="فهرست قابل اسکرول">
+    ${Array.from({length:12},(_,i)=>`<div class="sh-row" style="justify-content:space-between;padding:10px 0;${i?"border-top:1px solid var(--sh-line)":""}">
+      <span style="font-weight:600">درس ${faNum(i+1)}</span><span class="sh-muted">${faNum(8+i)} دقیقه</span></div>`).join("")}
+    </div>`);
+  case "separator":return shWrap(v==="vertical"
+    ?`<div class="sh-center"><span>خانه</span><hr class="sh-sep v"><span>جستجو</span><hr class="sh-sep v"><span>پروفایل</span></div>`
+    :`<div style="width:${W}"><b>بخش اول</b><hr class="sh-sep"><b>بخش دوم</b></div>`);
+  case "skeleton":return shWrap(`<div class="sh-card" aria-hidden="true">
+    <div class="sh-row"><span class="sh-skel" style="width:44px;height:44px;border-radius:50%"></span>
+    <span style="flex:1"><span class="sh-skel" style="display:block;height:14px;width:55%"></span>
+    <span class="sh-skel" style="display:block;height:12px;width:35%;margin-top:8px"></span></span></div>
+    <span class="sh-skel" style="display:block;height:110px;margin-top:16px"></span>
+    <span class="sh-skel" style="display:block;height:13px;width:82%;margin-top:14px"></span></div>`);
+  case "spinner":return shWrap(v==="button"
+    ?`<div class="sh-center">${shBtn('<span class="sh-spinner" style="width:17px;height:17px;border-top-color:currentColor"></span> در حال ارسال…',"default","disabled")}</div>`
+    :`<div class="sh-center"><span class="sh-spinner" role="status" aria-label="در حال بارگذاری"></span>
+      <span class="sh-muted">در حال بارگذاری…</span></div>`);
+  case "typography":return shWrap(`<div style="width:${W};text-align:start">
+    <h3 style="margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.02em">${lbl||"تیتر اصلی صفحه"}</h3>
+    <p class="sh-muted" style="font-size:15px">متن راهنما زیر تیتر، کمی بزرگ‌تر و خاکستری‌تر.</p>
+    <p style="margin:12px 0;line-height:1.9">متن بدنه برای خواندن طولانی؛ فاصله‌ی خط‌ها باز است تا چشم خسته نشود.</p>
+    <blockquote style="margin:0;padding-inline-start:14px;border-inline-start:3px solid var(--sh-line);font-style:italic" class="sh-muted">«سادگی، نهایت پیچیدگی است.»</blockquote>
+    <p style="margin:12px 0 0">کد درون‌خطی: <span class="sh-kbd">npm run dev</span></p></div>`);
+  case "resizable":return shWrap(`<div class="sh-resize" data-sh-resize>
+    <div class="pane" data-sh-pane style="flex:0 0 46%"><b>پنل اول</b><p class="sh-muted">دستگیره‌ی وسط را بکش.</p></div>
+    <div class="handle live" data-sh-handle role="separator" aria-label="تغییر اندازه"><i></i></div>
+    <div class="pane" style="flex:1"><b>پنل دوم</b><p class="sh-muted">اندازه‌اش با کشیدن عوض می‌شود.</p></div></div>`);
+  case "direction":return shWrap(`<div class="sh-card" data-sh-dirbox dir="${v}">
+    <h4>${v==="rtl"?"راست‌به‌چپ":"Left to right"}</h4>
+    <p>${v==="rtl"?"این کارت الان راست‌به‌چپ است.":"This card is left-to-right now."}</p>
+    <div style="margin-top:14px">${shBtn("جهت را عوض کن","outline",'data-sh="dir-toggle"')}</div></div>`);
+  case "breadcrumb":return shWrap(`<nav class="sh-crumb" aria-label="مسیر">
+    <button type="button" class="live" data-sh="crumb">خانه</button><span class="chev" style="transform:scaleX(-1)">${icon("chev",13)}</span>
+    <button type="button" class="live" data-sh="crumb">کامپوننت‌ها</button><span class="chev" style="transform:scaleX(-1)">${icon("chev",13)}</span>
+    <span aria-current="page">دکمه</span></nav>`);
+  case "navigation-menu":return shWrap(`<div class="sh-popwrap">
+    <div class="sh-row" style="justify-content:center">
+      <button type="button" class="sh-btn ghost live" data-sh="panel">محصولات <span class="chev" style="transform:rotate(90deg) scaleX(-1)">${icon("chev",14)}</span></button>
+      <button type="button" class="sh-btn ghost live" data-sh="menu-item">قیمت‌ها</button>
+      <button type="button" class="sh-btn ghost live" data-sh="menu-item">درباره</button></div>
+    <div class="sh-menu" data-sh-panel hidden style="width:min(360px,100%)">
+      ${[["layout","داشبورد","همه‌ی آمار در یک نگاه"],["chart","گزارش‌ها","خروجی و نمودار آماده"],["chat","پشتیبانی","پاسخ در کمتر از یک ساعت"]].map(([ic,t,d])=>
+      `<button type="button" class="live" data-sh="menu-item">${icon(ic,17)}<span><b style="display:block">${t}</b>
+        <span class="sh-muted">${d}</span></span></button>`).join("")}
+    </div></div>`);
+  case "menubar":return shWrap(`<div class="sh-popwrap">
+    <div class="sh-row" style="border:1px solid var(--sh-line);border-radius:var(--sh-radius);padding:3px;background:var(--sh-bg)">
+      ${["فایل","ویرایش","نما"].map((t,i)=>`<button type="button" class="sh-btn ghost sm live" data-sh="panel">${t}</button>`).join("")}
+    </div>
+    <div class="sh-menu" data-sh-panel hidden>${shMenuItems(false)}</div></div>`);
+  case "pagination":return shWrap(`<nav class="sh-page" aria-label="صفحه‌بندی">
+    <button type="button" class="live" data-sh="page">قبلی</button>
+    ${[1,2,3,4].map(i=>`<button type="button" class="live" data-sh="page" ${i===2?'aria-current="page"':""}>${faNum(i)}</button>`).join("")}
+    <span class="sh-muted">…</span>
+    <button type="button" class="live" data-sh="page">بعدی</button></nav>`);
+  case "sidebar":return shWrap(`<div class="sh-sidebar ${v==="collapsed"?"collapsed":""}" data-sh-sidebar>
+    <aside><div class="sh-row" style="padding:2px 8px 12px"><span class="sh-avatar" style="width:32px;height:32px;background:var(--primary);color:var(--primary-foreground,#fff)">م</span>
+      <b data-sh-side-label>استودیو</b></div>
+      ${[["home","خانه"],["search","جستجو"],["chart","آمار"],["gear","تنظیمات"]].map(([ic,t],i)=>
+      `<button type="button" class="live" data-sh="side-item" ${i===0?'aria-current="true"':""}>${icon(ic,17)}<span data-sh-side-label>${t}</span></button>`).join("")}
+    </aside>
+    <main><div class="sh-row" style="justify-content:space-between"><b>داشبورد</b>
+      <button type="button" class="sh-btn ghost sm icon live" data-sh="side-collapse" aria-label="جمع‌کردن سایدبار">${icon("layout",17)}</button></div>
+      <p class="sh-muted">محتوای صفحه اینجا می‌آید؛ سایدبار را جمع کن تا فضا باز شود.</p>
+      <div class="sh-skel" style="height:74px;margin-top:12px"></div></main></div>`);
+  case "tabs":return shWrap(`<div style="width:${W};text-align:center">
+    <div class="sh-tabs" role="tablist" aria-label="تب‌ها">
+    ${["حساب","رمز عبور","اعلان‌ها"].map((t,i)=>`<button type="button" role="tab" class="live" data-sh="tab"
+      aria-selected="${i===0}">${t}</button>`).join("")}</div>
+    <div class="sh-card" style="margin-top:14px;text-align:start" data-sh-tab-panel>
+      <h4>حساب کاربری</h4><p>نام و ایمیلت را اینجا عوض کن.</p></div></div>`);
+  case "dialog":case "alert-dialog":return shWrap(`<div class="sh-popwrap">
+    ${shBtn(slug==="dialog"?"بازکردن دیالوگ":"حذف حساب","outline",'data-sh="panel"')}
+    <div class="sh-scrim" data-sh-panel hidden><div class="sh-dialog" role="dialog" aria-modal="true">
+      <h4>${slug==="dialog"?"ویرایش پروفایل":"مطمئنی؟"}</h4>
+      <p>${slug==="dialog"?"نام نمایشی‌ات را عوض کن و ذخیره بزن.":"این کار برگشت ندارد و همه‌ی داده‌هایت پاک می‌شود."}</p>
+      ${slug==="dialog"?`<label class="sh-label">نام</label><input class="sh-input live" value="مگنتیت" aria-label="نام" style="margin-bottom:16px">`:""}
+      <div class="sh-row" style="justify-content:flex-end">
+        ${shBtn("لغو","outline",'data-sh="close-panel"')}
+        ${shBtn(slug==="dialog"?"ذخیره":"بله، حذف کن",slug==="dialog"?"default":"destructive",'data-sh="close-panel"')}
+      </div></div></div></div>`);
+  case "command":return shWrap(`<div class="sh-popwrap">
+    <button type="button" class="sh-input live" data-sh="panel"
+      style="display:flex;align-items:center;gap:9px;text-align:start;color:var(--sh-muted)">
+      ${icon("search",16)} جستجوی فرمان…
+      <span style="margin-inline-start:auto;display:inline-flex;gap:3px"><span class="sh-kbd">⌘</span><span class="sh-kbd">K</span></span></button>
+    <div class="sh-command" data-sh-panel ${v==="inline"?"":"hidden"}>
+      <div class="search">${icon("search",16)}<input class="live" placeholder="فرمان را بنویس…" data-sh-input="command" aria-label="جستجوی فرمان"></div>
+      <div class="list"><div class="sh-menu" style="border:none;box-shadow:none;min-width:0;padding:0">
+        <div class="head">پیشنهادها</div>
+        ${[["cal","تقویم"],["user","پروفایل"],["gear","تنظیمات"],["chart","گزارش‌ها"]].map(([ic,t])=>
+        `<button type="button" class="live" data-sh="menu-item" data-sh-cmd-item>${icon(ic,16)} ${t}</button>`).join("")}
+      </div></div></div></div>`);
+  case "context-menu":return shWrap(`<div class="sh-popwrap">
+    <div class="sh-card live" data-sh="panel" role="button" tabindex="0" style="text-align:center;padding:26px">
+      <b>روی این کارت بزن</b><p>منوی راست‌کلیک اینجا باز می‌شود.</p></div>
+    <div class="sh-menu" data-sh-panel hidden>${shMenuItems()}</div></div>`);
+  case "drawer":case "sheet":return shWrap(`<div class="sh-popwrap">
+    ${shBtn(slug==="drawer"?"بازکردن دراور":"بازکردن شیت","outline",'data-sh="panel"')}
+    <div class="sh-scrim" data-sh-panel hidden style="align-items:${slug==="drawer"?"flex-end":"stretch"};justify-content:${slug==="drawer"?"center":"flex-start"};padding:0">
+      <div class="sh-dialog" style="${slug==="drawer"?"width:100%;border-radius:18px 18px 0 0":"width:min(280px,86%);border-radius:0;height:100%"}">
+      ${slug==="drawer"?`<span style="display:block;width:44px;height:5px;border-radius:99px;background:var(--sh-line);margin:0 auto 14px"></span>`:""}
+      <h4>${slug==="drawer"?"هدف تازه":"فیلترها"}</h4>
+      <p>${slug==="drawer"?"برای امروزت یک هدف کوچک انتخاب کن.":"فقط موارد مهم را نشان بده."}</p>
+      <div class="sh-row" style="justify-content:flex-end">${shBtn("بستن","outline",'data-sh="close-panel"')}
+      ${shBtn("اعمال","default",'data-sh="close-panel"')}</div></div></div></div>`);
+  case "dropdown-menu":return shWrap(`<div class="sh-popwrap">
+    ${shBtn("حساب من "+icon("chev",14),"outline",'data-sh="panel"')}
+    <div class="sh-menu" data-sh-panel hidden>
+      <div class="head">مگنتیت<div class="sh-muted" style="font-weight:400">you@example.com</div></div>
+      <hr class="sh-sep" style="margin:5px 8px">${shMenuItems()}</div></div>`);
+  case "hover-card":return shWrap(`<div class="sh-popwrap">
+    <button type="button" class="sh-btn link live" data-sh="panel">@magnetite</button>
+    <div class="sh-card" data-sh-panel hidden style="width:min(320px,100%)">
+      <div class="sh-row"><span class="sh-avatar" style="background:var(--primary);color:var(--primary-foreground,#fff)">م</span>
+      <span><b style="display:block">مگنتیت</b><span class="sh-muted">@magnetite</span></span></div>
+      <p style="margin-top:10px">طراح رابط کاربری؛ عاشق شیشه‌ی مایع و فرم‌های تمیز.</p></div></div>`);
+  case "popover":return shWrap(`<div class="sh-popwrap">
+    ${shBtn(icon("cal",16)+" انتخاب بازه","outline",'data-sh="panel"')}
+    <div class="sh-card" data-sh-panel hidden style="width:min(320px,100%)">
+      <h4>ابعاد</h4><p>اندازه‌ی لایه را تنظیم کن.</p>
+      ${[["پهنا","۱۰۰٪"],["ارتفاع","خودکار"]].map(([t,val])=>
+      `<div class="sh-row" style="margin-top:12px;justify-content:space-between">
+        <label class="sh-label" style="margin:0">${t}</label>
+        <input class="sh-input live" value="${val}" aria-label="${t}" style="width:110px"></div>`).join("")}
+    </div></div>`);
+  case "toast":return shWrap(`<div class="sh-toastbox">
+    ${shBtn("نشان‌دادن توست","outline",'data-sh="toast"')}
+    <div class="sh-toast" data-sh-toast hidden>${icon("check",17)}
+      <span style="flex:1">تغییرات ذخیره شد.</span>
+      ${v==="action"?`<button type="button" class="sh-btn ghost sm live" data-sh="toast-close">برگردان</button>`:""}
+      <button type="button" class="sh-btn ghost sm icon live" data-sh="toast-close" aria-label="بستن">✕</button></div>
+    </div>`);
+  case "tooltip":return shWrap(`<div class="sh-center" style="padding-top:26px">
+    <button type="button" class="sh-btn outline icon live sh-tip" data-sh="tip" aria-label="افزودن به کتابخانه">
+      ${icon("plus",17)}<span class="tip">افزودن به کتابخانه</span></button>
+    <span class="sh-muted">اشاره‌گر را نگه دار یا بزن.</span></div>`);
+  case "chart":{const top=compVal("sh-chart","value",82);
+    const bars=[38,55,44,70,58,top,66];
+    return shWrap(`<div class="sh-card"><div class="sh-row" style="justify-content:space-between">
+    <span><h4>بازدید هفته</h4><p>هفت روز گذشته</p></span><span class="sh-badge secondary">+۱۲٪</span></div>
+    ${v==="line"?`<div style="margin-top:14px">${sparkSvg(bars,"var(--chart-1)",big?380:300,120)}</div>`
+    :`<div class="sh-chart">${bars.map((b,i)=>`<i style="height:${b}%;background:var(--chart-${i%3+1})"></i>`).join("")}</div>`}
+    </div>`)}
+  case "table":case "data-table":{const all=[["سارا محمدی","فعال",420],["رضا کریمی","فعال",315],
+      ["مریم احمدی","در انتظار",268],["علی رضایی","فعال",190],["زهرا حسینی","غیرفعال",124],["امیر صادقی","فعال",98]];
+    const rows=all.slice(0,slug==="data-table"?compVal("sh-data-table","rows",4):4);
+    return shWrap(`<div style="width:${W}">
+    ${slug==="data-table"?`<div class="sh-row" style="margin-bottom:12px">
+      <input class="sh-input live" placeholder="جستجوی نام…" data-sh-input="table" aria-label="جستجوی جدول" style="flex:1;min-width:140px">
+      ${shBtn("مرتب‌سازی مبلغ","outline",'data-sh="table-sort"')}</div>`:""}
+    <div class="sh-tablewrap" style="width:100%"><table class="sh-table">
+      <thead><tr><th>نام</th><th>وضعیت</th><th>مبلغ</th></tr></thead>
+      <tbody data-sh-table-body>${rows.map(([n,s,a])=>`<tr data-name="${n}" data-amount="${a}">
+        <td style="font-weight:600">${n}</td>
+        <td><span class="sh-badge ${s==="فعال"?"secondary":"outline"}">${s}</span></td>
+        <td>${faNum(a)} تومان</td></tr>`).join("")}</tbody></table></div>
+    ${slug==="data-table"?`<p class="sh-muted" style="margin:10px 0 0" data-sh-table-count>${faNum(rows.length)} ردیف</p>`:""}
+    </div>`)}
+  case "carousel":{const n=compVal("sh-carousel","slides",4);
+    const slides=[["کوهستان","هوای تازه و سکوت"],["دریا","موج و غروب"],["جنگل","سایه و بوی خاک"],["شهر","نور و حرکت"],["کویر","ستاره و آرامش"],["باغ","رنگ و عطر"]].slice(0,n);
+    return shWrap(`<div class="sh-carousel" data-sh-carousel>
+    <div class="view"><div class="track" data-sh-track>
+      ${slides.map(([t,d],i)=>`<div class="slide" style="background:linear-gradient(150deg,color-mix(in oklab,var(--chart-${i%4+1}) 26%,transparent),transparent),var(--sh-bg)">
+        <b style="font-size:21px">${t}</b><span class="sh-muted">${d}</span>
+        <span class="sh-badge secondary">اسلاید ${faNum(i+1)} از ${faNum(n)}</span></div>`).join("")}
+    </div></div>
+    <div class="sh-row" style="justify-content:center;margin-top:12px">
+      <button type="button" class="sh-btn outline icon live" data-sh="carousel-prev" aria-label="قبلی"><span style="transform:scaleX(-1);display:inline-flex">${icon("chev",16)}</span></button>
+      <span class="dots" style="margin:0">${slides.map((_,i)=>
+        `<button type="button" class="live" data-sh="carousel-dot" data-i="${i}" aria-selected="${i===0}" aria-label="اسلاید ${faNum(i+1)}"></button>`).join("")}</span>
+      <button type="button" class="sh-btn outline icon live" data-sh="carousel-next" aria-label="بعدی">${icon("chev",16)}</button>
+    </div></div>`)}
+  case "attachment":return shWrap(`<div class="sh-col">
+    ${[["book","گزارش-نهایی.pdf","۲٫۴ مگابایت"],["layout","طرح-صفحه.png","۸۴۰ کیلوبایت"]].map(([ic,t,d])=>
+    `<div class="sh-attach" data-sh-attach><span class="sh-avatar">${icon(ic,18)}</span>
+      <span style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t}</b>
+      <span class="sh-muted">${d}</span></span>
+      <button type="button" class="sh-btn ghost sm icon live" data-sh="attach-remove" aria-label="حذف ${t}">✕</button></div>`).join("")}
+    </div>`);
+  case "bubble":return shWrap(`<div class="sh-col" style="width:${W}">
+    <div class="sh-bubble them">سلام! طرح تازه رو دیدی؟</div>
+    <div class="sh-bubble me">آره، خیلی تمیز شده.</div>
+    ${big?`<div class="sh-bubble them">پس همین را نهایی می‌کنیم.</div>`:""}</div>`);
+  case "message":return shWrap(`<div class="sh-col" style="width:${W}" data-sh-messages>
+    ${[["س","سارا","۹:۴۱","فایل‌ها رو فرستادم، رسید؟",false],["م","من","۹:۴۲","رسید، ممنون!",true]].map(([a,n,t,m,me])=>
+    `<div class="sh-row" style="align-items:flex-start;${me?"flex-direction:row-reverse":""}">
+      <span class="sh-avatar" style="width:34px;height:34px;${me?"background:var(--primary);color:var(--primary-foreground,#fff)":""}">${a}</span>
+      <span style="min-width:0"><span class="sh-muted" style="display:block;font-size:12px">${n} · ${t}</span>
+      <span class="sh-bubble ${me?"me":"them"}" style="display:block;margin-top:3px">${m}</span></span></div>`).join("")}
+    ${big?`<div class="sh-row" style="margin-top:4px"><input class="sh-input live" placeholder="پیام بنویس…"
+      data-sh-msg-input aria-label="پیام" style="flex:1">
+      ${shBtn(icon("send",16),"default",'data-sh="msg-send" aria-label="ارسال"')}</div>`:""}
+    </div>`);
+  case "message-scroller":return shWrap(`<div style="width:${W}">
+    <div class="sh-scroll" data-sh-scroller style="height:180px;width:100%" tabindex="0" aria-label="پیام‌ها">
+    ${Array.from({length:10},(_,i)=>`<div class="sh-bubble ${i%2?"me":"them"}" style="margin:10px 0">
+      پیام شماره‌ی ${faNum(i+1)} در این گفتگو</div>`).join("")}</div>
+    <div class="sh-row" style="justify-content:center;margin-top:12px">
+      ${shBtn("اول گفتگو","outline",'data-sh="scroll-top"')}${shBtn("آخر گفتگو","outline",'data-sh="scroll-bottom"')}
+    </div></div>`);
+  case "code-block":return shWrap(`<div class="sh-code"><div class="head">
+    <span style="flex:1">button.tsx</span>
+    <button type="button" class="live" data-sh="code-copy" style="color:#d7e3f4;font-weight:700">کپی</button></div>
+    <pre>import { Button } from
+  "@/components/ui/button"
+
+export function Demo() {
+  return &lt;Button&gt;Click me&lt;/Button&gt;
+}</pre></div>`);
+  case "trace":return shWrap(`<div class="sh-card"><h4>اجرای عامل</h4>
+    <p>هر گام با زمانش؛ روی ردیف بزن تا جزئیات بیاید.</p>
+    <div class="sh-trace" style="margin-top:10px">
+    ${[["جستجو در منابع",82,"۰٫۸ ثانیه"],["خواندن سه سند",64,"۱٫۲ ثانیه"],["نوشتن پاسخ",45,"۲٫۱ ثانیه"]].map(([t,w,d])=>
+    `<div class="row live" data-sh="trace-row" role="button" tabindex="0">
+      ${icon("check",15)}<span style="flex:1;min-width:0"><b style="display:block">${t}</b>
+      <span class="bar" style="display:block;width:${w}%;margin-top:5px"></span></span>
+      <span class="sh-muted">${d}</span></div>`).join("")}
+    </div><p class="sh-muted" data-sh-trace-detail style="margin:10px 0 0">جزئیات هر گام اینجا دیده می‌شود.</p></div>`);
+  default:return shWrap(`<div class="sh-card"><h4>${slug}</h4><p>دموی این کامپوننت.</p></div>`);
+  }
+}
+const SH_DOCS_ONLY={"data-table":"جدول داده آیتم رجیستری ندارد؛ از table ساخته می‌شود.",
+  "date-picker":"انتخاب تاریخ آیتم رجیستری ندارد؛ از calendar و popover ساخته می‌شود.",
+  "typography":"تایپوگرافی آیتم رجیستری ندارد؛ کلاس‌هایش از مستندات کپی می‌شود."};
+for(const[slug,nameFa,group,descriptionFa,variants]of SH_CATALOG){
+  registerComponent({
+    id:"sh-"+slug,slug:"sh-"+slug,nameFa,nameEn:slug,group,menuGroup:group,
+    designSystem:"shadcn",sourceLabel:"shadcn/ui",badgeClass:"c",descriptionFa,variants,
+    gauges:shGauges(slug),
+    demo:args=>shDemo(slug,{...args,variant:args.big?args.variant:variants[0]}),
+    code:{install:SH_DOCS_ONLY[slug]?null:(slug==="toast"?"sonner":slug),
+      installNote:SH_DOCS_ONLY[slug]||(slug==="toast"?"توست با آیتم sonner نصب می‌شود.":""),
+      react:"<"+pascalName(slug)+" />",vanilla:".sh-"+slug,docs:shDocsUrl(slug)},
+  });
+}
+/* shadcn demo interactions: one delegation layer, stage-only state */
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("[data-sh]");
+  if(!el)return;
+  const root=el.closest(".sh")||document,a=el.dataset.sh;
+  const panel=root.querySelector("[data-sh-panel]");
+  if(a==="panel"&&panel){panel.hidden=!panel.hidden;
+    if(!panel.hidden){const inp=panel.querySelector("input");if(inp)inp.focus()}}
+  else if(a==="close-panel"&&panel)panel.hidden=true;
+  else if(a==="menu-item"){if(panel)panel.hidden=true;toast("«"+el.textContent.trim().split(/\s+/).slice(0,3).join(" ")+"» انتخاب شد")}
+  else if(a==="pick"){const lbl=root.querySelector("[data-sh-pick-label]");
+    if(lbl)lbl.textContent=el.textContent.trim();if(panel)panel.hidden=true}
+  else if(a==="acc"){const item=el.closest(".item"),body=item.querySelector(".body"),
+      open=item.dataset.open!=="1";
+    item.dataset.open=open?"1":"0";el.setAttribute("aria-expanded",String(open));
+    body.style.maxHeight=open?body.scrollHeight+"px":"0px"}
+  else if(a==="check"){const on=el.getAttribute("aria-checked")!=="true";
+    el.setAttribute("aria-checked",String(on));el.innerHTML=on?icon("check",13):""}
+  else if(a==="switch")el.setAttribute("aria-checked",
+    String(el.getAttribute("aria-checked")!=="true"));
+  else if(a==="radio"||a==="radio-card"){
+    $$('[role="radio"]',root).forEach(b=>b.setAttribute("aria-checked",String(b===el)))}
+  else if(a==="toggle")el.setAttribute("aria-pressed",
+    String(el.getAttribute("aria-pressed")!=="true"));
+  else if(a==="toggle-group"||a==="group-btn"){
+    if(el.dataset.multi==="true")el.setAttribute("aria-pressed",
+      String(el.getAttribute("aria-pressed")!=="true"));
+    else $$("[data-sh='"+a+"']",root).forEach(b=>
+      b.setAttribute("aria-pressed",String(b===el)))}
+  else if(a==="tab"){$$('[role="tab"]',root).forEach(b=>
+      b.setAttribute("aria-selected",String(b===el)));
+    const p=root.querySelector("[data-sh-tab-panel]");
+    if(p)p.innerHTML=`<h4>${el.textContent.trim()}</h4><p>محتوای تب «${el.textContent.trim()}» اینجاست.</p>`}
+  else if(a==="page"){const nums=$$("[data-sh='page']",root)
+      .filter(b=>/^[۰-۹0-9]+$/.test(b.textContent.trim()));
+    if(nums.includes(el))nums.forEach(b=>b===el
+      ?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
+  else if(a==="crumb")toast("رفتی به «"+el.textContent.trim()+"»");
+  else if(a==="cal-day"){$$("[data-sh='cal-day']",root).forEach(b=>
+      b.setAttribute("aria-selected",String(b===el)));
+    const lbl=root.querySelector("[data-sh-cal-label]");
+    if(lbl)lbl.textContent="انتخاب: "+el.textContent.trim()+" آذر"}
+  else if(a.startsWith("carousel")){
+    const box=el.closest("[data-sh-carousel]"),track=box.querySelector("[data-sh-track]"),
+      dots=$$("[data-sh='carousel-dot']",box);
+    let i=dots.findIndex(d=>d.getAttribute("aria-selected")==="true");
+    i=a==="carousel-dot"?+el.dataset.i
+      :(i+(a==="carousel-next"?1:-1)+dots.length)%dots.length;
+    const rtl=getComputedStyle(box).direction==="rtl";
+    track.style.transform=`translateX(${rtl?i*100:-i*100}%)`;
+    dots.forEach((d,j)=>d.setAttribute("aria-selected",String(j===i)))}
+  else if(a==="quest-opt"||a==="quest-reset"){
+    const box=el.closest("[data-sh-quest]"),panels=$$("[data-sh-quest-panel]",box),
+      done=box.querySelector("[data-sh-quest-done]"),
+      bar=box.querySelector("[data-sh-quest-bar]"),
+      step=box.querySelector("[data-sh-quest-step]");
+    let i=a==="quest-reset"?0:panels.findIndex(p=>!p.hidden)+1;
+    panels.forEach((p,j)=>p.hidden=j!==i);
+    done.hidden=i<panels.length;
+    bar.style.width=Math.min(100,(i+ (i<panels.length?1:0))/panels.length*100)+"%";
+    step.textContent=i<panels.length
+      ?"سؤال "+faNum(i+1)+" از "+faNum(panels.length):"پایان"}
+  else if(a==="table-sort"){const body=root.querySelector("[data-sh-table-body]");
+    const rows=$$("tr",body).sort((x,y)=>+y.dataset.amount-+x.dataset.amount);
+    rows.forEach(r=>body.append(r));toast("جدول بر اساس مبلغ مرتب شد")}
+  else if(a==="toast"){const t=root.querySelector("[data-sh-toast]");
+    if(t){t.hidden=false;clearTimeout(t._timer);
+      t._timer=setTimeout(()=>t.hidden=true,4200)}}
+  else if(a==="toast-close"){const t=root.querySelector("[data-sh-toast]");
+    if(t)t.hidden=true}
+  else if(a==="tip")el.dataset.open=el.dataset.open==="1"?"0":"1";
+  else if(a==="side-collapse"){const box=root.querySelector("[data-sh-sidebar]");
+    box.classList.toggle("collapsed");
+    $$("[data-sh-side-label]",box).forEach(s=>
+      s.style.display=box.classList.contains("collapsed")?"none":"")}
+  else if(a==="side-item")$$("[data-sh='side-item']",root).forEach(b=>
+    b===el?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));
+  else if(a==="attach-remove"){const row=el.closest("[data-sh-attach]");
+    if(row)row.remove();toast("پیوست حذف شد")}
+  else if(a==="msg-send"){const inp=root.querySelector("[data-sh-msg-input]"),
+      box=root.querySelector("[data-sh-messages]");
+    if(inp&&inp.value.trim()){const d=document.createElement("div");
+      d.className="sh-bubble me";d.textContent=inp.value.trim();
+      inp.closest(".sh-row").before(d);inp.value=""}}
+  else if(a==="scroll-top"||a==="scroll-bottom"){
+    const sc=root.querySelector("[data-sh-scroller]");
+    if(sc)sc.scrollTo({top:a==="scroll-top"?0:sc.scrollHeight,behavior:"smooth"})}
+  else if(a==="code-copy"){const pre=root.querySelector("pre");
+    if(pre&&typeof copyText==="function")copyText(pre.textContent);
+    el.textContent="کپی شد";setTimeout(()=>el.textContent="کپی",1600)}
+  else if(a==="dir-toggle"){const box=root.querySelector("[data-sh-dirbox]");
+    if(box){const rtl=box.dir!=="rtl";box.dir=rtl?"rtl":"ltr";
+      box.querySelector("h4").textContent=rtl?"راست‌به‌چپ":"Left to right"}}
+  else if(a==="trace-row"){const d=root.querySelector("[data-sh-trace-detail]");
+    if(d)d.textContent="گام «"+el.querySelector("b").textContent+"» با موفقیت تمام شد."}
+});
+document.addEventListener("input",e=>{
+  const el=e.target,k=el.dataset&&el.dataset.shInput;
+  if(!k)return;
+  const root=el.closest(".sh")||document;
+  if(k==="slider"){const out=root.querySelector("[data-sh-slider-val]");
+    if(out)out.textContent=faNum(el.value)+"٪"}
+  else if(k==="command"||k==="combo"){
+    const q=el.value.trim();
+    $$("[data-sh-cmd-item],[data-sh='pick']",root).forEach(b=>
+      b.hidden=!!q&&!b.textContent.includes(q))}
+  else if(k==="table"){const q=el.value.trim();let n=0;
+    $$("[data-sh-table-body] tr",root).forEach(r=>{
+      const show=!q||r.dataset.name.includes(q);r.hidden=!show;if(show)n++});
+    const c=root.querySelector("[data-sh-table-count]");
+    if(c)c.textContent=faNum(n)+" ردیف"}
+});
+document.addEventListener("input",e=>{
+  const box=e.target.closest&&e.target.closest("[data-sh-otp]");
+  if(!box)return;
+  const inputs=$$("input",box),i=inputs.indexOf(e.target);
+  e.target.value=e.target.value.replace(/[^0-9۰-۹]/g,"").slice(-1);
+  if(e.target.value&&i<inputs.length-1)inputs[i+1].focus();
+  const done=inputs.every(x=>x.value);
+  const st=box.parentElement.querySelector("[data-sh-otp-status]");
+  if(st)st.textContent=done?"کد کامل شد؛ در حال بررسی…":"کد را وارد کن؛ خانه‌ها خودکار جلو می‌روند.";
+});
+document.addEventListener("keydown",e=>{
+  const box=e.target.closest&&e.target.closest("[data-sh-otp]");
+  if(box&&e.key==="Backspace"&&!e.target.value){
+    const inputs=$$("input",box),i=inputs.indexOf(e.target);
+    if(i>0)inputs[i-1].focus()}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();
+    if(typeof showView==="function")showView("components");
+    const s=$("#cat-search");if(s)setTimeout(()=>s.focus(),60)}
+});
+document.addEventListener("pointerdown",e=>{
+  const handle=e.target.closest&&e.target.closest("[data-sh-handle]");
+  if(!handle)return;
+  const box=handle.closest("[data-sh-resize]"),pane=box.querySelector("[data-sh-pane]"),
+    rect=box.getBoundingClientRect(),rtl=getComputedStyle(box).direction==="rtl";
+  const move=ev=>{let p=(ev.clientX-rect.left)/rect.width*100;
+    if(rtl)p=100-p;pane.style.flexBasis=clamp(p,18,82)+"%"};
+  const up=()=>{removeEventListener("pointermove",move);
+    removeEventListener("pointerup",up)};
+  addEventListener("pointermove",move);addEventListener("pointerup",up);
+  e.preventDefault();
+});
+
 /* Registry name for any component, even if code.install is missing:
    strip the internal lg-/lu- prefix, re-add Liquid UI's liquid-. */
 function registryName(c){
   if(c.code&&c.code.install)return c.code.install;
-  const bare=c.slug.replace(/^(lg|lu)-/,"");
+  const bare=c.slug.replace(/^(lg|lu|sh)-/,"");
   return c.designSystem==="liquid-ui"?"liquid-"+bare:bare;
 }
 
@@ -4363,7 +5359,11 @@ tool.innerHTML=`
           (© 2026 Bilal Abdullah Gürşen؛ لنز WebGL2 و فنرهایش اینجا با لنز SVG در Chromium و متریال diffuse در بقیه تقریب زده شده) و
           <a href="https://github.com/vwakesahu/liquid-components" target="_blank" rel="noopener">Liquid UI</a>
           (© 2026 Vivek Sahu؛ لنز displacement فقط هنگام فشار/کشش فعال است و در استراحت هزینه‌ای ندارد).
-          از کتابخانه بین سه سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.</p>
+          از کتابخانه بین چهار سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.</p>
+          <p class="note">سیستم چهارم <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn/ui</a>
+          است (مجوز MIT، © 2023 shadcn): ۶۶ کامپوننت تخت و تمیز با منوی گروهی مستنداتش، به وانيلا CSS/JS ترجمه شده‌اند.
+          پایه‌ی رفتار (Radix / Base UI / React Aria)، سبک (نوا / وگا / نیویورک) و جهت متن در کتابخانه با سه انتخاب ساده عوض می‌شود
+          و روی دموها، لینک مستندات و دستور نصب اثر می‌گذارد.</p>
         </div>
       </section>
     </div>
@@ -4380,10 +5380,15 @@ tool.innerHTML=`
   <div class="cat-head"><h2>کامپوننت‌ها</h2>
     <p><span id="cat-count">۸۷ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
     <div class="ds-seg" id="ds-seg" role="group" aria-label="سیستم طراحی"></div>
-    <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت"></div>
+    <div id="arch-panel"></div>
+    <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو در همه‌ی دسته‌ها: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت">
+      <span class="kbd-hint" aria-hidden="true"><span class="c-kbd">⌘</span><span class="c-kbd">K</span></span></div>
     <div class="groupchips" id="group-chips" role="group" aria-label="دسته‌ها"></div>
   </div>
-  <div id="cat-list"></div>
+  <div class="cat-layout">
+    <nav class="cat-side" id="cat-side" aria-label="منوی دسته‌های کامپوننت"></nav>
+    <div id="cat-list"></div>
+  </div>
 </section>
 <section class="view" id="view-code" aria-label="گرفتن کد">
   <div class="code-hero"><h1>کدت آماده‌ست.</h1>
@@ -4413,12 +5418,75 @@ function toast(msg){const t=$("#toast");t.querySelector("span").textContent=msg;
 /* ---------- catalog ---------- */
 let catFilter="all",catQuery="";
 let catalogBuilt=false,demoObserver=null;
+const catCollapsed=new Set();
+/* Grouped menu after the shadcn/ui docs sidebar, simplified to
+   plain Persian groups and applied to every design system. */
+const MENU_GROUPS={forms:"فرم‌ها",display:"نمایش",navigation:"ناوبری",
+  overlays:"پنجره و منو",data:"داده و نمودار",chat:"چت و هوش مصنوعی",blocks:"بلاک‌ها"};
+const MENU_OVERRIDES={badge:"display",avatar:"display",kbd:"display",separator:"display",
+  progress:"display",spinner:"display",skeleton:"display","glass-group":"display",
+  "glass-cluster":"display","glass-morph":"display","glass-preferences":"display",
+  "segmented-control":"navigation",tabs:"navigation",stepper:"forms",
+  "lg-badge":"display","lg-card":"display","lg-accordion":"display",
+  "lu-glass":"display","lu-video-player":"display","lu-progress":"display",
+  "lu-stepper":"forms","lu-wheel-picker":"forms","lg-date-reel":"forms"};
+function menuGroupOf(c){
+  if(c.menuGroup&&MENU_GROUPS[c.menuGroup])return c.menuGroup;
+  const bare=c.slug.replace(/^(lg|lu|sh)-/,"");
+  if(MENU_OVERRIDES[c.slug])return MENU_OVERRIDES[c.slug];
+  if(MENU_OVERRIDES[bare])return MENU_OVERRIDES[bare];
+  return {surfaces:"display",typography:"display",controls:"forms",
+    overlays:"overlays",navigation:"navigation",data:"data",chat:"chat",
+    blocks:"blocks",forms:"forms",display:"display"}[c.group]||"display";
+}
 function catalogGroups(){
-  const sys=activeDesignSystem();
-  const groups={...(sys?sys.groups:GROUPS)};
-  for(const c of componentsOfSystem())
-    if(!groups[c.group])groups[c.group]=c.groupFa||c.group;
-  return groups;
+  const present=new Set(componentsOfSystem().map(menuGroupOf));
+  return Object.fromEntries(Object.entries(MENU_GROUPS).filter(([k])=>present.has(k)));
+}
+function renderCatSidebar(){
+  const el=$("#cat-side");if(!el)return;
+  const comps=componentsOfSystem(),groups=catalogGroups();
+  el.innerHTML=`<button type="button" class="side-all" data-side-group="all"
+      aria-pressed="${catFilter==="all"}">همه‌ی کامپوننت‌ها</button>`+
+    Object.entries(groups).map(([g,gfa])=>{
+      const items=comps.filter(c=>menuGroupOf(c)===g);
+      return `<div class="side-group ${catCollapsed.has(g)?"closed":""}" data-side-section="${escHtml(g)}">
+      <button type="button" data-side-toggle="${escHtml(g)}" aria-expanded="${!catCollapsed.has(g)}">
+        <span class="chev" style="transform:rotate(90deg) scaleX(-1)">${icon("chev",14)}</span>${escHtml(gfa)}
+        <span class="n">${faNum(items.length)}</span></button>
+      <div class="side-items">${items.map(c=>
+        `<button type="button" data-side-select="${escHtml(c.slug)}"
+          data-search="${escHtml((c.slug+" "+(c.nameEn||"")+" "+c.nameFa).toLowerCase())}"
+          aria-current="${S.selected===c.slug}">${escHtml(c.nameFa)}
+          <span class="en">${escHtml(c.nameEn||c.slug)}</span></button>`).join("")}
+      </div></div>`}).join("");
+}
+/* shadcn architecture, simplified: three plain choices, defaults
+   preselected, shown only while the shadcn system is active. */
+function renderArchPanel(){
+  const el=$("#arch-panel");if(!el)return;
+  if(S.designSystem!=="shadcn"){el.innerHTML="";return}
+  const choice=(key,title,desc,opts,cur)=>`<div class="arch-choice">
+    <div class="t">${title}</div><div class="d">${desc}</div>
+    <div class="opts" role="group" aria-label="${title}">${opts.map(([v,t])=>
+      `<button type="button" data-arch="${key}:${v}" aria-pressed="${cur===v}">${t}</button>`).join("")}
+    </div></div>`;
+  el.innerHTML=`<section class="arch-panel" aria-label="انتخاب‌های ساده‌ی shadcn">
+    <h3>سه انتخاب ساده</h3>
+    <p class="arch-lead">لازم نیست دستشان بزنی؛ پیش‌فرض‌ها برای بیشتر پروژه‌ها درست‌اند.
+    هر انتخاب روی دموها و دستور نصب اثر می‌گذارد.</p>
+    <div class="arch-grid">
+    ${choice("base","پایه‌ی رفتار",shBase().d,
+      Object.entries(SH_BASES).map(([v,b])=>[v,b.fa+" ("+b.en+")"]),S.shadcnBase)}
+    ${choice("style","سبک ظاهری",SH_STYLES[S.shadcnStyle].d,
+      Object.entries(SH_STYLES).map(([v,st])=>[v,st.fa]),S.shadcnStyle)}
+    ${choice("dir","جهت متن","برای فارسی راست‌به‌چپ؛ اگر پروژه‌ات انگلیسی است چپ‌به‌راست را بزن.",
+      [["rtl","راست‌به‌چپ (فارسی)"],["ltr","چپ‌به‌راست"]],S.shadcnDir)}
+    </div>
+    <p class="arch-docs">مستندات همین پایه:
+      <a href="${escHtml(shDocsUrl("button"))}" target="_blank" rel="noopener">${escHtml(shBase().en)} — Button</a>
+      · سبک فعلی در components.json: <span dir="ltr" style="font-family:'JetBrains Mono',monospace">${escHtml(shStyleId())}</span></p>
+  </section>`;
 }
 function renderDsSeg(){
   const el=$("#ds-seg");if(!el)return;
@@ -4430,7 +5498,7 @@ document.addEventListener("click",e=>{
   if(b&&b.dataset.ds!==S.designSystem)activateDesignSystem(b.dataset.ds);
 });
 function updateCatalogCount(){
-  renderDsSeg();
+  renderDsSeg();renderArchPanel();
   const el=$("#cat-count");if(!el)return;
   const all=componentsOfSystem(),blocks=all.filter(c=>c.group==="blocks").length;
   const sys=activeDesignSystem();
@@ -4455,10 +5523,10 @@ function tileHtml(c){
   const search=(c.slug+" "+(c.nameEn||"")+" "+c.nameFa+" "+(c.descriptionFa||"")+" "+c.group
     +" "+(c.sourceLabel||"glasscn")+" "+(c.designSystem||"glasscn"))
     .toLowerCase().replace(/"/g,"");
-  return `<div class="tile" data-select="${escHtml(c.slug)}" data-search="${escHtml(search)}"
+  return `<div class="tile" data-select="${escHtml(c.slug)}" data-system="${escHtml(c.designSystem||"glasscn")}" data-search="${escHtml(search)}"
     role="button" tabindex="0" aria-label="انتخاب ${escHtml(c.nameFa)} (${escHtml(c.slug)})" aria-pressed="false">
     <span class="demo" data-demo="${escHtml(c.slug)}"></span>
-    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
+    <span class="meta"><span class="fa">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
     ${sourceBadge(c)}</span>
     <span class="desc" style="display:block">${escHtml(c.descriptionFa||"")}</span></div>`;
 }
@@ -4472,10 +5540,10 @@ function observeDemo(el){
    runtime is appended as one tile — nothing else rebuilds. */
 function ensureCatalog(){
   if(catalogBuilt)return;catalogBuilt=true;
-  renderGroupChips();updateCatalogCount();
+  renderGroupChips();updateCatalogCount();renderCatSidebar();
   const comps=componentsOfSystem();
   $("#cat-list").innerHTML=Object.entries(catalogGroups()).map(([g,gfa])=>{
-    const items=comps.filter(c=>c.group===g);
+    const items=comps.filter(c=>menuGroupOf(c)===g);
     if(!items.length)return"";
     return `<div class="cat-group" data-group-section="${escHtml(g)}"><h3>${escHtml(gfa)}<span data-count></span></h3>
       <div class="tile-grid">${items.map(tileHtml).join("")}</div></div>`;
@@ -4496,15 +5564,15 @@ function refreshCatalogRegistration(comp,action){
   if(action==="unregister"){
     const tile=$(`#cat-list .tile[data-select="${comp.slug}"]`);
     if(tile)tile.remove();
-    filterCatalog();syncCatalogState();return;
+    renderCatSidebar();filterCatalog();syncCatalogState();return;
   }
   if($(`#cat-list .tile[data-select="${comp.slug}"]`))return;
-  let section=$(`#cat-list .cat-group[data-group-section="${comp.group}"]`);
+  let section=$(`#cat-list .cat-group[data-group-section="${menuGroupOf(comp)}"]`);
   if(!section){
     const groups=catalogGroups();
     section=document.createElement("div");
-    section.className="cat-group";section.dataset.groupSection=comp.group;
-    section.innerHTML=`<h3>${escHtml(groups[comp.group]||comp.group)}<span data-count></span></h3><div class="tile-grid"></div>`;
+    section.className="cat-group";section.dataset.groupSection=menuGroupOf(comp);
+    section.innerHTML=`<h3>${escHtml(groups[menuGroupOf(comp)]||comp.group)}<span data-count></span></h3><div class="tile-grid"></div>`;
     const empty=$("#cat-empty");
     if(empty)empty.before(section);else $("#cat-list").appendChild(section);
     const chips=$("#group-chips");if(chips)chips.innerHTML="";renderGroupChips();
@@ -4514,7 +5582,7 @@ function refreshCatalogRegistration(comp,action){
   const tile=holder.firstElementChild;
   section.querySelector(".tile-grid").appendChild(tile);
   observeDemo(tile.querySelector(".demo"));
-  filterCatalog();
+  renderCatSidebar();filterCatalog();
 }
 function fillDemo(el){
   if(el.dataset.filled)return;el.dataset.filled="1";
@@ -4528,13 +5596,23 @@ function filterCatalog(){
   $$("#cat-list .cat-group").forEach(sec=>{
     const g=sec.dataset.groupSection;let n=0;
     $$(".tile",sec).forEach(tile=>{
-      const show=(catFilter==="all"||catFilter===g)&&(!q||tile.dataset.search.includes(q));
+      const show=q?tile.dataset.search.includes(q)
+        :(catFilter==="all"||catFilter===g);
       tile.hidden=!show;if(show)n++;
     });
     sec.hidden=n===0;shown+=n;
     const cnt=sec.querySelector("[data-count]");
     if(cnt)cnt.textContent=faNum(n)+" تا";
   });
+  $$("#cat-side .side-group").forEach(sec=>{
+    let n=0;
+    $$("[data-side-select]",sec).forEach(b=>{
+      const show=!q||b.dataset.search.includes(q);b.hidden=!show;if(show)n++});
+    sec.hidden=n===0;
+    if(q&&n)sec.classList.remove("closed");
+  });
+  const sideAll=$("#cat-side .side-all");
+  if(sideAll)sideAll.setAttribute("aria-pressed",String(catFilter==="all"&&!q));
   const empty=$("#cat-empty");
   if(empty){empty.hidden=shown>0;
     if(!shown)empty.textContent=`برای «${catQuery}» چیزی پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن.`}
@@ -4544,6 +5622,8 @@ function scheduleFilter(){Scheduler.raf("catalog-filter",filterCatalog)}
 function renderCatalog(){ensureCatalog();filterCatalog()}
 /* Selected / in-install state is patched onto existing tiles in place. */
 function syncCatalogState(){
+  $$("#cat-side [data-side-select]").forEach(b=>
+    b.setAttribute("aria-current",String(b.dataset.sideSelect===S.selected)));
   if(!catalogBuilt)return;
   $$("#cat-list .tile").forEach(tile=>{
     const slug=tile.dataset.select,sel=S.selected===slug;
@@ -4588,9 +5668,9 @@ function renderStage(){
   const vars=c.variants||["default"];
   if(!vars.includes(S.variant))S.variant=vars[0];
   const gauges=[...commonGauges(c),...(c.gauges||[])];
-  const docs=c.code&&c.code.docs;
+  const docs=c.designSystem==="shadcn"?shDocsUrl(c.nameEn||c.slug):(c.code&&c.code.docs);
   return `<section class="stage g-strong" aria-label="صحنه‌ی کامپوننت انتخابی">
-    <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.slug)}</span>
+    <div class="stage-head"><span class="fa h-title">${escHtml(c.nameFa)}</span><span class="slug">${escHtml(c.nameEn||c.slug)}</span>
       ${sourceBadge(c)}
       <span style="flex:1"></span>
       <button type="button" class="c-btn sm ${S.install.includes(c.slug)?"secondary":"g-prominent"} pressable" data-act="toggle-install" aria-pressed="${S.install.includes(c.slug)}">
@@ -5022,6 +6102,21 @@ ${glassNames.length?pm+" shadcn@latest add "+urls(glassNames,"https://glasscn.ap
 #   "registries": { "@glasscn-app": "https://glasscn.app/r/{name}.json" }
 ${pm} shadcn@latest add ${[...base,...glassNames].map(n=>"@glasscn-app/"+n).join(" ")}
 `;
+  const shComps=S.install.map(slug=>componentOf(slug))
+    .filter(c=>c&&c.designSystem==="shadcn");
+  const shNames=shComps.filter(c=>c.code&&c.code.install).map(c=>c.code.install);
+  const shDocsOnly=shComps.filter(c=>!(c.code&&c.code.install));
+  if(shNames.length||shDocsOnly.length||S.designSystem==="shadcn"){
+    out+=`
+# shadcn/ui components (${shComps.length} selected, MIT — shadcn)
+# base: ${shBase().en} · style: ${shStyleId()} · direction: ${S.shadcnDir}
+# set "style": "${shStyleId()}" in components.json, then:
+${shNames.length?pm+" shadcn@latest add "+shNames.join(" ")
+  :"# از کاتالوگ shadcn/ui کامپوننت انتخاب کن؛ نمونه: "+pm+" shadcn@latest add button"}
+${shDocsOnly.map(c=>"# "+(c.nameEn||c.slug)+": "+(c.code.installNote||"")+" "+shDocsUrl(c.nameEn||c.slug)).join("\n")}
+${S.shadcnDir==="rtl"?"# RTL: "+pm+" shadcn@latest add direction  (DirectionProvider)":""}
+`;
+  }
   for(const sys of Registry.list("designSystems")){
     if(!sys.registryBase)continue;
     const names=bySystem(sys.id);
@@ -5280,6 +6375,26 @@ document.addEventListener("click",e=>{
     syncCatalogState();openSheet();
     return;
   }
+  const arch=e.target.closest("[data-arch]");
+  if(arch){const[k,v]=arch.dataset.arch.split(":");
+    if(k==="base")S.shadcnBase=v;else if(k==="style")S.shadcnStyle=v;else S.shadcnDir=v;
+    document.body.dataset.shStyle=S.shadcnStyle;
+    if(k==="dir")$$(".sh").forEach(el=>el.dir=S.shadcnDir);
+    renderArchPanel();scheduleCode();Store.notify("shadcn-arch");
+    if($("#sheet-wrap").classList.contains("open"))renderSheet();
+    return}
+  const sideSel=e.target.closest("[data-side-select]");
+  if(sideSel){S.selected=sideSel.dataset.sideSelect;
+    S.variant=variantOf(S.selected)[0];syncCatalogState();openSheet();return}
+  const sideTog=e.target.closest("[data-side-toggle]");
+  if(sideTog){const gk=sideTog.dataset.sideToggle;
+    catCollapsed.has(gk)?catCollapsed.delete(gk):catCollapsed.add(gk);
+    const sec=sideTog.closest(".side-group");
+    if(sec)sec.classList.toggle("closed",catCollapsed.has(gk));
+    sideTog.setAttribute("aria-expanded",String(!catCollapsed.has(gk)));
+    catFilter=gk;filterCatalog();return}
+  const sideAll=e.target.closest("[data-side-group]");
+  if(sideAll){catFilter="all";filterCatalog();return}
   const g=e.target.closest("[data-group]");
   if(g){catFilter=g.dataset.group;filterCatalog();return}
   const preset=e.target.closest("[data-preset]");
