@@ -1822,6 +1822,15 @@ html.lg-webgl .lq-lens[data-lensing="1"]{-webkit-backdrop-filter:none;backdrop-f
 #view-builder .box .row,#view-builder .box .pv-emoji-wrap{width:100%;box-sizing:border-box}
 #view-builder .tabs,#dock{scrollbar-width:none}
 #view-builder .tabs::-webkit-scrollbar,#dock::-webkit-scrollbar{display:none}
+/* ---------- performance ---------- */
+#btn-perf{min-width:44px;min-height:44px;border:0;border-radius:999px;background:transparent;color:inherit;font-size:18px;cursor:pointer}
+html[data-perf="lite"] .backdrop .blob{animation:none!important;filter:none!important;will-change:auto;border-radius:0;
+  -webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent)}
+html[data-perf="lite"] *:not(#topbar):not(#dock),html[data-perf="lite"] *::before,html[data-perf="lite"] *::after{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-perf="lite"] #topbar,html[data-perf="lite"] #dock{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+html[data-perf="lite"] .sheet{background-color:var(--aurora-base)!important}
+
 </style>
 
 </head>
@@ -1829,6 +1838,9 @@ html.lg-webgl .lq-lens[data-lensing="1"]{-webkit-backdrop-filter:none;backdrop-f
 <div id="tool"></div>
 <script>
 "use strict";
+/* حالت سبک (پیش‌فرض): بدون لنز WebGL، شکست نور SVG، انیمیشن پس‌زمینه و blur سراسری */
+const PERF_LITE=(()=>{try{return localStorage.getItem("ds-perf")!=="full"}catch{return true}})();
+if(PERF_LITE)document.documentElement.dataset.perf="lite";
 /* ================================================================
    استودیوی شیشه — پلتفرم ماژولار طراحی UI.
    برداشت از ریپوی رسمی glasscn (مجوز MIT):
@@ -9438,7 +9450,7 @@ addEventListener("pagehide",()=>Persistence.saveDraft(S));
    ================================================================ */
 const GlassEffects=(()=>{
   const SURFACES=".g-liquid,.g-clear,.g-prominent,[data-liquid-surface]";
-  const canRefract=/\b(?:Chrome|Chromium|HeadlessChrome)\/\d+/.test(navigator.userAgent)
+  const canRefract=!PERF_LITE&&/\b(?:Chrome|Chromium|HeadlessChrome)\/\d+/.test(navigator.userAgent)
     &&typeof CSS!=="undefined"&&CSS.supports("backdrop-filter","url(#glass)");
   const prefs=["(prefers-reduced-transparency: reduce)","(prefers-contrast: more)",
     "(forced-colors: active)"].map(q=>matchMedia(q));
@@ -9550,7 +9562,7 @@ const GlassEffects=(()=>{
     document.querySelectorAll(SURFACES).forEach(el=>candidates.add(el));
     for(const el of[...candidates])update(el);
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
+  function schedule(){if(!PERF_LITE&&!frame)frame=requestAnimationFrame(refresh)}
   function activity(){
     document.body.dataset.windowActive=
       String(document.visibilityState!=="hidden"&&document.hasFocus());
@@ -14638,8 +14650,20 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
   positionNavPucks();positionPucks($("#canvas-inner"))});
 /* WebGL lens starts after first paint, on idle: first paint is CSS
    glass (upstream's own fallback), then the real lens takes over. */
+if(!PERF_LITE){
 if("requestIdleCallback" in window)requestIdleCallback(()=>LiquidGlassStudio.start(),{timeout:900});
 else setTimeout(()=>LiquidGlassStudio.start(),350);
+}
+{
+  const b=document.createElement("button"),copy=$("#btn-copy-top");
+  b.type="button";b.id="btn-perf";b.textContent=PERF_LITE?"⚡":"✨";
+  b.title=b.ariaLabel=PERF_LITE?"حالت سبک؛ برای جلوه‌ی کامل بزن / Lite mode":"جلوه‌ی کامل؛ برای حالت سبک بزن / Full effects";
+  b.onclick=()=>{
+    try{localStorage.setItem("ds-perf",PERF_LITE?"full":"lite");Persistence.saveDraft(S);location.reload()}
+    catch{toast("ذخیره‌ی تنظیم در این مرورگر ممکن نیست")}
+  };
+  copy.parentElement.insertBefore(b,copy);
+}
 setTimeout(positionNavPucks,500);setTimeout(positionNavPucks,1500);
 </script>
 </body>
