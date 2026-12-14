@@ -79,3 +79,5 @@ Single self-contained `index.html`, no build step.
 بخش «منابع بیشتر» کتابخانه از فهرست [awesome-design-systems](https://github.com/alexpate/awesome-design-systems) (Unlicense) گزیده شده: ۲۴ سیستم معروف هنوز اضافه‌نشده با لینک رسمی.
 
 استودیو دو زبانه است: دکمه‌ی «فارسی | EN» رابط را بین فارسی راست‌چین و انگلیسی چپ‌چین عوض می‌کند؛ متن پیش‌فرض جزءها و قالب‌های صفحه‌ساز و جهت خروجی HTML از زبان پیروی می‌کنند.
+
+جلوه‌ی Liquid Glass از کد اصلی [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) (MIT) است: `engine.ts` و `dom-snapshot.ts` عیناً داخل تک‌فایل آمده‌اند (شیدر WebGL2 بایت‌به‌بایت) و لایه‌ی React با آداپتر وانیلا جایگزین شده؛ بدون WebGL2 متریال CSS جایگزین می‌شود.
