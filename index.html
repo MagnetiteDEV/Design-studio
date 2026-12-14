@@ -8160,6 +8160,11 @@ const MORE_SOURCES=[
  ["Tencent TDesign","سیستم تنسنت؛ چندفریم‌ورکی و سازمانی.","cks","https://tdesign.tencent.com/"],
 ];
 const MORE_HERE=["glasscn","Liquid Glass UI","Liquid UI","shadcn/ui","Radix Primitives"];
+/* Normalize a compact tag string ("cs", "cks", …) to known tag keys,
+   so chip rendering and tag filtering always agree for every entry. */
+const moreSrcTags=tags=>[...new Set(
+  (Array.isArray(tags)?tags.join(""):String(tags??"")).toLowerCase()
+)].filter(t=>MORE_SRC_TAGS[t]);
 (function initMoreSources(){
   const host=$("#more-sources");if(!host)return;
   let built=false,query="",tag="all";
@@ -8173,7 +8178,7 @@ const MORE_HERE=["glasscn","Liquid Glass UI","Liquid UI","shadcn/ui","Radix Prim
   function cards(){
     const q=query.trim().toLowerCase();
     return MORE_SOURCES.filter(([name,note,tags])=>
-      (tag==="all"||tags.includes(tag))&&
+      (tag==="all"||moreSrcTags(tags).includes(tag))&&
       (!q||(name+" "+note).toLowerCase().includes(q)));
   }
   function renderList(){
@@ -8185,8 +8190,8 @@ const MORE_HERE=["glasscn","Liquid Glass UI","Liquid UI","shadcn/ui","Radix Prim
         <div class="top"><span class="name">${escHtml(name)}</span>
           <span class="status">هنوز اضافه نشده</span></div>
         <p>${escHtml(note)}</p>
-        <div class="tags">${[...tags].map(t=>
-          `<span class="tag">${escHtml(MORE_SRC_TAGS[t]||t)}</span>`).join("")}</div>
+        <div class="tags">${moreSrcTags(tags).map(t=>
+          `<span class="tag">${escHtml(MORE_SRC_TAGS[t])}</span>`).join("")}</div>
         <a href="${escHtml(url)}" target="_blank" rel="noopener">سایت رسمی ↗</a>
       </article>`).join("")
       :`<p class="more-empty">چیزی با این جستجو پیدا نشد؛ کلمه‌ی دیگری امتحان کن.</p>`;
