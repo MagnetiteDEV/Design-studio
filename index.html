@@ -8,7 +8,7 @@
 <title>ابزار طراحی UI با glasscn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;600;800&family=Manrope:wght@400;700;800&family=Nunito:wght@400;700;900&family=Space+Grotesk:wght@400;600;700&family=Fraunces:wght@400;700;900&family=Playfair+Display:wght@400;700;900&family=Lora:wght@400;700&family=Newsreader:wght@400;700&family=Instrument+Serif&family=Bricolage+Grotesque:wght@400;700;800&family=DM+Sans:wght@400;700;900&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Mono:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{
@@ -22,7 +22,7 @@ body[data-scheme="dark"]{
   --chrome-line:rgba(255,255,255,.1);--chrome-text:#f0f1f6;--chrome-muted:#a4a9bc;
   --chrome-accent:#6db3ff;--chrome-shadow:0 18px 50px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.4);
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{margin:0;color:var(--chrome-text);font-family:var(--tool-font);min-height:100dvh;background:var(--chrome-bg);
   -webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -497,6 +497,9 @@ textarea.import{width:100%;margin:0;min-height:90px;background:#0c0d12;color:#d7
 .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .sheet-head .t{font-size:17px;font-weight:900;flex:1}
 .sheet .stage{border-radius:28px}
+.exact-code{margin-top:18px}
+.exact-pre{direction:ltr;text-align:left;overflow:auto;max-width:100%;box-sizing:border-box;max-height:340px;padding:14px;border-radius:16px;background:#111318;color:#e8ecf4;font-size:12px;line-height:1.7;white-space:pre}
+#view-builder .code-note{margin:6px 0 0;color:var(--chrome-muted);font-size:13px;line-height:1.9}
 .code-hero{padding:38px 4px 8px;max-width:760px}
 .code-hero h1{margin:0;font-size:clamp(32px,4.6vw,48px);font-weight:900;line-height:1.3}
 .code-hero p{margin:12px 0 0;color:var(--chrome-muted);font-size:16px;line-height:1.9}
@@ -526,7 +529,7 @@ textarea.import{width:100%;margin:0;min-height:90px;background:#0c0d12;color:#d7
 #view-builder .node.on{outline:2px solid var(--primary)}
 #view-builder .node iframe{border:0;width:100%;height:80px}
 #view-builder textarea{width:100%;box-sizing:border-box;padding:8px;direction:ltr}
-#view-builder pre{direction:ltr;text-align:left;overflow:auto;max-height:420px;padding:12px;border-radius:12px;background:#111;color:#eee;font-size:12px}
+#view-builder pre{direction:ltr;text-align:left;overflow:auto;max-width:100%;box-sizing:border-box;max-height:420px;padding:12px;border-radius:12px;background:#111;color:#eee;font-size:12px}
 #view-builder .hint{margin:0 0 4px;color:var(--chrome-muted);line-height:1.9}
 #view-builder [data-b="preview"],#view-builder [data-b="exitPreview"]{background:var(--primary);color:var(--primary-foreground,#fff);border-color:transparent;font-weight:800}
 #view-builder .bar select{font:inherit;background:transparent;border:0;color:inherit;max-width:100%}
@@ -1770,6 +1773,7 @@ html.lg-webgl .main-tabs button[aria-selected="true"]{
 /* lens canvases paint a few px past their hosts for shadow/rim;
    clip (not hidden) keeps the sticky toolbar working */
 html,body{overflow-x:clip}
+#tool{overflow-x:clip} /* lens canvases paint past their hosts; clip keeps sticky working */
 [data-glass-host]{isolation:isolate}
 .lg-canvas{position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none}
 .lg-canvas.lg-fixed{position:fixed}
@@ -1944,6 +1948,9 @@ const EN_DICT={
 "این کد را بفرست؛ گیرنده در تنظیمات پیشرفته واردش می‌کند و همان تم را می‌گیرد.":
 "Send this code; the recipient pastes it in advanced settings and gets the same theme.",
 "کد اشتراک تم کپی شد":"Theme share code copied","کپی کن":"Copy","کپی شد ✓":"Copied ✓",
+"کد دقیق":"Exact code","نصب و ایمپورت دقیق":"Exact install + import","مستندات منبع":"Upstream docs","کپی نصب + کد":"Copy install + code","کد دقیق کپی شد":"Exact code copied",
+"موتور شیشه داخل خروجی":"Glass engine inside the export",
+"معادل نیتیو، نه خود کامپوننت وب":"Native equivalent, not the web component itself",
 "کدت آماده‌ست.":"Your code is ready.",
 "هر تغییری که در «ظاهر» دادی همین حالا در این کد هست. یکی را انتخاب کن و کپی کن.":
 "Every change you made in Appearance is already in this code. Pick one and copy it.",
@@ -3751,7 +3758,24 @@ function flushCode(){
   if(codeDirty){codeDirty=false;refreshCode()}
 }
 function scheduleLive(){scheduleVars();scheduleCode();Store.notify("live")}
+/* Fonts beyond the UI pair load only when a theme actually uses them:
+   20 families up front was the slowest part of first paint. */
+const LAZY_FONTS={"IBM Plex Sans Arabic":"IBM+Plex+Sans+Arabic:wght@400;500;700","Noto Kufi Arabic":"Noto+Kufi+Arabic:wght@400;700;800","Manrope":"Manrope:wght@400;700;800","Nunito":"Nunito:wght@400;700;900","Space Grotesk":"Space+Grotesk:wght@400;600;700","Fraunces":"Fraunces:wght@400;700;900","Playfair Display":"Playfair+Display:wght@400;700;900","Lora":"Lora:wght@400;700","Newsreader":"Newsreader:wght@400;700","Instrument Serif":"Instrument+Serif","Bricolage Grotesque":"Bricolage+Grotesque:wght@400;700;800","DM Sans":"DM+Sans:wght@400;700;900","IBM Plex Sans":"IBM+Plex+Sans:wght@400;600;700","IBM Plex Serif":"IBM+Plex+Serif:wght@400;700","IBM Plex Mono":"IBM+Plex+Mono:wght@400;600","Space Mono":"Space+Mono:wght@400;700","DM Mono":"DM+Mono:wght@400;500"};
+const loadedFonts=new Set(["Vazirmatn","Inter","JetBrains Mono"]);
+function ensureFonts(){
+  for(const k of["glass-font-sans","glass-font-heading","glass-font-display","glass-font-mono"]){
+    const stack=primitiveValue(S.scheme,k)||"";
+    for(const fam of Object.keys(LAZY_FONTS)){
+      if(loadedFonts.has(fam)||!stack.includes(fam))continue;
+      loadedFonts.add(fam);
+      const l=document.createElement("link");l.rel="stylesheet";
+      l.href="https://fonts.googleapis.com/css2?family="+LAZY_FONTS[fam]+"&display=swap";
+      document.head.append(l);
+    }
+  }
+}
 function applyVars(){
+  ensureFonts();
   const root=document.documentElement,t=T(),pal=paletteColors(S.scheme),neu=schemeNeutrals(S.scheme);
   for(const[k,v]of Object.entries(pal))setVar(root,"--"+k,v);
   for(const[k,v]of Object.entries(neu))setVar(root,"--"+k,v);
@@ -6939,6 +6963,494 @@ function registryName(c){
   return c.designSystem==="liquid-ui"?"liquid-"+bare:bare;
 }
 
+
+/* ---------- exact upstream code for the component sheet ----------
+   The sheet shows the real component: its upstream name, import
+   path, install command and a usage snippet with the current
+   variant/size/disabled gauges as real props where upstream
+   supports them. Names/paths verified against the registries
+   (glasscn.app/r, liquidglass.onemorethink.dev/r,
+   liquidcomponents.xyz/r) and the shadcn/Radix docs. */
+const LG_EXACT={
+  button:["GlassButton","glass-button"],input:["GlassInput","glass-input"],
+  card:["GlassCard","glass-card"],tabs:["GlassTabs","glass-tabs"],
+  slider:["RangeSlider","controls/RangeSlider"],switch:["Switch","controls/Switch"],
+  checkbox:["Checkbox","controls/Checkbox"],search:["GlassSearch","glass-search"],
+  badge:["GlassBadge","glass-badge"],accordion:["GlassAccordion","glass-accordion"],
+  dialog:["GlassDialog","glass-dialog"],"action-button":["GlassActionButton","glass-action-button"],
+  "button-group":["GlassButtonGroup","glass-button-group"],
+  "dropdown-menu":["GlassDropdownMenu","glass-dropdown-menu"],
+  popover:["GlassPopover","glass-popover"],menu:["GlassMenu","glass-menu"],
+  toast:["GlassToaster","glass-toast"],"date-reel":["GlassDateReel","glass-date-reel"],
+  select:["GlassSelect","glass-select"],
+  "slide-to-confirm":["GlassSlideToConfirm","glass-slide-to-confirm"],
+};
+let lastExactCode="";
+/* Verified usage only. Every snippet below was checked against the
+   upstream registry item files / docs examples (glasscn.app/r,
+   liquidglass.onemorethink.dev/r + /docs/*.md, liquidcomponents.xyz/r,
+   shadcn registry, Radix docs): compound parts, required props and
+   prop names are the real ones. A component without a verified
+   snippet returns null here and the sheet shows exact install +
+   exact import + docs link instead — never a generic placeholder. */
+const EXACT_PARTS={
+  accordion:["AccordionItem","AccordionTrigger","AccordionContent"],
+  "action-sheet":["ActionSheetTrigger","ActionSheetContent","ActionSheetHeader","ActionSheetTitle","ActionSheetDescription","ActionSheetAction","ActionSheetCancel"],
+  "alert-dialog":["AlertDialogTrigger","AlertDialogContent","AlertDialogHeader","AlertDialogTitle","AlertDialogDescription","AlertDialogFooter","AlertDialogCancel","AlertDialogAction"],
+  avatar:["AvatarImage","AvatarFallback"],
+  breadcrumb:["BreadcrumbList","BreadcrumbItem","BreadcrumbLink","BreadcrumbSeparator","BreadcrumbPage"],
+  card:["CardHeader","CardTitle","CardDescription","CardContent","CardFooter"],
+  carousel:["CarouselContent","CarouselItem","CarouselPrevious","CarouselNext"],
+  collapsible:["CollapsibleTrigger","CollapsibleContent"],
+  command:["CommandInput","CommandList","CommandEmpty","CommandGroup","CommandItem"],
+  "confirmation-popover":["ConfirmationPopoverTrigger","ConfirmationPopoverContent"],
+  "context-menu":["ContextMenuTrigger","ContextMenuContent","ContextMenuItem"],
+  dialog:["DialogTrigger","DialogContent","DialogHeader","DialogTitle","DialogDescription","DialogFooter"],
+  drawer:["DrawerTrigger","DrawerContent","DrawerHeader","DrawerTitle","DrawerDescription","DrawerFooter","DrawerClose"],
+  "dropdown-menu":["DropdownMenuTrigger","DropdownMenuContent","DropdownMenuItem","DropdownMenuSeparator"],
+  field:["FieldLabel","FieldDescription","FieldError"],
+  "glass-cluster":["GlassClusterItem"],
+  "glass-group":["GlassGroupItem"],
+  "glass-morph":["GlassMorphItem"],
+  "grouped-list":["GroupedListHeader","GroupedListContent","GroupedListItem","GroupedListTitle","GroupedListValue"],
+  "hover-card":["HoverCardTrigger","HoverCardContent"],
+  "input-group":["InputGroupInput","InputGroupAddon"],
+  menubar:["MenubarMenu","MenubarTrigger","MenubarContent","MenubarItem"],
+  "navigation-menu":["NavigationMenuList","NavigationMenuItem","NavigationMenuTrigger","NavigationMenuContent","NavigationMenuLink"],
+  pagination:["PaginationContent","PaginationItem","PaginationLink","PaginationPrevious","PaginationNext"],
+  popover:["PopoverTrigger","PopoverContent"],
+  "radio-group":["RadioGroupItem"],
+  select:["SelectTrigger","SelectValue","SelectContent","SelectItem"],
+  sheet:["SheetTrigger","SheetContent","SheetHeader","SheetTitle","SheetDescription"],
+  table:["TableHeader","TableBody","TableRow","TableHead","TableCell"],
+  tabs:["TabsList","TabsTrigger","TabsContent"],
+  toolbar:["ToolbarGroup","ToolbarItem"],
+  tooltip:["TooltipTrigger","TooltipContent"],
+  alert:["AlertTitle","AlertDescription"],
+  item:["ItemContent","ItemTitle","ItemDescription"],
+  empty:["EmptyHeader","EmptyTitle","EmptyDescription"],
+  resizable:["ResizablePanelGroup","ResizablePanel","ResizableHandle"],
+  sidebar:["SidebarProvider","SidebarTrigger","SidebarContent","SidebarMenu","SidebarMenuItem","SidebarMenuButton","SidebarInset"],
+  attachment:["AttachmentMedia","AttachmentContent","AttachmentTitle","AttachmentDescription"],
+  bubble:["BubbleContent"],
+  "code-block":["CodeBlockHeader","CodeBlockTitle","CodeBlockContent","CodeBlockLine"],
+  marker:["MarkerContent"],
+  message:["MessageContent"],
+  "message-scroller":["MessageScrollerProvider","MessageScrollerViewport","MessageScrollerContent","MessageScrollerItem","MessageScrollerButton"],
+  trace:["TraceLine","TraceIcon","TraceTitle","TraceDescription"],
+  stat:["StatLabel","StatValue","StatTrend"],
+  widget:["WidgetHeader","WidgetTitle","WidgetValue"],
+  "button-group":["ButtonGroupText","ButtonGroupSeparator"],
+};
+/* Main export name when it is not PascalCase(slug) (registry-verified). */
+const EXACT_NAME={
+  glasscn:{chat:"ChatThread",typography:"Heading","chat-markdown":"ChatMarkdown",
+    "chat-parts":"ChatTool",toaster:"Toaster",chart:"ChartContainer"},
+  shadcn:{chart:"ChartContainer",toast:"Toaster"},
+};
+const EXACT_EXTRA_PARTS={
+  glasscn:{chat:["ChatMessage","ChatBubble","ChatComposer"],typography:["Text"],
+    "chat-parts":["ChatSources"],"segmented-control":["SegmentedControlItem"],"toggle-group":["ToggleGroupItem"],
+    dock:["DockItem"],tooltip:["TooltipProvider"]},
+  shadcn:{"input-otp":["InputOTPGroup","InputOTPSlot"],
+    combobox:["ComboboxInput","ComboboxContent","ComboboxList","ComboboxEmpty","ComboboxItem"],
+    "native-select":["NativeSelectOption"],"toggle-group":["ToggleGroupItem"]},
+};
+const LG_PARTS={
+  accordion:["GlassAccordionList","GlassAccordionItem","GlassAccordionTrigger","GlassAccordionContent"],
+  dialog:["GlassDialogTrigger","GlassDialogContent","GlassDialogTitle","GlassDialogDescription","GlassDialogFooter","GlassDialogClose"],
+  "dropdown-menu":["GlassDropdownMenuTrigger","GlassDropdownMenuContent","GlassDropdownMenuItem","GlassDropdownMenuSeparator"],
+  popover:["GlassPopoverTrigger","GlassPopoverContent","GlassPopoverTitle","GlassPopoverClose"],
+  menu:["GlassMenuTrigger","GlassMenuContent","GlassMenuItem","GlassMenuSeparator","GlassMenuShortcut"],
+  "button-group":["GlassButtonGroupItem","GlassButtonGroupSeparator"],
+  toast:["toast"],
+};
+const LU_PARTS={
+  menu:["LiquidMenuTrigger","LiquidMenuContent","LiquidMenuItem","LiquidMenuSeparator","LiquidMenuShortcut"],
+  popover:["LiquidPopoverTrigger","LiquidPopoverContent"],
+  drawer:["LiquidDrawerTrigger","LiquidDrawerContent","LiquidDrawerTitle","LiquidDrawerDescription"],
+  alert:["LiquidAlertTrigger","LiquidAlertContent","LiquidAlertAction","LiquidAlertCancel"],
+  "context-menu":["LiquidContextMenuTrigger","LiquidContextMenuContent","LiquidContextMenuItem"],
+  tooltip:["LiquidTooltipProvider","LiquidTooltipTrigger","LiquidTooltipContent"],
+  tabs:["LiquidTabsList","LiquidTabsTrigger","LiquidTabsContent"],
+  "tab-bar":["LiquidTabBarItem"],
+  toolbar:["LiquidToolbarGroup","LiquidToolbarButton"],
+  "wheel-picker":["LiquidWheel"],
+  toast:["toast"],
+};
+function exactExtra(c,bare){
+  const sys=c.designSystem||"glasscn",lbl=S.compLabel||"";
+  if(sys==="liquid-glass-ui"){
+    switch(bare){
+      case "action-button":return `<GlassActionButton pendingLabel="در حال ارسال" successLabel="ارسال شد" onAction={async () => {}}>${lbl||"ارسال"}</GlassActionButton>`;
+      case "badge":return `<GlassBadge>${lbl||"جدید"}</GlassBadge>`;
+      case "accordion":return `<GlassAccordion>\n  <GlassAccordionList>\n    <GlassAccordionItem value="a">\n      <GlassAccordionTrigger>سؤال</GlassAccordionTrigger>\n      <GlassAccordionContent>پاسخ</GlassAccordionContent>\n    </GlassAccordionItem>\n  </GlassAccordionList>\n</GlassAccordion>`;
+      case "dialog":return `<GlassDialog>\n  <GlassDialogTrigger>باز کن</GlassDialogTrigger>\n  <GlassDialogContent>\n    <GlassDialogTitle>${lbl||"عنوان"}</GlassDialogTitle>\n    <GlassDialogDescription>توضیح</GlassDialogDescription>\n    <GlassDialogFooter><GlassDialogClose>بستن</GlassDialogClose></GlassDialogFooter>\n  </GlassDialogContent>\n</GlassDialog>`;
+      case "dropdown-menu":return `<GlassDropdownMenu>\n  <GlassDropdownMenuTrigger>منو</GlassDropdownMenuTrigger>\n  <GlassDropdownMenuContent>\n    <GlassDropdownMenuItem onSelect={() => {}}>گزینه</GlassDropdownMenuItem>\n    <GlassDropdownMenuSeparator />\n    <GlassDropdownMenuItem destructive onSelect={() => {}}>حذف</GlassDropdownMenuItem>\n  </GlassDropdownMenuContent>\n</GlassDropdownMenu>`;
+      case "popover":return `<GlassPopover>\n  <GlassPopoverTrigger>یادآوری</GlassPopoverTrigger>\n  <GlassPopoverContent>\n    <GlassPopoverTitle>${lbl||"یادآوری"}</GlassPopoverTitle>\n    <GlassPopoverClose onClick={() => {}}>یک ساعت دیگر</GlassPopoverClose>\n  </GlassPopoverContent>\n</GlassPopover>`;
+      case "menu":return `<GlassMenu>\n  <GlassMenuTrigger>منو</GlassMenuTrigger>\n  <GlassMenuContent>\n    <GlassMenuItem onSelect={() => {}}>کپی<GlassMenuShortcut>⌘C</GlassMenuShortcut></GlassMenuItem>\n    <GlassMenuSeparator />\n    <GlassMenuItem destructive onSelect={() => {}}>حذف</GlassMenuItem>\n  </GlassMenuContent>\n</GlassMenu>`;
+      case "select":return `<GlassSelect label="${lbl||"شهر"}" placeholder="انتخاب کن" value={v} onValueChange={setV}\n  options={[{ value: "tehran", label: "تهران" }, { value: "mashhad", label: "مشهد" }]} />`;
+      case "toast":return `// once, at the app root:\n<GlassToaster />\n// then anywhere:\ntoast("${lbl||"انجام شد"}")`;
+      case "date-reel":return `<GlassDateReel aria-label="${lbl||"تاریخ"}" defaultValue="2026-12-10T09:00" minuteStep={5} onValueChange={setV} />`;
+      case "button-group":return `<GlassButtonGroup aria-label="پیام">\n  <GlassButtonGroupItem onClick={() => {}}>الف</GlassButtonGroupItem>\n  <GlassButtonGroupSeparator />\n  <GlassButtonGroupItem onClick={() => {}}>ب</GlassButtonGroupItem>\n</GlassButtonGroup>`;
+      case "search":return `<GlassSearch label="${lbl||"جستجو"}" placeholder="جستجو"\n  onAction={(item, layer) => open(layer.value, item.value)}\n  layers={[{ value: "apps", label: "برنامه‌ها",\n    items: [{ value: "notes", label: "یادداشت‌ها" }] }]} />`;
+    }
+    return null;
+  }
+  if(sys==="liquid-ui"){
+    switch(bare){
+      case "menu":return `<LiquidMenu>\n  <LiquidMenuTrigger>منو</LiquidMenuTrigger>\n  <LiquidMenuContent>\n    <LiquidMenuItem>کپی<LiquidMenuShortcut>⌘C</LiquidMenuShortcut></LiquidMenuItem>\n    <LiquidMenuSeparator />\n    <LiquidMenuItem destructive>حذف</LiquidMenuItem>\n  </LiquidMenuContent>\n</LiquidMenu>`;
+      case "popover":return `<LiquidPopover>\n  <LiquidPopoverTrigger>باز کن</LiquidPopoverTrigger>\n  <LiquidPopoverContent>${lbl||"محتوا"}</LiquidPopoverContent>\n</LiquidPopover>`;
+      case "toast":return `// once, at the app root:\n<LiquidToaster />\n// then anywhere:\ntoast("${lbl||"انجام شد"}")`;
+      case "stepper":return `<LiquidStepper value={v} onValueChange={setV} min={0} max={10} />`;
+      case "wheel-picker":return `<LiquidWheelPicker>\n  <LiquidWheel aria-label="${lbl||"زمان"}" options={["صبح","ظهر","عصر"]} value={v} onValueChange={setV} />\n</LiquidWheelPicker>`;
+      case "drawer":return `<LiquidDrawer>\n  <LiquidDrawerTrigger>باز کن</LiquidDrawerTrigger>\n  <LiquidDrawerContent>\n    <LiquidDrawerTitle>${lbl||"عنوان"}</LiquidDrawerTitle>\n    <LiquidDrawerDescription>توضیح</LiquidDrawerDescription>\n  </LiquidDrawerContent>\n</LiquidDrawer>`;
+      case "alert":return `<LiquidAlert>\n  <LiquidAlertTrigger>هشدار</LiquidAlertTrigger>\n  <LiquidAlertContent title="${lbl||"مطمئنی؟"}" description="این کار برگشت ندارد.">\n    <LiquidAlertCancel>لغو</LiquidAlertCancel>\n    <LiquidAlertAction>تأیید</LiquidAlertAction>\n  </LiquidAlertContent>\n</LiquidAlert>`;
+      case "island":return `<LiquidIsland expanded={open} onExpandedChange={setOpen}\n  leading={<span>۹:۴۱</span>} trailing={<span>♪</span>}>\n  ${lbl||"محتوای جزیره"}\n</LiquidIsland>`;
+      case "context-menu":return `<LiquidContextMenu>\n  <LiquidContextMenuTrigger>${lbl||"نگه دار"}</LiquidContextMenuTrigger>\n  <LiquidContextMenuContent>\n    <LiquidContextMenuItem>کپی</LiquidContextMenuItem>\n  </LiquidContextMenuContent>\n</LiquidContextMenu>`;
+      case "tooltip":return `<LiquidTooltipProvider>\n  <LiquidTooltip>\n    <LiquidTooltipTrigger>راهنما</LiquidTooltipTrigger>\n    <LiquidTooltipContent>${lbl||"توضیح کوتاه"}</LiquidTooltipContent>\n  </LiquidTooltip>\n</LiquidTooltipProvider>`;
+      case "progress":return `<LiquidProgress value={64} />`;
+      case "page-control":return `<LiquidPageControl count={5} value={page} onValueChange={setPage} />`;
+      case "toolbar":return `<LiquidToolbar>\n  <LiquidToolbarGroup>\n    <LiquidToolbarButton aria-label="خانه">⌂</LiquidToolbarButton>\n  </LiquidToolbarGroup>\n</LiquidToolbar>`;
+      case "glass":return `<LiquidGlass className="rounded-3xl p-5">${lbl||"سطح شیشه‌ای"}</LiquidGlass>`;
+      case "video-player":return `<LiquidVideoPlayer src="/video.mp4" />`;
+    }
+    return null;
+  }
+  if(sys==="radix"){
+    switch(bare){
+      case "accordion":return `<Accordion.Root type="single" collapsible className="AccordionRoot">\n  <Accordion.Item value="a" className="AccordionItem">\n    <Accordion.Header><Accordion.Trigger className="AccordionTrigger">سؤال</Accordion.Trigger></Accordion.Header>\n    <Accordion.Content className="AccordionContent">پاسخ</Accordion.Content>\n  </Accordion.Item>\n</Accordion.Root>`;
+      case "avatar":return `<Avatar.Root className="AvatarRoot">\n  <Avatar.Image src="/me.png" alt="" className="AvatarImage" />\n  <Avatar.Fallback className="AvatarFallback">م</Avatar.Fallback>\n</Avatar.Root>`;
+      case "dialog":return `<Dialog.Root>\n  <Dialog.Trigger className="Button">باز کن</Dialog.Trigger>\n  <Dialog.Portal>\n    <Dialog.Overlay className="DialogOverlay" />\n    <Dialog.Content className="DialogContent">\n      <Dialog.Title className="DialogTitle">${lbl||"عنوان"}</Dialog.Title>\n      <Dialog.Description className="DialogDescription">توضیح</Dialog.Description>\n      <Dialog.Close className="Button">بستن</Dialog.Close>\n    </Dialog.Content>\n  </Dialog.Portal>\n</Dialog.Root>`;
+      case "dropdown-menu":return `<DropdownMenu.Root>\n  <DropdownMenu.Trigger className="Button">منو</DropdownMenu.Trigger>\n  <DropdownMenu.Portal>\n    <DropdownMenu.Content className="DropdownMenuContent">\n      <DropdownMenu.Item className="DropdownMenuItem">گزینه</DropdownMenu.Item>\n    </DropdownMenu.Content>\n  </DropdownMenu.Portal>\n</DropdownMenu.Root>`;
+      case "popover":return `<Popover.Root>\n  <Popover.Trigger className="Button">باز کن</Popover.Trigger>\n  <Popover.Portal><Popover.Content className="PopoverContent">${lbl||"محتوا"}</Popover.Content></Popover.Portal>\n</Popover.Root>`;
+      case "select":return `<Select.Root value={v} onValueChange={setV}>\n  <Select.Trigger className="SelectTrigger"><Select.Value placeholder="${lbl||"انتخاب کن"}" /></Select.Trigger>\n  <Select.Portal>\n    <Select.Content className="SelectContent">\n      <Select.Viewport><Select.Item value="a" className="SelectItem"><Select.ItemText>الف</Select.ItemText></Select.Item></Select.Viewport>\n    </Select.Content>\n  </Select.Portal>\n</Select.Root>`;
+      case "toggle":return `<Toggle.Root pressed={on} onPressedChange={setOn} className="Toggle">${lbl||"بولد"}</Toggle.Root>`;
+      case "toggle-group":return `<ToggleGroup.Root type="single" value={v} onValueChange={setV} className="ToggleGroup">\n  <ToggleGroup.Item value="a" className="ToggleGroupItem">الف</ToggleGroup.Item>\n</ToggleGroup.Root>`;
+      case "radio-group":return `<RadioGroup.Root value={v} onValueChange={setV} className="RadioGroupRoot">\n  <RadioGroup.Item value="a" className="RadioGroupItem"><RadioGroup.Indicator className="RadioGroupIndicator" /></RadioGroup.Item>\n</RadioGroup.Root>`;
+      case "progress":return `<Progress.Root value={64} className="ProgressRoot">\n  <Progress.Indicator className="ProgressIndicator" style={{ transform: "translateX(-36%)" }} />\n</Progress.Root>`;
+      case "tooltip":return `<Tooltip.Provider>\n  <Tooltip.Root>\n    <Tooltip.Trigger className="Button">راهنما</Tooltip.Trigger>\n    <Tooltip.Portal><Tooltip.Content className="TooltipContent">${lbl||"توضیح"}</Tooltip.Content></Tooltip.Portal>\n  </Tooltip.Root>\n</Tooltip.Provider>`;
+      case "toolbar":return `<Toolbar.Root className="ToolbarRoot">\n  <Toolbar.Button className="ToolbarButton">الف</Toolbar.Button>\n  <Toolbar.Separator className="ToolbarSeparator" />\n</Toolbar.Root>`;
+      case "scroll-area":return `<ScrollArea.Root className="ScrollAreaRoot">\n  <ScrollArea.Viewport className="ScrollAreaViewport">محتوا</ScrollArea.Viewport>\n  <ScrollArea.Scrollbar orientation="vertical" className="ScrollAreaScrollbar"><ScrollArea.Thumb className="ScrollAreaThumb" /></ScrollArea.Scrollbar>\n</ScrollArea.Root>`;
+      case "aspect-ratio":return `<AspectRatio.Root ratio={16 / 9}>محتوا</AspectRatio.Root>`;
+      case "collapsible":return `<Collapsible.Root open={open} onOpenChange={setOpen}>\n  <Collapsible.Trigger className="Button">باز/بسته</Collapsible.Trigger>\n  <Collapsible.Content>${lbl||"محتوا"}</Collapsible.Content>\n</Collapsible.Root>`;
+      case "hover-card":return `<HoverCard.Root>\n  <HoverCard.Trigger className="Link" href="#">${lbl||"لینک"}</HoverCard.Trigger>\n  <HoverCard.Portal><HoverCard.Content className="HoverCardContent">پیش‌نمایش</HoverCard.Content></HoverCard.Portal>\n</HoverCard.Root>`;
+      case "context-menu":return `<ContextMenu.Root>\n  <ContextMenu.Trigger className="ContextMenuTrigger">راست‌کلیک</ContextMenu.Trigger>\n  <ContextMenu.Portal><ContextMenu.Content className="ContextMenuContent"><ContextMenu.Item className="ContextMenuItem">کپی</ContextMenu.Item></ContextMenu.Content></ContextMenu.Portal>\n</ContextMenu.Root>`;
+      case "alert-dialog":return `<AlertDialog.Root>\n  <AlertDialog.Trigger className="Button">حذف</AlertDialog.Trigger>\n  <AlertDialog.Portal>\n    <AlertDialog.Overlay className="AlertDialogOverlay" />\n    <AlertDialog.Content className="AlertDialogContent">\n      <AlertDialog.Title className="AlertDialogTitle">${lbl||"مطمئنی؟"}</AlertDialog.Title>\n      <AlertDialog.Description className="AlertDialogDescription">برگشت ندارد.</AlertDialog.Description>\n      <AlertDialog.Cancel className="Button">لغو</AlertDialog.Cancel>\n      <AlertDialog.Action className="Button">تأیید</AlertDialog.Action>\n    </AlertDialog.Content>\n  </AlertDialog.Portal>\n</AlertDialog.Root>`;
+      case "menubar":return `<Menubar.Root className="MenubarRoot">\n  <Menubar.Menu>\n    <Menubar.Trigger className="MenubarTrigger">پرونده</Menubar.Trigger>\n    <Menubar.Portal><Menubar.Content className="MenubarContent"><Menubar.Item className="MenubarItem">تازه</Menubar.Item></Menubar.Content></Menubar.Portal>\n  </Menubar.Menu>\n</Menubar.Root>`;
+      case "navigation-menu":return `<NavigationMenu.Root className="NavigationMenuRoot">\n  <NavigationMenu.List className="NavigationMenuList">\n    <NavigationMenu.Item>\n      <NavigationMenu.Trigger className="NavigationMenuTrigger">محصول</NavigationMenu.Trigger>\n      <NavigationMenu.Content className="NavigationMenuContent">لینک‌ها</NavigationMenu.Content>\n    </NavigationMenu.Item>\n  </NavigationMenu.List>\n</NavigationMenu.Root>`;
+      case "form":return `<Form.Root onSubmit={e => e.preventDefault()}>\n  <Form.Field name="email">\n    <Form.Label>ایمیل</Form.Label>\n    <Form.Control asChild><input type="email" required className="Input" /></Form.Control>\n    <Form.Message match="valueMissing">ایمیل لازم است</Form.Message>\n  </Form.Field>\n  <Form.Submit className="Button">ارسال</Form.Submit>\n</Form.Root>`;
+      case "accessible-icon":return `<AccessibleIcon.Root label="${lbl||"خانه"}"><span aria-hidden="true">⌂</span></AccessibleIcon.Root>`;
+      case "toast":return `<Toast.Provider swipeDirection="right">\n  <Toast.Root open={open} onOpenChange={setOpen} className="ToastRoot">\n    <Toast.Title className="ToastTitle">${lbl||"انجام شد"}</Toast.Title>\n    <Toast.Description className="ToastDescription">توضیح</Toast.Description>\n    <Toast.Action altText="برگردان" asChild><button className="Button">برگردان</button></Toast.Action>\n  </Toast.Root>\n  <Toast.Viewport className="ToastViewport" />\n</Toast.Provider>`;
+      case "one-time-password-field":return `<OneTimePasswordField.Root className="OTPRoot">\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.Input className="OTPInput" />\n  <OneTimePasswordField.HiddenInput />\n</OneTimePasswordField.Root>`;
+      case "password-toggle-field":return `<PasswordToggleField.Root>\n  <div className="PasswordField">\n    <PasswordToggleField.Input className="Input" />\n    <PasswordToggleField.Toggle className="Toggle">\n      <PasswordToggleField.Icon visible={<span>پنهان</span>} hidden={<span>نمایش</span>} />\n    </PasswordToggleField.Toggle>\n  </div>\n</PasswordToggleField.Root>`;
+    }
+    return null;
+  }
+  if(sys==="glasscn"){
+    switch(bare){
+      case "aurora":return `<Aurora className="fixed inset-0 -z-10" />`;
+      case "backdrop":return `<Backdrop variant="mesh" className="fixed inset-0 -z-10" />`;
+      case "glass":return `<Glass className="rounded-3xl p-5">${lbl||"سطح شیشه‌ای"}</Glass>`;
+      case "liquid-glass":return `<LiquidGlass variant="regular" className="rounded-3xl p-5">${lbl||"شیشه‌ی مایع"}</LiquidGlass>`;
+      case "theme-scope":return `<ThemeScope palette=${S.customPalette?`{ hue: ${Math.round(S.hue)} }`:`"${S.palette}"`} material="${S.material}" shape="${S.shape}" scheme="${S.scheme}">\n  محتوای صفحه\n</ThemeScope>`;
+      case "background-extension":return `<BackgroundExtension src="/photo.jpg" alt="">\n  محتوای صفحه\n</BackgroundExtension>`;
+      case "scroll-area":return `<ScrollArea className="h-64">\n  ${lbl||"محتوای بلند"}\n</ScrollArea>`;
+      case "accordion":return `<Accordion type="single" collapsible>\n  <AccordionItem value="a">\n    <AccordionTrigger>سؤال</AccordionTrigger>\n    <AccordionContent>پاسخ</AccordionContent>\n  </AccordionItem>\n</Accordion>`;
+      case "collapsible":return `<Collapsible open={open} onOpenChange={setOpen}>\n  <CollapsibleTrigger>باز/بسته</CollapsibleTrigger>\n  <CollapsibleContent>${lbl||"محتوا"}</CollapsibleContent>\n</Collapsible>`;
+      case "alert":return `<Alert>\n  <AlertTitle>${lbl||"توجه"}</AlertTitle>\n  <AlertDescription>توضیح هشدار</AlertDescription>\n</Alert>`;
+      case "item":return `<Item>\n  <ItemContent>\n    <ItemTitle>${lbl||"عنوان"}</ItemTitle>\n    <ItemDescription>توضیح</ItemDescription>\n  </ItemContent>\n</Item>`;
+      case "empty":return `<Empty>\n  <EmptyHeader>\n    <EmptyTitle>${lbl||"چیزی نیست"}</EmptyTitle>\n    <EmptyDescription>توضیح</EmptyDescription>\n  </EmptyHeader>\n</Empty>`;
+      case "typography":return `<Heading level={1}>${lbl||"تیتر"}</Heading>\n<Text>متن بدنه</Text>`;
+      case "prose":return `<Prose>\n  <h2>${lbl||"تیتر"}</h2>\n  <p>متن مقاله</p>\n</Prose>`;
+      case "badge":return `<Badge>${lbl||"جدید"}</Badge>`;
+      case "textarea":return `<Textarea placeholder="${lbl||"متن بلند"}" value={v} onChange={e => setV(e.target.value)} />`;
+      case "tabs":return `<Tabs value={tab} onValueChange={setTab}>\n  <TabsList><TabsTrigger value="home">خانه</TabsTrigger></TabsList>\n  <TabsContent value="home">محتوای خانه</TabsContent>\n</Tabs>`;
+      case "glass-group":return `<GlassGroup>\n  <GlassGroupItem selected>الف</GlassGroupItem>\n  <GlassGroupItem>ب</GlassGroupItem>\n</GlassGroup>`;
+      case "glass-cluster":return `<GlassCluster>\n  <GlassClusterItem>الف</GlassClusterItem>\n  <GlassClusterItem>ب</GlassClusterItem>\n</GlassCluster>`;
+      case "glass-morph":return `<GlassMorph value={v}>\n  <GlassMorphItem id="a" onPress={() => setV("a")}>الف</GlassMorphItem>\n  <GlassMorphItem id="b" onPress={() => setV("b")}>ب</GlassMorphItem>\n</GlassMorph>`;
+      case "slider":return `<Slider value={[v]} onValueChange={([x]) => setV(x)} min={0} max={100} />`;
+      case "progress":return `<Progress value={64} />`;
+      case "kbd":return `<Kbd>⌘K</Kbd>`;
+      case "avatar":return `<Avatar>\n  <AvatarImage src="/me.png" alt="" />\n  <AvatarFallback>م</AvatarFallback>\n</Avatar>`;
+      case "glass-preferences":return `<GlassPreferences />`;
+      case "combobox":return `<Combobox options={[{ value: "tehran", label: "تهران" }, { value: "mashhad", label: "مشهد" }]}\n  value={v} onValueChange={setV} placeholder="${lbl||"شهر"}" />`;
+      case "calendar":return `<Calendar mode="single" selected={date} onSelect={setDate} />`;
+      case "date-picker":return `<DatePicker value={date} onValueChange={setDate} placeholder="${lbl||"تاریخ"}" />`;
+      case "spinner":return `<Spinner />`;
+      case "skeleton":return `<Skeleton className="h-4 w-40" />`;
+      case "select":return `<Select value={v} onValueChange={setV}>\n  <SelectTrigger><SelectValue placeholder="${lbl||"انتخاب کن"}" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="a">الف</SelectItem>\n  </SelectContent>\n</Select>`;
+      case "radio-group":return `<RadioGroup value={v} onValueChange={setV}>\n  <div className="flex items-center gap-2">\n    <RadioGroupItem value="a" id="r-a" />\n    <label htmlFor="r-a">الف</label>\n  </div>\n</RadioGroup>`;
+      case "field":return `<Field>\n  <FieldLabel htmlFor="email">ایمیل</FieldLabel>\n  <input id="email" />\n  <FieldDescription>راهنما</FieldDescription>\n</Field>`;
+      case "input-group":return `<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <InputGroupInput placeholder="${lbl||"دامنه"}" />\n</InputGroup>`;
+      case "button-group":return `<ButtonGroup>\n  <ButtonGroupText>الف</ButtonGroupText>\n  <ButtonGroupSeparator />\n  <ButtonGroupText>ب</ButtonGroupText>\n</ButtonGroup>`;
+      case "toggle":return `<Toggle pressed={on} onPressedChange={setOn}>${lbl||"بولد"}</Toggle>`;
+      case "toggle-group":return `<ToggleGroup type="single" value={v} onValueChange={setV}>\n  <ToggleGroupItem value="a">الف</ToggleGroupItem>\n</ToggleGroup>`;
+      case "stepper":return `<Stepper value={v} onValueChange={setV} min={0} max={10} />`;
+      case "dialog":return `<Dialog>\n  <DialogTrigger>باز کن</DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>${lbl||"عنوان"}</DialogTitle>\n      <DialogDescription>توضیح</DialogDescription>\n    </DialogHeader>\n  </DialogContent>\n</Dialog>`;
+      case "alert-dialog":return `<AlertDialog>\n  <AlertDialogTrigger>حذف</AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>${lbl||"مطمئنی؟"}</AlertDialogTitle>\n      <AlertDialogDescription>برگشت ندارد.</AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>لغو</AlertDialogCancel>\n      <AlertDialogAction>تأیید</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>`;
+      case "sheet":return `<Sheet>\n  <SheetTrigger>باز کن</SheetTrigger>\n  <SheetContent>\n    <SheetHeader>\n      <SheetTitle>${lbl||"عنوان"}</SheetTitle>\n      <SheetDescription>توضیح</SheetDescription>\n    </SheetHeader>\n  </SheetContent>\n</Sheet>`;
+      case "action-sheet":return `<ActionSheet>\n  <ActionSheetTrigger>گزینه‌ها</ActionSheetTrigger>\n  <ActionSheetContent>\n    <ActionSheetHeader>\n      <ActionSheetTitle>${lbl||"عنوان"}</ActionSheetTitle>\n      <ActionSheetDescription>توضیح</ActionSheetDescription>\n    </ActionSheetHeader>\n    <ActionSheetAction>تأیید</ActionSheetAction>\n    <ActionSheetCancel>لغو</ActionSheetCancel>\n  </ActionSheetContent>\n</ActionSheet>`;
+      case "popover":return `<Popover>\n  <PopoverTrigger>باز کن</PopoverTrigger>\n  <PopoverContent>${lbl||"محتوا"}</PopoverContent>\n</Popover>`;
+      case "tooltip":return `<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger>راهنما</TooltipTrigger>\n    <TooltipContent>${lbl||"توضیح"}</TooltipContent>\n  </Tooltip>\n</TooltipProvider>`;
+      case "dropdown-menu":return `<DropdownMenu>\n  <DropdownMenuTrigger>منو</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>گزینه</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>حذف</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`;
+      case "toaster":return `// once, at the app root:\n<Toaster />\n// then anywhere:\ntoast("${lbl||"انجام شد"}")`;
+      case "command":return `<Command>\n  <CommandInput placeholder="${lbl||"جستجو"}" />\n  <CommandList>\n    <CommandEmpty>چیزی پیدا نشد</CommandEmpty>\n    <CommandGroup heading="پیشنهاد">\n      <CommandItem>گزینه</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>`;
+      case "drawer":return `<Drawer>\n  <DrawerTrigger>باز کن</DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>${lbl||"عنوان"}</DrawerTitle>\n      <DrawerDescription>توضیح</DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter><DrawerClose>بستن</DrawerClose></DrawerFooter>\n  </DrawerContent>\n</Drawer>`;
+      case "context-menu":return `<ContextMenu>\n  <ContextMenuTrigger>${lbl||"راست‌کلیک"}</ContextMenuTrigger>\n  <ContextMenuContent><ContextMenuItem>کپی</ContextMenuItem></ContextMenuContent>\n</ContextMenu>`;
+      case "confirmation-popover":return `<ConfirmationPopover>\n  <ConfirmationPopoverTrigger>حذف</ConfirmationPopoverTrigger>\n  <ConfirmationPopoverContent title="${lbl||"مطمئنی؟"}" description="برگشت ندارد."\n    confirmLabel="حذف" cancelLabel="لغو" onConfirm={() => {}} />\n</ConfirmationPopover>`;
+      case "toolbar":return `<Toolbar placement="bottom">\n  <ToolbarGroup>\n    <ToolbarItem>خانه</ToolbarItem>\n    <ToolbarItem>جستجو</ToolbarItem>\n  </ToolbarGroup>\n</Toolbar>`;
+      case "scroll-edge":return `<main>\n  <ScrollEdge edge="top" />\n  محتوای بلند\n  <ScrollEdge edge="bottom" />\n</main>`;
+      case "navigation-bar":return `<NavigationBar title="${lbl||"خانه"}" />`;
+      case "sidebar":return `<SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarMenu>\n        <SidebarMenuItem><SidebarMenuButton>خانه</SidebarMenuButton></SidebarMenuItem>\n      </SidebarMenu>\n    </SidebarContent>\n  </Sidebar>\n  <SidebarInset><SidebarTrigger />محتوا</SidebarInset>\n</SidebarProvider>`;
+      case "search-field":return `<SearchField placeholder="${lbl||"جستجو"}" value={v} onValueChange={setV} />`;
+      case "grouped-list":return `<GroupedList>\n  <GroupedListHeader>تنظیمات</GroupedListHeader>\n  <GroupedListContent>\n    <GroupedListItem>\n      <GroupedListTitle>حالت شب</GroupedListTitle>\n      <GroupedListValue>خودکار</GroupedListValue>\n    </GroupedListItem>\n  </GroupedListContent>\n</GroupedList>`;
+      case "activity-rings":return `<ActivityRings rings={[{ value: 0.72, label: "حرکت" }, { value: 0.45, label: "ورزش" }]} />`;
+      case "progress-ring":return `<ProgressRing value={0.64} />`;
+      case "sparkline":return `<Sparkline data={[3, 5, 4, 8, 6, 9]} />`;
+      case "stat":return `<Stat>\n  <StatLabel>کاربران</StatLabel>\n  <StatValue>۱٬۲۸۴</StatValue>\n  <StatTrend direction="up">۱۲٪</StatTrend>\n</Stat>`;
+      case "kpi":return `<Kpi label="${lbl||"دقیقه‌ی فعال"}" value={1284} trend={{ value: 0.12 }} description="نسبت به هفته‌ی قبل" />`;
+      case "widget":return `<Widget size="small">\n  <WidgetHeader><WidgetTitle>قدم‌ها</WidgetTitle></WidgetHeader>\n  <WidgetValue>۷٬۴۱۲</WidgetValue>\n</Widget>`;
+      case "bar-list":return `<BarList data={[{ name: "الف", value: 42 }, { name: "ب", value: 27 }]} />`;
+      case "gauge":return `<Gauge value={64} label="${lbl||"بازیابی"}" />`;
+      case "tracker":return `<Tracker data={[{ title: "شنبه", status: "done" }, { title: "یکشنبه", status: "partial" }, { title: "دوشنبه", status: "rest" }]} />`;
+      case "category-bar":return `<CategoryBar values={[50, 20, 30]} marker={62} markerLabel="امتیاز ۶۲" />`;
+      case "heatmap":return `<Heatmap values={{ "2026-12-12": 3, "2026-12-13": 5, "2026-12-14": 2 }} />`;
+      case "table":return `<Table>\n  <TableHeader><TableRow><TableHead>نام</TableHead></TableRow></TableHeader>\n  <TableBody><TableRow><TableCell>${lbl||"ردیف"}</TableCell></TableRow></TableBody>\n</Table>`;
+      case "chat":return `<ChatThread>\n  <ChatMessage from="assistant"><ChatBubble>${lbl||"سلام!"}</ChatBubble></ChatMessage>\n</ChatThread>\n<ChatComposer onSubmit={text => send(text)} placeholder="پیام" />`;
+      case "chat-markdown":return `<ChatMarkdown>{"# ${lbl||"سلام"}\\n\\nمتن **مارک‌داون**"}</ChatMarkdown>`;
+      case "chat-parts":return `<ChatTool name="getWeather" state="output-available" output={{ temp: 21 }} />\n<ChatSources sources={[{ title: "منبع", url: "https://example.com" }]} />`;
+      case "liquid-glass-01":return `<LiquidGlass01 />`;
+      case "liquid-glass-02":return `<LiquidGlass02 />`;
+      case "dashboard-01":return `<Dashboard01 />`;
+      case "analytics-01":return `<Analytics01 />`;
+      case "settings-01":return `<Settings01 />`;
+      case "auth-01":return `<Auth01 onSubmit={({ email, password }) => signIn(email, password)} />`;
+      case "chat-01":return `<Chat01 />`;
+    }
+    return null;
+  }
+  if(sys==="shadcn"){
+    switch(bare){
+      case "accordion":return `<Accordion type="single" collapsible>\n  <AccordionItem value="a">\n    <AccordionTrigger>سؤال</AccordionTrigger>\n    <AccordionContent>پاسخ</AccordionContent>\n  </AccordionItem>\n</Accordion>`;
+      case "alert":return `<Alert>\n  <AlertTitle>${lbl||"توجه"}</AlertTitle>\n  <AlertDescription>توضیح هشدار</AlertDescription>\n</Alert>`;
+      case "alert-dialog":return `<AlertDialog>\n  <AlertDialogTrigger asChild><Button variant="destructive">حذف</Button></AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>${lbl||"مطمئنی؟"}</AlertDialogTitle>\n      <AlertDialogDescription>برگشت ندارد.</AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>لغو</AlertDialogCancel>\n      <AlertDialogAction>تأیید</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>`;
+      case "avatar":return `<Avatar>\n  <AvatarImage src="/me.png" alt="" />\n  <AvatarFallback>م</AvatarFallback>\n</Avatar>`;
+      case "badge":return `<Badge>${lbl||"جدید"}</Badge>`;
+      case "breadcrumb":return `<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/">خانه</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>${lbl||"این صفحه"}</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>`;
+      case "button-group":return `<ButtonGroup>\n  <Button variant="outline">الف</Button>\n  <Button variant="outline">ب</Button>\n</ButtonGroup>`;
+      case "calendar":return `<Calendar mode="single" selected={date} onSelect={setDate} />`;
+      case "carousel":return `<Carousel>\n  <CarouselContent>\n    <CarouselItem>اسلاید ۱</CarouselItem>\n    <CarouselItem>اسلاید ۲</CarouselItem>\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>`;
+      case "collapsible":return `<Collapsible open={open} onOpenChange={setOpen}>\n  <CollapsibleTrigger>باز/بسته</CollapsibleTrigger>\n  <CollapsibleContent>${lbl||"محتوا"}</CollapsibleContent>\n</Collapsible>`;
+      case "command":return `<Command>\n  <CommandInput placeholder="${lbl||"جستجو"}" />\n  <CommandList>\n    <CommandEmpty>چیزی پیدا نشد</CommandEmpty>\n    <CommandGroup heading="پیشنهاد">\n      <CommandItem>گزینه</CommandItem>\n    </CommandGroup>\n  </CommandList>\n</Command>`;
+      case "context-menu":return `<ContextMenu>\n  <ContextMenuTrigger>${lbl||"راست‌کلیک"}</ContextMenuTrigger>\n  <ContextMenuContent><ContextMenuItem>کپی</ContextMenuItem></ContextMenuContent>\n</ContextMenu>`;
+      case "dialog":return `<Dialog>\n  <DialogTrigger asChild><Button>باز کن</Button></DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>${lbl||"عنوان"}</DialogTitle>\n      <DialogDescription>توضیح</DialogDescription>\n    </DialogHeader>\n  </DialogContent>\n</Dialog>`;
+      case "drawer":return `<Drawer>\n  <DrawerTrigger asChild><Button>باز کن</Button></DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>${lbl||"عنوان"}</DrawerTitle>\n      <DrawerDescription>توضیح</DrawerDescription>\n    </DrawerHeader>\n    <DrawerFooter><DrawerClose asChild><Button variant="outline">بستن</Button></DrawerClose></DrawerFooter>\n  </DrawerContent>\n</Drawer>`;
+      case "dropdown-menu":return `<DropdownMenu>\n  <DropdownMenuTrigger asChild><Button variant="outline">منو</Button></DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem>گزینه</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem>حذف</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`;
+      case "hover-card":return `<HoverCard>\n  <HoverCardTrigger asChild><Button variant="link">لینک</Button></HoverCardTrigger>\n  <HoverCardContent>پیش‌نمایش</HoverCardContent>\n</HoverCard>`;
+      case "kbd":return `<Kbd>⌘K</Kbd>`;
+      case "menubar":return `<Menubar>\n  <MenubarMenu>\n    <MenubarTrigger>پرونده</MenubarTrigger>\n    <MenubarContent><MenubarItem>تازه</MenubarItem></MenubarContent>\n  </MenubarMenu>\n</Menubar>`;
+      case "navigation-menu":return `<NavigationMenu>\n  <NavigationMenuList>\n    <NavigationMenuItem>\n      <NavigationMenuTrigger>محصول</NavigationMenuTrigger>\n      <NavigationMenuContent>لینک‌ها</NavigationMenuContent>\n    </NavigationMenuItem>\n  </NavigationMenuList>\n</NavigationMenu>`;
+      case "pagination":return `<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious href="#" /></PaginationItem>\n    <PaginationItem><PaginationLink href="#" isActive>۱</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext href="#" /></PaginationItem>\n  </PaginationContent>\n</Pagination>`;
+      case "popover":return `<Popover>\n  <PopoverTrigger asChild><Button variant="outline">باز کن</Button></PopoverTrigger>\n  <PopoverContent>${lbl||"محتوا"}</PopoverContent>\n</Popover>`;
+      case "progress":return `<Progress value={64} />`;
+      case "radio-group":return `<RadioGroup value={v} onValueChange={setV}>\n  <div className="flex items-center gap-2">\n    <RadioGroupItem value="a" id="r-a" />\n    <Label htmlFor="r-a">الف</Label>\n  </div>\n</RadioGroup>`;
+      case "scroll-area":return `<ScrollArea className="h-64">\n  ${lbl||"محتوای بلند"}\n</ScrollArea>`;
+      case "select":return `<Select value={v} onValueChange={setV}>\n  <SelectTrigger><SelectValue placeholder="${lbl||"انتخاب کن"}" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="a">الف</SelectItem>\n  </SelectContent>\n</Select>`;
+      case "sheet":return `<Sheet>\n  <SheetTrigger asChild><Button variant="outline">باز کن</Button></SheetTrigger>\n  <SheetContent>\n    <SheetHeader>\n      <SheetTitle>${lbl||"عنوان"}</SheetTitle>\n      <SheetDescription>توضیح</SheetDescription>\n    </SheetHeader>\n  </SheetContent>\n</Sheet>`;
+      case "skeleton":return `<Skeleton className="h-4 w-40" />`;
+      case "slider":return `<Slider value={[v]} onValueChange={([x]) => setV(x)} min={0} max={100} />`;
+      case "spinner":return `<Spinner />`;
+      case "table":return `<Table>\n  <TableHeader><TableRow><TableHead>نام</TableHead></TableRow></TableHeader>\n  <TableBody><TableRow><TableCell>${lbl||"ردیف"}</TableCell></TableRow></TableBody>\n</Table>`;
+      case "textarea":return `<Textarea placeholder="${lbl||"متن بلند"}" value={v} onChange={e => setV(e.target.value)} />`;
+      case "toggle":return `<Toggle pressed={on} onPressedChange={setOn}>${lbl||"بولد"}</Toggle>`;
+      case "toggle-group":return `<ToggleGroup type="single" value={v} onValueChange={setV}>\n  <ToggleGroupItem value="a">الف</ToggleGroupItem>\n</ToggleGroup>`;
+      case "tooltip":return `<Tooltip>\n  <TooltipTrigger asChild><Button variant="outline">راهنما</Button></TooltipTrigger>\n  <TooltipContent>${lbl||"توضیح"}</TooltipContent>\n</Tooltip>`;
+      case "aspect-ratio":return `<AspectRatio ratio={16 / 9}>محتوا</AspectRatio>`;
+      case "input-otp":return `<InputOTP maxLength={4} value={v} onChange={setV}>\n  <InputOTPGroup>\n    <InputOTPSlot index={0} />\n    <InputOTPSlot index={1} />\n    <InputOTPSlot index={2} />\n    <InputOTPSlot index={3} />\n  </InputOTPGroup>\n</InputOTP>`;
+      case "native-select":return `<NativeSelect value={v} onChange={e => setV(e.target.value)}>\n  <NativeSelectOption value="a">الف</NativeSelectOption>\n</NativeSelect>`;
+      case "combobox":return `<Combobox value={v} onValueChange={setV}>\n  <ComboboxInput placeholder="${lbl||"جستجو"}" />\n  <ComboboxContent>\n    <ComboboxEmpty>چیزی پیدا نشد</ComboboxEmpty>\n    <ComboboxList><ComboboxItem value="a">الف</ComboboxItem></ComboboxList>\n  </ComboboxContent>\n</Combobox>`;
+      case "field":return `<Field>\n  <FieldLabel htmlFor="email">ایمیل</FieldLabel>\n  <Input id="email" />\n  <FieldDescription>راهنما</FieldDescription>\n</Field>`;
+      case "input-group":return `<InputGroup>\n  <InputGroupAddon>https://</InputGroupAddon>\n  <InputGroupInput placeholder="${lbl||"دامنه"}" />\n</InputGroup>`;
+      case "item":return `<Item>\n  <ItemContent>\n    <ItemTitle>${lbl||"عنوان"}</ItemTitle>\n    <ItemDescription>توضیح</ItemDescription>\n  </ItemContent>\n</Item>`;
+      case "empty":return `<Empty>\n  <EmptyHeader>\n    <EmptyTitle>${lbl||"چیزی نیست"}</EmptyTitle>\n    <EmptyDescription>توضیح</EmptyDescription>\n  </EmptyHeader>\n</Empty>`;
+      case "marker":return `<Marker><MarkerContent>${lbl||"نشانه"}</MarkerContent></Marker>`;
+      case "resizable":return `<ResizablePanelGroup direction="horizontal">\n  <ResizablePanel>الف</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel>ب</ResizablePanel>\n</ResizablePanelGroup>`;
+      case "sidebar":return `<SidebarProvider>\n  <Sidebar>\n    <SidebarContent>\n      <SidebarMenu>\n        <SidebarMenuItem><SidebarMenuButton>خانه</SidebarMenuButton></SidebarMenuItem>\n      </SidebarMenu>\n    </SidebarContent>\n  </Sidebar>\n  <main><SidebarTrigger />محتوا</main>\n</SidebarProvider>`;
+      case "direction":return `<DirectionProvider dir="${S.shadcnDir}">\n  <div>محتوای صفحه</div>\n</DirectionProvider>`;
+      case "toast":return `// once, at the app root:\n<Toaster />\n// then anywhere:\ntoast("${lbl||"انجام شد"}")`;
+      case "attachment":return `<Attachment>\n  <AttachmentContent>\n    <AttachmentTitle>${lbl||"فایل.pdf"}</AttachmentTitle>\n    <AttachmentDescription>۲٫۴ مگابایت</AttachmentDescription>\n  </AttachmentContent>\n</Attachment>`;
+      case "bubble":return `<Bubble><BubbleContent>${lbl||"سلام!"}</BubbleContent></Bubble>`;
+      case "message":return `<Message>\n  <MessageContent>${lbl||"سلام!"}</MessageContent>\n</Message>`;
+      case "message-scroller":return `<MessageScrollerProvider>\n  <MessageScroller>\n    <MessageScrollerViewport>\n      <MessageScrollerContent>\n        <MessageScrollerItem>${lbl||"پیام"}</MessageScrollerItem>\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>`;
+      case "trace":return `<Trace>\n  <TraceLine status="running">\n    <TraceIcon>◌</TraceIcon>\n    <TraceTitle>${lbl||"در حال اجرا"}</TraceTitle>\n    <TraceDescription>توضیح</TraceDescription>\n  </TraceLine>\n</Trace>`;
+      case "code-block":return `<CodeBlock>\n  <CodeBlockHeader><CodeBlockTitle>app.ts</CodeBlockTitle></CodeBlockHeader>\n  <CodeBlockContent><CodeBlockLine>const x = 1</CodeBlockLine></CodeBlockContent>\n</CodeBlock>`;
+    }
+    return null;
+  }
+  return null;
+}
+function exactUsage(c,bare){
+  const extra=exactExtra(c,bare);
+  if(extra)return extra;
+  const v=S.variant,size=S.compSize,dis=S.compDisabled;
+  const lbl=S.compLabel||"";
+  const sys=c.designSystem||"glasscn";
+  if(sys==="glasscn"){
+    if(bare==="button"){
+      const variant=["default","glass","prominent","tinted","secondary","outline","ghost","destructive","link"].includes(v)?v:"default";
+      return `<Button variant="${variant}"${size==="sm"||size==="lg"?` size="${size}"`:""}${dis?" disabled":""}>${lbl||"ادامه"}</Button>`;}
+    if(bare==="input")return `<Input placeholder="${lbl||"ایمیل"}"${size==="sm"||size==="lg"?` size="${size}"`:""}${dis?" disabled":""} />`;
+    if(bare==="switch")return `<Switch checked={on} onCheckedChange={setOn}${size==="sm"?' size="sm"':""}${dis?" disabled":""} />`;
+    if(bare==="checkbox")return `<Checkbox checked={on} onCheckedChange={setOn}${dis?" disabled":""} />`;
+    if(bare==="card")return `<Card material="regular">\n  <CardHeader><CardTitle>${lbl||"عنوان"}</CardTitle></CardHeader>\n  <CardContent>محتوای کارت</CardContent>\n</Card>`;
+    if(bare==="dock")return `<DockBar value={tab} onValueChange={setTab}>\n  <DockItem value="home">خانه</DockItem>\n  <DockItem value="search">جستجو</DockItem>\n</DockBar>`;
+    if(bare==="segmented-control")return `<SegmentedControl value={v} onValueChange={setV}>\n  <SegmentedControlItem value="a">الف</SegmentedControlItem>\n  <SegmentedControlItem value="b">ب</SegmentedControlItem>\n</SegmentedControl>`;
+    if(bare==="label")return `<Label htmlFor="email">${lbl||"ایمیل"}</Label>`;
+    if(bare==="separator")return `<Separator />`;
+  }
+  if(sys==="liquid-glass-ui"){
+    if(bare==="button")return `<GlassButton${v==="prominent"?' material="tinted" className="bg-sky-500 text-white"':""}${size==="sm"||size==="lg"?` size="${size}"`:""} onClick={() => {}}>${lbl||"ادامه"}</GlassButton>`;
+    if(bare==="input")return `<GlassInput placeholder="${lbl||"ایمیل"}" value={v} onValueChange={setV}${size==="sm"||size==="lg"?` size="${size}"`:""}${dis?" disabled":""} />`;
+    if(bare==="switch")return `<Switch checked={on} onChange={setOn} label="${lbl||"اعلان‌ها"}"${size==="sm"||size==="lg"?` size="${size}"`:""}${dis?" disabled":""} />`;
+    if(bare==="checkbox")return `<Checkbox checked={on} onChange={setOn} label="${lbl||"قبول دارم"}"${dis?" disabled":""} />`;
+    if(bare==="card")return `<GlassCard className="w-64 p-5">${lbl||"محتوای کارت"}</GlassCard>`;
+    if(bare==="tabs")return `<GlassTabs aria-label="بخش‌ها" value={tab} onValueChange={setTab}\n  options={[{ value: "home", label: "خانه" }, { value: "search", label: "جستجو" }]} />`;
+    if(bare==="slider")return `<RangeSlider label="${lbl||"مقدار"}" value={v} onChange={setV} min={0} max={100} />`;
+    if(bare==="slide-to-confirm")return `<GlassSlideToConfirm pendingLabel="در حال ارسال" successLabel="ارسال شد" onConfirm={async () => {}}>${lbl||"برای تأیید بکش"}</GlassSlideToConfirm>`;
+  }
+  if(sys==="liquid-ui"){
+    if(bare==="button")return `<LiquidButton variant="${v==="glass"?"glass":"primary"}"${size==="sm"?' size="small"':size==="lg"?' size="large"':""}${dis?" disabled":""} onClick={() => {}}>${lbl||"ادامه"}</LiquidButton>`;
+    if(bare==="switch")return `<LiquidSwitch checked={on} onCheckedChange={setOn}${dis?" disabled":""} />`;
+    if(bare==="slider")return `<LiquidSlider value={[v]} onValueChange={([x]) => setV(x)} min={0} max={100} />`;
+    if(bare==="tabs")return `<LiquidTabs value={tab} onValueChange={setTab}>\n  <LiquidTabsList>\n    <LiquidTabsTrigger value="home">خانه</LiquidTabsTrigger>\n  </LiquidTabsList>\n  <LiquidTabsContent value="home">محتوای خانه</LiquidTabsContent>\n</LiquidTabs>`;
+    if(bare==="search-field")return `<LiquidSearchField placeholder="${lbl||"جستجو"}" value={v} onValueChange={setV} />`;
+    if(bare==="tab-bar")return `<LiquidTabBar value={tab} onValueChange={setTab}>\n  <LiquidTabBarItem value="home" icon={<span aria-hidden="true">⌂</span>}>خانه</LiquidTabBarItem>\n</LiquidTabBar>`;
+  }
+  if(sys==="shadcn"){
+    if(bare==="button"){
+      const variant=["default","secondary","outline","ghost","destructive","link"].includes(v)?v:"default";
+      return `<Button variant="${variant}"${size==="sm"||size==="lg"?` size="${size}"`:""}${dis?" disabled":""} onClick={() => {}}>${lbl||"ادامه"}</Button>`;}
+    if(bare==="input")return `<Input placeholder="${lbl||"ایمیل"}" value={v} onChange={e => setV(e.target.value)}${dis?" disabled":""} />`;
+    if(bare==="switch")return `<Switch checked={on} onCheckedChange={setOn}${dis?" disabled":""} />`;
+    if(bare==="checkbox")return `<Checkbox checked={on} onCheckedChange={setOn}${dis?" disabled":""} />`;
+    if(bare==="card")return `<Card>\n  <CardHeader><CardTitle>${lbl||"عنوان"}</CardTitle></CardHeader>\n  <CardContent>محتوای کارت</CardContent>\n</Card>`;
+    if(bare==="label")return `<Label htmlFor="email">${lbl||"ایمیل"}</Label>`;
+    if(bare==="separator")return `<Separator />`;
+    if(bare==="tabs")return `<Tabs value={tab} onValueChange={setTab}>\n  <TabsList><TabsTrigger value="home">خانه</TabsTrigger></TabsList>\n  <TabsContent value="home">محتوای خانه</TabsContent>\n</Tabs>`;
+  }
+  if(sys==="radix"){
+    if(bare==="switch")return `<Switch.Root checked={on} onCheckedChange={setOn} className="SwitchRoot">\n  <Switch.Thumb className="SwitchThumb" />\n</Switch.Root>`;
+    if(bare==="checkbox")return `<Checkbox.Root checked={on} onCheckedChange={setOn} className="CheckboxRoot">\n  <Checkbox.Indicator className="CheckboxIndicator">✓</Checkbox.Indicator>\n</Checkbox.Root>`;
+    if(bare==="slider")return `<Slider.Root value={[v]} onValueChange={([x]) => setV(x)} min={0} max={100} className="SliderRoot">\n  <Slider.Track className="SliderTrack"><Slider.Range className="SliderRange" /></Slider.Track>\n  <Slider.Thumb className="SliderThumb" />\n</Slider.Root>`;
+    if(bare==="label")return `<Label.Root htmlFor="email" className="Label">${lbl||"ایمیل"}</Label.Root>`;
+    if(bare==="separator")return `<Separator.Root className="Separator" />`;
+    if(bare==="tabs")return `<Tabs.Root value={tab} onValueChange={setTab} className="TabsRoot">\n  <Tabs.List className="TabsList"><Tabs.Trigger value="home" className="TabsTrigger">خانه</Tabs.Trigger></Tabs.List>\n  <Tabs.Content value="home" className="TabsContent">محتوای خانه</Tabs.Content>\n</Tabs.Root>`;
+    if(bare==="slot")return `<Slot className="Link"><a href="#">${lbl||"لینک"}</a></Slot>`;
+    if(bare==="visually-hidden")return `<VisuallyHidden.Root>${lbl||"متن فقط برای صفحه‌خوان"}</VisuallyHidden.Root>`;
+    if(bare==="direction-provider")return `<Direction.Provider dir="${S.shadcnDir}">\n  <div>محتوای صفحه</div>\n</Direction.Provider>`;
+    if(bare==="portal")return `<Portal.Root><div>محتوای پورتال</div></Portal.Root>`;
+  }
+  return null;
+}
+function exactDocsUrl(c,bare){
+  const sys=c.designSystem||"glasscn";
+  if(sys==="liquid-glass-ui")return "https://liquidglass.onemorethink.dev/docs/"+bare;
+  if(sys==="liquid-ui")return "https://liquidcomponents.xyz/docs/components/"+bare;
+  if(sys==="shadcn")return shDocsUrl(bare);
+  if(sys==="radix")return rxDocsUrl(bare);
+  return "https://glasscn.app/docs/"+bare;
+}
+function exactCodeFor(c){
+  const sys=c.designSystem||"glasscn";
+  const bare=c.slug.replace(/^(lg|lu|sh|rx)-/,"");
+  const pm={pnpm:"pnpm dlx",npm:"npx",bun:"bunx",yarn:"yarn dlx"}[S.pm]||"npx";
+  const add={pnpm:"pnpm add",npm:"npm install",bun:"bun add",yarn:"yarn add"}[S.pm]||"npm install";
+  let name=(EXACT_NAME[sys]||{})[bare]||pascalName(bare),imp="",install="",note="";
+  const docs=exactDocsUrl(c,bare);
+  if(isEmojiPicker(c)){
+    const v=eprVals(c.slug);
+    install=`${add} emoji-picker-react\n# or: ${pm} shadcn@latest add ${EPR_REGISTRY_URL}`;
+    imp=`import EmojiPicker from "emoji-picker-react";`;
+    return{install,code:imp+"\n\n"+`<EmojiPicker onEmojiClick={emojiData => console.log(emojiData.emoji)} width={${v.width}} height={${v.height}} />`,
+      note:"کامپوننت واقعی emoji-picker-react (MIT)؛ گیج‌های عرض/ارتفاع همین‌جا پراپ شده‌اند.",verified:true,docs};
+  }
+  if(sys==="glasscn"){
+    const parts=[...(EXACT_PARTS[bare]||[]),...((EXACT_EXTRA_PARTS.glasscn||{})[bare]||[])];
+    const block=["liquid-glass-01","liquid-glass-02","dashboard-01","analytics-01","settings-01","auth-01","chat-01"].includes(bare);
+    imp=bare==="toaster"?`import { Toaster } from "@/components/glass/toaster";\nimport { toast } from "sonner";`
+      :`import { ${name}${parts.length?", "+parts.join(", "):""} } from "@/components/${block?"blocks":"glass"}/${bare}";`;
+    install=`${pm} shadcn@latest add https://glasscn.app/r/glass-style.json https://glasscn.app/r/glass-effects.json https://glasscn.app/r/theme-${S.customPalette?"system":S.palette}.json https://glasscn.app/r/${bare}.json`;
+    note="خود کامپوننت glasscn است؛ پایه‌ی glass-style/glass-effects و تم پالت هم در دستور نصب هست. ظاهر با توکن‌های همین استودیو تنظیم می‌شود.";
+  }else if(sys==="liquid-glass-ui"){
+    if(bare==="sweep"){
+      return{install:`${pm} shadcn@latest add https://liquidglass.onemorethink.dev/r/sweep.json`,
+        code:`import { GlassButton } from "@/components/liquid-glass/glass-button";\nimport { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";\n\nfunction open(button) {\n  const work = router.preloadRoute({ to: "/app" })\n  const change = () => router.navigate({ to: "/app" })\n  if (!sweepPage({ ...sweepFrom(button), work, change })) work.then(change)\n}\n\n<GlassButton onClick={event => open(event.currentTarget)}>باز کن</GlassButton>`,
+        note:"در منبع sweepPage تابع است، نه کامپوننت؛ نمونه‌ی مصرفش از مستندات خودش است.",verified:true,docs};
+    }
+    const ex=LG_EXACT[bare]||[name,"glass-"+bare];
+    name=ex[0];
+    const parts=LG_PARTS[bare]||[];
+    imp=`import { ${name}${parts.length?", "+parts.join(", "):""} } from "@/components/liquid-glass/${ex[1]}";`;
+    install=`${pm} shadcn@latest add https://liquidglass.onemorethink.dev/r/${bare}.json`;
+    note="خود کامپوننت Liquid Glass UI است (موتور WebGL2 و وابستگی‌هایش با همین دستور می‌آیند).";
+  }else if(sys==="liquid-ui"){
+    name=bare==="toast"?"LiquidToaster":"Liquid"+pascalName(bare);
+    const parts=LU_PARTS[bare]||[];
+    imp=`import { ${name}${parts.length?", "+parts.join(", "):""} } from "@/components/ui/liquid-${bare}";`;
+    install=`${pm} shadcn@latest add https://liquidcomponents.xyz/r/liquid-${bare}.json`;
+    note="خود کامپوننت Liquid UI است؛ متغیرهای --liquid-* تم را تنظیم می‌کنند.";
+  }else if(sys==="shadcn"){
+    const parts=[...(EXACT_PARTS[bare]||[]),...((EXACT_EXTRA_PARTS.shadcn||{})[bare]||[])];
+    if(bare==="typography"){
+      imp=`// typography has no registry component: copy its classes from the docs`;
+    }else if(bare==="date-picker"){
+      imp=`import { Button } from "@/components/ui/button";\nimport { Calendar } from "@/components/ui/calendar";\nimport { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";`;
+    }else if(bare==="data-table"){
+      imp=`import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";`;
+    }else{
+      imp=bare==="direction"?`import { DirectionProvider } from "@/components/ui/direction";`
+        :bare==="toast"?`import { Toaster } from "@/components/ui/sonner";\nimport { toast } from "sonner";`
+        :`import { ${name}${parts.length?", "+parts.join(", "):""} } from "@/components/ui/${bare}";`;
+    }
+    if(["alert-dialog","button-group","dialog","drawer","dropdown-menu","hover-card","popover","sheet","tooltip"].includes(bare))
+      imp+=`\nimport { Button } from "@/components/ui/button";`;
+    if(bare==="radio-group")imp+=`\nimport { Label } from "@/components/ui/label";`;
+    if(bare==="field")imp+=`\nimport { Input } from "@/components/ui/input";`;
+    install=c.code&&c.code.install?`${pm} shadcn@latest add ${c.code.install}`
+      :`# ${bare} has no registry item — compose it from the docs:\n# ${docs}`;
+    note=`shadcn/ui با پایه‌ی ${shBase().en}، سبک ${shStyleId()} و جهت ${S.shadcnDir}؛ در components.json مقدار "style": "${shStyleId()}" را بگذار.`;
+  }else if(sys==="radix"){
+    name=rxImport(bare).split(" as ").pop();
+    imp=`import { ${rxImport(bare)} } from "radix-ui";`;
+    install=`${add} radix-ui`;
+    note="Radix بدون ظاهر است: رفتار، کیبورد و WAI-ARIA آماده است و className را خودت می‌نویسی؛ ظاهر دموی اینجا مال استودیوست، نه Radix.";
+  }
+  const usage=exactUsage(c,bare);
+  const gauges=storedGaugeEntries().find(x=>x.component.slug===c.slug);
+  const gaugeNote=usage&&gauges?`\n// gauges: ${gauges.gauges.map(({gauge:g,value})=>g.key+"="+gaugeCssValue(g,value)).join(", ")} (CSS vars in the theme export)`:"";
+  if(!usage){
+    return{install,code:imp+"\n\n// usage: "+docs,note:note+" برای این یکی نمونه‌ی مصرف تأییدشده از منبع نداریم؛ نصب و ایمپورت دقیق است و مصرفش در مستندات منبع است.",verified:false,docs};
+  }
+  return{install,code:imp+"\n\n"+usage+gaugeNote,note,verified:true,docs};
+}
+function exactCodeHtml(c){
+  const ex=exactCodeFor(c);
+  lastExactCode=ex.install+"\n\n"+ex.code;
+  const title=ex.verified?"کد دقیق":"نصب و ایمپورت دقیق";
+  return `<section class="exact-code" aria-label="${title} کامپوننت">
+    <div class="stage-gauges-head"><h3>${title}</h3><span style="flex:1"></span>
+      <a class="tbtn" style="text-decoration:none" href="${escHtml(ex.docs)}" target="_blank" rel="noopener">مستندات منبع</a>
+      <button type="button" class="tbtn" data-copy-exact>کپی نصب + کد</button>
+      <p>${escHtml(ex.note)}</p></div>
+    <pre class="exact-pre" dir="ltr">${escHtml(ex.install+"\n\n"+ex.code)}</pre>
+  </section>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("[data-copy-exact]")&&lastExactCode)
+    copyText(lastExactCode).then(()=>toast("کد دقیق کپی شد"));
+});
+
 /* ---------- harvest interactions: one delegation layer ---------- */
 function lqPositionLens(list){
   if(!list)return;
@@ -7702,7 +8214,7 @@ function ensureCatalog(){
     demoObserver=new IntersectionObserver(entries=>{
       for(const en of entries)if(en.isIntersecting){
         fillDemo(en.target);demoObserver.unobserve(en.target)}
-    },{rootMargin:"700px 0px"});
+    },{rootMargin:"300px 0px"});
     $$("#cat-list .tile .demo").forEach(d=>demoObserver.observe(d));
   }else $$("#cat-list .tile .demo").forEach(fillDemo);
   filterCatalog();
@@ -7842,7 +8354,8 @@ function renderStage(){
           attrs:`data-comp-gauge="${g.key}" data-comp-slug="${escHtml(c.slug)}"`,
           btnAttrs:`data-comp-gauge-btn="${g.key}" data-comp-slug="${escHtml(c.slug)}"`,
         })}).join("")}</div>
-    </div></section>`;
+    </div>
+    ${exactCodeHtml(c)}</section>`;
 }
 let previewBuilt=false,lastBackdrop=null;
 const Backdrops={
@@ -8486,7 +8999,7 @@ function syncAll(){
   applyVars();syncChrome();syncEasy();updatePreviewChrome();
   Store.notify("sync");
   syncSettings();syncChips();
-  if(codeBuilt)refreshCode();
+  if(codeBuilt)scheduleCode();
   syncCatalogState();
   if($("#sheet-wrap").classList.contains("open"))renderSheet();
 }
@@ -9340,9 +9853,318 @@ const C={
   (t,v,s)=>`FilledButton(onPressed: () { /* open emoji picker, then call the setter */ }, child: Text(${v}.isEmpty ? ${qd(t)} : ${v}))`],
 };
 const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
+
+/* ---------- React export = the active system's real components ----------
+   Node types map to upstream components (names/props verified
+   against the registries); imports and the install header list
+   only what the page actually uses. Title/text stay semantic
+   headings (no upstream component), custom nodes keep their own
+   template, and Radix nodes without a primitive stay plain
+   elements with a note — Radix is unstyled by design. */
+const SYS_SLUG={
+  glasscn:{button:"button",input:"input",toggle:"switch",card:"card",divider:"separator"},
+  "liquid-glass-ui":{button:"lg-button",input:"lg-input",toggle:"lg-switch",card:"lg-card"},
+  "liquid-ui":{button:"lu-button",input:"lu-search-field",toggle:"lu-switch",card:"lu-glass"},
+  shadcn:{button:"sh-button",input:"sh-input",toggle:"sh-switch",card:"sh-card",divider:"sh-separator"},
+  radix:{toggle:"rx-switch",divider:"rx-separator"},
+};
+function gaugeProps(sys,type){
+  const slug=(SYS_SLUG[sys]||{})[type];
+  if(!slug||S.selected!==slug)return{variant:"",size:"md",disabled:false};
+  return{variant:S.variant||"",size:S.compSize||"md",disabled:!!S.compDisabled};
+}
+function reactNode(n,t,v,s,used){
+  const sys=S.designSystem||"glasscn",g=gaugeProps(sys,n.type);
+  const fid="f-"+(used.seq=(used.seq||0)+1);
+  const dis=g.disabled?" disabled":"";
+  const use=(imp,install)=>{used.imports.add(imp);if(install)used.install.add(install)};
+  if(n.type==="title")return `<h2 className="text-2xl font-bold tracking-tight">{${q(t)}}</h2>`;
+  if(n.type==="text")return `<p className="text-sm text-muted-foreground">{${q(t)}}</p>`;
+  if(n.type==="emoji"){
+    use(`import EmojiPicker from "emoji-picker-react";`,"emoji-picker-react");
+    const ev=typeof eprVals==="function"?eprVals("emoji-picker"):{width:340,height:360};
+    return `<div className="flex flex-col gap-2">\n  <EmojiPicker onEmojiClick={emojiData => ${s}(emojiData.emoji)} width={${ev.width}} height={${ev.height}} />\n  <p>{${v} || ${q(t)}}</p>\n</div>`;
+  }
+  if(sys==="glasscn"){
+    if(n.type==="button"){use(`import { Button } from "@/components/glass/button";`,"button");
+      const variant=["prominent","glass","tinted","secondary","outline","destructive","default"].includes(g.variant)?g.variant:"prominent";
+      return `<Button variant="${variant}"${g.size!=="md"?` size="${g.size}"`:""}${dis} onClick={${v}}>{${q(t)}}</Button>`}
+    if(n.type==="input"){use(`import { Input } from "@/components/glass/input";`,"input");
+      use(`import { Label } from "@/components/glass/label";`,"label");
+      return `<div className="flex flex-col gap-2">\n  <Label htmlFor="${fid}">{${q(t)}}</Label>\n  <Input id="${fid}" placeholder={${q(t)}} value={${v}} onChange={e => ${s}(e.target.value)}${g.size!=="md"?` size="${g.size}"`:""}${dis} />\n</div>`}
+    if(n.type==="toggle"){use(`import { Switch } from "@/components/glass/switch";`,"switch");
+      use(`import { Label } from "@/components/glass/label";`,"label");
+      return `<div className="flex items-center justify-between">\n  <Label>{${q(t)}}</Label>\n  <Switch checked={${v}} onCheckedChange={${s}}${g.size==="sm"?' size="sm"':""}${dis} />\n</div>`}
+    if(n.type==="card"){use(`import { Card, CardContent } from "@/components/glass/card";`,"card");
+      return `<Card material="regular"><CardContent>{${q(t)}}</CardContent></Card>`}
+    if(n.type==="divider"){use(`import { Separator } from "@/components/glass/separator";`,"separator");
+      return `<Separator />`}
+  }
+  if(sys==="liquid-glass-ui"){
+    if(n.type==="button"){use(`import { GlassButton } from "@/components/liquid-glass/glass-button";`,"button");
+      const mat=g.variant==="prominent"?' material="tinted" className="bg-[#3291FF] text-white"':"";
+      return `<GlassButton${mat}${g.size!=="md"?` size="${g.size}"`:""} onClick={${v}}>{${q(t)}}</GlassButton>`}
+    if(n.type==="input"){use(`import { GlassInput } from "@/components/liquid-glass/glass-input";`,"input");
+      return `<GlassInput placeholder={${q(t)}} aria-label={${q(t)}} value={${v}} onValueChange={${s}}${g.size==="sm"||g.size==="lg"?` size="${g.size}"`:""} />`}
+    if(n.type==="toggle"){use(`import { Switch } from "@/components/liquid-glass/controls/Switch";`,"switch");
+      return `<Switch checked={${v}} onChange={${s}} label={${q(t)}}${g.size!=="md"?` size="${g.size}"`:""}${dis} />`}
+    if(n.type==="card"){use(`import { GlassCard } from "@/components/liquid-glass/glass-card";`,"card");
+      return `<GlassCard className="p-5">{${q(t)}}</GlassCard>`}
+    if(n.type==="divider")return `<hr className="border-white/30" />`;
+  }
+  if(sys==="liquid-ui"){
+    if(n.type==="button"){use(`import { LiquidButton } from "@/components/ui/liquid-button";`,"liquid-button");
+      const variant=g.variant==="glass"?"glass":"primary";
+      const size={sm:"small",lg:"large"}[g.size];
+      return `<LiquidButton variant="${variant}"${size?` size="${size}"`:""}${dis} onClick={${v}}>{${q(t)}}</LiquidButton>`}
+    if(n.type==="input"){use(`import { LiquidSearchField } from "@/components/ui/liquid-search-field";`,"liquid-search-field");
+      return `{/* Liquid UI has no plain text field; its field is LiquidSearchField */}\n<LiquidSearchField placeholder={${q(t)}} aria-label={${q(t)}} value={${v}} onValueChange={${s}} />`}
+    if(n.type==="toggle"){use(`import { LiquidSwitch } from "@/components/ui/liquid-switch";`,"liquid-switch");
+      return `<div className="flex items-center justify-between">\n  <span>{${q(t)}}</span>\n  <LiquidSwitch checked={${v}} onCheckedChange={${s}}${dis} />\n</div>`}
+    if(n.type==="card"){use(`import { LiquidGlass } from "@/components/ui/liquid-glass";`,"liquid-glass");
+      return `<LiquidGlass className="rounded-3xl p-5">{${q(t)}}</LiquidGlass>`}
+    if(n.type==="divider")return `<hr className="border-black/10 dark:border-white/15" />`;
+  }
+  if(sys==="shadcn"){
+    if(n.type==="button"){use(`import { Button } from "@/components/ui/button";`,"button");
+      const variant=["default","secondary","outline","ghost","destructive","link"].includes(g.variant)?g.variant:"default";
+      return `<Button variant="${variant}"${g.size!=="md"?` size="${g.size}"`:""}${dis} onClick={${v}}>{${q(t)}}</Button>`}
+    if(n.type==="input"){use(`import { Input } from "@/components/ui/input";`,"input");
+      use(`import { Label } from "@/components/ui/label";`,"label");
+      return `<div className="flex flex-col gap-2">\n  <Label htmlFor="${fid}">{${q(t)}}</Label>\n  <Input id="${fid}" placeholder={${q(t)}} value={${v}} onChange={e => ${s}(e.target.value)}${dis} />\n</div>`}
+    if(n.type==="toggle"){use(`import { Switch } from "@/components/ui/switch";`,"switch");
+      use(`import { Label } from "@/components/ui/label";`,"label");
+      return `<div className="flex items-center justify-between">\n  <Label>{${q(t)}}</Label>\n  <Switch checked={${v}} onCheckedChange={${s}}${dis} />\n</div>`}
+    if(n.type==="card"){use(`import { Card, CardContent } from "@/components/ui/card";`,"card");
+      return `<Card><CardContent>{${q(t)}}</CardContent></Card>`}
+    if(n.type==="divider"){use(`import { Separator } from "@/components/ui/separator";`,"separator");
+      return `<Separator />`}
+  }
+  /* radix: primitives where they exist, plain elements elsewhere */
+  if(n.type==="toggle"){use(`import { Switch } from "radix-ui";`,"radix-ui");
+    use(`import { Label } from "radix-ui";`,"radix-ui");
+    return `<div className="flex items-center justify-between">\n  <Label.Root>{${q(t)}}</Label.Root>\n  <Switch.Root checked={${v}} onCheckedChange={${s}}${dis} className="SwitchRoot">\n    <Switch.Thumb className="SwitchThumb" />\n  </Switch.Root>\n</div>`}
+  if(n.type==="divider"){use(`import { Separator } from "radix-ui";`,"radix-ui");
+    return `<Separator.Root className="h-px w-full bg-black/10" />`}
+  if(n.type==="button")
+    return `{/* Radix has no Button primitive — style this yourself */}\n<button type="button" className="Button" onClick={${v}}>{${q(t)}}</button>`;
+  if(n.type==="input"){use(`import { Label } from "radix-ui";`,"radix-ui");
+    return `<div className="flex flex-col gap-2">\n  <Label.Root htmlFor="${fid}">{${q(t)}}</Label.Root>\n  {/* Radix has no text-input primitive — style this yourself */}\n  <input id="${fid}" className="Input" placeholder={${q(t)}} value={${v}} onChange={e => ${s}(e.target.value)} />\n</div>`}
+  if(n.type==="card")
+    return `{/* Radix has no Card primitive — style this yourself */}\n<div className="Card">{${q(t)}}</div>`;
+  return `<div>{${q(t)}}</div>`;
+}
+function reactHeader(used,multi){
+  const sys=S.designSystem||"glasscn";
+  const pm={pnpm:"pnpm dlx",npm:"npx",bun:"bunx",yarn:"yarn dlx"}[S.pm]||"npx";
+  const add={pnpm:"pnpm add",npm:"npm install",bun:"bun add",yarn:"yarn add"}[S.pm]||"npm install";
+  const names=[...used.install].filter(x=>x!=="emoji-picker-react"&&x!=="radix-ui");
+  let install="";
+  if(sys==="glasscn"){
+    const base=["glass-style","glass-effects","theme-"+(S.customPalette?"system":S.palette),
+      ...(S.material!=="frosted"?["material-"+S.material]:[]),
+      ...(S.shape!=="round"?["shape-"+S.shape]:[]),
+      ...(S.motion!=="spring"?["motion-"+S.motion]:[]),
+      ...(S.density!=="default"?["density-"+S.density]:[]),
+      ...(S.type!=="default"?["type-"+S.type]:[])];
+    install=`// Install (glasscn, MIT — the exact upstream components below):\n// ${pm} shadcn@latest add ${[...base,...names].map(n=>"https://glasscn.app/r/"+n+".json").join(" ")}`;
+    used.imports.add(`import { ThemeScope } from "@/components/glass/theme-scope";`);
+  }else if(sys==="liquid-glass-ui"){
+    install=`// Install (Liquid Glass UI, MIT — WebGL2 lens components):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidglass.onemorethink.dev/r/"+n+".json").join(" ")}`;
+  }else if(sys==="liquid-ui"){
+    install=`// Install (Liquid UI, MIT):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidcomponents.xyz/r/"+n+".json").join(" ")}`;
+  }else if(sys==="shadcn"){
+    install=`// Install (shadcn/ui, MIT) — base: ${shBase().en}, style: ${shStyleId()}, direction: ${S.shadcnDir}\n// set "style": "${shStyleId()}" in components.json, then:\n// ${pm} shadcn@latest add ${names.join(" ")}`;
+  }else{
+    install=`// Install (Radix Primitives, MIT — unstyled: behaviour + WAI-ARIA, your className):\n// ${add} radix-ui`;
+    if(S.shadcnDir==="rtl")used.imports.add(`import { Direction } from "radix-ui";`);
+  }
+  if(used.install.has("emoji-picker-react"))
+    install+=`\n// ${add} emoji-picker-react`;
+  const gaugeNote=componentGaugeComments().trim()
+    ?"\n"+componentGaugeComments().trim().split("\n").map(l=>"// "+l.replace(/^# /,"")).join("\n"):"";
+  return install+gaugeNote+"\n"+[...used.imports].join("\n")+"\n\n";
+}
+function reactWrap(inner,used){
+  const sys=S.designSystem||"glasscn";
+  if(sys==="glasscn")
+    return `<ThemeScope palette=${S.customPalette?`{ hue: ${Math.round(S.hue)} }`:`"${S.palette}"`} material="${S.material}" shape="${S.shape}" scheme="${S.scheme}">\n${inner}\n    </ThemeScope>`;
+  if(sys==="radix"&&S.shadcnDir==="rtl")
+    return `<Direction.Provider dir="rtl">\n${inner}\n    </Direction.Provider>`;
+  return inner;
+}
+function reactNav(used){
+  const sys=S.designSystem||"glasscn";
+  const items=P.screens.map((s,i)=>({v:String(i),label:s.name}));
+  if(sys==="glasscn"){
+    used.imports.add(`import { DockBar, DockItem } from "@/components/glass/dock";`);
+    used.install.add("dock");
+    return `<DockBar value={String(screen)} onValueChange={v => go(Number(v))}>\n${items.map(it=>`        <DockItem value="${it.v}">{${q(it.label)}}</DockItem>`).join("\n")}\n      </DockBar>`;
+  }
+  if(sys==="liquid-glass-ui"){
+    used.imports.add(`import { GlassTabs } from "@/components/liquid-glass/glass-tabs";`);
+    used.install.add("tabs");
+    return `<GlassTabs aria-label="Screens" value={String(screen)} onValueChange={v => go(Number(v))} options={[${items.map(it=>`{ value: "${it.v}", label: ${q(it.label)} }`).join(", ")}]} />`;
+  }
+  if(sys==="liquid-ui"){
+    used.imports.add(`import { LiquidTabBar, LiquidTabBarItem } from "@/components/ui/liquid-tab-bar";`);
+    used.install.add("liquid-tab-bar");
+    return `<LiquidTabBar value={String(screen)} onValueChange={v => go(Number(v))}>\n${items.map(it=>`        <LiquidTabBarItem value="${it.v}" icon={<span aria-hidden="true">•</span>}>{${q(it.label)}}</LiquidTabBarItem>`).join("\n")}\n      </LiquidTabBar>`;
+  }
+  if(sys==="shadcn"){
+    used.imports.add(`import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";`);
+    used.install.add("tabs");
+    return `<Tabs value={String(screen)} onValueChange={v => go(Number(v))}>\n        <TabsList>\n${items.map(it=>`          <TabsTrigger value="${it.v}">{${q(it.label)}}</TabsTrigger>`).join("\n")}\n        </TabsList>\n      </Tabs>`;
+  }
+  used.imports.add(`import { Tabs } from "radix-ui";`);
+  used.install.add("radix-ui");
+  return `<Tabs.Root value={String(screen)} onValueChange={v => go(Number(v))}>\n        <Tabs.List className="TabsList">\n${items.map(it=>`          <Tabs.Trigger value="${it.v}" className="TabsTrigger">{${q(it.label)}}</Tabs.Trigger>`).join("\n")}\n        </Tabs.List>\n      </Tabs.Root>`;
+}
+function reactBack(used){
+  const sys=S.designSystem||"glasscn",label=isEn()?"Back":"بازگشت";
+  if(sys==="glasscn"){used.imports.add(`import { Button } from "@/components/glass/button";`);used.install.add("button");
+    return `<Button variant="glass" onClick={back}>{${q(label)}}</Button>`}
+  if(sys==="liquid-glass-ui"){used.imports.add(`import { GlassButton } from "@/components/liquid-glass/glass-button";`);used.install.add("button");
+    return `<GlassButton onClick={back}>{${q(label)}}</GlassButton>`}
+  if(sys==="liquid-ui"){used.imports.add(`import { LiquidButton } from "@/components/ui/liquid-button";`);used.install.add("liquid-button");
+    return `<LiquidButton variant="glass" onClick={back}>{${q(label)}}</LiquidButton>`}
+  if(sys==="shadcn"){used.imports.add(`import { Button } from "@/components/ui/button";`);used.install.add("button");
+    return `<Button variant="ghost" onClick={back}>{${q(label)}}</Button>`}
+  return `<button type="button" className="Button" onClick={back}>{${q(label)}}</button>`;
+}
+
+
+/* ---------- HTML export with the real liquid engine ----------
+   The verbatim upstream engine + DOM snapshot (already running
+   in this page) are sliced out of this document's own script and
+   embedded in the exported page with a minimal adapter, so the
+   exported file itself bends its backdrop — not flat CSS. The
+   toggle in the code panel turns it off (CSS glass fallback). */
+function engineSource(){
+  for(const sc of document.scripts){
+    const t=sc.textContent||"";
+    const a=t.indexOf("\nconst LG=(()=>{");
+    const b=t.indexOf("\nconst LiquidGlassStudio=(()=>{");
+    if(a>=0&&b>a)return t.slice(a,b);
+  }
+  return "";
+}
+const LG_ADAPTER=`
+/* Minimal adapter: each .btn/.card/.field/.row gets the upstream
+   WebGL2 lens (bilalgursen/liquid-glass, MIT). Without WebGL2 the
+   CSS glass above stays, exactly upstream's fallback. */
+(function(){
+  var engine=null;
+  try{engine=LG.getGlassEngine()}catch(e){}
+  if(!engine||matchMedia("(prefers-reduced-transparency: reduce)").matches)return;
+  var clamp=LG.clamp,lerp=LG.lerp,stepSpring=LG.stepSpring,SPRINGS=LG.SPRINGS;
+  var hosts=[].slice.call(document.querySelectorAll(".btn,.card,.field,.row"));
+  hosts.forEach(function(host){
+    var tinted=host.classList.contains("btn");
+    var canvas=document.createElement("canvas");
+    canvas.setAttribute("aria-hidden","true");
+    canvas.style.cssText="position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none";
+    if(getComputedStyle(host).position==="static")host.style.position="relative";
+    host.prepend(canvas);
+    var rec={press:{x:0,v:0},scale:{x:1,v:0},hovered:false,pressed:false};
+    var view={canvas:canvas,ctx:canvas.getContext("2d"),dirty:true,visible:true,
+      button:tinted,pull:tinted,grow:1,
+      step:function(dt,still){
+        if(still){rec.press.x=rec.press.v=0;rec.scale.x=1;view.grow=1;return false}
+        var down=rec.pressed||view.held===true;
+        var a=stepSpring(rec.press,down?1:0,SPRINGS.press,dt);
+        var b=stepSpring(rec.scale,down?1.08:rec.hovered?1.04:1,SPRINGS.press,dt);
+        view.grow=rec.scale.x;return a||b;
+      },
+      lens:function(){
+        var w=host.offsetWidth,h=host.offsetHeight;
+        if(w<2||h<2)return null;
+        var pc=clamp(rec.press.x),rect=host.getBoundingClientRect();
+        var padX=14,padTop=14,padBottom=Math.max(padTop,Math.round(h*0.55)+10);
+        var cs=getComputedStyle(host);
+        var px=parseFloat(cs.borderTopLeftRadius)||0;
+        var radius=px>=Math.min(w,h)/2-0.5?999:px;
+        var lens={left:-padX-host.clientLeft,top:-padTop-host.clientTop,
+          width:w+2*padX,height:h+padTop+padBottom,
+          unit:h/LG.DESIGN_HEIGHT,cx:padX+w/2,cy:padTop+h/2,
+          hx:(w/2)*lerp(1,1.08,pc),hy:(h/2)*lerp(1,1.08,pc),radius:radius,
+          bodyX:0,bevel:radius===999?lerp(LG.DESIGN_HEIGHT*0.42,62,pc):Math.min(lerp(LG.DESIGN_HEIGHT*0.42,62,pc),radius*1.2),
+          shadow:0.12,shadowSoftness:34,shadowOffset:22,strength:1,
+          tune:{rim:1.9,rimWidth:2.7,fresnel:2.4,inner:1.5,reflection:1.4,caustic:1.6,saturation:1.8,bendDepth:1.55,bendCurve:1.25,frostEdge:0.55},
+          color:[1,1,1],surface:[0.95,0.95,0.97],edgeClear:0.2,
+          cursorLight:true,pointerLight:true,
+          screenX:rect.left+rect.width/2,screenY:rect.top+rect.height/2,scale:1};
+        if(tinted){
+          var fill=engine.resolveColor(cs.backgroundColor);
+          lens.color=[fill[0],fill[1],fill[2]];
+        }else{
+          lens.refraction={refract:lerp(58,48,pc),magnify:0.05,dispersion:0.22,
+            blurCenter:0,blurEdge:1.3,frost:0.14,blur:0.5,
+            paint:function(back){
+              var scale=back.getTransform().a||1;
+              var W=back.canvas.width/scale,H=back.canvas.height/scale;
+              var ox=rect.left-padX,oy=rect.top-padTop;
+              back.clearRect(0,0,W,H);
+              try{LGDom.drawDom(back,document.body,{
+                origin:{left:ox,top:oy},
+                region:{left:ox,top:oy,right:ox+W,bottom:oy+H},
+                pinnedIn:{left:ox,top:oy,right:ox+W,bottom:oy+H},
+                skip:function(el){return el===host||el===canvas},
+                onStale:function(){view.dirty=true;engine.wake()},
+              })}catch(e){}
+              return true;
+            }};
+          lens.reflection={height:h,paint:function(around,reach){
+            var box={left:rect.left-padX,top:rect.top-padTop,width:w+2*padX,height:h+padTop+padBottom};
+            LGDom.drawAround(around,document.body,box,reach,{
+              skip:function(el){return el===host||el===canvas},
+              onStale:function(){view.dirty=true;engine.wake()}});
+          }};
+        }
+        return lens;
+      },
+      drawn:function(){host.style.background="transparent";host.style.backdropFilter="none";host.style.webkitBackdropFilter="none"},
+      lost:function(){host.style.background="";host.style.backdropFilter=""}};
+    engine.add(view);
+    host.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){rec.hovered=true;engine.wake()}});
+    host.addEventListener("pointerleave",function(){rec.hovered=false;rec.pressed=false;engine.wake()});
+    host.addEventListener("pointerdown",function(){rec.pressed=true;engine.wake()});
+    ["pointerup","pointercancel"].forEach(function(ev){
+      host.addEventListener(ev,function(){rec.pressed=false;engine.wake()})});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){
+      es.forEach(function(en){view.visible=en.isIntersecting;
+        if(en.isIntersecting){view.dirty=true;view.repaint=true;engine.wake()}});
+    },{rootMargin:"80px"}).observe(host);
+  });
+  var tick=false;
+  addEventListener("scroll",function(){
+    if(tick)return;tick=true;
+    setTimeout(function(){tick=false;engine.wake()},90);
+  },{passive:true});
+  addEventListener("resize",function(){engine.wake()},{passive:true});
+  engine.wake();
+})();
+`;
+function htmlExport(sections,backLabel){
+  const sys=S.designSystem||"glasscn";
+  const glassy=["glasscn","liquid-glass-ui","liquid-ui"].includes(sys);
+  const withEngine=P.engine!==false&&glassy;
+  const engine=withEngine?engineSource():"";
+  const pal=paletteColors(S.scheme);
+  const vars=Object.entries(pal).map(([k,v])=>`--${k}:${v}`).join(";");
+  const css=`body{margin:0;font-family:${isEn()?"Inter,system-ui":"Vazirmatn,system-ui"};color:var(--glass-label,#111);background:radial-gradient(90% 55% at 8% -6%,var(--aurora-1),transparent 70%),radial-gradient(85% 50% at 96% 12%,var(--aurora-2),transparent 70%),radial-gradient(95% 60% at 50% 112%,var(--aurora-3),transparent 72%),var(--aurora-base);min-height:100dvh}:root{${vars}}[hidden]{display:none!important}${CSS}.btn,.card,.field,.row{position:relative;background:color-mix(in oklab,#fff 42%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}.btn{background:var(--primary);color:var(--primary-foreground)}.card{padding:16px}.field{color:inherit}.row{padding:8px 14px;border-radius:999px}`;
+  const nav=sections.length>1?`<script>
+const stack=[];let cur=${q(P.screens[0].id)};
+const show=id=>{document.querySelectorAll("[data-screen]").forEach(s=>s.hidden=s.dataset.screen!==id);cur=id;document.querySelector("[data-back]").hidden=!stack.length};
+document.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]");if(nav){stack.push(cur);show(nav.dataset.nav);return}if(ev.target.closest("[data-back]")&&stack.length)show(stack.pop())});
+<\/script>`:"";
+  const engineScript=engine?`<script>\n/* Liquid Glass engine + DOM snapshot, verbatim upstream\n   (bilalgursen/liquid-glass, MIT, Copyright (c) 2026 Bilal Abdullah Gürşen)\n   https://github.com/bilalgursen/liquid-glass — types stripped only. */\n${engine}\n${LG_ADAPTER}\n<\/script>`:"";
+  return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${e(P.screens[P.cur].name)}</title>\n<style>${css}</style>\n${sections.length>1?`<button class="btn" data-back hidden>${e(backLabel)}</button>\n`:""}${sections.join("\n")}\n${nav}${engineScript}`;
+}
+
 const fresh=()=>isEn()
-  ?({screens:[{id:"s1",name:"Home",nodes:[{type:"title",text:"Welcome"},{type:"input",text:"Email"},{type:"button",text:"Continue"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"})
-  :({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple"});
+  ?({screens:[{id:"s1",name:"Home",nodes:[{type:"title",text:"Welcome"},{type:"input",text:"Email"},{type:"button",text:"Continue"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true})
+  :({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true});
 const EN_NODE_TEXT={title:"Page title",text:"A short description",button:"Continue",
   input:"Email",toggle:"Notifications",card:"Card content",divider:"",emoji:"😀"};
 const EN_TEMPLATES=[
@@ -9373,6 +10195,7 @@ function clean(p){
   if(Number.isInteger(p.cur)&&p.cur>=0&&p.cur<o.screens.length)o.cur=p.cur;
   for(const[k,l]of[["device",["android","ios","web"]],["target",["html","react","compose","swift","flutter"]],["arch",["simple","mvvm","mvi"]]])
     if(l.includes(p[k]))o[k]=p[k];
+  if(typeof p.engine==="boolean")o.engine=p.engine;
   return o;
 }
 let P;try{P=clean(JSON.parse(localStorage.getItem(KEY)))}catch{P=fresh()}
@@ -9387,7 +10210,7 @@ save(); /* مهاجرت id/nav پروژه‌ی قدیمی همان اول ذخی
 /* ---------- code generation ---------- */
 const IDX={html:3,react:4,compose:5,swift:6,flutter:7};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-function screenBody(si,multi){
+function screenBody(si,multi,used){
   const T=P.target,A=P.arch,S_=P.screens[si],st=[],ev=[];
   const body=S_.nodes.map((n,i)=>{
     if(has(P.custom,n.type)){const d=P.custom[n.type],t=d[T];
@@ -9413,21 +10236,23 @@ function screenBody(si,multi){
       s=A==="simple"?(T==="compose"?`{ ${id} = it }`:T==="flutter"?`(x) => setState(() => ${id} = x!)`:"set"+cap(id))
        :A==="mvi"?(T==="react"?`v => dispatch({ type: "${id}", v })`:T==="compose"?`{ onIntent(Intent.${cap(id)}(it)) }`:`(x) => onIntent(${cap(id)}(x!))`)
        :T==="compose"?`{ on${cap(id)}(it) }`:T==="flutter"?`(x) => on${cap(id)}(x!)`:"set"+cap(id)}
-    return c[IDX[T]](n.text,v,s)});
+    return T==="react"?reactNode(n,n.text,v,s,used):c[IDX[T]](n.text,v,s)});
   return{body,st,ev};
 }
-function screenCode(si,multi){
+function screenCode(si,multi,used){
   const T=P.target,A=P.arch,N="Screen"+(si+1);
-  const{body,st,ev}=screenBody(si,multi);
+  const{body,st,ev}=screenBody(si,multi,used||{imports:new Set(),install:new Set()});
   const L=(a,f,j="\n")=>a.map(f).join(j), pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
   const val=(k,l)=>k==="bool"?"false":l==="swift"?'""':l==="compose"?'""':"''";
-  if(T==="html")return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:${isEn()?"Inter,system-ui":"Vazirmatn,system-ui"}}${CSS}</style>\n<main class="scr">\n${pad(body,2)}\n</main>`;
+  if(T==="html")return htmlExport([`<main class="scr">\n${pad(body,2)}\n</main>`],isEn()?"Back":"بازگشت");
   if(T==="react"){
     const hooks=L(st,([i,k])=>`  const [${i}, set${cap(i)}] = useState(${val(k)});`);
-    const rImp=multi?"":`import { ${A==="mvi"?"useReducer":"useState"} } from "react";\n\n`,rExp=multi?"":"export default ",rSig=multi?"{ go }":"";
-    if(A==="simple")return `${rImp}${rExp}function ${N}(${rSig}) {\n${hooks}\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    if(A==="mvvm")return `${rImp}// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\n${rExp}function ${N}(${rSig}) {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
-    return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    <main className="scr" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>\n  );\n}`;
+    const rImp="",rExp=multi?"":"export default ",rSig=multi?"{ go }":"";
+    const main=`<main className="flex flex-col gap-3 p-4" dir="${isEn()?"ltr":"rtl"}">\n${pad(body,6)}\n    </main>`;
+    const tree=multi?main:reactWrap(main,used);
+    if(A==="simple")return `${rImp}${rExp}function ${N}(${rSig}) {\n${hooks}\n  return (\n    ${tree}\n  );\n}`;
+    if(A==="mvvm")return `${rImp}// ViewModel\nfunction use${N}() {\n${hooks}\n${L(ev,i=>`  const ${i} = () => {};`)}\n  return { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} };\n}\n\n// View\n${rExp}function ${N}(${rSig}) {\n  const { ${[...st.flatMap(([i])=>[i,"set"+cap(i)]),...ev].join(", ")} } = use${N}();\n  return (\n    ${tree}\n  );\n}`;
+    return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    ${tree}\n  );\n}`;
   }
   if(T==="compose"){
     const imp=multi?"":"import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
@@ -9464,18 +10289,45 @@ function screenCode(si,multi){
 function code(){
   const T=P.target,A=P.arch;
   const linked=P.screens.some(s=>s.nodes.some(n=>n.nav&&P.screens.some(x=>x.id===n.nav)));
-  if(!linked)return screenCode(P.cur,false);
   const pad=(a,n)=>a.join("\n").replace(/^/gm," ".repeat(n));
   const cmt=s=>s.name.replace(/[\r\n]+/g," ");
   if(T==="html"){
-    const secs=P.screens.map((s,i)=>`  <section class="scr" data-screen="${s.id}" aria-label="${e(s.name)}"${i?" hidden":""}>\n${pad(screenBody(i,true).body,4)}\n  </section>`).join("\n");
-    return `<!doctype html>\n<html lang="${isEn()?"en":"fa"}" dir="${isEn()?"ltr":"rtl"}">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>body{margin:0;font-family:${isEn()?"Inter,system-ui":"Vazirmatn,system-ui"}}[hidden]{display:none!important}${CSS}</style>\n<button class="btn" data-back hidden>${isEn()?"Back":"بازگشت"}</button>\n${secs}\n<script>\nconst stack=[];let cur=${q(P.screens[0].id)};\nconst show=id=>{document.querySelectorAll("[data-screen]").forEach(s=>s.hidden=s.dataset.screen!==id);cur=id;document.querySelector("[data-back]").hidden=!stack.length};\ndocument.addEventListener("click",ev=>{const nav=ev.target.closest("[data-nav]");if(nav){stack.push(cur);show(nav.dataset.nav);return}if(ev.target.closest("[data-back]")&&stack.length)show(stack.pop())});\n<\/script>`;
+    if(!linked)return screenCode(P.cur,false);
+    const secs=P.screens.map((s,i)=>`  <section class="scr" data-screen="${s.id}" aria-label="${e(s.name)}"${i?" hidden":""}>\n${pad(screenBody(i,true).body,4)}\n  </section>`);
+    return htmlExport(secs,isEn()?"Back":"بازگشت");
   }
+  if(T==="react"){
+    const used={imports:new Set(),install:new Set()};
+    used.imports.add(`import { useState${A==="mvi"?", useReducer":""} } from "react";`);
+    if(!linked){
+      const body=screenCode(P.cur,false,used);
+      return reactHeader(used,false)+body;
+    }
+    const screens=P.screens.map((s,i)=>`// ${cmt(s)}\n${screenCode(i,true,used)}`).join("\n\n");
+    const nav=reactNav(used),back=reactBack(used);
+    const app=`export default function App() {
+  const [screen, setScreen] = useState(0);
+  const [stack, setStack] = useState([]);
+  const go = t => { setStack(s => [...s, screen]); setScreen(t); };
+  const back = () => { if (!stack.length) return; setScreen(stack[stack.length - 1]); setStack(stack.slice(0, -1)); };
+  return (
+    ${reactWrap(`<div dir="${isEn()?"ltr":"rtl"}" className="flex flex-col gap-3 p-4">
+      ${nav}
+      {stack.length > 0 && ${back}}
+${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).join("\n")}
+    </div>`,used)}
+  );
+}`;
+    return reactHeader(used,true)+screens+"\n\n"+app;
+  }
+  /* native targets: honest equivalent, theme tokens carried over */
+  const pal=paletteColors(S.scheme);
+  const nativeHead=`// معادل نیتیو، نه خود کامپوننت وب — کامپوننت‌های ${activeDesignSystem().nameEn} وب‌اند؛\n// اینجا معادل پلتفرم با توکن‌های تم استودیو ساخته می‌شود.\n// theme: primary=${pal.primary} · scheme=${S.scheme} · palette=${S.customPalette?"custom":S.palette}\n`;
+  if(!linked)return nativeHead+screenCode(P.cur,false);
   const screens=P.screens.map((s,i)=>`// ${cmt(s)}\n${screenCode(i,true)}`).join("\n\n");
-  if(T==="react")return `import { useState${A==="mvi"?", useReducer":""} } from "react";\n\n${screens}\n\nexport default function App() {\n  const [screen, setScreen] = useState(0);\n  const [stack, setStack] = useState([]);\n  const go = t => { setStack(s => [...s, screen]); setScreen(t); };\n  const back = () => { if (!stack.length) return; setScreen(stack[stack.length - 1]); setStack(stack.slice(0, -1)); };\n  return (\n    <div dir="${isEn()?"ltr":"rtl"}">\n      {stack.length > 0 && <button className="btn" onClick={back}>${isEn()?"Back":"بازگشت"}</button>}\n${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).join("\n")}\n    </div>\n  );\n}`;
-  if(T==="compose")return `import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("${isEn()?"Back":"بازگشت"}") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
-  if(T==="swift")return `import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("${isEn()?"Back":"بازگشت"}") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
-  return `import 'package:flutter/material.dart';\n\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
+  if(T==="compose")return nativeHead+`import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("${isEn()?"Back":"بازگشت"}") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
+  if(T==="swift")return nativeHead+`import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("${isEn()?"Back":"بازگشت"}") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
+  return nativeHead+`import 'package:flutter/material.dart';\n\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
 }
 
 /* ---------- UI ---------- */
@@ -9538,7 +10390,7 @@ function draw(){
 ${btn("adding",ui.adding?"بستن":"+ افزودن جزء",'data-fab')}</div>
 <aside class="inspect ${n?"open":""}">${inspector(n)}</aside>
 </div>
-${panel("code","گرفتن کد",`<div class="bar">${select("target",[["html","HTML"],["react","React"],["compose","Jetpack Compose"],["swift","SwiftUI"],["flutter","Flutter"]])}${P.target==="html"?"":select("arch",[["simple","ساده"],["mvvm","MVVM"],["mvi","MVI"]])}${btn("copy","کپی کد")}</div>${ui.code?`<pre>${e(code())}</pre>`:""}`)}
+${panel("code","گرفتن کد",`<div class="bar">${select("target",[["html","HTML"],["react","React"],["compose","Jetpack Compose"],["swift","SwiftUI"],["flutter","Flutter"]])}${P.target==="html"?"":select("arch",[["simple","ساده"],["mvvm","MVVM"],["mvi","MVI"]])}${btn("copy","کپی کد")}</div>${P.target==="react"?`<p class="code-note">خروجی React کامپوننت واقعی ${e(activeDesignSystem().nameEn)} است؛ دستور نصب و ایمپورت‌ها بالای کد می‌آیند.</p>`:""}${P.target==="html"?`<label class="code-note"><input type="checkbox" data-bs="engine" ${P.engine!==false?"checked":""}> موتور شیشه داخل خروجی (لنز واقعی WebGL2، حدود ۱۴۰KB؛ خاموش = شیشه‌ی CSS)</label>`:""}${["compose","swift","flutter"].includes(P.target)?`<p class="code-note">معادل نیتیو، نه خود کامپوننت وب؛ با توکن‌های تم استودیو.</p>`:""}${ui.code?`<pre>${e(code())}</pre>`:""}`)}
 ${panel("project","صفحه و پروژه",`<div class="bar">${btn("rename","تغییر نام صفحه")}${btn("delScreen","حذف صفحه")}${btn("export","دانلود پروژه")}<label class="bx">باز کردن پروژه <input type="file" accept=".json" data-bs="file"></label></div>`)}
 ${panel("custom","ساخت جزء سفارشی",`<p>به جای متن، {text} بگذار. فقط HTML لازم است.</p><input class="bx" id="cx-name" placeholder="نام" aria-label="نام">${["html","react","compose","swift","flutter"].map(k=>`<textarea id="cx-${k}" rows="2" placeholder="${k}" aria-label="${k}"></textarea>`).join("")}${btn("addCustom","ثبت جزء")}`)}`;
 }
@@ -9603,6 +10455,7 @@ view.addEventListener("change",async ev=>{
   else if(k==="nav")change(()=>{const node=P.screens[P.cur].nodes[P.sel];
     if(t.value)node.nav=t.value;else delete node.nav});
   else if(k==="cur"){P.cur=+t.value;P.sel=-1;draw()}
+  else if(k==="engine")change(()=>{P.engine=t.checked});
   else change(()=>{P[k]=t.value});
 });
 view.addEventListener("input",ev=>{if(!preview)return;const t=ev.target;
@@ -13154,6 +14007,7 @@ const LiquidGlassStudio=(()=>{
   /* Console-free diagnostic: proves the WebGL canvas really draws
      (pixel stats per host) and that the DOM snapshot fed to the lens
      contains page content (dark/saturated share), not a blank wash. */
+  const probeOn=/[?&]probe=1\b/.test(new URL(document.baseURI).search||"");
   const probe={active:true,views:0,ready:0,canvas:{},snapshot:{}};
   window.__liquidGlassProbe=probe;
   document.documentElement.dataset.lgActive="1";
@@ -13173,7 +14027,7 @@ const LiquidGlassStudio=(()=>{
   const hostKey=host=>host.id||(typeof host.className==="string"&&host.className.trim().split(/\s+/)[0])||host.tagName.toLowerCase();
   const {stepSpring,SPRINGS,clamp,lerp,mixRgb,rgbCss,DESIGN_HEIGHT,surfaceColorOf}=LG;
   const HOVER_GROW=0.08,MAX_GROW_PX=6,PRESS_SCALE=1.08,HOVER_SCALE=1.04; /* glass-layer.tsx */
-  const MAX_VIEWS=30;
+  const MAX_VIEWS=18;
   const attached=new Map(); /* host -> record */
   let tokenStamp=0;
 
@@ -13239,9 +14093,16 @@ const LiquidGlassStudio=(()=>{
      blob rows on the toolbar and dock rows, calmer veil only behind
      the content column's middle. Same centres, radii, alphas and
      80% falloff as the CSS; drawn bottom layer first. */
+  let sceneCache=null,sceneKey="";
   function paintAurora(ctx,ox,oy,w,h,dx=0,dy=0){
     const vw=innerWidth,vh=innerHeight;
-    const base=cssVar(document.body,"--chrome-bg")||"#f2f2f5";
+    const key=tokenStamp+":"+(document.body.dataset.scheme||"");
+    if(!sceneCache||sceneKey!==key){sceneKey=key;
+      sceneCache={base:cssVar(document.body,"--chrome-bg")||"#f2f2f5",
+        pink:cssVar(document.body,"--scene-pink"),orange:cssVar(document.body,"--scene-orange"),
+        violet:cssVar(document.body,"--scene-violet"),blue:cssVar(document.body,"--scene-blue"),
+        veil:parseFloat(cssVar(document.body,"--scene-veil"))/100};}
+    const base=sceneCache.base;
     ctx.fillStyle=base;ctx.fillRect(dx,dy,w,h);
     const blob=(col,fx,fy,rx,ry,alpha)=>{
       if(!col)return;
@@ -13259,8 +14120,7 @@ const LiquidGlassStudio=(()=>{
       ctx.fillRect(dx-cx,(dy-cy)*radX/Math.max(radY,1),w,h*radX/Math.max(radY,1));
       ctx.restore();
     };
-    const pink=cssVar(document.body,"--scene-pink"),orange=cssVar(document.body,"--scene-orange"),
-      violet=cssVar(document.body,"--scene-violet"),blue=cssVar(document.body,"--scene-blue");
+    const {pink,orange,violet,blue}=sceneCache;
     /* side wisps, then dock row, then toolbar row (CSS lists top-first).
        Row centres sit on the chrome rows (4% / 96% vh, x across the
        centre column) with px-capped radii, mirroring body::before. */
@@ -13277,7 +14137,7 @@ const LiquidGlassStudio=(()=>{
     blob(pink,.14,.04,rowRx,.16,.80);
     /* centre veil, as in body::before: content column only, clear
        of both chrome rows */
-    const veil=parseFloat(cssVar(document.body,"--scene-veil"))/100;
+    const veil=sceneCache.veil;
     if(Number.isFinite(veil)&&veil>0)
       blob(base,.5,.52,Math.min(600,.48*vw)/vw,.26,veil);
   }
@@ -13418,7 +14278,7 @@ const LiquidGlassStudio=(()=>{
           probe.ready=document.querySelectorAll("[data-glass-ready]").length;
           document.documentElement.dataset.lgReady=String(probe.ready);
         }
-        if(!rec.probed){rec.probed=true;
+        if(probeOn&&!rec.probed){rec.probed=true;
           const s=samplePixels(canvas);if(s)probe.canvas[hostKey(host)]=s;}
       },
       lost:()=>{host.removeAttribute("data-glass-ready");view.grow=1;
@@ -13539,7 +14399,7 @@ const LiquidGlassStudio=(()=>{
     }
     pic.key=key;pic.at=now;pic.ox=ox;pic.oy=oy;
     pic.w=back.canvas.width;pic.h=back.canvas.height;
-    if(!rec.picProbed){rec.picProbed=true;
+    if(probeOn&&!rec.picProbed){rec.picProbed=true;
       const s=samplePixels(pic.canvas);if(s)probe.snapshot[hostKey(host)]=s;}
     back.save();back.setTransform(1,0,0,1,0,0);
     back.drawImage(pic.canvas,0,0);back.restore();
@@ -13568,23 +14428,29 @@ const LiquidGlassStudio=(()=>{
       if(!host.isConnected||host.closest(".view:not(.active)")
         ||(host.closest(".sheet-wrap")&&!host.closest(".sheet-wrap.open")))detach(host);
     }
-    const seen=new Set();
-    for(const rule of RULES){
-      for(const el of document.querySelectorAll(rule.sel)){
-        if(seen.has(el)||attached.has(el))continue;
-        seen.add(el);
-        if(el.closest("[hidden]"))continue;
-        const r=el.getBoundingClientRect();
-        if(r.width<8||r.height<8)continue;
-        if(r.bottom<-120||r.top>innerHeight+120)continue;
-        if(attached.size>=MAX_VIEWS&&el.closest(".sheet-wrap.open")){
-          const tileHost=[...attached.keys()].find(x=>x.closest(".tile"));
-          if(tileHost)detach(tileHost);
-        }
-        attach(el,ruleFor(el)||rule);
-        if(attached.size>=MAX_VIEWS&&!el.closest(".sheet-wrap.open"))break;
+    /* One combined query instead of one per rule; candidates keep
+       rule priority (chrome first) so the MAX_VIEWS cap is spent
+       the same way as before. */
+    const candidates=[];
+    for(const el of document.querySelectorAll(RULES.map(r=>r.sel).join(","))){
+      if(attached.has(el))continue;
+      /* catalog tiles keep CSS glass: a lens per tile was the
+         catalog's frame cost; chrome/stage/preview keep the lens */
+      if(el.closest(".tile,[hidden]"))continue;
+      const rule=ruleFor(el);if(!rule)continue;
+      candidates.push([RULES.indexOf(rule),el,rule]);
+    }
+    candidates.sort((a,b)=>a[0]-b[0]);
+    for(const[,el,rule]of candidates){
+      if(attached.size>=MAX_VIEWS&&!el.closest(".sheet-wrap.open"))break;
+      const r=el.getBoundingClientRect();
+      if(r.width<8||r.height<8)continue;
+      if(r.bottom<-120||r.top>innerHeight+120)continue;
+      if(attached.size>=MAX_VIEWS&&el.closest(".sheet-wrap.open")){
+        const tileHost=[...attached.keys()].find(x=>x.closest(".tile"));
+        if(tileHost)detach(tileHost);
       }
-      if(attached.size>=MAX_VIEWS)break;
+      attach(el,rule);
     }
     probe.views=attached.size;api.views=attached.size;
     document.documentElement.dataset.lgViews=String(attached.size);
@@ -13598,29 +14464,48 @@ const LiquidGlassStudio=(()=>{
   api.start=()=>{
     scan();
     new MutationObserver(records=>{
-      if(records.some(r=>r.type==="childList"))scheduleScan();
-    }).observe(document.getElementById("tool")||document.body,{childList:true,subtree:true});
-    let scrollTick=false;
-    addEventListener("scroll",()=>{
-      if(scrollTick)return;scrollTick=true;
-      requestAnimationFrame(()=>{
-        scrollTick=false;
-        for(const rec of attached.values())
-          if(rec.visible&&rec.rule.kind!=="tinted"){rec.view.repaint=true}
-        engine.wake();scheduleScan();
+      const relevant=records.some(r=>{
+        if(r.type!=="childList")return false;
+        if(r.target.closest&&r.target.closest(".tile,pre,textarea"))return false;
+        const nodes=[...r.addedNodes,...r.removedNodes];
+        return nodes.some(n=>!(n.nodeType===1&&n.classList&&n.classList.contains("lg-canvas")));
       });
+      if(relevant)scheduleScan();
+    }).observe(document.getElementById("tool")||document.body,{childList:true,subtree:true});
+    /* Scroll: repaint visible lenses at most every 90ms (the picture
+       shifts in between), scan for new hosts only when scrolling
+       settles — per-frame snapshot repaint was the scroll jank. */
+    let scrollLast=0,scrollEnd=0;
+    const repaintChrome=()=>{
+      for(const rec of attached.values())
+        if(rec.visible&&rec.rule.kind!=="tinted"
+          &&rec.host.closest("#topbar,#dock,.sheet-wrap.open,.toast"))
+          rec.view.repaint=true;
+      engine.wake();
+    };
+    addEventListener("scroll",()=>{
+      const now=performance.now();
+      if(now-scrollLast>90){scrollLast=now;repaintChrome()}
+      clearTimeout(scrollEnd);
+      scrollEnd=setTimeout(()=>{repaintChrome();scheduleScan()},140);
     },{passive:true});
-    addEventListener("resize",()=>{api.refresh()},{passive:true});
-    document.addEventListener("click",()=>{
-      /* pucks/lenses travel after a click: repaint once they land */
-      setTimeout(()=>{for(const rec of attached.values())rec.view.repaint=true;engine.wake()},460);
-      scheduleScan();
-    },true);
-    /* theme/token edits change colours and optics: repaint the glass */
-    new MutationObserver(()=>api.refresh()).observe(document.documentElement,
+    /* Token edits fire per slider frame; the CSS glass already tracks
+       them live, so lens snapshots refresh once edits settle. */
+    let refreshTimer=0;
+    const scheduleRefresh=()=>{
+      clearTimeout(refreshTimer);
+      refreshTimer=setTimeout(()=>api.refresh(),180);
+    };
+    addEventListener("resize",scheduleRefresh,{passive:true});
+    document.addEventListener("click",()=>{scheduleScan()},true);
+    new MutationObserver(scheduleRefresh).observe(document.documentElement,
       {attributes:true,attributeFilter:["style","lang","dir"]});
-    new MutationObserver(()=>api.refresh()).observe(document.body,
+    new MutationObserver(scheduleRefresh).observe(document.body,
       {attributes:true,attributeFilter:["data-scheme","class"]});
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden)engine.wake&&0;
+      else{for(const rec of attached.values())rec.view.dirty=true;engine.wake()}
+    });
     if(window.GlassStudio)window.GlassStudio.liquidGlass=api;
   };
   return api;
@@ -13646,7 +14531,10 @@ applyLanguage(LANG,{rerender:isEn()});
 requestAnimationFrame(()=>{positionPucks($("#canvas-inner"));positionNavPucks()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{
   positionNavPucks();positionPucks($("#canvas-inner"))});
-LiquidGlassStudio.start();
+/* WebGL lens starts after first paint, on idle: first paint is CSS
+   glass (upstream's own fallback), then the real lens takes over. */
+if("requestIdleCallback" in window)requestIdleCallback(()=>LiquidGlassStudio.start(),{timeout:900});
+else setTimeout(()=>LiquidGlassStudio.start(),350);
 setTimeout(positionNavPucks,500);setTimeout(positionNavPucks,1500);
 </script>
 </body>
