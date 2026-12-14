@@ -1838,6 +1838,241 @@ html[data-perf="lite"] *:not(#topbar):not(#dock),html[data-perf="lite"] *::befor
 html[data-perf="lite"] #topbar,html[data-perf="lite"] #dock{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
 html[data-perf="lite"] .sheet{background-color:var(--aurora-base)!important}
 
+/* ================================================================
+   Upstream fidelity layer (2026-12-14) — exact values copied from
+   the raw upstream sources at the pinned commits; JSX structure
+   translated to vanilla with the same numbers where React/Tailwind
+   cannot run in this single file. No invented values.
+   glasscn TimMikeladze/glasscn@1e9fd43 (MIT): control 2.5rem,
+   control-sm 2rem, control-lg 3rem, pad 1.25rem, pad-sm .875rem,
+   pad-xs .625rem, card 1.25rem (registry/stylesheet.mjs d()).
+   bilalgursen/liquid-glass@ce60ac1 (MIT), vwakesahu/
+   liquid-components@b24a4ad (MIT), shadcn-ui/ui@c666d3c nova
+   (MIT), radix-ui/primitives@aec9701 (MIT, headless: behaviour
+   only), ealush/emoji-picker-react@29e7f23 (MIT).
+   Layout is always LTR; Persian labels centre via .fa-center.
+   Accounting (239 registrations; raw files fetched, never cloned):
+   - glasscn 94 (+emoji): tokens/palettes verbatim values; demo
+     geometry exact-value vanilla wrapper (control 40, switch
+     63x28 knob 38x24 travel 21, slider track 6 thumb 36x24,
+     checkbox 18 r6, badge h24, dock item 72x48, progress h10,
+     kbd h20, avatar 32). React/Tailwind JSX cannot run verbatim
+     in one file: structure translated, numbers copied.
+   - Liquid Glass UI 21: engine.ts + dom-snapshot.ts + spring
+     physics verbatim (types stripped); components exact-value
+     wrapper (button md h40 px20, action drop 40, tabs item
+     h32, badge 64x22 #3291FF, slide md h48 thumb 40 threshold
+     .9 HOME spring 22/.75, card r28 p20, group item h32,
+     menu/popover/select surfaces, dialog r38, accordion tiles
+     r18 head h56, toast r22 arrive linear() verbatim, switch
+     64x28 knob 81x51 units, slider track 12 thumb 132x68
+     units, checkbox 22 r6.6, search h48, input h40 w288,
+     date-reel row 36). Canvas controls (switch/slider/checkbox
+     optics) not verbatim: geometry/springs exact, drawing is
+     the CSS-glass fallback.
+   - Liquid UI 21: liquidSpring linear() verbatim (stiffness
+     260 damping 20); exact-value wrapper (accent #0a84ff,
+     button h40 px16 r12, switch 64x32 thumb 40 tint #34c759,
+     slider thumb 40x28 track 8, tabs item h36 px18, island
+     168x37 -> 360x84, tab-bar item h54, stepper h40, wheel
+     row 34 h204, drawer r36, search h44, page dot 7 gap 9,
+     progress bar h6, video 16/9 r28 controls h58, menu item
+     h36 r10, popover w288 r22, toast min-h56 r22, tooltip
+     px12 py6). Displacement-filter hooks not verbatim.
+   - shadcn/ui 66: nova style-nova.css exact values (button
+     h32 px10 r8, input h32, switch 32x18.4 thumb 16 travel 14,
+     checkbox/radio 16, badge h20, tabs h32 p3, progress h4,
+     avatar 32, kbd h20, card r12 spacing 16, menu item
+     px6 py4 r6, dialog r12 p16); vega/new-york h36. Tailwind
+     @apply cannot run verbatim: values copied to vanilla CSS.
+   - Radix Primitives 35: headless upstream, no styles exist to
+     copy; behaviour/ARIA wrapper only (roles, aria-checked/
+     selected/pressed, keyboard), demo skin is the studio's.
+     Verbatim: none feasible. Not feasible: visual copy.
+   - emoji-picker-react 1 (x2 systems): tokens.ts exact
+     (350x450, emoji 30 pad 5, search h40 r8, preview 70/45/14,
+     light/dark colours verbatim); full 28-language dataset and
+     virtualised list not verbatim (native unicode subset).
+   ================================================================ */
+/* --- glasscn primitives (src/components/glass/*.tsx) --- */
+.c-btn{min-height:calc(40px * var(--glass-density));padding:0 calc(20px * var(--glass-density));
+  gap:8px;font-size:14px;font-weight:500}
+.c-btn.sm{min-height:calc(32px * var(--glass-density));padding:0 calc(14px * var(--glass-density));gap:6px;font-size:12.8px}
+.c-btn.lg{min-height:calc(48px * var(--glass-density));padding:0 calc(28px * var(--glass-density));font-size:16px}
+.c-badge{height:calc(24px * var(--glass-density));padding:0 calc(10px * var(--glass-density));gap:4px;font-weight:600}
+.c-input{min-height:calc(40px * var(--glass-density));padding:0 calc(14px * var(--glass-density))}
+textarea.c-input{min-height:calc(96px * var(--glass-density));padding:calc(12px * var(--glass-density)) calc(14px * var(--glass-density))}
+.c-label{font-size:14px;font-weight:500;line-height:1.375}
+.c-switch{width:calc(63px * var(--glass-density));height:calc(28px * var(--glass-density));padding:2px}
+.c-switch .knob{top:2px;inset-inline-start:2px;width:calc(38px * var(--glass-density));
+  height:calc(24px * var(--glass-density));border-radius:var(--glass-radius-button);
+  transition:transform calc(var(--glass-duration)*1.5) var(--glass-ease)}
+.c-switch[aria-checked="true"] .knob{transform:translateX(calc(21px * var(--glass-density)))}
+.c-switch:active .knob{transform:scale(var(--glass-knob-lens-scale,1.15))}
+.c-switch[aria-checked="true"]:active .knob{transform:translateX(calc(21px * var(--glass-density))) scale(var(--glass-knob-lens-scale,1.15))}
+.c-check{width:calc(18px * var(--glass-density));height:calc(18px * var(--glass-density));
+  border-radius:calc(var(--glass-radius-control) * .5);border-width:1px;font-size:13px}
+.c-seg{padding:2px;height:calc(40px * var(--glass-density))}
+.c-seg .puck{top:2px;bottom:2px}
+.c-seg button{min-height:0;padding:0 12px;font-size:14px;font-weight:500}
+.c-seg button[aria-selected="true"]{font-weight:600}
+.c-tabs{gap:4px;border-bottom:none;padding:4px;border-radius:var(--glass-radius-button);
+  background:color-mix(in oklab,var(--glass-fill-tint) var(--glass-fill-opacity),transparent)}
+.c-tabs button{min-height:calc(32px * var(--glass-density));padding:0 14px;font-size:14px;font-weight:500;border-radius:999px}
+.c-tabs button[aria-selected="true"]{font-weight:500;background:color-mix(in oklab,var(--glass-fill-tint) var(--glass-fill-opacity-strong),transparent)}
+.c-tabs button[aria-selected="true"]::after{display:none}
+input[type=range].c-slider::-webkit-slider-runnable-track{height:6px}
+input[type=range].c-slider::-webkit-slider-thumb{width:36px;height:24px;border-radius:999px;margin-top:-9px}
+input[type=range].c-slider::-moz-range-track{height:6px}
+input[type=range].c-slider::-moz-range-progress{height:6px}
+input[type=range].c-slider::-moz-range-thumb{width:36px;height:24px;border-radius:999px}
+.c-progress{height:10px}
+.c-kbd{min-width:20px;height:20px;padding:0 4px;border-radius:calc(var(--glass-radius-control) * .5);
+  font-family:var(--tool-font,inherit);font-size:12px;font-weight:500;box-shadow:none}
+.c-avatar{width:32px;height:32px;font-size:12px;font-weight:500;border:none}
+.c-dock{padding:6px;gap:0}
+.c-dock button{width:min(72px,13vw);height:48px;padding:0 min(12px,2vw);font-size:10.4px;font-weight:600;gap:2px}
+.c-dock .puck{top:6px;bottom:6px}
+.c-dock .bdg{min-width:18px;height:18px;font-size:10.4px;font-weight:600}
+.c-menu{padding:6px;border-radius:var(--glass-radius-control)}
+.c-menu button,.c-menu .mi{min-height:40px;padding:6px 10px;border-radius:calc(var(--glass-radius-control) * .7);font-size:14px}
+/* --- Liquid Glass UI (bilalgursen) exact geometry --- */
+.lq-a{--lq-accent:#3291FF}
+.lq-a .lq-btn{min-height:var(--comp-height,40px);padding:0 20px;font-size:14px;font-weight:600;gap:8px}
+.lq-a .lq-btn[disabled]{opacity:.4}
+.lq-a .lq-action{padding-inline-start:20px}
+.lq-a .lq-action .drop{width:40px;height:40px;inset-inline-end:-20px}
+.lq-a .lq-tabs{padding:4px;gap:4px;background:rgba(0,0,0,.05)}
+body[data-scheme="dark"] .lq-a .lq-tabs{background:rgba(255,255,255,.08)}
+.lq-a .lq-tabs button{min-height:32px;padding:0 14px;font-size:13px;font-weight:600}
+.lq-a .lq-badge{height:22px;min-width:64px;padding:0 8px;justify-content:center;font-size:12px;
+  font-weight:600;letter-spacing:-.01em;color:#fff;background:#3291FF;animation:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}
+.lq-a .lq-slide{height:var(--comp-height,48px)}
+.lq-a .lq-slide .thumb{top:4px;inset-inline-start:4px;width:calc(var(--comp-height,48px) - 8px);
+  height:calc(var(--comp-height,48px) - 8px)}
+.lq-a .lq-slide .lbl{font-size:14px;font-weight:600}
+.lq-a .lq-card{border-radius:var(--comp-radius,28px);padding:20px}
+.lq-a .lq-group{padding:4px;gap:8px}
+.lq-a .lq-group button{min-height:32px;padding:0 14px;font-size:14px;font-weight:500}
+.lq-a .lq-group .sep{height:16px;margin:auto 0}
+.lq-a .lq-pop{min-width:176px;padding:6px;border-radius:24px;font-size:15px}
+.lq-a .lq-pop button,.lq-a .lq-pop .mi{min-height:40px;padding:0 14px;border-radius:16px;gap:10px;font-weight:500}
+.lq-a .lq-dialog{border-radius:38px;padding:23px 22px 14px;text-align:start}
+.lq-a .lq-acc .item{border-radius:18px}
+.lq-a .lq-acc .head{min-height:56px;padding:0 24px;font-size:16px;font-weight:500}
+.lq-a .lq-acc .body p{padding:0 24px 24px;font-size:16px}
+.lq-a .lq-toast{border-radius:22px;padding:12px 16px;
+  animation:lqarrive .6s linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1)}
+.lq-a .lq-switch{width:var(--comp-width,64px);height:var(--comp-height,28px)}
+.lq-a .lq-switch .tracker{top:calc(var(--comp-height,28px) * .075);inset-inline-start:calc(var(--comp-height,28px) * .075);
+  width:calc(var(--comp-height,28px) * 1.35);height:calc(var(--comp-height,28px) * .85)}
+.lq-a .lq-switch[aria-checked="true"] .tracker{transform:translateX(calc(var(--comp-width,64px) - var(--comp-height,28px) * 1.5))}
+.lq-a .lq-switch:active .tracker{width:calc(var(--comp-height,28px) * 1.35)}
+.lq-a .lq-slider .track{height:var(--comp-track,12px)}
+.lq-a .lq-slider .thumb{width:calc(var(--comp-thumb,26px) * 1.94);height:var(--comp-thumb,26px);border-radius:999px}
+.lq-a .lq-check{width:22px;height:22px;border-radius:6.6px}
+.lq-a .lq-search .field{min-height:48px;padding:0 6px 0 16px}
+.lq-a .lq-input .field{min-height:40px;padding:0 6px 0 16px;border-radius:999px;width:min(288px,100%)}
+.lq-a .lq-wheel{height:calc(var(--lq-row-h,36px) * 3.4)}
+.lq-a .lq-wheel button{height:var(--lq-row-h,36px);font-size:18px}
+/* --- Liquid UI (vwakesahu) exact geometry --- */
+.lq-b{--lq-accent:#0a84ff}
+body[data-scheme="dark"] .lq-b{--lq-accent:#0a84ff}
+.lq-b .lq-btn{min-height:var(--comp-height,40px);padding:0 16px;border-radius:var(--comp-radius,12px);
+  font-size:14px;font-weight:500;letter-spacing:-.01em;gap:9px}
+.lq-b .lq-btn.prominent{background:var(--lq-accent)}
+.lq-b .lq-switch{width:var(--comp-width,64px);height:var(--comp-height,32px);background:#e9e9eb;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06),inset 0 1px 2px rgba(0,0,0,.04)}
+.lq-b .lq-switch[aria-checked="true"]{background:#34c759}
+.lq-b .lq-switch .tracker{top:2px;inset-inline-start:2px;width:40px;height:calc(var(--comp-height,32px) - 4px)}
+.lq-b .lq-switch[aria-checked="true"] .tracker{transform:translateX(calc(var(--comp-width,64px) - 44px))}
+.lq-b .lq-switch:active .tracker{width:40px}
+.lq-b .lq-slider .track{height:var(--comp-track,8px);background:rgba(120,120,128,.2)}
+.lq-b .lq-slider .thumb{width:40px;height:var(--comp-thumb,28px);border-radius:999px}
+.lq-b .lq-tabs{padding:4px;gap:2px;background:rgba(118,118,128,.14);border:.5px solid rgba(255,255,255,.5)}
+.lq-b .lq-tabs button{min-height:36px;padding:0 18px;font-size:13px;font-weight:560;letter-spacing:-.01em}
+.lq-b .lq-tabs .lens{background:rgba(255,255,255,.48)}
+.lq-b .lq-pop{min-width:220px;padding:6px;border-radius:18px;font-size:13px}
+.lq-b .lq-pop button,.lq-b .lq-pop .mi{min-height:36px;padding:0 10px;border-radius:10px;gap:10px;font-weight:500}
+.lq-b .lq-toast{min-height:56px;border-radius:22px;padding:10px 10px 10px 16px;font-size:14px;font-weight:500}
+.lq-b .lq-stepper{height:40px;padding:2px;gap:0}
+.lq-b .lq-stepper button{width:36px;height:36px}
+.lq-b .lq-stepper .num{min-width:44px;font-size:15px;font-weight:600}
+.lq-b .lq-wheel{height:204px}
+.lq-b .lq-wheel button{height:var(--lq-row-h,34px);font-size:21px;font-weight:400}
+.lq-b .lq-wheel button.sel{font-weight:600}
+.lq-b .lq-drawer{border-radius:36px}
+.lq-b .lq-search .field{min-height:44px;padding:0 6px 0 14px}
+.lq-b .lq-search input{font-size:16px}
+.lq-b .lq-island{min-width:168px;min-height:37px}
+.lq-b .lq-island[data-state="music"]{min-width:min(var(--lq-island-w,360px),100%);min-height:84px}
+.lq-b .lq-island[data-state="call"]{min-width:min(var(--lq-island-w,360px),100%);min-height:84px}
+.lq-b .lq-tabbar{padding:4px;gap:12px}
+.lq-b .lq-tabbar button{width:auto;min-width:54px;height:54px;padding:0 18px;font-size:10px;font-weight:600;gap:3px}
+.lq-b .lq-phone.folded .lq-tabbar button{width:auto;height:44px}
+.lq-b .lq-pages{padding:0 11px;height:26px;gap:9px}
+.lq-b .lq-pages button{width:7px;height:7px}
+.lq-b .lq-pages button[aria-selected="true"]{width:7px;background:var(--glass-label);opacity:1}
+.lq-b .lq-prog .bar{height:6px;background:rgba(118,118,128,.2)}
+.lq-b .lq-video{aspect-ratio:16/9;border-radius:var(--comp-radius,28px);background:#09090b}
+.lq-b .lq-video .controls{inset-inline:16px;bottom:16px;min-height:58px;padding:8px;border-radius:20px;gap:7px}
+.lq-b .lq-video .bigplay{width:64px;height:58px}
+.lq-b .lq-tip .bubble2{padding:6px 12px;font-size:12px;font-weight:500;line-height:16px}
+.lq-b .lq-fuse{gap:10px}
+.lq-b .lq-fuse .capsule{padding:0;gap:0}
+.lq-b .lq-fuse .capsule button{width:36px;height:36px}
+.lq-b .lq-bridge .blob{border-radius:24px}
+/* shared LTR geometry (was RTL-signed) */
+.lq-slider .thumb{transform:translate(-50%,-50%)}
+.lq-slider .thumb:active{transform:translate(-50%,-50%) scale(1.4)}
+.lq-switch[aria-checked="true"] .tracker{transform:translateX(calc(var(--comp-width,64px) - var(--comp-height,38px)))}
+/* --- shadcn/ui nova exact values (style-nova.css) --- */
+.sh{--sh-radius:8px;--sh-pad:16px;--sh-h:32px}
+body[data-sh-style="vega"] .sh{--sh-radius:6px;--sh-pad:24px;--sh-h:36px}
+body[data-sh-style="new-york"] .sh{--sh-radius:6px;--sh-pad:24px;--sh-h:36px}
+.sh-btn{min-height:var(--comp-height,var(--sh-h));padding:0 10px;gap:6px;font-weight:500}
+.sh-btn.sm{min-height:28px;padding:0 10px;font-size:12.8px}
+.sh-btn.lg{min-height:36px;padding:0 10px;font-size:14px}
+.sh-card{border-radius:12px;padding:var(--comp-pad,var(--sh-pad));font-size:14px}
+.sh-card h4{font-size:14px;font-weight:600}
+.sh-input{min-height:var(--comp-height,var(--sh-h));padding:4px 10px}
+textarea.sh-input{min-height:64px;padding:8px 10px}
+.sh-label{font-size:14px;font-weight:500;line-height:1}
+.sh-badge{height:20px;padding:2px 8px;gap:4px;font-weight:500}
+.sh-avatar{width:var(--comp-size,32px);height:var(--comp-size,32px);font-size:14px;font-weight:400}
+.sh-switch{width:32px;height:18.4px}
+.sh-switch i{top:1.2px;inset-inline-start:1.2px;width:16px;height:16px}
+.sh-switch[aria-checked="true"] i{transform:translateX(14px)}
+.sh-check{width:16px;height:16px;border-radius:4px;border-width:1px}
+.sh-radio{width:16px;height:16px;border-width:1px}
+.sh-radio i{width:8px;height:8px}
+.sh-tabs{height:32px;padding:3px;border-radius:8px;gap:0}
+.sh-tabs button{min-height:0;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500}
+.sh-progress{height:var(--comp-height,4px)}
+.sh-kbd{min-width:20px;height:20px;padding:0 4px;border-radius:4px;font-family:inherit;font-size:12px;font-weight:500}
+.sh-alert{border-radius:8px;padding:8px 10px;gap:8px}
+.sh-menu{min-width:128px;padding:4px;border-radius:8px}
+.sh-menu button,.sh-menu .mi{min-height:0;padding:4px 6px;border-radius:6px;font-size:14px;gap:6px}
+.sh-dialog{border-radius:12px;padding:16px}
+.sh-dialog h4{font-size:16px;font-weight:600}
+.sh-acc .head{min-height:0;padding:10px 0;font-size:14px;font-weight:500}
+.sh-toggle{min-height:32px;padding:0 10px;font-size:14px;font-weight:500;border-radius:8px}
+.sh-slider{height:20px}
+/* --- emoji picker exact tokens (primitives/tokens.ts) --- */
+.epr{width:min(var(--epr-width,350px),100%);border-radius:8px}
+.epr[data-theme="light"]{--epr-bg:#fff;--epr-fg:#6b6b6b;--epr-line:#e7e7e7;--epr-soft:#f6f6f6}
+.epr[data-theme="dark"]{--epr-bg:#222222;--epr-fg:#c0c0c0;--epr-line:#151617;--epr-soft:#333333}
+.epr-bar>button,.epr-grid>button{font-size:var(--epr-emoji-size,30px)}
+.epr-search{min-height:40px;border-radius:8px;padding:0 30px}
+.epr-tabs button{width:30px;height:30px;padding:0;font-size:18px}
+.epr-grid{height:var(--epr-height,450px);gap:0;padding:0 10px}
+.epr-grid>button{padding:5px}
+.epr-preview{min-height:70px}
+.epr-preview .big{font-size:45px}
+.epr-preview .nm{font-size:14px;font-weight:500}
+
 </style>
 
 </head>
@@ -2978,6 +3213,38 @@ Object.assign(EN_DICT,{
 "موتور شیشه داخل خروجی (لنز واقعی WebGL2، حدود ۱۴۰KB؛ خاموش = شیشه‌ی CSS)":
 "Glass engine inside the export (real WebGL2 lens, about 140KB; off = CSS glass)",
 "حساب نداری؟ ثبت‌نام کن":"No account? Sign up","نام و عکس کاربر":"User name and photo",
+/* fidelity pass: demo notes, statuses, system descriptions (visible in EN) */
+"دستگیره را بکش یا روی بخش‌ها بزن.":"Drag the handle or tap a segment.",
+"لنز بزرگ‌نما روی تب‌ها سفر می‌کند؛ بکش یا بزن.":"The magnifying lens travels over the tabs; drag or tap.",
+"روی کارت حرکت کن؛ برق دنبال اشاره‌گر می‌آید.":"Move over the card; the sheen follows the pointer.",
+"توست‌ها از پایین می‌رسند و خودشان می‌روند.":"Toasts arrive from below and leave on their own.",
+"پیشنهادها مثل قطره می‌افتند؛ دکمه‌ی پاک‌کردن هم قطره است.":"Suggestions fall like droplets; the clear button is a droplet too.",
+"دو دستگیره‌ی شکست‌نور؛ هر دو قابل کشیدن‌اند.":"Two refractive thumbs; both are draggable.",
+"دکمه‌ی بستن مثل قطره از فیلد بیرون می‌زند.":"The close button buds out of the field like a droplet.",
+"صحنه با CSS ساخته شده؛ کنترل‌ها شیشه‌ای‌اند و اسکراب قابل کشیدن است.":"The scene is built with CSS; the controls are glass and the scrubber drags.",
+"قرص فعال بین نقطه‌ها می‌لغزد.":"The active pill glides between the dots.",
+"درصد":"Percent","تأییدشده":"Verified","برگردان":"Undo","سؤال":"Question","پایان":"End",
+"گام":"Step","با موفقیت تمام شد.":"finished successfully.","گزینه":"Option","انجام شده":"Done",
+"ساخته‌ی":"Built by","همه‌ی ایموجی‌ها":"All emoji","نشانه":"Marker","در حال اجرا":"Running",
+"بخش‌ها":"Sections","متن فقط برای صفحه‌خوان":"Screen-reader-only text","اتصال قطع شد":"Connection lost",
+"محتوای صفحه":"Page content","محتوای پورتال":"Portal content","قدم‌ها":"Steps",
+"حالت mixed یعنی بخشی انتخاب شده؛ با کلیک چرخه‌ی هر سه حالت را ببین. با Space هم عوض می‌شود.":
+"The mixed state means part is selected; click to cycle all three states. Space works too.",
+"بین گزینه‌ها حرکت کن؛ فقط یکی توقف Tab دارد.":"Move between options; only one is a Tab stop.",
+"روی دستگیره":"On the thumb","کار می‌کنند.":"work.",
+"بین تب‌ها حرکت کن.":"Move between tabs.",
+"برای این یکی نمونه‌ی مصرف تأییدشده از منبع نداریم؛ نصب و ایمپورت دقیق است و مصرفش در مستندات منبع است.":
+"We have no verified upstream usage example for this one; install and import are exact, and usage is in the upstream docs.",
+"هر کنترل یک لنز شکست‌نور با فیزیک فنری است؛ دکمه زیر اشاره‌گر باد می‌کند، تب‌ها با لنز سفر می‌کنند و تأیید با کشیدن است. منبع: bilalgursen/liquid-glass (MIT).":
+"Every control is a refractive lens with spring physics; the button swells under the pointer, tabs travel with a lens, and confirmation is a slide. Source: bilalgursen/liquid-glass (MIT).",
+"الهام‌گرفته از Liquid Glass آیفون: جزیره‌ی پویا، چرخ انتخاب با لنز، تب‌بار شناور جمع‌شونده و یک فنر مشترک برای همه‌ی حرکت‌ها. منبع: vwakesahu/liquid-components (MIT).":
+"Inspired by iPhone Liquid Glass: Dynamic Island, a lens wheel picker, a folding floating tab bar, and one shared spring for every motion. Source: vwakesahu/liquid-components (MIT).",
+"کامپوننت‌های تخت و تمیز shadcn/ui با منوی گروهی مستنداتش؛ پایه‌ی رفتار (Radix / Base UI / React Aria) و سبک (نوا / وگا / نیویورک) با سه انتخاب ساده عوض می‌شود. منبع: shadcn-ui/ui (MIT، © 2023 shadcn).":
+"Flat, clean shadcn/ui components with its grouped docs menu; behaviour base (Radix / Base UI / React Aria) and style (nova / vega / new-york) switch with three simple choices. Source: shadcn-ui/ui (MIT, © 2023 shadcn).",
+"بدون ظاهر؛ رفتار و دسترس‌پذیری: کیبورد، فوکوس و WAI-ARIA آماده است و ظاهر را خودت می‌سازی. پایه‌ی رفتار shadcn/ui هم همین‌هاست. منبع: radix-ui/primitives (MIT، © WorkOS).":
+"Headless behaviour and accessibility: keyboard, focus and WAI-ARIA are ready and you build the look. These are also shadcn/ui's behaviour base. Source: radix-ui/primitives (MIT, © WorkOS).",
+"موتور شیشه داخل خروجی (لنز واقعی WebGL2، حدود 140KB؛ خاموش = شیشه‌ی CSS)":
+"Glass engine inside the export (real WebGL2 lens, about 140KB; off = CSS glass)",
 });
 const EN_PATTERNS=[
  [/^(\d+) کامپوننت و (\d+) بلاک$/,"$1 components and $2 blocks"],
@@ -5537,7 +5804,7 @@ const LG_DEMOS={
  badge:({label})=>`<div class="lq lq-a lq-row"><span class="lq-badge lq-glass">${icon("flame",15)}${label||"پیشنهاد ویژه"}</span>
    <span class="lq-badge lq-glass" style="animation-delay:-1.6s">جدید</span></div>`,
  "slide-to-confirm":({big,label})=>`<div class="lq lq-a lq-col">
-   <div class="lq-slide lq-glass" data-lq-slide data-threshold="${lqG("lg-slide-to-confirm","threshold")??72}">
+   <div class="lq-slide lq-glass" data-lq-slide data-threshold="${lqG("lg-slide-to-confirm","threshold")??90}">
      <span class="fillbar"></span><span class="lbl">${label||"برای تأیید بکش"}</span>
      <span class="thumb lq-lens" data-lq-drag="slide" role="slider" aria-label="کشیدن برای تأیید"
        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">${icon("chev",20)}</span></div>
@@ -5824,10 +6091,10 @@ const LQ_SYSTEMS=[
   docs:"https://liquidcomponents.xyz/",repo:"https://github.com/vwakesahu/liquid-components",
   author:"vwakesahu (Vivek Sahu)",
   registryBase:"https://liquidcomponents.xyz/r/",
-  vars:{light:[["--liquid-accent","#0a8ad0"],["--liquid-panel-tint","rgba(255,255,255,.66)"],
+  vars:{light:[["--liquid-accent","#0a84ff"],["--liquid-panel-tint","rgba(255,255,255,.66)"],
     ["--liquid-chrome-tint","rgba(255,255,255,.5)"],["--liquid-fill-tint","rgba(118,118,128,.14)"],
     ["--liquid-spring",LQ_SPRING]],
-   dark:[["--liquid-accent","#69d7ff"],["--liquid-panel-tint","rgba(30,29,36,.68)"],
+   dark:[["--liquid-accent","#0a84ff"],["--liquid-panel-tint","rgba(30,29,36,.68)"],
     ["--liquid-chrome-tint","rgba(40,39,48,.52)"],["--liquid-fill-tint","rgba(118,118,128,.26)"],
     ["--liquid-spring",LQ_SPRING]]}},
 ];
@@ -5848,7 +6115,7 @@ function systemVarsCss(scheme){
 /* [slug, نام فارسی, گروه, توضیح, گونه‌ها, گیج‌ها] */
 const LG_CATALOG=[
  ["button","دکمه‌ی لنزی","controls","زیر اشاره‌گر باد می‌کند و صفحه‌ی پشتش را خم می‌کند؛ گونه‌ی clear و tinted هم دارد.",
-  ["glass","prominent","clear"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",36,60,1,"px","--comp-height",44),lqDur("lg-button",340),gaugeHue()]],
+  ["glass","prominent","clear"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",32,64,1,"px","--comp-height",40),lqDur("lg-button",340),gaugeHue()]],
  ["action-button","دکمه‌ی اکشن قطره‌ای","controls","پیکانش قطره‌ای است که هنگام فشار ذوب می‌شود و می‌ماند؛ حالت async و تیک پایان.",
   ["merge","sweep"],()=>[lqRadius(),lqDur("lg-action-button",560),gaugeHue()]],
  ["tabs","تب با لنز سفرکننده","controls","انتخاب مثل یک لنز بزرگ‌نما روی تب‌ها سفر می‌کند؛ قابل کشیدن.",
@@ -5856,10 +6123,10 @@ const LG_CATALOG=[
  ["badge","نشان جاری","controls","متن از میان شیشه جاری می‌شود؛ برق روی نشان راه می‌رود.",
   ["flow","tint","dock"],()=>[lqRadius(),gaugeHue()]],
  ["slide-to-confirm","کشیدن برای تأیید","controls","دستگیره‌ی شیشه‌ای را تا انتها بکش تا تأیید شود؛ وسط راه با فنر برمی‌گردد.",
-  ["drag","mirror","compact"],()=>[dataGauge("threshold","آستانه‌ی تأیید","از این درصد به بعد تأیید حساب می‌شود.",50,95,72),
-    gaugeSlider("height","ارتفاع ریل","",46,72,1,"px","--comp-height",58),gaugeHue()]],
+  ["drag","mirror","compact"],()=>[dataGauge("threshold","آستانه‌ی تأیید","از این درصد به بعد تأیید حساب می‌شود.",50,100,90),
+    gaugeSlider("height","ارتفاع ریل","",40,96,1,"px","--comp-height",48),gaugeHue()]],
  ["card","کارت شیشه‌ای","surfaces","کارت شیشه: محتوا را نگه می‌دارد و لبه‌اش هرچه پشتش بلغزد خم می‌کند.",
-  ["hold","widgets"],()=>[lqRadius(26,44),gaugeSlider("blur","بلور شیشه","",0,52,1,"px","--comp-blur",()=>T()["glass-blur"],blurWord),
+  ["hold","widgets"],()=>[lqRadius(28,44),gaugeSlider("blur","بلور شیشه","",0,52,1,"px","--comp-blur",()=>T()["glass-blur"],blurWord),
     gaugeSlider("opacity","ماتی سطح","",8,98,1,"%","--comp-opacity",()=>T()["glass-opacity"],opacityWord)]],
  ["button-group","گروه دکمه‌ی مشترک","controls","اکشن‌های مرتبط یک بدن شیشه‌ای مشترک دارند؛ افقی، عمودی یا جدا.",
   ["share","split","vertical"],()=>[lqRadius(),lqDur("lg-button-group",380),gaugeHue()]],
@@ -5876,16 +6143,16 @@ const LG_CATALOG=[
  ["toast","توستر رسان","overlays","توست‌های شیشه‌ای که می‌رسند و می‌روند؛ گونه‌های موفقیت و خطا.",
   ["arrive","types"],()=>[lqRadius(18,32),lqDur("lg-toast",520),gaugeHue()]],
  ["date-reel","چرخ تاریخ","controls","چرخ‌های روز و ماه و سال می‌چرخند و مقدار وسط بزرگ می‌شود.",
-  ["spin","compact"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",30,52,1,"px","--lq-row-h",38),
+  ["spin","compact"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",28,52,1,"px","--lq-row-h",36),
     gaugeSlider("mag","بزرگ‌نمایی وسط","",1,1.6,.02,"","--lq-mag",1.28),gaugeHue()]],
  ["sweep","گذار sweep صفحه","navigation","تابع sweepPage: موج شیشه‌ای کل صفحه را می‌چرخاند و صفحه عوض می‌شود.",
   ["turn","options"],()=>[gaugeSlider("sweepDur","مدت چرخش صفحه","",300,1400,20,"ms","--lq-sweep-dur",700,durationWord),gaugeHue()]],
  ["slider","اسلایدر لنزی","controls","دستگیره هنگام کشیدن لنز می‌شود؛ عدد کنارش روی درام می‌غلتد.",
-  ["slide","colors"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",24,48,1,"px","--comp-thumb",34),
-    gaugeSlider("track","ضخامت ریل","",4,16,1,"px","--comp-track",8),gaugeHue()]],
+  ["slide","colors"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",18,48,1,"px","--comp-thumb",26),
+    gaugeSlider("track","ضخامت ریل","",4,26,1,"px","--comp-track",12),gaugeHue()]],
  ["switch","سوییچ برگردان","controls","کپسول با اکسنت پر می‌شود و دستگیره کش می‌آید و لنز می‌شود.",
-  ["flip","colors"],()=>[gaugeSlider("width","پهنای سوییچ","",48,84,1,"px","--comp-width",64),
-    gaugeSlider("height","ارتفاع سوییچ","",30,50,1,"px","--comp-height",38),lqDur("lg-switch",420),gaugeHue()]],
+  ["flip","colors"],()=>[gaugeSlider("width","پهنای سوییچ","",44,96,1,"px","--comp-width",64),
+    gaugeSlider("height","ارتفاع سوییچ","",22,44,1,"px","--comp-height",28),lqDur("lg-switch",420),gaugeHue()]],
  ["checkbox","چک‌باکس تیک‌زن","controls","باکس نرم که با اکسنت پر می‌شود و تیکش کشیده می‌شود.",
   ["tick","colors"],()=>[lqDur("lg-checkbox",340),gaugeHue()]],
  ["search","جستجوی قطره‌ای","navigation","پیشنهادها مثل قطره می‌افتند و پاک‌کردن یک قطره است.",
@@ -5897,12 +6164,12 @@ const LG_CATALOG=[
 ];
 const LU_CATALOG=[
  ["button","دکمه‌ی مایع","controls","هنگام فشار شیشه‌ای می‌شود و زیر انگشت خم می‌شود؛ فیلتر در استراحت خاموش است.",
-  ["glass","prominent"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",36,60,1,"px","--comp-height",44),lqDur("lu-button",420),gaugeHue()]],
+  ["glass","prominent"],()=>[lqRadius(),gaugeSlider("height","ارتفاع دکمه","",32,52,1,"px","--comp-height",40),lqDur("lu-button",420),gaugeHue()]],
  ["switch","سوییچ کشیدنی","controls","ترکر قابل کشیدن است و هنگام کشش کش می‌آید و لنز می‌شود.",
-  ["drag","tap"],()=>[gaugeSlider("width","پهنای سوییچ","",48,84,1,"px","--comp-width",64),
-    gaugeSlider("height","ارتفاع سوییچ","",30,50,1,"px","--comp-height",38),lqDur("lu-switch",460),gaugeHue()]],
+  ["drag","tap"],()=>[gaugeSlider("width","پهنای سوییچ","",44,84,1,"px","--comp-width",64),
+    gaugeSlider("height","ارتفاع سوییچ","",24,44,1,"px","--comp-height",32),lqDur("lu-switch",460),gaugeHue()]],
  ["slider","اسلایدر شکست‌نور","controls","اسلایدر با دستگیره‌های شکست‌نور؛ چنددستگیره‌ای هم می‌شود.",
-  ["refractive","multi-thumb"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",24,48,1,"px","--comp-thumb",34),
+  ["refractive","multi-thumb"],()=>[gaugeSlider("thumb","اندازه‌ی دستگیره","",18,40,1,"px","--comp-thumb",28),
     gaugeSlider("track","ضخامت ریل","",4,16,1,"px","--comp-track",8),gaugeHue()]],
  ["tabs","تب با نشانگر کشیدنی","controls","نشانگر شیشه‌ای را بکش و روی تب رها کن؛ با فنر می‌نشیند.",
   ["drag","tap"],()=>[lqDur("lu-tabs",480),gaugeHue()]],
@@ -5919,7 +6186,7 @@ const LU_CATALOG=[
  ["stepper","استپر غلتان","controls","جفت کپسول − / + با عددی که روی درام می‌غلتد.",
   ["capsule","roll"],()=>[dataGauge("step","گام هر فشار","",1,10,1,""),lqDur("lu-stepper",460),gaugeHue()]],
  ["wheel-picker","چرخ انتخاب لنزی","controls","لنز ردیف وسط چرخ را بزرگ می‌کند؛ بچرخان یا بزن.",
-  ["lens","snap"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",30,54,1,"px","--lq-row-h",40),
+  ["lens","snap"],()=>[gaugeSlider("rowH","ارتفاع ردیف","",26,54,1,"px","--lq-row-h",34),
     gaugeSlider("mag","بزرگ‌نمایی لنز","",1,1.7,.02,"","--lq-mag",1.34),gaugeHue()]],
  ["drawer","دراور مورف‌شونده","overlays","ارتفاع دراور بین ایستگاه‌ها با فنر مورف می‌شود.",
   ["detents","morph"],()=>[gaugeSlider("drawerH","ارتفاع ایستگاه میانی","",100,190,2,"px","--lq-drawer-h",150),
@@ -5929,10 +6196,10 @@ const LU_CATALOG=[
  ["search-field","فیلد جستجوی قطره‌ای","navigation","جستجوی کپسولی با دکمه‌ی بستن قطره‌ای.",
   ["droplet","capsule"],()=>[lqRadius(),lqDur("lu-search-field",460),gaugeHue()]],
  ["island","جزیره‌ی پویا","navigation","Dynamic Island: از کپسول کوچک به موسیقی و تماس مورف می‌شود.",
-  ["compact","music","call"],()=>[gaugeSlider("islandW","پهنای حالت باز","",200,320,2,"px","--lq-island-w",272),
+  ["compact","music","call"],()=>[gaugeSlider("islandW","پهنای حالت باز","",200,400,2,"px","--lq-island-w",360),
     lqDur("lu-island",600)]],
  ["video-player","پخش‌کننده‌ی ویدیو","surfaces","کنترل‌های شیشه‌ای روی ویدیو؛ پخش، اسکراب و زمان.",
-  ["glass-controls","scrub"],()=>[lqRadius(24,40),gaugeHue()]],
+  ["glass-controls","scrub"],()=>[lqRadius(28,40),gaugeHue()]],
  ["tab-bar","تب‌بار شناور جمع‌شونده","navigation","تب‌بار قطره‌ای شناور که هنگام اسکرول جمع می‌شود.",
   ["floating","fold"],()=>[gaugeSlider("fold","میزان جمع‌شدن","",.55,1,.01,"","--lq-fold",.8),
     lqDur("lu-tab-bar",560),gaugeHue()]],
@@ -7352,7 +7619,7 @@ function eprVals(slug){
     preview:true,skinTone:"0",reactions:false,...out};
 }
 function eprGauges(){return[
-  gaugeSlider("width","عرض انتخابگر","پنجره‌ی ایموجی چقدر پهن باشد.",280,420,4,"px","--epr-width",340,
+  gaugeSlider("width","عرض انتخابگر","پنجره‌ی ایموجی چقدر پهن باشد.",280,420,4,"px","--epr-width",350,
     v=>v<320?"جمع‌وجور":v<380?"معمولی":"پهن"),
   gaugeSlider("height","ارتفاع فهرست","ناحیه‌ی ایموجی‌ها چقدر بلند باشد و اسکرول بخورد.",220,520,10,"px","--epr-height",360,
     v=>v<300?"کوتاه":v<440?"معمولی":"بلند"),
@@ -8129,7 +8396,7 @@ function lqSetSwitch(sw,on){
 function lqSlideSet(box,p){
   const thumb=box.querySelector(".thumb"),fill=box.querySelector(".fillbar");
   const max=box.clientWidth-thumb.offsetWidth-8;
-  thumb.style.transform=`translateX(${-p*max}px)`;
+  thumb.style.transform=`translateX(${p*max}px)`;
   fill.style.width=(p*100)+"%";
   thumb.setAttribute("aria-valuenow",String(Math.round(p*100)));
   box.dataset.p=p;
@@ -8397,16 +8664,16 @@ document.addEventListener("pointermove",e=>{
     const thumb=box.querySelector(".thumb");
     const max=box.clientWidth-thumb.offsetWidth-8;
     if(box.classList.contains("done"))return;
-    lqSlideSet(box,clamp(lqDrag.p0-dx/max,0,1));
+    lqSlideSet(box,clamp(lqDrag.p0+dx/max,0,1));
   }else if(kind==="switch"){
     const tr=box.querySelector(".tracker");
-    const p=clamp(lqDrag.p0-dx/Math.max(1,lqDrag.max),0,1);
+    const p=clamp(lqDrag.p0+dx/Math.max(1,lqDrag.max),0,1);
     lqDrag.p=p;
     tr.style.transition="none";
-    tr.style.transform=`translateX(${-p*lqDrag.max}px)`;
+    tr.style.transform=`translateX(${p*lqDrag.max}px)`;
   }else if(kind==="slider"||kind==="slider2"||kind==="scrub"){
     const r=box.getBoundingClientRect();
-    const v=clamp((r.right-e.clientX)/r.width*100,0,100);
+    const v=clamp((e.clientX-r.left)/r.width*100,0,100);
     if(kind==="slider")lqSliderSet(box,v);
     else if(kind==="slider2")lqSliderSet(box,v,+handle.dataset.thumb);
     else lqVideoSet(box,v/100*84);
@@ -8422,23 +8689,23 @@ document.addEventListener("pointerup",e=>{
   if(!lqDrag)return;
   const{kind,box,moved}=lqDrag;const drag=lqDrag;lqDrag=null;
   if(kind==="slide"){
-    const p=+(box.dataset.p||0),threshold=(+box.dataset.threshold||72)/100;
+    const p=+(box.dataset.p||0),threshold=(+box.dataset.threshold||90)/100;
     const status=box.closest(".lq").querySelector("[data-lq-status]");
     if(p>=threshold&&!box.classList.contains("done")){
       box.classList.add("done");
-      lqSpring(p,1,16,.6,v=>lqSlideSet(box,v));
+      lqSpring(p,1,22,.75,v=>lqSlideSet(box,v));
       box.querySelector(".lbl").textContent="تأیید شد ✓";
       if(status)status.textContent="تأیید شد؛ برای برگشت روی ریل بزن.";
       toast("با کشیدن تأیید شد");
       box.addEventListener("click",function reset(){
         box.classList.remove("done");box.dataset.p=0;
         box.querySelector(".lbl").textContent="برای تأیید بکش";
-        lqSpring(1,0,16,.6,v=>lqSlideSet(box,v));
+        lqSpring(1,0,22,.75,v=>lqSlideSet(box,v));
         if(status)status.textContent="دستگیره را تا انتها بکش؛ وسط راه رها کنی با فنر برمی‌گردد.";
         box.removeEventListener("click",reset);
       },{once:true});
     }else if(!box.classList.contains("done")){
-      lqSpring(p,0,17,.42,v=>lqSlideSet(box,v));
+      lqSpring(p,0,22,.75,v=>lqSlideSet(box,v));
       if(status&&p>.05)status.textContent="وسط راه رها شد؛ فنر برش گرداند.";
     }
   }else if(kind==="switch"){
@@ -8465,14 +8732,14 @@ document.addEventListener("pointerup",e=>{
 document.addEventListener("keydown",e=>{
   const handle=e.target.closest&&e.target.closest("[data-lq-drag]");
   if(!handle)return;
-  const dir=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;
+  const dir=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;
   if(!dir)return;
   e.preventDefault();
   const kind=handle.dataset.lqDrag;
   if(kind==="slide"){
     const box=handle.closest("[data-lq-slide]");
     lqSlideSet(box,clamp(+(box.dataset.p||0)+dir*.1,0,1));
-    if(+(box.dataset.p)>= (+box.dataset.threshold||72)/100)
+    if(+(box.dataset.p)>= (+box.dataset.threshold||90)/100)
       box.dispatchEvent(new PointerEvent("pointerup",{bubbles:true}));
   }else if(kind==="slider"){
     const box=handle.closest("[data-lq-slider]");
@@ -8540,7 +8807,7 @@ tool.innerHTML=`
     ${VIEWS.map((v,i)=>`<button type="button" data-view="${v[0]}" aria-selected="${i===0}">${v[1]}</button>`).join("")}
   </nav>
   <span class="spacer"></span>
-  <span class="lang-switch" role="group" aria-label="زبان / Language"><button type="button" data-lang-btn="fa" aria-pressed="true">فارسی</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></span>
+  <span class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang-btn="fa" aria-pressed="true">فارسی</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></span>
   <button type="button" class="icon-btn" id="btn-scheme" aria-label="تیره کن"></button>
   <button type="button" class="copy-main" id="btn-copy-top">کپی کد</button>
 </header>
