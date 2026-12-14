@@ -1388,7 +1388,168 @@ select.sh-input{appearance:none}
   border:1px solid var(--sh-line);border-radius:calc(var(--sh-radius) + 2px);background:var(--sh-bg);text-align:start}
 @media(prefers-reduced-motion:reduce){.sh *,.sh *::before,.sh *::after{animation:none!important;transition:none!important}}
 body.reduced-motion .sh *{animation:none!important;transition:none!important}
+/* ---------- Radix Primitives pack: headless behaviour, demo skin is ours (MIT) ---------- */
+.src-badge.d{background:color-mix(in oklab,#6e56cf 22%,transparent);
+  color:color-mix(in oklab,#6e56cf 74%,var(--glass-label))}
+.tile[data-system="radix"]{background:var(--chrome-panel2);border-radius:16px;
+  box-shadow:0 1px 3px rgba(20,22,40,.07)}
+.tile[data-system="radix"]:hover{transform:none;border-color:color-mix(in oklab,var(--chrome-text) 28%,transparent)}
+@media(max-width:640px){
+  .ds-seg{border-radius:22px;width:100%}
+  .ds-seg button{flex:1 1 auto;padding:6px 10px;font-size:12.5px}}
+.rx{--rx-radius:10px;--rx-pad:16px;--rx-h:40px;
+  --rx-bg:color-mix(in oklab,var(--glass-tint) 96%,transparent);
+  --rx-fg:var(--glass-label);--rx-muted:var(--glass-label-secondary);
+  --rx-line:color-mix(in oklab,var(--glass-label) 18%,transparent);
+  --rx-soft:color-mix(in oklab,var(--glass-label) 6%,transparent);
+  color:var(--rx-fg);font-size:14px;line-height:1.65;max-width:100%;
+  filter:hue-rotate(var(--comp-hue,0deg))}
+.rx *{box-sizing:border-box}
+.rx :focus-visible{outline:2.5px solid var(--primary);outline-offset:2px}
+.rx-col{display:flex;flex-direction:column;gap:10px;width:min(420px,100%)}
+.rx-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.rx-center{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.rx-muted{color:var(--rx-muted);font-size:13px;line-height:1.8;margin:0}
+.rx-note{font-size:12px;color:var(--rx-muted);line-height:1.8;margin:0}
+.rx-note kbd{font-family:"JetBrains Mono",monospace;font-size:11px;direction:ltr;
+  background:var(--rx-soft);border:1px solid var(--rx-line);border-radius:5px;padding:0 5px}
+.rx-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:var(--comp-height,var(--rx-h));padding:7px 16px;
+  border-radius:var(--comp-radius,var(--rx-radius));font-weight:600;font-size:14px;
+  background:var(--primary);color:var(--primary-foreground,#fff);border:1px solid transparent;
+  white-space:nowrap;transition:opacity .15s}
+.rx-btn:hover{opacity:.9}.rx-btn:active{transform:translateY(1px)}
+.rx-btn[disabled]{opacity:.5;pointer-events:none}
+.rx-btn.soft{background:var(--rx-soft);color:var(--rx-fg)}
+.rx-btn.outline{background:var(--rx-bg);color:var(--rx-fg);border-color:var(--rx-line)}
+.rx-btn.danger{background:var(--destructive);color:#fff}
+.rx-input{width:100%;min-height:var(--rx-h);padding:8px 12px;
+  border-radius:var(--comp-radius,var(--rx-radius));border:1px solid var(--rx-line);
+  background:var(--rx-bg);color:var(--rx-fg);font-size:14px;outline:none}
+.rx-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 26%,transparent)}
+.rx-input[aria-invalid="true"]{border-color:var(--destructive)}
+.rx-label{font-size:13.5px;font-weight:600;display:block;margin-bottom:6px;cursor:pointer}
+.rx-card{background:var(--rx-bg);border:1px solid var(--rx-line);
+  border-radius:calc(var(--comp-radius,var(--rx-radius)) + 4px);padding:var(--comp-pad,var(--rx-pad));
+  box-shadow:0 1px 3px rgba(20,22,40,.06);text-align:start;width:min(420px,100%)}
+.rx-card h4{margin:0 0 4px;font-size:16px;font-weight:700}
+.rx-card p{margin:0;color:var(--rx-muted);font-size:13.5px;line-height:1.8}
+.rx-menu{min-width:230px;max-width:100%;padding:5px;border:1px solid var(--rx-line);
+  border-radius:calc(var(--rx-radius) + 2px);background:var(--rx-bg);
+  box-shadow:0 10px 30px rgba(20,22,40,.16);text-align:start;animation:shpop .16s ease}
+.rx-menu [role="menuitem"],.rx-menu [role="menuitemcheckbox"],.rx-menu [role="menuitemradio"],.rx-menu .mi{
+  display:flex;width:100%;align-items:center;gap:9px;min-height:38px;padding:7px 10px;
+  border-radius:7px;font-size:13.5px;color:var(--rx-fg);text-align:start}
+.rx-menu [role^="menuitem"]:hover,.rx-menu [role^="menuitem"]:focus-visible{background:var(--rx-soft);outline:none}
+.rx-menu .danger{color:var(--destructive)}
+.rx-menu .sub{margin-inline-start:auto;color:var(--glass-label-tertiary);font-size:12px}
+.rx-menu .head{padding:7px 10px 3px;font-size:12px;font-weight:700;color:var(--rx-muted)}
+.rx-menu .tick{width:16px;flex:none;display:inline-flex;justify-content:center;color:var(--primary)}
+.rx-popwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(420px,100%)}
+.rx-check{width:22px;height:22px;border-radius:6px;flex:none;display:inline-flex;align-items:center;
+  justify-content:center;border:1.5px solid color-mix(in oklab,var(--glass-label) 42%,transparent);
+  color:#fff;padding:0;transition:background .15s}
+.rx-check[aria-checked="true"],.rx-check[aria-checked="mixed"]{background:var(--primary);border-color:var(--primary)}
+.rx-check .dash{width:11px;height:2.5px;border-radius:2px;background:#fff}
+.rx-radio{width:22px;height:22px;border-radius:50%;flex:none;display:inline-flex;align-items:center;
+  justify-content:center;border:1.5px solid color-mix(in oklab,var(--glass-label) 42%,transparent);padding:0}
+.rx-radio i{width:11px;height:11px;border-radius:50%;background:var(--primary);opacity:0;transition:opacity .15s}
+.rx-radio[aria-checked="true"]{border-color:var(--primary)}
+.rx-radio[aria-checked="true"] i{opacity:1}
+.rx-switch{position:relative;width:48px;height:28px;border-radius:99px;flex:none;padding:0;
+  background:color-mix(in oklab,var(--glass-label) 24%,transparent);transition:background .18s}
+.rx-switch i{position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .18s}
+.rx-switch[aria-checked="true"]{background:var(--primary)}
+.rx-switch[aria-checked="true"] i{transform:translateX(-20px)}
+.rx-tabs{display:flex;flex-direction:column;gap:0;width:min(420px,100%);text-align:start}
+.rx-tablist{display:flex;gap:2px;border-bottom:1.5px solid var(--rx-line);flex-wrap:wrap}
+.rx-tablist [role="tab"]{min-height:42px;padding:8px 16px;font-weight:600;font-size:14px;
+  color:var(--rx-muted);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;border-radius:8px 8px 0 0}
+.rx-tablist [role="tab"][aria-selected="true"]{color:var(--rx-fg);border-bottom-color:var(--primary)}
+.rx-tabpanel{padding:16px 4px;color:var(--rx-muted);font-size:13.5px;line-height:1.85}
+.rx-toggle{min-height:var(--rx-h);padding:7px 14px;border-radius:var(--rx-radius);
+  font-weight:600;font-size:13.5px;color:var(--rx-muted);border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:7px}
+.rx-toggle:hover{background:var(--rx-soft);color:var(--rx-fg)}
+.rx-toggle[aria-pressed="true"]{background:var(--rx-soft);color:var(--rx-fg);border-color:var(--rx-line)}
+.rx-toolbar{display:inline-flex;align-items:center;gap:3px;padding:5px;max-width:100%;flex-wrap:wrap;
+  border:1px solid var(--rx-line);border-radius:calc(var(--rx-radius) + 4px);background:var(--rx-bg)}
+.rx-toolbar .sep{width:1px;height:24px;background:var(--rx-line);margin:0 5px;flex:none}
+.rx-acc{width:min(420px,100%);text-align:start}
+.rx-acc .item{border-bottom:1px solid var(--rx-line)}
+.rx-acc .head{width:100%;display:flex;align-items:center;gap:8px;min-height:50px;
+  padding:12px 2px;font-weight:600;font-size:14.5px;color:var(--rx-fg);text-align:start}
+.rx-acc .head .chev{margin-inline-start:auto;color:var(--rx-muted);transition:transform .25s}
+.rx-acc .item[data-open="1"] .head .chev{transform:rotate(180deg)}
+.rx-acc .body{overflow:hidden;max-height:0;transition:max-height .32s ease}
+.rx-acc .body p{margin:0;padding:0 2px 14px;color:var(--rx-muted);font-size:13.5px;line-height:1.85}
+.rx-scrim{position:relative;width:min(420px,100%);min-height:230px;border-radius:16px;overflow:hidden;
+  background:color-mix(in oklab,#0b0c14 45%,transparent);display:flex;align-items:center;
+  justify-content:center;padding:16px;animation:shfade .18s ease}
+.rx-dialog{width:min(340px,100%);background:var(--rx-bg);border:1px solid var(--rx-line);
+  border-radius:calc(var(--rx-radius) + 6px);padding:20px;text-align:start;
+  box-shadow:0 22px 50px rgba(10,12,30,.3);animation:shrise .22s ease}
+.rx-dialog h4{margin:0 0 6px;font-size:16.5px;font-weight:700}
+.rx-dialog p{margin:0 0 16px;color:var(--rx-muted);font-size:13.5px;line-height:1.8}
+.rx-avatar{width:var(--comp-size,44px);height:var(--comp-size,44px);border-radius:50%;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;
+  background:color-mix(in oklab,var(--primary) 20%,transparent);color:var(--rx-fg);
+  border:1px solid var(--rx-line);overflow:hidden}
+.rx-progress{height:var(--comp-height,9px);border-radius:99px;overflow:hidden;width:min(340px,100%);
+  background:color-mix(in oklab,var(--glass-label) 14%,transparent);position:relative}
+.rx-progress i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:width .45s ease}
+.rx-progress.indet i{width:38%;animation:rxindet 1.3s ease-in-out infinite}
+@keyframes rxindet{0%{transform:translateX(160%)}100%{transform:translateX(-280%)}}
+.rx-slider{width:min(340px,100%);accent-color:var(--primary);height:36px;cursor:pointer}
+.rx-scroll{position:relative;width:min(380px,100%);border:1px solid var(--rx-line);
+  border-radius:calc(var(--rx-radius) + 2px);background:var(--rx-bg);text-align:start}
+.rx-scroll .view{height:var(--comp-height,190px);overflow-y:auto;padding:6px 14px;scrollbar-width:none}
+.rx-scroll .view::-webkit-scrollbar{display:none}
+.rx-scroll .bar{position:absolute;top:8px;bottom:8px;inset-inline-end:4px;width:7px;border-radius:99px;
+  background:color-mix(in oklab,var(--glass-label) 10%,transparent)}
+.rx-scroll .bar i{position:absolute;top:0;left:0;right:0;height:38%;border-radius:99px;
+  background:color-mix(in oklab,var(--glass-label) 34%,transparent)}
+.rx-sep{border:none;border-top:1px solid var(--rx-line);margin:10px 0;width:100%}
+.rx-sep.v{border-top:none;border-inline-start:1px solid var(--rx-line);width:0;height:24px;margin:0 4px}
+.rx-otp{display:flex;gap:8px;direction:ltr}
+.rx-otp input{width:46px;height:54px;text-align:center;font-size:20px;font-weight:700;
+  border:1px solid var(--rx-line);border-radius:var(--rx-radius);background:var(--rx-bg);
+  color:var(--rx-fg);outline:none}
+.rx-otp input:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in oklab,var(--primary) 26%,transparent)}
+.rx-tip{position:relative;display:inline-flex}
+.rx-tip .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);
+  padding:6px 11px;border-radius:7px;background:var(--chrome-text);color:var(--chrome-bg);
+  font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;z-index:4}
+.rx-tip:hover .tip,.rx-tip:focus-visible .tip,.rx-tip[data-open="1"] .tip{opacity:1;transform:translate(-50%,0)}
+.rx-toastbox{position:relative;width:min(420px,100%);min-height:180px;border:1px solid var(--rx-line);
+  border-radius:calc(var(--rx-radius) + 6px);background:color-mix(in oklab,var(--glass-label) 3.5%,transparent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow:hidden}
+.rx-toast{position:absolute;bottom:14px;inset-inline:14px;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:calc(var(--rx-radius) + 2px);background:var(--rx-bg);
+  border:1px solid var(--rx-line);box-shadow:0 14px 36px rgba(10,12,30,.22);font-size:13.5px;
+  font-weight:600;text-align:start;animation:shrise .25s ease}
+.rx-menubar{display:inline-flex;gap:2px;padding:4px;max-width:100%;flex-wrap:wrap;
+  border:1px solid var(--rx-line);border-radius:calc(var(--rx-radius) + 2px);background:var(--rx-bg)}
+.rx-menubar>button{min-height:36px;padding:6px 14px;border-radius:7px;font-weight:600;font-size:13.5px;color:var(--rx-fg)}
+.rx-menubar>button:hover,.rx-menubar>button[aria-expanded="true"]{background:var(--rx-soft)}
+.rx-nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+.rx-nav>button{min-height:40px;padding:7px 15px;border-radius:8px;font-weight:600;font-size:14px;color:var(--rx-fg)}
+.rx-nav>button:hover,.rx-nav>button[aria-expanded="true"]{background:var(--rx-soft)}
+.rx-ctx{width:min(380px,100%);min-height:130px;border:1.5px dashed color-mix(in oklab,var(--glass-label) 32%,transparent);
+  border-radius:calc(var(--rx-radius) + 4px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:18px;text-align:center;color:var(--rx-muted);font-size:13.5px}
+.rx-code{font-family:"JetBrains Mono",monospace;font-size:12px;direction:ltr;text-align:left;
+  background:#0c0d12;color:#d7e3f4;border-radius:10px;padding:12px 14px;overflow:auto;
+  width:min(440px,100%);white-space:pre;line-height:1.7}
+.rx-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+.rx-revealed{outline:1.5px dashed var(--primary);outline-offset:3px;border-radius:6px;padding:2px 8px}
+@media(prefers-reduced-motion:reduce){.rx *,.rx *::before,.rx *::after{animation:none!important;transition:none!important}}
+body.reduced-motion .rx *{animation:none!important;transition:none!important}
 </style>
+
 </head>
 <body>
 <div id="tool"></div>
@@ -1410,6 +1571,8 @@ body.reduced-motion .sh *{animation:none!important;transition:none!important}
      Copyright (c) 2026 Vivek Sahu
    shadcn/ui — shadcn-ui/ui @ c666d3c (MIT)
      Copyright (c) 2023 shadcn
+   Radix Primitives — radix-ui/primitives @ aec9701 (MIT)
+     Copyright (c) 2022-present WorkOS
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -4817,11 +4980,640 @@ document.addEventListener("pointerdown",e=>{
   e.preventDefault();
 });
 
+/* ================================================================
+   Radix Primitives pack — fifth design system (MIT).
+   Source: https://github.com/radix-ui/primitives
+   commit aec970155d0bdf0fe7da1530b8041109239af5b3
+   Copyright (c) 2022-present WorkOS — MIT License.
+   Docs: https://www.radix-ui.com/primitives
+   Verified 2026-12-14 from the docs sidebar: 30 components +
+   5 utilities (Presence is internal, not documented — excluded).
+   Radix is UNSTYLED/headless: behaviour, WAI-ARIA, keyboard
+   navigation and focus management only; the look is the user's.
+   The minimal demo skin below follows the studio palette tokens
+   and is ours, not Radix's — gauges restyle it. Recommended
+   install is the unified tree-shakeable `radix-ui` package;
+   each primitive also ships as @radix-ui/react-<name>
+   (direction-provider -> @radix-ui/react-direction; the two
+   password/OTP fields import as unstable_* from "radix-ui").
+   React translated to vanilla CSS/JS; no source copied.
+   ================================================================ */
+registerDesignSystem({
+  id:"radix",nameFa:"Radix Primitives",nameEn:"Radix Primitives",
+  descriptionFa:"بدون ظاهر؛ رفتار و دسترس‌پذیری: کیبورد، فوکوس و WAI-ARIA آماده است و ظاهر را خودت می‌سازی. پایه‌ی رفتار shadcn/ui هم همین‌هاست. منبع: radix-ui/primitives (MIT، © WorkOS).",
+  sourceLabel:"Radix",badgeClass:"d",
+  docs:"https://www.radix-ui.com/primitives",repo:"https://github.com/radix-ui/primitives",
+  author:"WorkOS (radix-ui/primitives)",
+  groups:{forms:"فرم‌ها",display:"نمایش",navigation:"ناوبری",overlays:"پنجره و منو",
+    utilities:"ابزارهای کمکی"},
+  tokens:TOKEN_SCHEMA,tokenGroups:SET_GROUPS,themeGauges:THEME_GAUGES,
+  presets:{looks:LOOKS,palettes:PALETTES,materials:MATERIALS,shapes:SHAPES,motions:MOTIONS,
+    densities:DENSITIES,types:TYPES,fonts:FONTS,harmonies:HARMONIES,backdrops:BACKDROPS},
+});
+/* [slug, نام فارسی, گروه منو, توضیح ساده, گونه‌ها] — docs sidebar order per group */
+const RX_CATALOG=[
+["checkbox","چک‌باکس","forms","باکس تیک با حالت سوم «نیمه‌انتخاب» برای انتخاب بخشی از فهرست.",["checked","indeterminate","unchecked"]],
+["form","فرم","forms","اعتبارسنجی فرم با پیام خطای دسترس‌پذیر و فوکوس خودکار روی خطا.",["validation","server-error"]],
+["label","برچسب","forms","برچسبی که با کلیک، فوکوس را به کنترلش می‌برد؛ دابل‌کلیک متن را انتخاب نمی‌کند.",["default"]],
+["one-time-password-field","کد یک‌بارمصرف","forms","خانه‌های کد پیامکی؛ خودکار جلو می‌رود و پیست‌کردن کد کامل را پخش می‌کند.",["boxes"]],
+["password-toggle-field","فیلد رمز با نمایش","forms","فیلد رمز با دکمه‌ی چشم برای نشان‌دادن و پنهان‌کردن.",["toggle"]],
+["radio-group","گروه رادیویی","forms","انتخاب یکی از چند گزینه؛ با کلیدهای جهت‌دار بینشان حرکت کن.",["default","cards"]],
+["select","سلکت","forms","فهرست کشویی سفارشی با تایپ برای پرش به گزینه و ناوبری کیبوردی.",["default","groups"]],
+["slider","اسلایدر","forms","انتخاب عدد در بازه؛ جهت‌دارها، Home و End و PageUp هم کار می‌کنند.",["single","range"]],
+["switch","سوییچ","forms","روشن/خاموش فوری با نقش switch برای صفحه‌خوان.",["on","off"]],
+["toggle","تاگل","forms","دکمه‌ی دوحالته با aria-pressed، مثل بولد در ویرایشگر.",["pressed","plain"]],
+["toggle-group","گروه تاگل","forms","چند تاگل کنار هم؛ یکی یا چندتا فعال، با حرکت جهت‌داری.",["single","multiple"]],
+["accordion","آکاردئون","display","ردیف‌های بازشونده؛ یکی یا چندتا هم‌زمان باز می‌مانند.",["single","multiple"]],
+["aspect-ratio","نسبت تصویر","display","قاب با نسبت ثابت برای عکس و ویدیو، بدون پرش چیدمان.",["16/9","1/1","4/3"]],
+["avatar","آواتار","display","عکس کاربر با جایگزین حروف اول وقتی عکس لود نشود.",["initials","fallback"]],
+["collapsible","جمع‌شونده","display","نمایش و پنهان‌کردن یک تکه محتوا با یک دکمه.",["closed","open"]],
+["progress","نوار پیشرفت","display","پیشرفت مشخص یا نامشخص، با مقدار خوانا برای صفحه‌خوان.",["determinate","indeterminate"]],
+["scroll-area","ناحیه‌ی اسکرول","display","اسکرول با دستگیره‌ی سفارشی که روی همه‌ی مرورگرها یکسان دیده می‌شود.",["vertical"]],
+["separator","جداکننده","display","خط جداکننده‌ی معنایی؛ تزئینی یا جداکننده‌ی واقعی برای صفحه‌خوان.",["horizontal","vertical"]],
+["menubar","نوار منو","navigation","منوهای برنامه‌ای مثل فایل و ویرایش؛ با جهت‌دارها بین منوها برو.",["default"]],
+["navigation-menu","منوی ناوبری","navigation","منوی بالای سایت با پنل بازشونده‌ی لینک‌ها.",["default"]],
+["tabs","تب‌ها","navigation","چند بخش در یک قاب؛ تب‌ها با جهت‌دارها و Home/End جابه‌جا می‌شوند.",["default","vertical"]],
+["toolbar","تولبار","navigation","ردیف ابزار ویرایشگر؛ یک توقف Tab و حرکت جهت‌داری داخلش.",["default"]],
+["alert-dialog","دیالوگ هشدار","overlays","تأیید کارهای برگشت‌ناپذیر؛ با کلیک بیرون بسته نمی‌شود.",["destructive","plain"]],
+["context-menu","منوی راست‌کلیک","overlays","منویی که با راست‌کلیک (یا Shift+F10) باز می‌شود.",["default"]],
+["dialog","دیالوگ","overlays","پنجره‌ی وسط صفحه؛ فوکوس داخلش می‌ماند و با Escape برمی‌گردد.",["form","plain"]],
+["dropdown-menu","منوی کشویی","overlays","منوی اکشن‌های یک دکمه؛ تایپ کن تا به آیتم بپری.",["default","checkbox","radio"]],
+["hover-card","کارت هاور","overlays","پیش‌نمایش کوچک هنگام نگه‌داشتن اشاره‌گر روی لینک.",["default"]],
+["popover","پاپ‌اور","overlays","پنل شناور چسبیده به دکمه؛ فوکوس هنگام بازشدن داخلش می‌رود.",["form","plain"]],
+["toast","توست","overlays","پیام کوتاه گوشه‌ی صفحه که خودش می‌رود؛ با F6 به آن می‌رسی.",["default","action"]],
+["tooltip","تول‌تیپ","overlays","توضیح یک‌خطی هنگام هاور و فوکوس؛ با Escape بسته می‌شود.",["default"]],
+["accessible-icon","آیکن دسترس‌پذیر","utilities","به آیکن تنها، برچسب خوانا برای صفحه‌خوان می‌دهد.",["default"]],
+["direction-provider","ارائه‌دهنده‌ی جهت","utilities","جهت راست‌به‌چپ یا چپ‌به‌راست را به همه‌ی پریمیتیوها می‌رساند.",["rtl","ltr"]],
+["portal","پورتال","utilities","محتوا را بیرون از درخت DOM فعلی رندر می‌کند، مثل دیالوگ‌ها.",["default"]],
+["slot","اسلات (asChild)","utilities","پراپ‌ها را روی فرزندش می‌نشاند؛ پایه‌ی asChild در بقیه‌ی کامپوننت‌ها.",["default"]],
+["visually-hidden","پنهان دیداری","utilities","از چشم پنهان، برای صفحه‌خوان حاضر؛ متن کمکی دسترس‌پذیری.",["default"]],
+];
+const RX_PKG={"direction-provider":"@radix-ui/react-direction"};
+const rxPkg=slug=>RX_PKG[slug]||"@radix-ui/react-"+slug;
+const RX_IMPORT={"one-time-password-field":"unstable_OneTimePasswordField as OneTimePasswordField",
+  "password-toggle-field":"unstable_PasswordToggleField as PasswordToggleField",
+  "direction-provider":"Direction"};
+const rxImport=slug=>RX_IMPORT[slug]||pascalName(slug);
+const rxDocsUrl=slug=>RX_CATALOG.some(c=>c[0]===slug&&c[2]==="utilities")
+  ?"https://www.radix-ui.com/primitives/docs/utilities/"+slug
+  :"https://www.radix-ui.com/primitives/docs/components/"+slug;
+const rxGauges=slug=>{
+  const base=[gaugeSlider("radius","گردی گوشه‌ها","ظاهر دمو دست توست؛ Radix خودش ظاهری ندارد.",0,24,1,"px","--comp-radius",10,radiusWord),
+    gaugeSlider("pad","فاصله‌ی داخلی","محتوا چقدر از لبه‌ها فاصله داشته باشد.",8,32,1,"px","--comp-pad",16),
+    gaugeHue()];
+  const rich={
+    slider:[dataGauge("value","مقدار اسلایدر","",0,100,62),...base],
+    progress:[dataGauge("value","مقدار پیشرفت","",0,100,64),...base],
+    avatar:[gaugeSlider("size","اندازه‌ی آواتار","",28,64,1,"px","--comp-size",40),gaugeHue()],
+    "one-time-password-field":[dataGauge("length","تعداد خانه‌ها","",4,8,6,""),...base],
+    "scroll-area":[gaugeSlider("height","ارتفاع ناحیه","",120,280,2,"px","--comp-height",190),...base],
+    checkbox:[gaugeSlider("radius","گردی باکس","",0,11,1,"px","--comp-radius",6,radiusWord),gaugeHue()],
+  };
+  return rich[slug]||base;
+};
+const rxWrap=inner=>`<div class="rx" dir="rtl">${inner}</div>`;
+const rxBtn=(t,cls="",attrs="")=>`<button type="button" class="rx-btn live ${cls}" ${attrs}>${t}</button>`;
+const rxMenuItems=(kind="plain")=>{
+  const tick=on=>`<span class="tick">${on?icon("check",13):""}</span>`;
+  if(kind==="checkbox")return `<div class="head">نمایش</div>
+    <button type="button" role="menuitemcheckbox" aria-checked="true" data-rx="menu-check" tabindex="-1">${tick(true)} نوار وضعیت</button>
+    <button type="button" role="menuitemcheckbox" aria-checked="false" data-rx="menu-check" tabindex="-1">${tick(false)} مینی‌مپ</button>
+    <button type="button" role="menuitemcheckbox" aria-checked="true" data-rx="menu-check" tabindex="-1">${tick(true)} خط‌کش</button>`;
+  if(kind==="radio")return `<div class="head">ترتیب فهرست</div>
+    ${["تازه‌ترین","قدیمی‌ترین","الفبایی"].map((t,i)=>
+    `<button type="button" role="menuitemradio" aria-checked="${i===0}" data-rx="menu-radio" tabindex="-1">${tick(i===0)} ${t}</button>`).join("")}`;
+  return `<button type="button" role="menuitem" data-rx="menu-item" tabindex="-1">${icon("user",16)} پروفایل <span class="sub">⇧⌘P</span></button>
+    <button type="button" role="menuitem" data-rx="menu-item" tabindex="-1">${icon("gear",16)} تنظیمات <span class="sub">⌘,</span></button>
+    <button type="button" role="menuitem" data-rx="menu-item" tabindex="-1">${icon("star",16)} نشان‌کردن</button>
+    <hr class="rx-sep" style="margin:5px 8px">
+    <button type="button" role="menuitem" class="danger" data-rx="menu-item" tabindex="-1">${icon("trash",16)} حذف <span class="sub">⌫</span></button>`;
+};
+const rxHint=t=>`<p class="rx-note">${t}</p>`;
+let rxUid=0;
+function rxDemo(slug,{big,variant,label,disabled}){
+  const u=++rxUid,v=variant,lbl=label||null,dis=disabled?"disabled":"";
+  switch(slug){
+  case "checkbox":{const st=v==="checked"?"true":v==="indeterminate"?"mixed":"false";
+    return rxWrap(`<div class="rx-col">
+    <div class="rx-row"><button type="button" class="rx-check live" role="checkbox" aria-checked="${st}"
+      aria-label="${lbl||"پذیرش شرایط"}" data-rx="check" ${dis}>${st==="true"?icon("check",13):st==="mixed"?'<span class="dash"></span>':""}</button>
+      <span>${lbl||"شرایط را می‌پذیرم"}</span></div>
+    ${big?rxHint("حالت <b>mixed</b> یعنی بخشی انتخاب شده؛ با کلیک چرخه‌ی هر سه حالت را ببین. با <kbd>Space</kbd> هم عوض می‌شود."):""}
+    </div>`)}
+  case "switch":return rxWrap(`<div class="rx-row">
+    <button type="button" class="rx-switch live" role="switch" aria-checked="${v!=="off"}"
+      aria-label="${lbl||"حالت هواپیما"}" data-rx="switch" ${dis}><i></i></button>
+    <span>${lbl||"حالت هواپیما"}</span></div>`);
+  case "toggle":return rxWrap(`<div class="rx-center">
+    <button type="button" class="rx-toggle live" aria-pressed="${v==="pressed"}" data-rx="toggle" ${dis}><b>B</b> ${lbl||"بولد"}</button>
+    ${big?rxHint("aria-pressed وضعیت را به صفحه‌خوان می‌گوید."):""}</div>`);
+  case "toggle-group":{const items=[["left","چپ‌چین"],["center","وسط‌چین"],["right","راست‌چین"]];
+    return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-toolbar" role="group" aria-label="تراز متن" data-rx-roving>
+    ${items.map(([k,t],i)=>`<button type="button" class="rx-toggle live" aria-pressed="${i===1}"
+      data-rx="toggle-group" data-multi="${v==="multiple"}" tabindex="${i===1?0:-1}" ${dis}>${t}</button>`).join("")}
+    </div>${big?rxHint("با <kbd>←</kbd> <kbd>→</kbd> بین گزینه‌ها حرکت کن؛ فقط یکی توقف Tab دارد."):""}</div>`)}
+  case "radio-group":{const opts=["پیش‌فرض","راحت","فشرده"];
+    if(v==="cards")return rxWrap(`<div class="rx-col" role="radiogroup" aria-label="چگالی" data-rx-roving>
+    ${opts.map((t,i)=>`<button type="button" class="rx-card live" role="radio" aria-checked="${i===0}"
+      data-rx="radio" tabindex="${i===0?0:-1}" style="display:flex;align-items:center;gap:11px;cursor:pointer" ${dis}>
+      <span class="rx-radio" aria-hidden="true"><i></i></span><span><b>${t}</b>
+      <span class="rx-muted" style="display:block">گزینه‌ی ${faNum(i+1)} از سه</span></span></button>`).join("")}
+    ${big?rxHint("جهت‌دارها هم فوکوس را می‌برند هم انتخاب را عوض می‌کنند."):""}</div>`);
+    return rxWrap(`<div class="rx-col" role="radiogroup" aria-label="چگالی" data-rx-roving>
+    ${opts.map((t,i)=>`<div class="rx-row">
+      <button type="button" class="rx-radio live" role="radio" aria-checked="${i===0}"
+        aria-label="${t}" data-rx="radio" tabindex="${i===0?0:-1}" ${dis}><i></i></button><span>${t}</span></div>`).join("")}
+    ${big?rxHint("با <kbd>↑</kbd> <kbd>↓</kbd> حرکت کن؛ انتخاب همراه فوکوس می‌آید."):""}</div>`)}
+  case "label":return rxWrap(`<div class="rx-col">
+    <div><label class="rx-label" for="rx-label-input-${u}">${lbl||"نام نمایشی"}</label>
+    <input class="rx-input" id="rx-label-input-${u}" placeholder="روی برچسب بزن…" ${dis}></div>
+    ${big?rxHint("کلیک روی برچسب فوکوس را به فیلد می‌برد."):""}</div>`);
+  case "form":return rxWrap(`<form class="rx-col" data-rx-form novalidate>
+    <div><label class="rx-label" for="rx-form-email-${u}">ایمیل</label>
+    <input class="rx-input" id="rx-form-email-${u}" type="email" placeholder="name@example.com" autocomplete="off" ${dis}>
+    <p class="rx-note" data-rx-form-error hidden style="color:var(--destructive);margin-top:6px"></p></div>
+    <div class="rx-row">${rxBtn(lbl||"ثبت‌نام","","type=\"submit\" "+dis)}
+    <span class="rx-note" data-rx-form-status aria-live="polite"></span></div>
+    ${big?rxHint("خالی یا اشتباه بفرست؛ خطا خوانا اعلام می‌شود و فوکوس به فیلد برمی‌گردد."):""}</form>`);
+  case "one-time-password-field":{const n=big?((S.compGauges["rx-one-time-password-field"]||{}).length||6):6;
+    return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-otp" data-rx-otp role="group" aria-label="کد یک‌بارمصرف">
+    ${Array.from({length:n},(_,i)=>`<input inputmode="numeric" autocomplete="${i===0?"one-time-code":"off"}"
+      aria-label="رقم ${faNum(i+1)}" ${dis}>`).join("")}</div>
+    <p class="rx-note" data-rx-otp-status aria-live="polite">کد را وارد یا پیست کن؛ خانه‌ها خودکار جلو می‌روند.</p></div>`)}
+  case "password-toggle-field":return rxWrap(`<div class="rx-col">
+    <div><label class="rx-label" for="rx-pw-${u}">رمز عبور</label>
+    <div class="rx-row" style="flex-wrap:nowrap">
+    <input class="rx-input" id="rx-pw-${u}" type="password" value="secret-1234" style="flex:1;min-width:0" ${dis}>
+    <button type="button" class="rx-btn soft live" data-rx="pw-toggle" aria-pressed="false"
+      aria-label="نشان‌دادن رمز" ${dis}>${icon("info",17)}</button></div></div>
+    ${big?rxHint("دکمه‌ی چشم نوع فیلد را عوض می‌کند و وضعیتش را اعلام می‌کند."):""}</div>`);
+  case "select":{const groups=v==="groups"
+      ?[["میوه‌ها",["سیب","موز","انگور"]],["سبزی‌ها",["هویج","خیار"]]]
+      :[[null,["سیب","موز","انگور","هلو","گیلاس"]]];
+    return rxWrap(`<div class="rx-popwrap">
+    <button type="button" class="rx-btn outline live" data-rx="panel" aria-haspopup="listbox"
+      aria-expanded="false" style="min-width:220px;justify-content:space-between" ${dis}>
+      <span data-rx-pick-label>${lbl||"یک میوه انتخاب کن"}</span>${icon("chev",15)}</button>
+    <div class="rx-menu" data-rx-panel role="listbox" aria-label="میوه‌ها" hidden style="width:240px">
+    ${groups.map(([g,items])=>(g?`<div class="head">${g}</div>`:"")+items.map(t=>
+      `<button type="button" role="option" aria-selected="false" data-rx="pick" tabindex="-1">
+       <span class="tick"></span>${t}</button>`).join("")).join("")}
+    </div>${big?rxHint("بازش کن و تایپ کن؛ مثلاً «گ» تو را به انگور می‌برد. <kbd>Esc</kbd> می‌بندد."):""}</div>`)}
+  case "slider":{const val=big?((S.compGauges["rx-slider"]||{}).value??62):62;
+    return rxWrap(`<div class="rx-col" style="align-items:center">
+    ${v==="range"
+      ?`<div class="rx-row" style="width:min(340px,100%)"><span class="rx-note" data-rx-slider-min>٪${faNum(20)}</span>
+        <input type="range" class="rx-slider live" min="0" max="100" value="20" aria-label="کمینه" data-rx-slider="min" style="flex:1;min-width:0" ${dis}></div>
+        <div class="rx-row" style="width:min(340px,100%)"><span class="rx-note" data-rx-slider-max>٪${faNum(80)}</span>
+        <input type="range" class="rx-slider live" min="0" max="100" value="80" aria-label="بیشینه" data-rx-slider="max" style="flex:1;min-width:0" ${dis}></div>`
+      :`<input type="range" class="rx-slider live" min="0" max="100" value="${val}" aria-label="${lbl||"حجم صدا"}" data-rx-slider="value" ${dis}>
+        <span class="rx-note">مقدار: <b data-rx-slider-val>٪${faNum(val)}</b></span>`}
+    ${big?rxHint("روی دستگیره <kbd>←</kbd> <kbd>→</kbd>، <kbd>Home</kbd>، <kbd>End</kbd> و <kbd>PageUp</kbd> کار می‌کنند."):""}
+    </div>`)}
+  case "accordion":{const items=[["Radix ظاهر دارد؟","نه؛ فقط رفتار و دسترس‌پذیری. ظاهر را با CSS خودت می‌سازی."],
+      ["با shadcn چه نسبتی دارد؟","پایه‌ی رفتار shadcn/ui همین پریمیتیوهاست؛ shadcn رویشان ظاهر آماده می‌گذارد."],
+      ["نصبش چطور است؟","پکیج یکپارچه‌ی radix-ui یا هر پریمیتیو جدا با @radix-ui/react-…"]];
+    return rxWrap(`<div class="rx-acc" data-rx-acc="${v}">
+    ${items.map(([q,a],i)=>`<div class="item" data-open="${i===0?1:0}">
+      <button type="button" class="head live" data-rx="acc" aria-expanded="${i===0}" ${dis}>${q}
+      <span class="chev" style="transform:rotate(90deg)">${icon("chev",16)}</span></button>
+      <div class="body" ${i===0?'style="max-height:120px"':""}><p>${a}</p></div></div>`).join("")}
+    </div>`)}
+  case "collapsible":return rxWrap(`<div class="rx-col">
+    <div class="rx-row" style="justify-content:space-between;width:min(420px,100%)">
+    <b>${lbl||"جزئیات بیشتر"}</b>
+    <button type="button" class="rx-btn soft live" data-rx="collapse" aria-expanded="${v==="open"}" ${dis}>${icon("chev",15)}</button></div>
+    <div data-rx-collapse-body ${v==="open"?"":"hidden"}><div class="rx-card">
+    <p>این بخش با انیمیشن ارتفاع باز و بسته می‌شود و وضعیتش با aria-expanded اعلام می‌شود.</p></div></div></div>`);
+  case "aspect-ratio":{const r=v==="1/1"?"1/1":v==="4/3"?"4/3":"16/9";
+    return rxWrap(`<div style="width:min(400px,100%)">
+    <div style="aspect-ratio:${r};border-radius:var(--comp-radius,12px);display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(140deg,var(--aurora-1),var(--aurora-2) 55%,var(--aurora-3));color:#fff;font-weight:800">
+      ${lbl||r}</div>
+    ${big?rxHint("قاب نسبتش را نگه می‌دارد؛ عکس داخلش بدون پرش چیدمان می‌نشیند."):""}</div>`)}
+  case "avatar":return rxWrap(`<div class="rx-center">
+    <span class="rx-avatar" role="img" aria-label="سارا محمدی">${v==="fallback"?"؟":"س‌م"}</span>
+    ${big?`<span class="rx-avatar" role="img" aria-label="علی رضایی">ع‌ر</span>
+    <span class="rx-avatar" role="img" aria-label="مریم کریمی">م‌ک</span>
+    ${rxHint(v==="fallback"?"عکس لود نشد؛ جایگزین (حروف اول یا آیکن) نشان داده می‌شود.":"تا عکس برسد، حروف اول نام دیده می‌شود.")}`:""}
+    </div>`);
+  case "progress":{const val=big?((S.compGauges["rx-progress"]||{}).value??64):64;
+    return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-progress ${v==="indeterminate"?"indet":""}" role="progressbar"
+      aria-label="${lbl||"پیشرفت بارگذاری"}" ${v==="indeterminate"?'aria-valuetext="در حال انجام"':`aria-valuenow="${val}" aria-valuemin="0" aria-valuemax="100"`}>
+      <i style="${v==="indeterminate"?"":`width:${val}%`}"></i></div>
+    <span class="rx-note">${v==="indeterminate"?"مدت نامعلوم؛ نوار حرکت می‌کند.":"٪"+faNum(val)+" انجام شده"}</span></div>`)}
+  case "scroll-area":return rxWrap(`<div class="rx-scroll">
+    <div class="view" tabindex="0" role="region" aria-label="فهرست برچسب‌ها" data-rx-scroll>
+    ${Array.from({length:14},(_,i)=>`<p class="rx-muted" style="padding:7px 0;border-bottom:1px solid var(--rx-line)">برچسب ${faNum(i+1)}</p>`).join("")}
+    </div><span class="bar" aria-hidden="true"><i data-rx-scroll-thumb></i></span></div>
+    ${big?rxHint("دستگیره‌ی سفارشی روی همه‌ی مرورگرها یکسان است؛ با کیبورد هم اسکرول می‌شود."):""}`);
+  case "separator":return v==="vertical"
+    ?rxWrap(`<div class="rx-center"><span>خانه</span><hr class="rx-sep v" role="separator" aria-orientation="vertical"><span>درباره</span>
+      <hr class="rx-sep v" role="separator" aria-orientation="vertical"><span>تماس</span></div>`)
+    :rxWrap(`<div class="rx-col"><p class="rx-muted">بخش اول متن اینجاست.</p>
+      <hr class="rx-sep" role="separator"><p class="rx-muted">بخش دوم بعد از جداکننده می‌آید.</p></div>`);
+  case "tabs":{const tabs=[["حساب","تنظیمات حساب و نام نمایشی اینجاست."],
+      ["رمز عبور","رمزت را اینجا عوض کن؛ بعد از تغییر از بقیه‌ی دستگاه‌ها خارج می‌شوی."],
+      ["اعلان‌ها","انتخاب کن کدام اعلان‌ها برایت بیاید."]];
+    const vert=v==="vertical";
+    return rxWrap(`<div class="rx-tabs" ${vert?'style="flex-direction:row;gap:14px"':""}>
+    <div class="rx-tablist" role="tablist" aria-label="تنظیمات" aria-orientation="${vert?"vertical":"horizontal"}"
+      data-rx-roving ${vert?'style="flex-direction:column;border-bottom:none;border-inline-end:1.5px solid var(--rx-line)"':""}>
+    ${tabs.map(([t],i)=>`<button type="button" role="tab" aria-selected="${i===0}" data-rx="tab"
+      data-panel="${tabs[i][1]}" tabindex="${i===0?0:-1}" ${dis}>${t}</button>`).join("")}</div>
+    <div class="rx-tabpanel" role="tabpanel" data-rx-tab-panel tabindex="0">${tabs[0][1]}</div>
+    ${big?rxHint("با <kbd>←</kbd> <kbd>→</kbd> و <kbd>Home</kbd>/<kbd>End</kbd> بین تب‌ها حرکت کن."):""}</div>`)}
+  case "toolbar":return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-toolbar" role="toolbar" aria-label="ابزار ویرایش" data-rx-roving>
+    ${[["B","بولد"],["I","ایتالیک"],["U","زیرخط"]].map(([t,a],i)=>
+      `<button type="button" class="rx-toggle live" aria-pressed="${i===0}" aria-label="${a}"
+        data-rx="toggle" tabindex="${i===0?0:-1}" ${dis}><b>${t}</b></button>`).join("")}
+    <span class="sep" role="separator" aria-orientation="vertical"></span>
+    ${[["heart","پسندیدن"],["star","نشان‌کردن"],["trash","حذف"]].map(([ic,a])=>
+      `<button type="button" class="rx-toggle live" aria-label="${a}" data-rx="tool" tabindex="-1" ${dis}>${icon(ic,16)}</button>`).join("")}
+    </div>${big?rxHint("فقط یک توقف Tab؛ داخل تولبار با جهت‌دارها حرکت می‌کنی."):""}</div>`);
+  case "menubar":return rxWrap(`<div class="rx-popwrap">
+    <div class="rx-menubar" role="menubar" aria-label="منوی برنامه" data-rx-roving>
+    ${["فایل","ویرایش","نما"].map((t,i)=>`<button type="button" role="menuitem" aria-haspopup="menu"
+      aria-expanded="false" data-rx="menubar" tabindex="${i===0?0:-1}" ${dis}>${t}</button>`).join("")}
+    </div>
+    <div class="rx-menu" data-rx-panel role="menu" hidden>${rxMenuItems()}</div>
+    ${big?rxHint("با <kbd>←</kbd> <kbd>→</kbd> بین منوها و <kbd>↓</kbd> داخل منو حرکت کن."):""}</div>`);
+  case "navigation-menu":return rxWrap(`<div class="rx-popwrap">
+    <nav class="rx-nav" aria-label="ناوبری اصلی">
+    <button type="button" class="live" data-rx="panel" aria-expanded="false" ${dis}>محصولات ${icon("chev",14)}</button>
+    <button type="button" class="live" data-rx="nav-link" ${dis}>قیمت‌ها</button>
+    <button type="button" class="live" data-rx="nav-link" ${dis}>درباره</button></nav>
+    <div class="rx-card" data-rx-panel hidden style="width:min(380px,100%)">
+      <h4>محصولات</h4><p>پنل بازشونده‌ی منوی ناوبری؛ لینک‌ها با Tab و Escape مدیریت می‌شوند.</p>
+      <div class="rx-row" style="margin-top:10px">${rxBtn("همه‌ی محصولات","soft",'data-rx="nav-link"')}
+      ${rxBtn("تازه‌ها","outline",'data-rx="nav-link"')}</div></div></div>`);
+  case "dialog":case "alert-dialog":{const alert=slug==="alert-dialog";
+    return rxWrap(`<div class="rx-col" style="align-items:center">
+    ${rxBtn(lbl||(alert?"حذف حساب":"ویرایش پروفایل"),alert&&v==="destructive"?"danger":"outline",
+      `data-rx="dialog-open" aria-haspopup="dialog" ${dis}`)}
+    <div class="rx-scrim" data-rx-dialog hidden>
+      <div class="rx-dialog" role="${alert?"alertdialog":"dialog"}" aria-modal="true"
+        aria-labelledby="rx-dlg-t-${u}" aria-describedby="rx-dlg-d-${u}">
+      <h4 id="rx-dlg-t-${u}">${alert?"مطمئنی؟":"ویرایش پروفایل"}</h4>
+      <p id="rx-dlg-d-${u}">${alert?"این کار برگشت‌پذیر نیست و همه‌ی داده‌ها پاک می‌شوند.":"نام نمایشی‌ات را عوض کن و ذخیره کن."}</p>
+      ${alert?"":`<label class="rx-label" for="rx-dlg-input-${u}">نام نمایشی</label>
+      <input class="rx-input" id="rx-dlg-input-${u}" value="سارا" style="margin-bottom:16px">`}
+      <div class="rx-row" style="justify-content:flex-end">
+        ${rxBtn("انصراف","soft",'data-rx="dialog-close"')}
+        ${rxBtn(alert?"بله، حذف کن":"ذخیره",alert&&v==="destructive"?"danger":"",'data-rx="dialog-confirm"')}
+      </div></div></div>
+    ${big?rxHint(alert?"با کلیک بیرون بسته نمی‌شود؛ <kbd>Esc</kbd> یا دکمه‌ها. فوکوس داخلش می‌ماند."
+      :"فوکوس داخل دیالوگ می‌ماند (Tab را بزن) و با <kbd>Esc</kbd> به دکمه برمی‌گردد."):""}
+    </div>`)}
+  case "dropdown-menu":return rxWrap(`<div class="rx-popwrap">
+    ${rxBtn((lbl||"گزینه‌ها")+" "+icon("chev",15),"outline",`data-rx="panel" aria-haspopup="menu" aria-expanded="false" ${dis}`)}
+    <div class="rx-menu" data-rx-panel role="menu" hidden>${rxMenuItems(v==="checkbox"?"checkbox":v==="radio"?"radio":"plain")}</div>
+    ${big?rxHint("بازش کن: <kbd>↑</kbd> <kbd>↓</kbd>، تایپ برای پرش، <kbd>Esc</kbd> برای بستن."):""}</div>`);
+  case "context-menu":return rxWrap(`<div class="rx-popwrap">
+    <div class="rx-ctx" data-rx-ctx tabindex="0" role="button" aria-haspopup="menu" aria-expanded="false">
+      <b style="color:var(--rx-fg)">${lbl||"اینجا راست‌کلیک کن"}</b>
+      <span>روی موبایل نگه دار، یا با کیبورد <kbd>Shift+F10</kbd></span></div>
+    <div class="rx-menu" data-rx-panel role="menu" hidden>${rxMenuItems()}</div></div>`);
+  case "popover":return rxWrap(`<div class="rx-popwrap">
+    ${rxBtn(lbl||"ابعاد","outline",`data-rx="panel" aria-haspopup="dialog" aria-expanded="false" ${dis}`)}
+    <div class="rx-card" data-rx-panel hidden style="width:min(320px,100%)">
+      <h4>ابعاد</h4><p>پهنا و ارتفاع را تنظیم کن.</p>
+      <label class="rx-label" for="rx-pop-w-${u}" style="margin-top:12px">پهنا</label>
+      <input class="rx-input" id="rx-pop-w-${u}" value="۱۰۰٪">
+      <div class="rx-row" style="margin-top:14px;justify-content:flex-end">
+      ${rxBtn("بستن","soft",'data-rx="close-panel"')}</div></div>
+    ${big?rxHint("هنگام بازشدن فوکوس داخل پنل می‌رود و با <kbd>Esc</kbd> برمی‌گردد."):""}</div>`);
+  case "hover-card":return rxWrap(`<div class="rx-popwrap">
+    <p class="rx-muted">ساخته‌ی <button type="button" class="live" data-rx="panel" aria-expanded="false"
+      style="color:var(--primary);font-weight:700;text-decoration:underline;text-underline-offset:3px" ${dis}>@radix-ui</button> است.</p>
+    <div class="rx-card" data-rx-panel hidden style="width:min(320px,100%)">
+      <div class="rx-row"><span class="rx-avatar" aria-hidden="true">R</span>
+      <span><b>Radix</b><span class="rx-muted" style="display:block">پریمیتیوهای دسترس‌پذیر و بدون ظاهر</span></span></div>
+    </div>${big?rxHint("اشاره‌گر را نگه دار یا با کیبورد رویش فوکوس کن."):""}</div>`);
+  case "tooltip":return rxWrap(`<div class="rx-center" style="padding-top:34px">
+    <button type="button" class="rx-btn outline live rx-tip" data-rx="tip" aria-label="${lbl||"افزودن به کتابخانه"}" ${dis}>
+      ${icon("plus",17)}<span class="tip" role="tooltip">${lbl||"افزودن به کتابخانه"}</span></button>
+    ${big?rxHint("هاور یا فوکوسش کن؛ <kbd>Esc</kbd> تول‌تیپ را می‌بندد."):""}</div>`);
+  case "toast":return rxWrap(`<div class="rx-toastbox">
+    ${rxBtn(lbl||"نشان بده","outline",`data-rx="toast" ${dis}`)}
+    <div class="rx-toast" data-rx-toast role="status" hidden>
+      ${icon("check",16)}<span style="flex:1">رویداد ساخته شد.</span>
+      ${v==="action"?rxBtn("واگرد","soft",'data-rx="toast-close" style="min-height:34px;padding:4px 12px"'):""}
+      <button type="button" class="live" data-rx="toast-close" aria-label="بستن پیام"
+        style="width:30px;height:30px;border-radius:50%;background:var(--rx-soft)">✕</button>
+    </div></div>`);
+  case "accessible-icon":return rxWrap(`<div class="rx-center">
+    <button type="button" class="rx-btn outline live" aria-label="${lbl||"پسندیدن"}" data-rx="tool" ${dis}>
+      ${icon("heart",18)}<span class="rx-vh">${lbl||"پسندیدن"}</span></button>
+    ${big?rxHint("آیکن به‌تنهایی برای صفحه‌خوان بی‌معناست؛ برچسب پنهانش را می‌خواند."):""}</div>`);
+  case "direction-provider":return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-card" data-rx-dirbox dir="${v==="ltr"?"ltr":"rtl"}" style="width:min(360px,100%)">
+      <h4>${v==="ltr"?"Left to right":"راست‌به‌چپ"}</h4>
+      <p>${v==="ltr"?"All primitives inherit this direction.":"همه‌ی پریمیتیوها جهتشان را از اینجا می‌گیرند."}</p></div>
+    ${rxBtn("جهت را عوض کن","soft",`data-rx="dir-toggle" ${dis}`)}</div>`);
+  case "portal":return rxWrap(`<div class="rx-col" style="align-items:center">
+    ${rxBtn("به پورتال بفرست","outline",`data-rx="portal" ${dis}`)}
+    <div class="rx-card" style="width:min(380px,100%)"><h4>بدنه‌ی صفحه (body)</h4>
+      <div data-rx-portal-target><p class="rx-muted">هنوز چیزی اینجا رندر نشده.</p></div></div>
+    ${big?rxHint("محتوا بیرون از درخت فعلی، ته body رندر می‌شود تا از برش و z-index والدها در امان باشد."):""}</div>`);
+  case "slot":return rxWrap(`<div class="rx-col" style="align-items:center">
+    <div class="rx-row">
+      ${rxBtn(lbl||"دکمه‌ی واقعی","",`data-rx="tool" ${dis}`)}
+      <a href="https://www.radix-ui.com/primitives" target="_blank" rel="noopener" class="rx-btn outline live"
+        style="text-decoration:none">همان ظاهر، ولی لینک (asChild)</a></div>
+    ${big?`<div class="rx-code">const Comp = asChild ? Slot.Root : "button";
+&lt;Button asChild&gt;&lt;a href="/"&gt;خانه&lt;/a&gt;&lt;/Button&gt;</div>
+    ${rxHint("Slot پراپ‌های دکمه را روی فرزندش می‌نشاند؛ تگ عوض می‌شود، رفتار می‌ماند.")}`:""}</div>`);
+  case "visually-hidden":return rxWrap(`<div class="rx-col" style="align-items:center">
+    <p class="rx-muted">قیمت: <b>۱۲٬۰۰۰ تومان</b><span class="rx-vh" data-rx-vh> (با احتساب مالیات)</span></p>
+    ${rxBtn("متن پنهان را نشان بده","soft",`data-rx="vh-toggle" aria-pressed="false" ${dis}`)}
+    ${big?rxHint("«با احتساب مالیات» را فقط صفحه‌خوان می‌خواند؛ دکمه آشکارش می‌کند."):""}</div>`);
+  default:return rxWrap(`<div class="rx-card"><h4>${slug}</h4><p>دموی این پریمیتیو.</p></div>`);
+  }
+}
+for(const[slug,nameFa,group,descriptionFa,variants]of RX_CATALOG){
+  registerComponent({
+    id:"rx-"+slug,slug:"rx-"+slug,nameFa,nameEn:slug,group,menuGroup:group,
+    designSystem:"radix",sourceLabel:"Radix",badgeClass:"d",descriptionFa,variants,
+    gauges:rxGauges(slug),
+    demo:args=>rxDemo(slug,{...args,variant:args.big?args.variant:variants[0]}),
+    code:{install:slug,react:"<"+pascalName(slug)+" />",vanilla:".rx-"+slug,docs:rxDocsUrl(slug)},
+  });
+}
+/* Radix demo interactions: one delegation layer, stage-only state.
+   Behaviour first: roving tabindex, arrows/Home/End, typeahead,
+   Escape, focus trap + return — the things Radix actually ships. */
+function rxClosePanel(root,focusBack=true){
+  const panel=root.querySelector("[data-rx-panel]");
+  if(panel&&!panel.hidden){panel.hidden=true;
+    const trig=root.querySelector('[aria-expanded="true"]');
+    if(trig){trig.setAttribute("aria-expanded","false");if(focusBack)trig.focus()}}
+}
+function rxOpenPanel(root,trig){
+  const panel=root.querySelector("[data-rx-panel]");
+  if(!panel)return;
+  panel.hidden=false;
+  if(trig)trig.setAttribute("aria-expanded","true");
+  const first=panel.querySelector('[role^="menuitem"],[role="option"],input,button');
+  if(first)first.focus();
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("[data-rx]");
+  if(!el)return;
+  const root=el.closest(".rx")||document,a=el.dataset.rx;
+  const panel=root.querySelector("[data-rx-panel]");
+  if(a==="panel"){
+    if(panel&&!panel.hidden)rxClosePanel(root,false);
+    else rxOpenPanel(root,el);
+  }
+  else if(a==="close-panel")rxClosePanel(root);
+  else if(a==="menu-item"){rxClosePanel(root,false);
+    toast("«"+el.textContent.trim().split(/\s+/).slice(0,3).join(" ")+"» انتخاب شد")}
+  else if(a==="menu-check"){const on=el.getAttribute("aria-checked")!=="true";
+    el.setAttribute("aria-checked",String(on));
+    el.querySelector(".tick").innerHTML=on?icon("check",13):""}
+  else if(a==="menu-radio"){$$('[role="menuitemradio"]',root).forEach(b=>{
+      const on=b===el;b.setAttribute("aria-checked",String(on));
+      b.querySelector(".tick").innerHTML=on?icon("check",13):""})}
+  else if(a==="pick"){const lbl=root.querySelector("[data-rx-pick-label]");
+    if(lbl)lbl.textContent=el.textContent.trim();
+    $$('[role="option"]',root).forEach(b=>{const on=b===el;
+      b.setAttribute("aria-selected",String(on));
+      b.querySelector(".tick").innerHTML=on?icon("check",13):""});
+    rxClosePanel(root)}
+  else if(a==="check"){const cur=el.getAttribute("aria-checked");
+    const next=cur==="true"?"false":cur==="mixed"?"true":"mixed";
+    el.setAttribute("aria-checked",next);
+    el.innerHTML=next==="true"?icon("check",13):next==="mixed"?'<span class="dash"></span>':"";
+    toast(next==="mixed"?"حالت نیمه‌انتخاب (mixed)":next==="true"?"انتخاب شد":"انتخاب برداشته شد")}
+  else if(a==="switch")el.setAttribute("aria-checked",
+    String(el.getAttribute("aria-checked")!=="true"));
+  else if(a==="toggle")el.setAttribute("aria-pressed",
+    String(el.getAttribute("aria-pressed")!=="true"));
+  else if(a==="toggle-group"){
+    if(el.dataset.multi==="true")el.setAttribute("aria-pressed",
+      String(el.getAttribute("aria-pressed")!=="true"));
+    else $$("[data-rx='toggle-group']",root).forEach(b=>
+      b.setAttribute("aria-pressed",String(b===el)))}
+  else if(a==="radio")$$('[role="radio"]',root).forEach(b=>{
+    b.setAttribute("aria-checked",String(b===el));
+    const dot=b.querySelector(".rx-radio");if(dot)dot.setAttribute("aria-checked",String(b===el))});
+  else if(a==="tab"){$$('[role="tab"]',root).forEach(b=>{
+      b.setAttribute("aria-selected",String(b===el));b.tabIndex=b===el?0:-1});
+    const p=root.querySelector("[data-rx-tab-panel]");
+    if(p)p.textContent=el.dataset.panel}
+  else if(a==="acc"){const item=el.closest(".item"),body=item.querySelector(".body"),
+      acc=el.closest("[data-rx-acc]"),open=item.dataset.open!=="1";
+    if(open&&acc&&acc.dataset.rxAcc==="single")
+      $$(".item",acc).forEach(it=>{if(it!==item){it.dataset.open="0";
+        it.querySelector(".head").setAttribute("aria-expanded","false");
+        it.querySelector(".body").style.maxHeight="0px"}});
+    item.dataset.open=open?"1":"0";el.setAttribute("aria-expanded",String(open));
+    body.style.maxHeight=open?body.scrollHeight+"px":"0px"}
+  else if(a==="collapse"){const body=root.querySelector("[data-rx-collapse-body]"),
+      open=body.hidden;body.hidden=!open;el.setAttribute("aria-expanded",String(open))}
+  else if(a==="dialog-open"){const dlg=root.querySelector("[data-rx-dialog]");
+    if(dlg){dlg.hidden=false;dlg._return=el;
+      const first=dlg.querySelector("input,button");if(first)first.focus()}}
+  else if(a==="dialog-close"||a==="dialog-confirm"){
+    const dlg=root.querySelector("[data-rx-dialog]");
+    if(dlg){dlg.hidden=true;if(dlg._return)dlg._return.focus()}
+    if(a==="dialog-confirm")toast("انجام شد")}
+  else if(a==="toast"){const t=root.querySelector("[data-rx-toast]");
+    if(t){t.hidden=false;clearTimeout(t._timer);
+      t._timer=setTimeout(()=>t.hidden=true,5000)}}
+  else if(a==="toast-close"){const t=root.querySelector("[data-rx-toast]");
+    if(t){t.hidden=true;clearTimeout(t._timer)}}
+  else if(a==="tip")el.dataset.open=el.dataset.open==="1"?"0":"1";
+  else if(a==="tool")toast("«"+(el.getAttribute("aria-label")||el.textContent.trim())+"»");
+  else if(a==="nav-link"){rxClosePanel(root,false);toast("رفتی به «"+el.textContent.trim()+"»")}
+  else if(a==="menubar"){
+    if(panel&&!panel.hidden&&el.getAttribute("aria-expanded")==="true")rxClosePanel(root,false);
+    else{$$("[data-rx='menubar']",root).forEach(b=>b.setAttribute("aria-expanded","false"));
+      rxOpenPanel(root,el)}}
+  else if(a==="pw-toggle"){const inp=root.querySelector("input[type=password],input[type=text]");
+    const show=inp.type==="password";inp.type=show?"text":"password";
+    el.setAttribute("aria-pressed",String(show));
+    el.setAttribute("aria-label",show?"پنهان‌کردن رمز":"نشان‌دادن رمز")}
+  else if(a==="dir-toggle"){const box=root.querySelector("[data-rx-dirbox]");
+    if(box){const rtl=box.dir!=="rtl";box.dir=rtl?"rtl":"ltr";
+      box.querySelector("h4").textContent=rtl?"راست‌به‌چپ":"Left to right";
+      box.querySelector("p").textContent=rtl
+        ?"همه‌ی پریمیتیوها جهتشان را از اینجا می‌گیرند."
+        :"All primitives inherit this direction."}}
+  else if(a==="portal"){const target=root.querySelector("[data-rx-portal-target]");
+    if(target)target.innerHTML=`<div class="rx-row" style="margin-top:8px">
+      <span class="rx-avatar" aria-hidden="true">${icon("star",17)}</span>
+      <span>این گره اینجا رندر شد، نه کنار دکمه‌اش.</span></div>`;
+    toast("به پورتال فرستاده شد")}
+  else if(a==="vh-toggle"){const vh=root.querySelector("[data-rx-vh]");
+    const on=el.getAttribute("aria-pressed")!=="true";
+    el.setAttribute("aria-pressed",String(on));
+    el.textContent=on?"متن پنهان را مخفی کن":"متن پنهان را نشان بده";
+    if(vh){vh.classList.toggle("rx-vh",!on);vh.classList.toggle("rx-revealed",on)}}
+});
+document.addEventListener("submit",e=>{
+  const form=e.target.closest&&e.target.closest("[data-rx-form]");
+  if(!form)return;
+  e.preventDefault();
+  const inp=form.querySelector("input"),err=form.querySelector("[data-rx-form-error]"),
+    status=form.querySelector("[data-rx-form-status]");
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+  inp.setAttribute("aria-invalid",String(!ok));
+  if(err){err.hidden=ok;err.textContent=ok?"":"ایمیل معتبر وارد کن؛ مثل name@example.com"}
+  if(status)status.textContent=ok?"ثبت شد ✓":"";
+  if(!ok)inp.focus();else toast("فرم با موفقیت فرستاده شد");
+});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.rxSlider){
+    const root=el.closest(".rx")||document,k=el.dataset.rxSlider;
+    const out=root.querySelector("[data-rx-slider-"+(k==="value"?"val":k)+"]");
+    if(out)out.textContent="٪"+faNum(el.value);
+    return;
+  }
+  const box=el.closest&&el.closest("[data-rx-otp]");
+  if(!box)return;
+  const inputs=$$("input",box),i=inputs.indexOf(el);
+  el.value=el.value.replace(/[^0-9۰-۹]/g,"").slice(-1);
+  if(el.value&&i<inputs.length-1)inputs[i+1].focus();
+  const done=inputs.every(x=>x.value);
+  const st=box.parentElement.querySelector("[data-rx-otp-status]");
+  if(st)st.textContent=done?"کد کامل شد؛ در حال بررسی…":"کد را وارد یا پیست کن؛ خانه‌ها خودکار جلو می‌روند.";
+});
+document.addEventListener("paste",e=>{
+  const box=e.target.closest&&e.target.closest("[data-rx-otp]");
+  if(!box)return;
+  const text=(e.clipboardData||window.clipboardData).getData("text").replace(/[^0-9۰-۹]/g,"");
+  if(!text)return;
+  e.preventDefault();
+  const inputs=$$("input",box);
+  inputs.forEach((inp,i)=>inp.value=text[i]||"");
+  const next=inputs[Math.min(text.length,inputs.length-1)];
+  if(next)next.focus();
+  box.dispatchEvent(new Event("input",{bubbles:true}));
+});
+document.addEventListener("contextmenu",e=>{
+  const ctx=e.target.closest&&e.target.closest("[data-rx-ctx]");
+  if(!ctx)return;
+  e.preventDefault();
+  const root=ctx.closest(".rx")||document;
+  rxOpenPanel(root,ctx);
+});
+/* keyboard behaviour: the part Radix exists for */
+let rxTypeBuf="",rxTypeTimer=null;
+document.addEventListener("keydown",e=>{
+  const el=e.target;
+  if(!el.closest||!el.closest(".rx"))return;
+  const root=el.closest(".rx");
+  /* dialog focus trap + Escape */
+  const dlg=root.querySelector("[data-rx-dialog]:not([hidden])");
+  if(dlg){
+    if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();dlg.hidden=true;
+      if(dlg._return)dlg._return.focus();return}
+    if(e.key==="Tab"){
+      const focusables=$$("button,input,a[href]",dlg).filter(x=>!x.disabled);
+      if(!focusables.length)return;
+      const first=focusables[0],last=focusables[focusables.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+      return;
+    }
+  }
+  /* OTP backspace / arrows */
+  const otp=el.closest("[data-rx-otp]");
+  if(otp){
+    const inputs=$$("input",otp),i=inputs.indexOf(el);
+    if(e.key==="Backspace"&&!el.value&&i>0){e.preventDefault();inputs[i-1].focus()}
+    if(e.key==="ArrowLeft"&&i<inputs.length-1){e.preventDefault();inputs[i+1].focus()}
+    if(e.key==="ArrowRight"&&i>0){e.preventDefault();inputs[i-1].focus()}
+    return;
+  }
+  /* context menu from keyboard */
+  if(el.hasAttribute&&el.hasAttribute("data-rx-ctx")&&
+     (e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10"))){
+    e.preventDefault();rxOpenPanel(root,el);return;
+  }
+  /* menu / listbox navigation + typeahead */
+  const panel=el.closest("[data-rx-panel]");
+  if(panel&&!panel.hidden){
+    const items=$$('[role^="menuitem"],[role="option"]',panel).filter(x=>!x.disabled);
+    if(items.length){
+      const i=items.indexOf(el);
+      const go=j=>{e.preventDefault();items[(j+items.length)%items.length].focus()};
+      if(e.key==="ArrowDown")return go(i+1);
+      if(e.key==="ArrowUp")return go(i-1);
+      if(e.key==="Home")return go(0);
+      if(e.key==="End")return go(items.length-1);
+      if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();rxClosePanel(root);return}
+      if(e.key==="Tab"){rxClosePanel(root,false);return}
+      if(e.key.length===1&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+        rxTypeBuf+=e.key;clearTimeout(rxTypeTimer);
+        rxTypeTimer=setTimeout(()=>rxTypeBuf="",700);
+        const hit=items.find(x=>x.textContent.trim().startsWith(rxTypeBuf))||
+          items.find(x=>x.textContent.trim().startsWith(e.key));
+        if(hit){e.preventDefault();hit.focus()}
+        return;
+      }
+    }else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();rxClosePanel(root);return}
+  }
+  /* roving tabindex groups: tabs, toolbar, radio, toggle-group, menubar */
+  const roving=el.closest("[data-rx-roving]");
+  if(roving){
+    const items=$$("button",roving).filter(x=>!x.disabled);
+    const i=items.indexOf(el);
+    if(i<0)return;
+    const vert=roving.getAttribute("aria-orientation")==="vertical";
+    const rtl=getComputedStyle(roving).direction==="rtl";
+    let j=null;
+    if(e.key==="Home")j=0;
+    else if(e.key==="End")j=items.length-1;
+    else if(vert&&e.key==="ArrowDown")j=i+1;
+    else if(vert&&e.key==="ArrowUp")j=i-1;
+    else if(!vert&&e.key===(rtl?"ArrowLeft":"ArrowRight"))j=i+1;
+    else if(!vert&&e.key===(rtl?"ArrowRight":"ArrowLeft"))j=i-1;
+    else if(!vert&&(e.key==="ArrowDown"||e.key==="ArrowUp")&&
+      el.getAttribute("role")==="radio")j=i+(e.key==="ArrowDown"?1:-1);
+    if(j!==null){
+      e.preventDefault();
+      const target=items[(j+items.length)%items.length];
+      items.forEach(b=>b.tabIndex=b===target?0:-1);
+      target.focus();
+      /* tabs & radio select on focus, like Radix automatic activation */
+      if(target.getAttribute("role")==="tab"||target.getAttribute("role")==="radio")
+        target.click();
+      return;
+    }
+    if(e.key==="ArrowDown"&&el.dataset.rx==="menubar"){
+      e.preventDefault();rxOpenPanel(root,el);return;
+    }
+  }
+  if(e.key==="Escape"){
+    const tip=root.querySelector(".rx-tip[data-open='1']");
+    if(tip){e.stopImmediatePropagation();tip.dataset.open="0";return}
+    const open=root.querySelector("[data-rx-panel]:not([hidden])");
+    if(open){e.preventDefault();e.stopImmediatePropagation();rxClosePanel(root)}
+  }
+});
+document.addEventListener("scroll",e=>{
+  const view=e.target.closest&&e.target.closest("[data-rx-scroll]");
+  if(!view)return;
+  const thumb=view.parentElement.querySelector("[data-rx-scroll-thumb]");
+  if(!thumb)return;
+  const max=view.scrollHeight-view.clientHeight;
+  const p=max>0?view.scrollTop/max:0;
+  thumb.style.top=(p*62)+"%";
+},true);
+
 /* Registry name for any component, even if code.install is missing:
    strip the internal lg-/lu- prefix, re-add Liquid UI's liquid-. */
 function registryName(c){
   if(c.code&&c.code.install)return c.code.install;
-  const bare=c.slug.replace(/^(lg|lu|sh)-/,"");
+  const bare=c.slug.replace(/^(lg|lu|sh|rx)-/,"");
   return c.designSystem==="liquid-ui"?"liquid-"+bare:bare;
 }
 
@@ -5359,11 +6151,17 @@ tool.innerHTML=`
           (© 2026 Bilal Abdullah Gürşen؛ لنز WebGL2 و فنرهایش اینجا با لنز SVG در Chromium و متریال diffuse در بقیه تقریب زده شده) و
           <a href="https://github.com/vwakesahu/liquid-components" target="_blank" rel="noopener">Liquid UI</a>
           (© 2026 Vivek Sahu؛ لنز displacement فقط هنگام فشار/کشش فعال است و در استراحت هزینه‌ای ندارد).
-          از کتابخانه بین چهار سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.</p>
+          از کتابخانه بین پنج سیستم سوییچ کن؛ تم، پروژه‌ی صفحه‌ساز و انتخاب‌ها هنگام سوییچ حفظ می‌شوند.</p>
           <p class="note">سیستم چهارم <a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn/ui</a>
           است (مجوز MIT، © 2023 shadcn): ۶۶ کامپوننت تخت و تمیز با منوی گروهی مستنداتش، به وانيلا CSS/JS ترجمه شده‌اند.
           پایه‌ی رفتار (Radix / Base UI / React Aria)، سبک (نوا / وگا / نیویورک) و جهت متن در کتابخانه با سه انتخاب ساده عوض می‌شود
           و روی دموها، لینک مستندات و دستور نصب اثر می‌گذارد.</p>
+          <p class="note">سیستم پنجم <a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">Radix Primitives</a>
+          است (مجوز MIT، © 2022-present WorkOS): ۳۰ کامپوننت و ۵ ابزار بدون ظاهر؛ فقط رفتار، کیبورد، فوکوس و دسترس‌پذیری (WAI-ARIA)
+          را می‌دهد و ظاهر را خودت می‌سازی — ظاهر دموهای اینجا مال همین استودیوست و با گیج‌ها عوض می‌شود.
+          پایه‌ی رفتار shadcn/ui هم همین پریمیتیوهاست. نصب پیشنهادی پکیج یکپارچه‌ی
+          <span dir="ltr" style="font-family:'JetBrains Mono',monospace">radix-ui</span> است؛
+          مستندات: <a href="https://www.radix-ui.com/primitives" target="_blank" rel="noopener">radix-ui.com/primitives</a></p>
         </div>
       </section>
     </div>
@@ -5422,7 +6220,8 @@ const catCollapsed=new Set();
 /* Grouped menu after the shadcn/ui docs sidebar, simplified to
    plain Persian groups and applied to every design system. */
 const MENU_GROUPS={forms:"فرم‌ها",display:"نمایش",navigation:"ناوبری",
-  overlays:"پنجره و منو",data:"داده و نمودار",chat:"چت و هوش مصنوعی",blocks:"بلاک‌ها"};
+  overlays:"پنجره و منو",data:"داده و نمودار",chat:"چت و هوش مصنوعی",blocks:"بلاک‌ها",
+  utilities:"ابزارهای کمکی"};
 const MENU_OVERRIDES={badge:"display",avatar:"display",kbd:"display",separator:"display",
   progress:"display",spinner:"display",skeleton:"display","glass-group":"display",
   "glass-cluster":"display","glass-morph":"display","glass-preferences":"display",
@@ -5432,7 +6231,7 @@ const MENU_OVERRIDES={badge:"display",avatar:"display",kbd:"display",separator:"
   "lu-stepper":"forms","lu-wheel-picker":"forms","lg-date-reel":"forms"};
 function menuGroupOf(c){
   if(c.menuGroup&&MENU_GROUPS[c.menuGroup])return c.menuGroup;
-  const bare=c.slug.replace(/^(lg|lu|sh)-/,"");
+  const bare=c.slug.replace(/^(lg|lu|sh|rx)-/,"");
   if(MENU_OVERRIDES[c.slug])return MENU_OVERRIDES[c.slug];
   if(MENU_OVERRIDES[bare])return MENU_OVERRIDES[bare];
   return {surfaces:"display",typography:"display",controls:"forms",
@@ -5465,6 +6264,19 @@ function renderCatSidebar(){
    preselected, shown only while the shadcn system is active. */
 function renderArchPanel(){
   const el=$("#arch-panel");if(!el)return;
+  if(S.designSystem==="radix"){
+    el.innerHTML=`<section class="arch-panel" aria-label="درباره‌ی Radix Primitives">
+    <h3>بدون ظاهر؛ رفتار و دسترس‌پذیری</h3>
+    <p class="arch-lead">Radix خودش هیچ ظاهری ندارد: کیبورد، مدیریت فوکوس و WAI-ARIA آماده است
+    و ظاهر را تو می‌سازی. ظاهر دموهای این صفحه مال همین استودیوست و با گیج‌های هر کامپوننت عوض می‌شود.
+    پایه‌ی رفتار shadcn/ui هم همین پریمیتیوهاست؛ آنجا ظاهر آماده رویشان نشسته، اینجا خودِ رفتار را می‌بینی.</p>
+    <p class="arch-docs">نصب پیشنهادی:
+      <span dir="ltr" style="font-family:'JetBrains Mono',monospace">pnpm add radix-ui</span>
+      · <a href="https://www.radix-ui.com/primitives" target="_blank" rel="noopener">مستندات Radix</a>
+      · <a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">ریپو (MIT، © WorkOS)</a></p>
+    </section>`;
+    return;
+  }
   if(S.designSystem!=="shadcn"){el.innerHTML="";return}
   const choice=(key,title,desc,opts,cur)=>`<div class="arch-choice">
     <div class="t">${title}</div><div class="d">${desc}</div>
@@ -6115,6 +6927,21 @@ ${shNames.length?pm+" shadcn@latest add "+shNames.join(" ")
   :"# از کاتالوگ shadcn/ui کامپوننت انتخاب کن؛ نمونه: "+pm+" shadcn@latest add button"}
 ${shDocsOnly.map(c=>"# "+(c.nameEn||c.slug)+": "+(c.code.installNote||"")+" "+shDocsUrl(c.nameEn||c.slug)).join("\n")}
 ${S.shadcnDir==="rtl"?"# RTL: "+pm+" shadcn@latest add direction  (DirectionProvider)":""}
+`;
+  }
+  const rxComps=S.install.map(slug=>componentOf(slug))
+    .filter(c=>c&&c.designSystem==="radix");
+  if(rxComps.length||S.designSystem==="radix"){
+    const add={pnpm:"pnpm add",npm:"npm install",bun:"bun add",yarn:"yarn add"}[S.pm];
+    const names=rxComps.map(c=>c.nameEn||c.slug);
+    out+=`
+# Radix Primitives (${rxComps.length} selected, MIT — WorkOS)
+# بدون ظاهر: رفتار، کیبورد و دسترس‌پذیری؛ استایل را خودت بنویس.
+# recommended: one tree-shakeable package for every primitive
+${add} radix-ui
+${names.length?"import { "+names.map(rxImport).join(", ")+' } from "radix-ui";'
+  :'# از کاتالوگ Radix کامپوننت انتخاب کن؛ نمونه: import { Dialog } from "radix-ui";'}
+${names.length?"# or install primitives individually:\n"+add+" "+names.map(rxPkg).join(" "):""}
 `;
   }
   for(const sys of Registry.list("designSystems")){
