@@ -15,12 +15,21 @@
   --chrome-bg:#f2f2f5;--chrome-panel:rgba(255,255,255,.72);--chrome-panel2:rgba(255,255,255,.85);
   --chrome-line:rgba(20,22,40,.09);--chrome-text:#14151c;--chrome-muted:#5c6070;
   --chrome-accent:#0a6cff;--chrome-shadow:0 18px 50px rgba(30,34,70,.14),0 2px 10px rgba(30,34,70,.08);
+  /* bottom dock: calm near-opaque material, never a lens -- a soft
+     white/grey with only a whisper of the palette primary, so no
+     scene or scrolled colour can show through it */
+  --dock-bg:color-mix(in oklab,#f7f7f9 94%,var(--primary,#0a6cff) 6%);
+  --dock-line:rgba(20,22,40,.10);
+  --dock-shadow:0 10px 32px rgba(30,34,70,.16),0 2px 8px rgba(30,34,70,.08),inset 0 1px 0 rgba(255,255,255,.7);
   --tool-font:"Vazirmatn",system-ui,sans-serif;
 }
 body[data-scheme="dark"]{
   --chrome-bg:#0e0f14;--chrome-panel:rgba(28,29,38,.72);--chrome-panel2:rgba(38,39,50,.9);
   --chrome-line:rgba(255,255,255,.1);--chrome-text:#f0f1f6;--chrome-muted:#a4a9bc;
   --chrome-accent:#6db3ff;--chrome-shadow:0 18px 50px rgba(0,0,0,.5),0 2px 10px rgba(0,0,0,.4);
+  --dock-bg:color-mix(in oklab,#1d1e26 94%,var(--primary,#6db3ff) 6%);
+  --dock-line:rgba(255,255,255,.12);
+  --dock-shadow:0 10px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
 }
 html{scroll-behavior:smooth;overflow-x:clip}body{overflow-x:clip}
 body{margin:0;color:var(--chrome-text);font-family:var(--tool-font);min-height:100dvh;background:var(--chrome-bg);
@@ -548,17 +557,26 @@ body.reduced-motion #view-builder .frame.live .scr{animation:none}
   #topbar{top:8px;padding:7px 8px 7px 16px;gap:8px}
   .main-tabs{display:none}
   .copy-main{padding:8px 18px;font-size:13.5px;min-height:42px}
+  /* The dock is deliberately NOT glass: no WebGL lens, no
+     backdrop-filter, no scene behind it (see the scene row and
+     the lens RULES). A near-opaque calm material + a solid pill
+     travelling on transform alone keeps taps instant and the
+     labels crisp over anything scrolled underneath. */
   #dock{display:flex;position:fixed;z-index:65;inset-inline:14px;
     bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    gap:2px;padding:5px;border-radius:999px;background:var(--chrome-panel);
-    -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
-    border:1px solid var(--chrome-line);box-shadow:var(--chrome-shadow)}
-  #dock .puck{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--primary);
-    transition:transform .38s cubic-bezier(.22,1.28,.36,1)}
-  #dock button{position:relative;z-index:1;flex:1;min-height:52px;border-radius:999px;
+    gap:2px;padding:5px;border-radius:999px;background:var(--dock-bg);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    border:1px solid var(--dock-line);box-shadow:var(--dock-shadow);
+    contain:layout style;isolation:isolate}
+  #dock .puck{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;
+    background:var(--primary,#0a6cff);will-change:transform;
+    box-shadow:0 4px 14px color-mix(in oklab,var(--primary,#0a6cff) 38%,transparent),
+      inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .42s cubic-bezier(.22,1.28,.36,1)}
+  #dock button{position:relative;z-index:1;flex:1;min-width:0;min-height:52px;border-radius:999px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    font-size:12px;font-weight:700;color:var(--chrome-muted)}
-  #dock button[aria-selected="true"]{color:var(--primary-foreground,#fff)}
+    font-size:12px;font-weight:700;color:var(--chrome-muted);transition:color .18s ease}
+  #dock button[aria-selected="true"]{color:var(--primary-foreground,#fff);font-weight:800}
   .appear-grid{grid-template-columns:1fr;gap:26px;padding-top:24px}
   .hero{grid-column:auto;order:0}.preview-col{grid-column:auto;grid-row:auto;order:1;position:static}  .steps-col{grid-column:auto;order:2}
   .preview-frame{padding:10px;border-radius:30px}.app-screen>:nth-child(n+4):not(.dock-wrap){display:none}.app-screen .dock-wrap,.app-screen .c-progress,.app-screen input[data-act="frost"],.app-screen div:has(>[data-slider-val]){display:none!important}
@@ -1715,14 +1733,15 @@ html[lang="en"] .dev-docs li{line-height:1.75}
    like upstream's GLASS_CSS. Without WebGL2 none of this applies and
    the diffuse CSS material above remains the look. */
 /* The scene the glass bends: rich pink/orange/violet/blue blobs in
-   the upstream homepage's spirit, concentrated in rows directly
-   behind the top toolbar and the bottom dock so saturated colour
-   shows THROUGH the chrome. The hues are fixed, not derived from
-   the saved palette — a pale mint/lavender palette must not wash
-   the scene out. A calmer veil sits only behind the content
-   column's middle (never behind the chrome) so page text stays
-   readable. The snapshot painter mirrors these exact stops
-   (paintAurora). --scene-1..4 stay palette-derived for tiles. */
+   the upstream homepage's spirit, concentrated in a row directly
+   behind the top toolbar so saturated colour shows THROUGH that
+   chrome -- and nowhere near the bottom dock, which stays calm
+   and opaque. The hues are fixed, not derived from the saved
+   palette: a pale mint/lavender palette must not wash the scene
+   out. A calmer veil sits only behind the content column's
+   middle (never behind the chrome) so page text stays readable.
+   The snapshot painter mirrors these exact stops (paintAurora).
+   --scene-1..4 stay palette-derived for tiles. */
 body{
   --scene-1:color-mix(in oklab,color-mix(in oklab,var(--aurora-1,#bcd8ff) 32%,var(--primary,#2563eb)) 84%,#fff);
   --scene-2:color-mix(in oklab,color-mix(in oklab,var(--aurora-2,#ffd9c2) 32%,var(--chart-2,#0d9488)) 84%,#fff);
@@ -1737,35 +1756,35 @@ body[data-scheme="dark"]{
   --scene-4:color-mix(in oklab,var(--primary,#3b82f6) 45%,var(--chart-3,#c084fc));
   --scene-pink:#d63d6e;--scene-orange:#dd7426;--scene-violet:#6440d8;--scene-blue:#2568c8;
   --scene-veil:34%}
-/* Scene rows sit ON the chrome rows (centres 4% / 96% of viewport
-   height, x spread across the centre column too), so saturated
-   colour passes directly behind toolbar and dock at every width —
-   off-screen centres left only a pale wash at the glass. Radii are
-   px-capped so desktop blobs stay defined instead of diluting. */
+/* The saturated scene row sits ON the toolbar row only (centre
+   4% of viewport height, x spread across the centre column) so
+   colour passes directly behind the toolbar glass at every
+   width. There is deliberately NO row behind the bottom dock:
+   the dock is a calm opaque material and colour fragments
+   behind/through it read as garble. Radii are px-capped so
+   desktop blobs stay defined instead of diluting. */
 body::before{background-color:var(--chrome-bg);background-image:
   radial-gradient(min(600px,48vw) 26vh at 50% 52%,color-mix(in oklab,var(--chrome-bg) var(--scene-veil),transparent) 0,transparent 80%),
   radial-gradient(min(540px,44vw) 16vh at 14% 4%,color-mix(in oklab,var(--scene-pink) 80%,transparent) 0,transparent 80%),
   radial-gradient(min(540px,44vw) 16vh at 38% 3%,color-mix(in oklab,var(--scene-orange) 76%,transparent) 0,transparent 80%),
   radial-gradient(min(540px,44vw) 16vh at 62% 4%,color-mix(in oklab,var(--scene-violet) 78%,transparent) 0,transparent 80%),
   radial-gradient(min(540px,44vw) 16vh at 86% 3%,color-mix(in oklab,var(--scene-blue) 80%,transparent) 0,transparent 80%),
-  radial-gradient(min(540px,44vw) 16vh at 14% 97%,color-mix(in oklab,var(--scene-violet) 78%,transparent) 0,transparent 80%),
-  radial-gradient(min(540px,44vw) 16vh at 38% 96%,color-mix(in oklab,var(--scene-blue) 76%,transparent) 0,transparent 80%),
-  radial-gradient(min(540px,44vw) 16vh at 62% 97%,color-mix(in oklab,var(--scene-pink) 80%,transparent) 0,transparent 80%),
-  radial-gradient(min(540px,44vw) 16vh at 86% 96%,color-mix(in oklab,var(--scene-orange) 76%,transparent) 0,transparent 80%),
   radial-gradient(40% 30vh at -12% 52%,color-mix(in oklab,var(--scene-blue) 38%,transparent) 0,transparent 80%),
   radial-gradient(40% 30vh at 112% 48%,color-mix(in oklab,var(--scene-pink) 38%,transparent) 0,transparent 80%)}
-/* labels sit in the DOM above the lens; over saturated colour they
-   need full-strength ink and a soft halo, not muted grey */
-html.lg-webgl #topbar,html.lg-webgl #dock{
+/* toolbar labels sit in the DOM above the lens; over saturated
+   colour they need full-strength ink and a soft halo, not muted
+   grey. The dock is opaque material, so its labels take none of
+   this: plain crisp ink, no halo. */
+html.lg-webgl #topbar{
   text-shadow:0 1px 10px color-mix(in oklab,var(--chrome-bg) 60%,transparent)}
-html.lg-webgl #dock button,html.lg-webgl .main-tabs button{
+html.lg-webgl .main-tabs button{
   color:color-mix(in oklab,var(--chrome-text) 84%,var(--chrome-muted))}
-/* the travelling puck is a clear lens over the scene, not an opaque
-   primary pill, so the selected label takes chrome ink (dark in
-   light scheme, light in dark) instead of white. Labels render in
-   the DOM above the lens; a scheme-coloured halo keeps them crisp
-   over the saturated scene and any bent fragments at the rim. */
-html.lg-webgl #dock button[aria-selected="true"],
+/* the main-tabs travelling puck is a clear lens over the scene,
+   not an opaque primary pill, so the selected label takes chrome
+   ink (dark in light scheme, light in dark) instead of white.
+   Labels render in the DOM above the lens; a scheme-coloured
+   halo keeps them crisp over the saturated scene. (The dock pill
+   is the opposite: a solid primary pill, white selected label.) */
 html.lg-webgl .main-tabs button[aria-selected="true"]{
   color:var(--chrome-text);font-weight:800;
   text-shadow:0 1px 3px color-mix(in oklab,var(--chrome-bg) 70%,transparent),
@@ -3638,7 +3657,8 @@ function positionNavPucks(){
     const puck=nav.querySelector(".puck"),sel=nav.querySelector('[aria-selected="true"]');
     if(!puck||!sel||!sel.offsetWidth)return;
     if(!puck.dataset.placed)puck.style.transition="none";
-    puck.style.width=sel.offsetWidth+"px";
+    const w=sel.offsetWidth+"px";
+    if(puck.style.width!==w)puck.style.width=w;
     puck.style.transform=`translateX(${sel.offsetLeft}px)`;
     if(!puck.dataset.placed)requestAnimationFrame(()=>{
       puck.style.transition="";puck.dataset.placed="1"});
@@ -14133,8 +14153,12 @@ const LiquidGlassStudio=(()=>{
      calm; their pill tint (frost) carries the selection instead. */
   const RULES=[
     {sel:"#topbar",kind:"clear",frost:.15,blur:.35,cap:.20,blurCap:.8,scrim:true},
-    {sel:"#dock",kind:"clear",frost:.15,blur:.35,cap:.20,blurCap:.8,scrim:true},
-    {sel:".main-tabs .puck,#dock .puck",kind:"lens",frost:.17,cap:.26,bend:.45,mag:.015,scrim:true},
+    /* No #dock / #dock .puck rule on purpose: the bottom dock is a
+       calm opaque material with a solid travelling pill, never a
+       lens -- no snapshot, no repaint, nothing of the scene or the
+       scrolled page showing through it. scan() also hard-excludes
+       the dock subtree, so no other rule can claim it either. */
+    {sel:".main-tabs .puck",kind:"lens",frost:.17,cap:.26,bend:.45,mag:.015,scrim:true},
     {sel:".copy-main",kind:"tinted",swell:true,pull:true,tintVar:"--primary"},
     {sel:".lang-switch",kind:"clear",frost:.13,blur:.3,cap:.18,blurCap:.7,scrim:true},
     {sel:".searchbox",kind:"clear",frost:.16,blur:.8,cap:.22,blurCap:1.6,scrim:true},
@@ -14170,10 +14194,11 @@ const LiquidGlassStudio=(()=>{
   /* The scene the page sits on, painted into the lens picture so the
      rim has colour to bend even where the page itself is flat. The
      DOM snapshot cannot paint body::before (a pseudo-element), so
-     this mirrors its stops exactly: fixed pink/orange/violet/blue
-     blob rows on the toolbar and dock rows, calmer veil only behind
-     the content column's middle. Same centres, radii, alphas and
-     80% falloff as the CSS; drawn bottom layer first. */
+     this mirrors its stops exactly: a fixed pink/orange/violet/
+     blue blob row on the toolbar row (none behind the dock),
+     calmer veil only behind the content column's middle. Same
+     centres, radii, alphas and 80% falloff as the CSS; drawn
+     bottom layer first. */
   let sceneCache=null,sceneKey="";
   function paintAurora(ctx,ox,oy,w,h,dx=0,dy=0){
     const vw=innerWidth,vh=innerHeight;
@@ -14202,16 +14227,13 @@ const LiquidGlassStudio=(()=>{
       ctx.restore();
     };
     const {pink,orange,violet,blue}=sceneCache;
-    /* side wisps, then dock row, then toolbar row (CSS lists top-first).
-       Row centres sit on the chrome rows (4% / 96% vh, x across the
-       centre column) with px-capped radii, mirroring body::before. */
+    /* side wisps, then the toolbar row (CSS lists top-first). The
+       row centre sits on the toolbar row (4% vh, x across the
+       centre column) with px-capped radii, mirroring body::before.
+       No dock row: nothing saturated paints behind the dock. */
     const rowRx=Math.min(540,.44*vw)/vw;
     blob(blue,-.12,.52,.40,.30,.38);
     blob(pink,1.12,.48,.40,.30,.38);
-    blob(orange,.86,.96,rowRx,.16,.76);
-    blob(pink,.62,.97,rowRx,.16,.80);
-    blob(blue,.38,.96,rowRx,.16,.76);
-    blob(violet,.14,.97,rowRx,.16,.78);
     blob(blue,.86,.03,rowRx,.16,.80);
     blob(violet,.62,.04,rowRx,.16,.78);
     blob(orange,.38,.03,rowRx,.16,.76);
@@ -14392,7 +14414,7 @@ const LiquidGlassStudio=(()=>{
            is a clear lens with a tint floor, not a primary pill. */
         const lum=0.2126*r.surface[0]+0.7152*r.surface[1]+0.0722*r.surface[2];
         const base=lum>0.5?[1,1,1]:[0,0,0];
-        if(host.matches(".main-tabs .puck,#dock .puck"))r.color=base;
+        if(host.matches(".main-tabs .puck"))r.color=base;
         else{
           const fill=engine.resolveColor(style.backgroundColor);
           r.color=fill[3]>0.03?mixRgb(base,[fill[0],fill[1],fill[2]],clamp(fill[3]*1.6)):base;
@@ -14515,6 +14537,8 @@ const LiquidGlassStudio=(()=>{
     const candidates=[];
     for(const el of document.querySelectorAll(RULES.map(r=>r.sel).join(","))){
       if(attached.has(el))continue;
+      /* the bottom dock never gets a lens (calm opaque material) */
+      if(el.closest("#dock"))continue;
       /* catalog tiles keep CSS glass: a lens per tile was the
          catalog's frame cost; chrome/stage/preview keep the lens */
       if(el.closest(".tile,[hidden]"))continue;
@@ -14560,7 +14584,7 @@ const LiquidGlassStudio=(()=>{
     const repaintChrome=()=>{
       for(const rec of attached.values())
         if(rec.visible&&rec.rule.kind!=="tinted"
-          &&rec.host.closest("#topbar,#dock,.sheet-wrap.open,.toast"))
+          &&rec.host.closest("#topbar,.sheet-wrap.open,.toast"))
           rec.view.repaint=true;
       engine.wake();
     };
