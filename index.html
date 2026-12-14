@@ -2705,7 +2705,7 @@ Object.assign(EN_DICT,{
 Object.assign(EN_DICT,{
 /* component demos, sheets, sample data (full two-way translation) */
 "حالت شب":"Night mode","یادآوری":"Reminder","زنجیره":"Streak",
-"24 خرداد · 7:24 صبح — کنترل clear فقط روی مدیا":"24 Khordad · 7:24 AM — clear controls only over media",
+"24 خرداد · 7:24 صبح — کنترل clear فقط روی مدیا":"24 June · 7:24 AM — clear controls only over media",
 "سلام! طرح شیشه‌ای جدید رو دیدی؟":"Hi! Have you seen the new glass design?",
 "آره، قرص سگمنت خیلی نرم می‌لغزه.":"Yes, the segment pill glides really smoothly.",
 "هنوز ورودی‌ای نیست":"No entries yet",
@@ -2787,9 +2787,12 @@ Object.assign(EN_DICT,{
 "هر شبی که بنویسی، یک حلقه اضافه می‌شود. یک شب استراحت، زنجیره را نمی‌شکند.":
 "Every night you write adds a ring. One rest night does not break the streak.",
 "18 شب پیاپی":"18 nights in a row","گزینه‌ها":"Options",
-/* months + weekdays */
-"فروردین":"Farvardin","اردیبهشت":"Ordibehesht","خرداد":"Khordad","تیر":"Tir","مرداد":"Mordad",
-"شهریور":"Shahrivar","مهر":"Mehr","آبان":"Aban","آذر":"Azar","دی":"Dey","بهمن":"Bahman","اسفند":"Esfand",
+/* months + weekdays — EN dates use the Gregorian calendar, so a
+   Jalali month name maps to its corresponding Gregorian month,
+   never to a transliteration. */
+"فروردین":"April","اردیبهشت":"May","خرداد":"June","تیر":"July","مرداد":"August",
+"شهریور":"September","مهر":"October","آبان":"November","آذر":"December","دی":"January","بهمن":"February","اسفند":"March",
+"مهر زدن":"Stamp",
 "ش":"Sa","ی":"Su","د":"Mo","س":"Tu","چ":"We","پ":"Th","ج":"Fr",
 "نشان‌کردن":"Bookmark","واگرد":"Undo","یک توست دیگر نشان بده":"Show another toast",
 "دیدن آمار هفته":"See week stats","تغییر حالت شب":"Toggle night mode","ورزش":"Exercise",
@@ -2810,7 +2813,7 @@ Object.assign(EN_DICT,{
 "برنامه‌ی ملایم هفته:":"Gentle week plan:","— یک خط پیش از خواب":"— one line before sleep",
 "— یک ورودی بلندتر":"— one longer entry","12 ثانیه فکر کرد":"Thought for 12 seconds",
 "ثانیه":"seconds","— زنجیره و میانگین خواب بررسی شد.":"— streak and average sleep reviewed.",
-"ابزار: خواندن فایل":"Tool: read file","رد":"Skip","24 خرداد · 7:24 صبح":"24 Khordad · 7:24 AM",
+"ابزار: خواندن فایل":"Tool: read file","رد":"Skip","24 خرداد · 7:24 صبح":"24 June · 7:24 AM",
 "شب پیاپی":"nights in a row","خواب هفته":"Week sleep","دقیقه‌ی فعال":"active minutes",
 "بازیابی":"Recovery","خوش برگشتی":"Welcome back","برای ادامه وارد شو.":"Sign in to continue.",
 "ورود با Passkey":"Sign in with Passkey",
@@ -3497,6 +3500,23 @@ document.addEventListener("click",e=>{
 });
 
 const faNum=n=>Number(n).toLocaleString(isEn()?"en-US":"fa-IR",{maximumFractionDigits:2});
+/* Demo dates follow the UI language's calendar: English shows the
+   Gregorian month/year, Persian the Jalali month/year. The layout
+   stays LTR either way; Persian labels centre via .fa-center. */
+const GREGORIAN_MONTHS=["January","February","March","April","May","June","July",
+  "August","September","October","November","December"];
+const JALALI_MONTHS=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور",
+  "مهر","آبان","آذر","دی","بهمن","اسفند"];
+/* Gregorian month covering most of each Jalali month, in Jalali order */
+const GREGORIAN_FOR_JALALI=[3,4,5,6,7,8,9,10,11,0,1,2];
+const yearNum=n=>Number(n).toLocaleString(isEn()?"en-US":"fa-IR",{useGrouping:false});
+const demoMonthDay=(day,jalaliMonth)=>faNum(day)+" "+
+  (isEn()?GREGORIAN_MONTHS[GREGORIAN_FOR_JALALI[jalaliMonth]]:JALALI_MONTHS[jalaliMonth]);
+const demoMonthYear=(jalaliMonth,jalaliYear)=>
+  (isEn()?GREGORIAN_MONTHS[GREGORIAN_FOR_JALALI[jalaliMonth]]:JALALI_MONTHS[jalaliMonth])+
+  " "+yearNum(isEn()?jalaliYear+(jalaliMonth>8?622:621):jalaliYear);
+const demoDate=(day,jalaliMonth,jalaliYear)=>demoMonthDay(day,jalaliMonth)+
+  " "+yearNum(isEn()?jalaliYear+(jalaliMonth>8?622:621):jalaliYear);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 
 /* ================================================================
@@ -4886,11 +4906,15 @@ function groupedRows(){const rows=[["moon","var(--chart-6)","حالت شب","خ�
   return `<div class="g-material" style="overflow:hidden;width:100%">${rows.map((r,i)=>
   `${i?'<hr class="sep" style="margin-inline-start:60px">':""}<div class="c-row"><span class="icon-tile" style="background:${r[1]}">${icon(r[0],18)}</span>
    <span class="grow"><span class="t">${r[2]}</span></span><span class="muted" style="font-size:13px">${r[3]}</span><span class="chev" style="transform:scaleX(-1)">${icon("chev",16)}</span></div>`).join("")}</div>`}
-function calendarHtml(){const dow=["ش","ی","د","س","چ","پ","ج"];let cells=dow.map(d=>`<span class="dow">${d}</span>`).join("");
-  for(let i=1;i<=30;i++){const cls=i===14?"today":(i>14&&i<19)?"range":(i<3?"dim":"");
+function calendarHtml(){const en=isEn();
+  const dow=en?["Su","Mo","Tu","We","Th","Fr","Sa"]:["ش","ی","د","س","چ","پ","ج"];
+  let cells=dow.map(d=>`<span class="dow">${d}</span>`).join("");
+  /* Dec 1 2026 is a Tuesday; Azar 1 1405 is a Sunday */
+  cells+='<span aria-hidden="true"></span>'.repeat(en?2:1);
+  for(let i=1;i<=(en?31:30);i++){const cls=i===14?"today":(i>14&&i<19)?"range":(i<3?"dim":"");
     cells+=`<span class="${cls}">${faNum(i)}</span>`}
   return `<div style="width:100%"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-  <b class="h-title">آذر ۱۴۰۵</b><span class="muted" style="font-size:12.5px">امروز: ۱۴ آذر</span></div><div class="cal">${cells}</div></div>`}
+  <b class="h-title"${en?"":' style="flex:1;text-align:center"'}>${demoMonthYear(8,1405)}</b><span class="muted" style="font-size:12.5px${en?"":";flex:1;text-align:center"}">${en?"Today: ":"امروز: "}${demoMonthDay(14,8)}</span></div><div class="cal">${cells}</div></div>`}
 function menuHtml(){return `<div class="c-menu g-strong" role="menu">
   <button type="button">${icon("copy",17)} کپی <span style="margin-inline-start:auto" class="tertiary">⌘C</span></button>
   <button type="button">${icon("star",17)} نشان‌کردن</button><hr class="sep" style="margin:5px 10px">
@@ -5052,7 +5076,7 @@ function demo(slug,big=false){
   case "progress":return `<div style="width:${W}"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
     <b>${lbl||"سال ۲ از ۵"}</b><span class="muted">۲۲٪</span></div><div class="c-progress" role="progressbar" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100"><i style="width:22%"></i></div></div>`;
   case "kbd":return `<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13.5px">
-    <span>نوشتن امروز <span class="c-kbd">N</span></span><span>مهر <span class="c-kbd">⌘</span> <span class="c-kbd">↵</span></span></div>`;
+    <span>نوشتن امروز <span class="c-kbd">N</span></span><span>مهر زدن <span class="c-kbd">⌘</span> <span class="c-kbd">↵</span></span></div>`;
   case "separator":return `<div style="width:${W};text-align:center"><b class="h-title">glasscn</b>
     <hr class="sep" style="margin:14px 0"><p class="muted" style="font-size:13px;margin:0">کامپوننت‌های شیشه‌ای برای shadcn</p></div>`;
   case "avatar":return `<div style="display:flex;align-items:center;justify-content:center">
@@ -5071,7 +5095,7 @@ function demo(slug,big=false){
   case "calendar":return `<div class="g-material card-pad" style="width:${W}">${calendarHtml()}</div>`;
   case "date-picker":return `<div style="width:${W};display:flex;flex-direction:column;gap:12px;align-items:flex-start">
     <span style="display:flex;gap:10px;align-items:center;font-size:14px"><b>${lbl||"تاریخ ورودی"}</b>
-    <button type="button" class="c-btn sm tinted pressable live" data-act="open-cal">۱۴ آذر ۱۴۰۵</button></span>
+    <button type="button" class="c-btn sm tinted pressable live" data-act="open-cal" dir="${isEn()?"ltr":"rtl"}">${demoDate(14,8,1405)}</button></span>
     <div data-menu-slot style="width:100%"></div></div>`;
   case "spinner":return `<div style="display:flex;gap:16px;align-items:center;justify-content:center">
     <span class="spinner" role="status" aria-label="در حال بارگذاری"></span><span class="muted" style="font-size:13.5px">${lbl||"در حال همگام‌سازی…"}</span></div>`;
@@ -5844,16 +5868,17 @@ const LG_DEMOS={
    <div class="lq-toasts" data-lq-toasts></div>
    <button type="button" class="lq-btn lq-glass live" data-lq="toast">یک توست نشان بده</button>
    ${big?`<p class="lq-note">توست‌ها از پایین می‌رسند و خودشان می‌روند.</p>`:""}</div>`,
- "date-reel":({big})=>{const months=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+ "date-reel":({big})=>{const en=isEn();
+   const months=en?GREGORIAN_MONTHS:JALALI_MONTHS;
    const wheel=(items,sel,name)=>`<div class="lq-wheel" data-lq-wheel="${name}" role="listbox" aria-label="${name}">
      ${items.map((t,i)=>`<button type="button" class="live${i===sel?" sel":""}" data-lq="wheel-item" data-i="${i}"
        role="option" aria-selected="${i===sel}">${t}</button>`).join("")}</div>`;
    return `<div class="lq lq-a lq-col"><div class="lq-reelbox lq-glass"><div class="lq-reel">
-     ${wheel(Array.from({length:31},(_,i)=>faNum(i+1)),13,"روز")}
-     ${wheel(months,2,"ماه")}
-     ${wheel(Array.from({length:11},(_,i)=>faNum(1400+i)),5,"سال")}
+     ${wheel(Array.from({length:31},(_,i)=>faNum(i+1)),13,en?"Day":"روز")}
+     ${wheel(months,en?5:2,en?"Month":"ماه")}
+     ${wheel(Array.from({length:11},(_,i)=>yearNum((en?2021:1400)+i)),5,en?"Year":"سال")}
      </div></div>
-     <p class="lq-note" data-lq-reel-out>۱۴ خرداد ۱۴۰۵</p>
+     <p class="lq-note" dir="${en?"ltr":"rtl"}" data-lq-reel-out>${demoDate(14,2,1405)}</p>
      ${big?`<p class="lq-note">هر چرخ را بچرخان یا روی مقدار بزن؛ وسط چرخ بزرگ می‌شود.</p>`:""}</div>`},
  sweep:({big})=>`<div class="lq lq-a lq-col">
    <div class="lq-sweepbox" data-lq-sweep data-page="a">
@@ -6382,13 +6407,15 @@ const shMenuItems=(danger=true)=>`
   <hr class="sh-sep" style="margin:5px 8px">
   ${danger?`<button type="button" class="live danger" data-sh="menu-item">${icon("trash",16)} حذف <span class="sub">⌫</span></button>`:""}`;
 function shCalendar(sel=14){
-  const dow=["ش","ی","د","س","چ","پ","ج"];
+  const en=isEn();
+  const dow=en?["Su","Mo","Tu","We","Th","Fr","Sa"]:["ش","ی","د","س","چ","پ","ج"];
   let cells=dow.map(d=>`<span class="dow">${d}</span>`).join("");
-  for(let i=1;i<=30;i++)
+  cells+='<span aria-hidden="true"></span>'.repeat(en?2:1);
+  for(let i=1;i<=(en?31:30);i++)
     cells+=`<button type="button" class="day live ${i===14?"today":""} ${i<3?"dim":""}"
       data-sh="cal-day" aria-selected="${i===sel}">${faNum(i)}</button>`;
-  return `<div class="sh-cal"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-    <b>آذر ۱۴۰۵</b><span class="sh-muted" data-sh-cal-label>انتخاب: ${faNum(sel)} آذر</span></div>
+  return `<div class="sh-cal"><div style="display:flex;${en?"flex-direction:column;align-items:flex-start;gap:2px":"align-items:center;justify-content:space-between"};margin-bottom:8px">
+    <b${en?"":' style="flex:1;text-align:center"'}>${demoMonthYear(8,1405)}</b><span class="sh-muted" data-sh-cal-label${en?"":' style="flex:1;text-align:center"'}>${en?"Selected: ":"انتخاب: "}${demoMonthDay(sel,8)}</span></div>
     <div class="grid">${cells}</div></div>`;
 }
 function shDemo(slug,{big,variant,label,disabled}){
@@ -6458,7 +6485,7 @@ function shDemo(slug,{big,variant,label,disabled}){
     <option>آلمان</option><option>هلند</option></select></div>`);
   case "calendar":return shWrap(`<div class="sh-center">${shCalendar()}</div>`);
   case "date-picker":return shWrap(`<div class="sh-popwrap">
-    ${shBtn(icon("cal",16)+" ۱۴ آذر ۱۴۰۵","outline",'data-sh="panel"')}
+    ${shBtn(icon("cal",16)+' <span dir="'+(isEn()?"ltr":"rtl")+'">'+demoDate(14,8,1405)+"</span>","outline",'data-sh="panel"')}
     <div data-sh-panel hidden>${shCalendar()}</div></div>`);
   case "toggle":return shWrap(`<div class="sh-center">
     ${["B","I","U"].map((t,i)=>`<button type="button" class="sh-toggle live" data-sh="toggle"
@@ -6815,7 +6842,7 @@ document.addEventListener("click",e=>{
   else if(a==="cal-day"){$$("[data-sh='cal-day']",root).forEach(b=>
       b.setAttribute("aria-selected",String(b===el)));
     const lbl=root.querySelector("[data-sh-cal-label]");
-    if(lbl)lbl.textContent="انتخاب: "+el.textContent.trim()+" آذر"}
+    if(lbl)lbl.textContent=isEn()?"Selected: "+el.textContent.trim()+" December":"انتخاب: "+el.textContent.trim()+" آذر"}
   else if(a.startsWith("carousel")){
     const box=el.closest("[data-sh-carousel]"),track=box.querySelector("[data-sh-track]"),
       dots=$$("[data-sh='carousel-dot']",box);
