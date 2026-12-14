@@ -90,7 +90,7 @@ button,input,select,textarea{font-family:inherit}
 .cat-group>h3{margin:0 2px 14px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}.cat-group>h3 span{color:var(--chrome-muted);font-size:13px;font-weight:600}
 .tile{display:block;width:100%;text-align:start;border-radius:26px;padding:16px;
   content-visibility:auto;contain-intrinsic-size:auto 216px;contain:layout style;
-  background:linear-gradient(150deg,color-mix(in oklab,var(--aurora-1) 55%,transparent),color-mix(in oklab,var(--aurora-2) 45%,transparent) 55%,color-mix(in oklab,var(--aurora-3) 50%,transparent)),var(--aurora-base);
+  background:linear-gradient(150deg,color-mix(in oklab,var(--scene-1,var(--aurora-1)) 52%,transparent),color-mix(in oklab,var(--scene-2,var(--aurora-2)) 44%,transparent) 55%,color-mix(in oklab,var(--scene-3,var(--aurora-3)) 50%,transparent)),var(--aurora-base);
   border:1px solid var(--chrome-line);box-shadow:0 10px 30px rgba(25,30,70,.1);transition:transform .2s cubic-bezier(.22,1.28,.36,1);position:relative;overflow:hidden;cursor:pointer}
 .tile:hover{transform:translateY(-3px)}
 .tile.selected{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in oklab,var(--primary) 55%,transparent)}
@@ -509,7 +509,10 @@ textarea.import{width:100%;margin:0;min-height:90px;background:#0c0d12;color:#d7
 #view-builder .bar>*,#view-builder .bx{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--chrome-line);background:var(--chrome-panel);color:var(--chrome-text);font:inherit}
 #view-builder .bar label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 #view-builder input[type="file"]{max-width:100%}
-#view-builder .frame{margin:12px auto;border:6px solid #222;border-radius:32px;min-height:420px;max-width:360px;background:var(--aurora-base);overflow:hidden;color:var(--glass-label)}
+#view-builder .frame{margin:12px auto;border:6px solid #222;border-radius:32px;min-height:420px;max-width:360px;overflow:hidden;color:var(--glass-label);
+  background:radial-gradient(90% 55% at 8% -6%,color-mix(in oklab,var(--scene-1,var(--aurora-1)) 46%,transparent),transparent 70%),
+  radial-gradient(85% 50% at 96% 12%,color-mix(in oklab,var(--scene-2,var(--aurora-2)) 42%,transparent),transparent 70%),
+  radial-gradient(95% 60% at 50% 112%,color-mix(in oklab,var(--scene-3,var(--aurora-3)) 48%,transparent),transparent 72%),var(--aurora-base)}
 #view-builder .frame.ios{max-width:390px;border-radius:48px;padding-top:24px}
 #view-builder .frame.web{max-width:100%;border-width:1px;border-radius:12px}
 #view-builder .scr{display:flex;flex-direction:column;gap:12px;padding:16px}
@@ -1708,14 +1711,33 @@ html[lang="en"] .dev-docs li{line-height:1.75}
    frame lands (data-glass-ready) the host drops its CSS glass, exactly
    like upstream's GLASS_CSS. Without WebGL2 none of this applies and
    the diffuse CSS material above remains the look. */
+/* The scene the glass bends: saturated palette colour concentrated
+   behind the chrome (top toolbar, bottom dock, edges), with a calmer
+   veil in the middle so page text stays readable. Derived from the
+   user's palette, so every palette/scheme keeps its own hues; the
+   snapshot painter mirrors these exact stops (paintAurora). */
+body{
+  --scene-1:color-mix(in oklab,color-mix(in oklab,var(--aurora-1,#bcd8ff) 32%,var(--primary,#2563eb)) 84%,#fff);
+  --scene-2:color-mix(in oklab,color-mix(in oklab,var(--aurora-2,#ffd9c2) 32%,var(--chart-2,#0d9488)) 84%,#fff);
+  --scene-3:color-mix(in oklab,color-mix(in oklab,var(--aurora-3,#d9c8ff) 32%,var(--chart-3,#7c3aed)) 84%,#fff);
+  --scene-4:color-mix(in oklab,color-mix(in oklab,var(--primary,#2563eb) 45%,var(--chart-3,#7c3aed)) 84%,#fff);
+  --scene-veil:52%}
+body[data-scheme="dark"]{
+  --scene-1:color-mix(in oklab,var(--aurora-1,#1d4ed8) 30%,var(--primary,#3b82f6));
+  --scene-2:color-mix(in oklab,var(--aurora-2,#0f766e) 30%,var(--chart-2,#2dd4bf));
+  --scene-3:color-mix(in oklab,var(--aurora-3,#6d28d9) 30%,var(--chart-3,#c084fc));
+  --scene-4:color-mix(in oklab,var(--primary,#3b82f6) 45%,var(--chart-3,#c084fc));
+  --scene-veil:26%}
 body::before{background:
-  radial-gradient(58% 42% at 10% -4%,color-mix(in oklab,var(--aurora-1,#bcd8ff) 62%,transparent),transparent 72%),
-  radial-gradient(54% 40% at 90% 2%,color-mix(in oklab,var(--aurora-2,#ffd9c2) 58%,transparent),transparent 72%),
-  radial-gradient(64% 48% at 48% 108%,color-mix(in oklab,var(--aurora-3,#d9c8ff) 52%,transparent),transparent 72%),
-  radial-gradient(42% 34% at 98% 96%,color-mix(in oklab,var(--chart-2,#7dd8c8) 34%,transparent),transparent 72%),
-  radial-gradient(40% 32% at 0% 88%,color-mix(in oklab,var(--primary,#4ea3ff) 30%,transparent),transparent 72%)}
+  radial-gradient(74% 58% at 50% 42%,color-mix(in oklab,var(--chrome-bg) var(--scene-veil),transparent),transparent 78%),
+  radial-gradient(64% 48% at 6% -8%,color-mix(in oklab,var(--scene-1) 92%,transparent),transparent 68%),
+  radial-gradient(60% 46% at 96% -4%,color-mix(in oklab,var(--scene-2) 88%,transparent),transparent 68%),
+  radial-gradient(70% 54% at 50% 114%,color-mix(in oklab,var(--scene-3) 90%,transparent),transparent 70%),
+  radial-gradient(48% 40% at 104% 86%,color-mix(in oklab,var(--scene-4) 76%,transparent),transparent 70%),
+  radial-gradient(46% 38% at -6% 80%,color-mix(in oklab,var(--scene-2) 68%,transparent),transparent 70%),
+  linear-gradient(160deg,color-mix(in oklab,var(--scene-1) 18%,var(--chrome-bg)),var(--chrome-bg) 46%,color-mix(in oklab,var(--scene-3) 20%,var(--chrome-bg)))}
 [data-glass-host]{isolation:isolate}
-.lg-canvas{position:absolute;pointer-events:none;z-index:-1;display:block}
+.lg-canvas{position:absolute;pointer-events:none;z-index:-1;display:block;max-width:none}
 .lg-canvas.lg-fixed{position:fixed}
 [data-glass-host][data-glass-ready]{background:transparent!important;border-color:transparent!important;
   box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -13095,6 +13117,26 @@ const LiquidGlassStudio=(()=>{
   if(!engine)return api;
   api.active=true;api.engine=engine;
   document.documentElement.classList.add("lg-webgl");
+  /* Console-free diagnostic: proves the WebGL canvas really draws
+     (pixel stats per host) and that the DOM snapshot fed to the lens
+     contains page content (dark/saturated share), not a blank wash. */
+  const probe={active:true,views:0,ready:0,canvas:{},snapshot:{}};
+  window.__liquidGlassProbe=probe;
+  document.documentElement.dataset.lgActive="1";
+  const samplePixels=(cv)=>{
+    try{
+      if(!cv||!cv.width||!cv.height)return null;
+      const d=cv.getContext("2d").getImageData(0,0,cv.width,cv.height).data;
+      let n=0,r=0,g=0,b=0,dark=0,sat=0,clear=0;
+      for(let i=0;i<d.length;i+=16){n++;r+=d[i];g+=d[i+1];b+=d[i+2];
+        const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);
+        if(mx<100)dark++;if(mx-mn>55)sat++;if(d[i+3]<12)clear++;}
+      return{w:cv.width,h:cv.height,mean:[Math.round(r/n),Math.round(g/n),Math.round(b/n)],
+        darkPct:+(100*dark/n).toFixed(1),satPct:+(100*sat/n).toFixed(1),
+        clearPct:+(100*clear/n).toFixed(1)};
+    }catch{return null}
+  };
+  const hostKey=host=>host.id||(typeof host.className==="string"&&host.className.trim().split(/\s+/)[0])||host.tagName.toLowerCase();
   const {stepSpring,SPRINGS,clamp,lerp,mixRgb,rgbCss,DESIGN_HEIGHT,surfaceColorOf}=LG;
   const HOVER_GROW=0.08,MAX_GROW_PX=6,PRESS_SCALE=1.08,HOVER_SCALE=1.04; /* glass-layer.tsx */
   const MAX_VIEWS=30;
@@ -13103,26 +13145,35 @@ const LiquidGlassStudio=(()=>{
 
   /* Which surfaces get the real lens. kind: clear = bends the page,
      tinted = coloured glass with light/shadow, lens = a travelling
-     puck/thumb (clear, lightly tinted by its own fill). */
+     puck/thumb (clear, lightly tinted by its own fill).
+     frost = tint cover toward white/black; blur = frost blur in px.
+     Upstream's own numbers: button tint .6 / blur 0 (sharp bend),
+     search+input tint .74 / blur 3.5, card tint .85 / blur 3,
+     dialog tint .6 / blur 10.25. Chrome here sits over a saturated
+     scene and must read as a clear lens, so frost stays low and the
+     blur is a whisper — a heavy frost blur is what flattened the
+     bend into a pale wash before. The user's liquid-blur / liquid-
+     opacity tokens scale these (see lens()), defaults give exactly
+     the values below. */
   const RULES=[
-    {sel:"#topbar",kind:"clear",frost:.40,blur:.75},
-    {sel:"#dock",kind:"clear",frost:.38,blur:.75},
-    {sel:".main-tabs .puck,#dock .puck",kind:"lens",frost:.30},
+    {sel:"#topbar",kind:"clear",frost:.22,blur:1.6},
+    {sel:"#dock",kind:"clear",frost:.22,blur:1.6},
+    {sel:".main-tabs .puck,#dock .puck",kind:"lens",frost:.12},
     {sel:".copy-main",kind:"tinted",swell:true,pull:true,tintVar:"--primary"},
-    {sel:".lang-switch",kind:"clear",frost:.34,blur:.55},
-    {sel:".searchbox",kind:"clear",frost:.44,blur:.65},
-    {sel:".ds-seg",kind:"clear",frost:.44,blur:.65},
-    {sel:".sheet",kind:"clear",frost:.52,blur:.95,fixed:true},
+    {sel:".lang-switch",kind:"clear",frost:.16,blur:1.1},
+    {sel:".searchbox",kind:"clear",frost:.27,blur:2.2},
+    {sel:".ds-seg",kind:"clear",frost:.27,blur:2.2},
+    {sel:".sheet",kind:"clear",frost:.44,blur:6,fixed:true},
     {sel:".toast span",kind:"tinted"},
     {sel:".lq-btn.prominent",kind:"tinted",swell:true,pull:true,tintVar:"--lq-accent"},
     {sel:".g-prominent",kind:"tinted",swell:true,tintVar:"--primary"},
-    {sel:".lq-lens",kind:"lens",swell:true,frost:.22},
-    {sel:".c-seg .puck,.c-dock .puck,.grp .puck",kind:"lens",frost:.34},
-    {sel:".c-switch .knob,.mini-switch i",kind:"lens",frost:.28},
-    {sel:".lq-glass",kind:"clear",frost:.30,blur:.35},
-    {sel:".g-liquid,.g-clear",kind:"clear",frost:.34,blur:.45},
-    {sel:".lq-switch,.c-seg,.c-dock",kind:"clear",frost:.36,blur:.5},
-    {sel:".lq-check",kind:"clear",swell:true,frost:.18,blur:.15},
+    {sel:".lq-lens",kind:"lens",swell:true,frost:.10},
+    {sel:".c-seg .puck,.c-dock .puck,.grp .puck",kind:"lens",frost:.14},
+    {sel:".c-switch .knob,.mini-switch i",kind:"lens",frost:.16},
+    {sel:".lq-glass",kind:"clear",frost:.14,blur:.8},
+    {sel:".g-liquid,.g-clear",kind:"clear",frost:.16,blur:.9},
+    {sel:".lq-switch,.c-seg,.c-dock",kind:"clear",frost:.20,blur:1.2},
+    {sel:".lq-check",kind:"clear",swell:true,frost:.10,blur:.5},
   ];
   const ruleFor=el=>{
     for(const r of RULES)if(el.matches(r.sel))return r;
@@ -13140,24 +13191,37 @@ const LiquidGlassStudio=(()=>{
     const c=engine.resolveColor(css);
     return [c[0],c[1],c[2]];
   };
-  /* The aurora the page sits on, painted into the lens picture so the
-     rim has colour to bend even where the page itself is flat. It
-     mirrors body::before (same hues, a little stronger). */
+  /* The scene the page sits on, painted into the lens picture so the
+     rim has colour to bend even where the page itself is flat. The
+     DOM snapshot cannot paint body::before (a pseudo-element), so
+     this mirrors its stops exactly: saturated --scene-* blobs behind
+     the chrome, calmer veil in the middle. */
   function paintAurora(ctx,ox,oy,w,h,dx=0,dy=0){
     const vw=innerWidth,vh=innerHeight;
     const base=cssVar(document.body,"--chrome-bg")||"#f2f2f5";
     ctx.fillStyle=base;ctx.fillRect(dx,dy,w,h);
-    const stops=[
-      ["--aurora-1",.12,0,.62,.62],["--aurora-2",.88,.06,.58,.58],
-      ["--aurora-3",.5,1.05,.68,.52],["--chart-2",.96,.92,.5,.34],
-      ["--primary",.02,.88,.46,.30],
-    ];
-    for(const [name,fx,fy,fr,alpha] of stops){
-      const col=cssVar(document.body,name);if(!col)continue;
+    const blob=(name,fx,fy,fr,alpha)=>{
+      const col=cssVar(document.body,name);if(!col)return;
       const [r,g,b]=rgbOf(col);
       const cx=fx*vw-ox+dx,cy=fy*vh-oy+dy,rad=Math.max(fr*vw,fr*vh);
       const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
       grad.addColorStop(0,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${alpha})`);
+      grad.addColorStop(.68,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${alpha*.45})`);
+      grad.addColorStop(1,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},0)`);
+      ctx.fillStyle=grad;ctx.fillRect(dx,dy,w,h);
+    };
+    blob("--scene-1",.06,-.08,.64,.92);
+    blob("--scene-2",.96,-.04,.60,.88);
+    blob("--scene-3",.50,1.14,.70,.90);
+    blob("--scene-4",1.04,.86,.48,.76);
+    blob("--scene-2",-.06,.80,.46,.68);
+    /* centre veil, as in body::before */
+    const veil=parseFloat(cssVar(document.body,"--scene-veil"))/100;
+    if(Number.isFinite(veil)&&veil>0){
+      const [r,g,b]=rgbOf(base);
+      const cx=.5*vw-ox+dx,cy=.42*vh-oy+dy,rad=Math.max(.74*vw,.58*vh);
+      const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+      grad.addColorStop(0,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${veil})`);
       grad.addColorStop(1,`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},0)`);
       ctx.fillStyle=grad;ctx.fillRect(dx,dy,w,h);
     }
@@ -13167,7 +13231,7 @@ const LiquidGlassStudio=(()=>{
     const canvas=document.createElement("canvas");
     canvas.className="lg-canvas";canvas.setAttribute("aria-hidden","true");
     if(rule.fixed)canvas.classList.add("lg-fixed");
-    host.append(canvas);
+    host.prepend(canvas); /* upstream: the glass layer is the host's first child */
     host.setAttribute("data-glass-host","");
     if(getComputedStyle(host).position==="static")host.style.position="relative";
     const swell=rule.swell===true||(rule.swell===undefined&&host.tagName==="BUTTON"&&rule.kind!=="clear");
@@ -13221,6 +13285,7 @@ const LiquidGlassStudio=(()=>{
         const blurTok=numVar(host,"--glass-liquid-blur",18);
         const saturate=numVar(host,"--glass-liquid-saturate",160);
         const specular=numVar(host,"--glass-specular",88);
+        const liquidOpacity=numVar(host,"--glass-liquid-opacity",58);
         const lens={
           left:rule.fixed?rect.left-padX:-padX-host.clientLeft,
           top:rule.fixed?rect.top-padTop:-padTop-host.clientTop,
@@ -13228,15 +13293,25 @@ const LiquidGlassStudio=(()=>{
           unit,cx:padX+w/2,cy:padTop+h/2,hx,hy,radius,
           corners:rec.corners||undefined,bodyX:0,
           bevel:(rec.corner===null?bevel:Math.min(bevel,(radius/unit)*1.2)),
-          band:rec.corner===null?undefined:bevel*0.35*clamp(bezelTok/12,0.2,2.5),
+          band:rec.corner===null?undefined:bevel*0.35*clamp(bezelTok/12,0.2,2.5)*1.55,
           shadow:0.12*lerp(0.55,1,pc),
           shadowSoftness:34*lerp(0.6,1,pc),
           shadowOffset:22*lerp(0.5,1,pc),
           strength:1,
+          /* Adapter optics only (engine/shader untouched): a wider,
+             deeper bend zone and a thicker, brighter rim than the
+             token defaults alone gave, so edges visibly displace at
+             the lens edge instead of merely blurring. */
           tune:{
-            rim:clamp(specular/88,0,1.6),
-            saturation:clamp(saturate/100,0.4,2.2),
-            bendDepth:clamp(bezelTok/12,0.2,2.5),
+            rim:clamp(specular/88,0,1.6)*1.45,
+            rimWidth:1.7,
+            inner:1.35,
+            reflection:1.25,
+            caustic:1.4,
+            saturation:clamp(saturate/100*1.12,0.4,2.4),
+            bendDepth:clamp(bezelTok/12,0.2,2.5)*1.55,
+            bendCurve:1.25,
+            frostEdge:0.55,
           },
           color:rec.color,surface:rec.surface,edgeClear:0.2,
           cursorLight:true,pointerLight:true,
@@ -13259,18 +13334,29 @@ const LiquidGlassStudio=(()=>{
           };
           lens.refraction={
             paint:back=>paintBackdrop(rec,back,padX,padTop),
-            refract:lerp(44,37,pc)*clamp(refraction/14,0,2.2),
-            magnify:0,dispersion:0.12,
-            blurCenter:0.35,blurEdge:2.2,
-            frost:clamp(rule.frost??0.35),
-            blur:Math.min(blurTok*(rule.blur??0.3),24),
+            refract:lerp(58,48,pc)*clamp(refraction/14,0,2.2),
+            magnify:0.05,dispersion:0.22,
+            blurCenter:0.12,blurEdge:1.5,
+            /* rule.frost/blur are the defaults; the user's liquid
+               opacity/blur tokens scale them around those defaults */
+            frost:clamp((rule.frost??0.2)*clamp(liquidOpacity/58,0.35,1.8),0,0.85),
+            blur:Math.min((rule.blur??0.9)*clamp(blurTok/18,0,2.5),16),
           };
         }
         return lens;
       },
-      drawn:()=>{host.setAttribute("data-glass-ready","")},
+      drawn:()=>{
+        if(!host.hasAttribute("data-glass-ready")){
+          host.setAttribute("data-glass-ready","");
+          probe.ready=document.querySelectorAll("[data-glass-ready]").length;
+          document.documentElement.dataset.lgReady=String(probe.ready);
+        }
+        if(!rec.probed){rec.probed=true;
+          const s=samplePixels(canvas);if(s)probe.canvas[hostKey(host)]=s;}
+      },
       lost:()=>{host.removeAttribute("data-glass-ready");view.grow=1;
-        document.documentElement.classList.remove("lg-webgl");api.active=false},
+        document.documentElement.classList.remove("lg-webgl");api.active=false;
+        probe.active=false;document.documentElement.dataset.lgActive="0"},
     };
     rec.view=view;
     function measure(r){
@@ -13373,6 +13459,8 @@ const LiquidGlassStudio=(()=>{
     }
     pic.key=key;pic.at=now;pic.ox=ox;pic.oy=oy;
     pic.w=back.canvas.width;pic.h=back.canvas.height;
+    if(!rec.picProbed){rec.picProbed=true;
+      const s=samplePixels(pic.canvas);if(s)probe.snapshot[hostKey(host)]=s;}
     back.save();back.setTransform(1,0,0,1,0,0);
     back.drawImage(pic.canvas,0,0);back.restore();
     return true;
@@ -13418,6 +13506,8 @@ const LiquidGlassStudio=(()=>{
       }
       if(attached.size>=MAX_VIEWS)break;
     }
+    probe.views=attached.size;api.views=attached.size;
+    document.documentElement.dataset.lgViews=String(attached.size);
     engine.wake();
   }
   function scheduleScan(){
