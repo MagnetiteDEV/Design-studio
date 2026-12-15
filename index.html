@@ -2073,6 +2073,118 @@ textarea.sh-input{min-height:64px;padding:8px 10px}
 .epr-preview .big{font-size:45px}
 .epr-preview .nm{font-size:14px;font-weight:500}
 
+/* ---------- Keyline Icons browser (MIT; art fetched lazily) ---------- */
+.src-badge.f{background:color-mix(in oklab,#0f766e 18%,transparent);
+  color:color-mix(in oklab,#0f766e 74%,var(--glass-label))}
+.kl-browser{margin-top:22px;border:1px solid var(--chrome-line);border-radius:24px;
+  background:var(--chrome-panel2);padding:20px;box-shadow:0 10px 30px rgba(25,30,70,.07)}
+.kl-browser[hidden]{display:none!important}
+.kl-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.kl-head h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.kl-head p{margin:5px 0 0;color:var(--chrome-muted);font-size:13.5px;line-height:1.75;max-width:680px}
+.kl-head .spacer{flex:1}
+.kl-links{display:flex;gap:6px;flex-wrap:wrap}
+.kl-links a,.kl-install{display:inline-flex;align-items:center;justify-content:center;min-height:40px;
+  padding:6px 13px;border-radius:999px;border:1px solid var(--chrome-line);
+  background:var(--chrome-panel);color:var(--chrome-text);font-size:12.5px;font-weight:800;
+  text-decoration:none;text-align:center}
+.kl-install{font-family:"JetBrains Mono",monospace;direction:ltr}
+.kl-tools{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(150px,1fr));
+  gap:14px;align-items:end;margin-top:18px}
+.kl-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.kl-label{font-size:12.5px;font-weight:900;color:var(--chrome-muted)}
+.kl-search{margin-top:0;max-width:none;min-height:48px;box-shadow:none}
+.kl-seg{display:flex;gap:3px;padding:3px;border-radius:999px;flex-wrap:wrap;
+  background:color-mix(in oklab,var(--chrome-text) 7%,transparent)}
+.kl-seg button{flex:1 1 auto;min-height:40px;padding:6px 11px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  font-size:12.5px;font-weight:700;color:var(--chrome-muted);white-space:nowrap}
+.kl-seg button[aria-pressed="true"]{background:var(--chrome-text);color:var(--chrome-bg);font-weight:900}
+.kl-gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.kl-gauge{display:grid;grid-template-columns:auto minmax(0,1fr) 58px;gap:10px;align-items:center;
+  border:1px solid var(--chrome-line);border-radius:16px;padding:10px 12px;background:var(--chrome-panel)}
+.kl-gauge output{font-family:"JetBrains Mono",monospace;font-size:12px;direction:ltr;text-align:end;
+  color:var(--chrome-muted);white-space:nowrap}
+.kl-gauge input[type=range]{width:100%;min-width:0;accent-color:var(--primary);height:40px;cursor:pointer}
+.kl-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 0;
+  color:var(--chrome-muted);font-size:12.5px;line-height:1.7}
+.kl-status .kl-count{font-weight:900;color:var(--chrome-text)}
+.kl-status .kl-source{font-family:"JetBrains Mono",monospace;direction:ltr;font-size:11px}
+.kl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.kl-tile{min-height:104px;border:1px solid var(--chrome-line);border-radius:18px;
+  background:var(--chrome-panel);color:var(--chrome-text);padding:14px 8px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  text-align:center;min-width:0;transition:border-color .18s,transform .18s}
+.kl-tile:hover{border-color:color-mix(in oklab,var(--primary) 55%,var(--chrome-line));transform:translateY(-2px)}
+.kl-tile:active{transform:scale(.98)}
+.kl-glyph{width:var(--kl-size,28px);height:var(--kl-size,28px);display:flex;align-items:center;justify-content:center;
+  color:var(--chrome-text);flex:none}
+.kl-glyph svg{width:100%;height:100%;display:block}
+.kl-placeholder{width:72%;height:72%;border-radius:8px;border:1.5px dashed color-mix(in oklab,var(--chrome-text) 24%,transparent);
+  opacity:.55}
+.kl-tile .kl-name{font-family:"JetBrains Mono",monospace;font-size:10.5px;line-height:1.35;direction:ltr;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--chrome-muted)}
+.kl-empty,.kl-error{margin-top:14px;border:1px dashed color-mix(in oklab,var(--chrome-text) 24%,transparent);
+  border-radius:18px;padding:20px;color:var(--chrome-muted);line-height:1.8;text-align:center}
+.kl-error{border-color:color-mix(in oklab,var(--destructive,#dc2626) 45%,transparent)}
+.kl-more{display:flex;justify-content:center;margin-top:16px}
+.kl-more button{min-height:44px;padding:8px 20px;border-radius:999px;background:var(--chrome-text);
+  color:var(--chrome-bg);font-weight:900}
+.kl-sheet{display:flex;flex-direction:column;gap:16px}
+.kl-sheet .kl-browser{margin-top:0;padding:16px;box-shadow:none}
+.kl-detail-preview{min-height:190px;border-radius:24px;border:1px solid var(--chrome-line);
+  background:radial-gradient(70% 90% at 18% 8%,color-mix(in oklab,var(--aurora-1) 42%,transparent),transparent 70%),
+    radial-gradient(70% 90% at 88% 24%,color-mix(in oklab,var(--aurora-2) 36%,transparent),transparent 70%),var(--aurora-base);
+  display:flex;align-items:center;justify-content:center;color:var(--glass-label)}
+.kl-detail-preview .kl-glyph{width:112px;height:112px}
+.kl-detail-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kl-detail-title h3{margin:0;font-family:"JetBrains Mono",monospace;font-size:21px;direction:ltr;overflow-wrap:anywhere}
+.kl-meta{margin:0;color:var(--chrome-muted);font-size:12.5px;line-height:1.75}
+.kl-meta code{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:embed}
+.kl-copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kl-copy{min-height:52px;border-radius:16px;border:1px solid var(--chrome-line);background:var(--chrome-panel);
+  color:var(--chrome-text);font-weight:900;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:8px 12px}
+.kl-copy.primary{background:var(--primary);color:var(--primary-foreground,#fff);border-color:transparent}
+.kl-code{margin:0;direction:ltr;text-align:left;overflow:auto;max-height:240px;padding:14px;border-radius:16px;
+  background:#111318;color:#e8ecf4;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.65;white-space:pre}
+.kl-picker-note{margin:0;color:var(--chrome-muted);font-size:13px;line-height:1.75}
+#view-builder .scr .kl-node{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--glass-label)}
+#view-builder .scr .kl-node svg{display:block;flex:none}
+#view-builder .scr button.kl-node{border:0;background:transparent;font:inherit;cursor:pointer;padding:6px}
+#view-builder .scr .kl-node-missing{border:1.5px dashed color-mix(in oklab,var(--glass-label) 35%,transparent);
+  border-radius:10px;opacity:.65;font-family:"JetBrains Mono",monospace;font-size:10px;direction:ltr;text-align:center;
+  overflow:hidden;overflow-wrap:anywhere;padding:2px;box-sizing:border-box}
+#view-builder .inspect .kl-range{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:8px;align-items:center}
+#view-builder .inspect .kl-range input[type=range]{width:100%;min-width:0;height:40px;accent-color:var(--primary);cursor:pointer}
+#view-builder .inspect .kl-range output{font-family:"JetBrains Mono",monospace;font-size:12px;direction:ltr;text-align:end;color:var(--chrome-muted)}
+#view-builder .inspect .kl-inspector-preview{display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:72px;border:1px solid var(--chrome-line);border-radius:16px;background:var(--chrome-panel2);
+  color:var(--chrome-text);font-family:"JetBrains Mono",monospace;font-size:12px;direction:ltr;text-align:center;padding:10px}
+#view-builder .inspect .kl-inspector-preview svg{width:36px;height:36px;flex:none}
+body[data-lang="fa"] .kl-browser .kl-label,
+body[data-lang="fa"] .kl-browser .kl-status,
+body[data-lang="fa"] .kl-sheet .kl-label,
+body[data-lang="fa"] .kl-sheet .kl-meta,
+body[data-lang="fa"] .kl-picker-note{text-align:center}
+body[data-lang="fa"] .kl-status{justify-content:center}
+body[data-lang="fa"] .kl-head p{text-align:center}
+body[data-lang="fa"] .kl-gauge .kl-label{min-width:64px;text-align:center}
+@media(max-width:820px){
+  .kl-tools{grid-template-columns:1fr 1fr}
+  .kl-tools .kl-field:first-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .kl-browser{padding:16px 12px;border-radius:20px}
+  .kl-tools,.kl-gauges,.kl-copy-grid{grid-template-columns:1fr}
+  .kl-tools .kl-field:first-child{grid-column:auto}
+  .kl-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+  .kl-tile{min-height:96px;border-radius:16px}
+  .kl-head h3{font-size:21px}
+  .kl-links{width:100%}
+  .kl-links a,.kl-install{flex:1 1 auto}
+}
+
 </style>
 
 </head>
@@ -2107,6 +2219,14 @@ if(PERF_LITE)document.documentElement.dataset.perf="lite";
      Copyright (c) ealush; demo https://ealush.com/emoji-picker-react/
      One component (not a system), registered in glasscn + shadcn/ui;
      native unicode subset here, full picker via npm / shadcn registry.
+   Keyline Icons — keyline-icons/keyline-icons (MIT)
+     https://keylineicons.com/ · 2,609 icons on a 24x24 grid in
+     stroke / two-tone / duotone / fill, rounded or sharp. Not a
+     design system: an icon browser in Library plus a Builder node.
+     Names/keywords and the real SVG files load lazily from the
+     upstream repo (registry + icons/<style>/<name>.svg, sharp under
+     icons/sharp/<style>/<name>.svg) and are cached in memory; the
+     React/CLI/Iconify snippets follow lib/icon-code.ts upstream.
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -2114,6 +2234,8 @@ if(PERF_LITE)document.documentElement.dataset.perf="lite";
    3) Tokens    — اسکیمای توکن، اعمال CSS variable و پریست‌ها
    4) Systems   — رجیستری سیستم طراحی؛ glasscn اولین سیستم ثبت‌شده
    5) Components— رجیستری کامپوننت؛ کاتالوگ/جستجو/شیت از ثبت‌ها ساخته می‌شود
+   5B) Keyline  — مرورگر آیکون‌های Keyline (MIT)؛ جدا از سیستم‌های طراحی،
+                  با بارگذاری تنبل از ریپوی بالادست و نود آیکون در صفحه‌ساز
    6) Preview   — بوم مرکب + صحنه‌ی کامپوننت + پس‌زمینه‌ها
    7) Exporters — رجیستری خروجی؛ نمای کد از ثبت‌ها ساخته می‌شود
    8) Shell     — چیدمان سه‌تبی ساده و رویدادها
@@ -2373,6 +2495,12 @@ Object.assign(EN_DICT,{
 "▶ امتحان کن":"▶ Try it","امتحان کن":"Try it","+ صفحه":"+ Screen","صفحه‌ها":"Screens",
 "افزودن":"Add","قالب آماده":"Ready templates","تیتر":"Heading","متن":"Text","دکمه":"Button",
 "ورودی":"Input","سوییچ":"Switch","کارت":"Card","جداکننده":"Divider","ایموجی":"Emoji",
+"آیکون":"Icon","آیکون Keyline":"Keyline icon","تغییر آیکون":"Change icon",
+"سبک آیکون":"Icon style","گوشه‌ی آیکون":"Icon corners","اندازه‌ی آیکون":"Icon size",
+"ضخامت خط":"Stroke width","برچسب دسترس‌پذیری":"Accessibility label",
+"گرد":"Rounded","تیز":"Sharp","خطی":"Stroke","دوتن":"Two-tone","دوتون":"Duotone","پر":"Fill",
+"آیکون به صفحه اضافه شد":"Icon added to the page","آیکون عوض شد":"Icon changed",
+"آیکون بارگذاری نشد؛ اتصال را بررسی کن و دوباره بزن":"The icon did not load; check the connection and try again",
 "ورود":"Login","پروفایل":"Profile","تنظیمات":"Settings","اندروید":"Android","وب":"Web",
 "یک جزء یا قالب آماده اضافه کن.":"Add a component or a ready template.",
 "+ افزودن جزء":"+ Add component","بستن":"Close","گرفتن کد":"Get the code",
@@ -2521,6 +2649,16 @@ Object.assign(EN_DICT,{
 "Code view, copy and download are built from exporter registrations.",
 "کامپوننت تازه:":"New component:","سیستم طراحی تازه:":"New design system:",
 "گیج تازه:":"New gauge:","خروجی تازه:":"New exporter:","ریپو":"Repo",
+"مرورگر 2,609 آیکون MIT با بارگذاری تنبل؛ جدا از سیستم‌های طراحی و وصل به صفحه‌ساز.":
+"Browser for 2,609 MIT icons, loaded lazily; separate from the design systems and wired into the page builder.",
+"ثبت شده‌اند. Keyline Icons هم جدا از این شمارش، مرورگر خودش را در کتابخانه دارد.":
+"are registered. Keyline Icons sits outside that count, with its own browser in the library.",
+"آیکون Keyline:":"Keyline icon:",
+"همان مرورگر کتابخانه را باز می‌کند؛":"opens the same library browser;",
+"انتخاب را به صفحه‌ی جاری اضافه می‌کند.":"adds the selection to the current screen.",
+"از":"from",
+"(MIT) می‌آید: نام‌ها، کلیدواژه‌ها و SVGهای واقعی فقط هنگام بازکردن مرورگر از ریپوی بالادست بارگذاری و در نشست کش می‌شوند؛ آفلاینِ بدون کش فهرست تازه نمی‌آید، ولی آیکونی که به صفحه اضافه شده هنر پاک‌سازی‌شده‌اش را در پروژه نگه می‌دارد و خروجی‌اش آفلاین هم ساخته می‌شود.":
+"(MIT): names, keywords and the real SVGs load from the upstream repo only when the browser opens and are cached for the session; offline without that cache no fresh list arrives, but an icon already added to a screen keeps its sanitised art in the project, so its output still builds offline.",
 "مثال کامل و آماده‌ی کپی:":"A complete, copy-ready example:",
 "کپی مثال ثبت کامپوننت":"Copy the component registration example",
 "مثال ثبت کامپوننت کپی شد":"Component registration example copied",
@@ -2697,6 +2835,12 @@ Object.assign(EN_DICT,{
 "است (مجوز MIT، © ealush؛ دمو:":"(MIT, © ealush; demo:",
 "): سیستم تازه نیست، یک کامپوننت است و در کتابخانه‌ی glasscn و shadcn/ui هر دو هست. اینجا زیرمجموعه‌ی 396 ایموجی بومی یونیکد در 9 دسته با جستجوی فارسی/انگلیسی، رنگ پوست، اخیرها و حالت ری‌اکشن به وانيلا ترجمه شده؛ نسخه‌ی کامل با":"): it is not a new system, it is one component present in both the glasscn and shadcn/ui libraries. Here a 396 native-unicode emoji subset in 9 categories, with Persian/English search, skin tones, recents and reactions mode, is translated to vanilla; the full version installs with",
 "یا رجیستری shadcn خودش نصب می‌شود و دستورش در خروجی نصب می‌آید.":"or its own shadcn registry, and its command appears in the install export.",
+"آیکون‌ها از":"The icons are from","و ریپوی":"and the",
+"با مجوز MIT آمده‌اند: 2,609 آیکون روی شبکه‌ی 24×24، در چهار سبک stroke و two-tone و duotone و fill، با گوشه‌ی گرد یا تیز. سیستم طراحی تازه نیست؛ در کتابخانه مرورگر خودش را دارد و در صفحه‌ساز هم می‌توانی هر آیکون را به صفحه اضافه کنی. نام‌ها و فایل‌های SVG واقعی فقط وقتی بخش آیکون‌ها را باز می‌کنی از ریپوی بالادست بارگذاری و در همان نشست کش می‌شوند؛ آفلاینِ بدون کش، فهرست تازه نمی‌آید. نصب مجموعه در React با":
+"repo under MIT: 2,609 icons on a 24×24 grid in stroke, two-tone, duotone and fill, rounded or sharp. It is not a new design system; it has its own browser in the library, and in the page builder you can add any icon to a screen. Names and the real SVG files load from the upstream repo only when you open the icons section and are cached for the session; offline without that cache, no fresh list arrives. Install the set in React with",
+"و گرفتن یک آیکون با":"and take one icon with",
+"است؛ روی Iconify هم با پیشوند":"; on Iconify it is under the",
+"هست.":"prefix.",
 "بخش «منابع بیشتر» در کتابخانه گزیده‌ای از فهرست":"The “More sources” section in the library is curated from the",
 "است (مجوز Unlicense): حدود 200 سیستم طراحی با برچسب کامپوننت / لحن و متن / کیت طراح / سورس باز. آن فهرست فقط دایرکتوری لینک است، نه کامپوننت؛ برای همین همه‌اش وارد استودیو نشد و فقط 24 سیستم معروف و قابل‌استفاده که هنوز اینجا نیستند، با لینک سایت رسمی و همان برچسب‌ها آمده‌اند. shadcn/ui و Radix هم در آن فهرست هستند و در استودیو داریمشان.":"list (Unlicense): about 200 design systems tagged component / voice & tone / designer kit / open source. That list is a link directory, not components, so not all of it entered the studio — only 24 well-known, reusable systems that are not here yet, with official links and the same tags. shadcn/ui and Radix are in that list and already in the studio.",
 "ادامه بده":"Continue","کشویی":"Dropdown","بنویس…":"Write…",
@@ -3406,7 +3550,7 @@ function translateDOM(root){
 /* Persian mode: component/gauge layout never flips to RTL — it keeps
    the original LTR layout and only the Persian text inside a component
    or gauge is centre-aligned (tagged here, styled in CSS). */
-const FA_CENTER_SCOPE=".tile .demo,.stage-demo,.gauge-grid,.easy-ctl,#preview .canvas,.sheet .stage-demo";
+const FA_CENTER_SCOPE=".tile .demo,.stage-demo,.gauge-grid,.easy-ctl,#preview .canvas,.sheet .stage-demo,.kl-browser,.kl-sheet";
 function tagFaCenter(root){
   if(isEn()||!root||root.nodeType!==1)return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -3480,6 +3624,7 @@ function applyLanguage(lang,opts={}){
     if(currentView==="code"){ensureCode();flushCode()}
     if($("#sheet-wrap")&&$("#sheet-wrap").classList.contains("open"))renderSheet();
     if(typeof Builder!=="undefined")Builder.draw();
+    if(typeof KeylineIcons!=="undefined")KeylineIcons.onLanguageChange();
     const pvDir=$("#pv-dir");
     if(pvDir){pvDir.textContent=S.canvasDir==="rtl"?"LTR":"RTL";
       pvDir.setAttribute("aria-pressed",String(S.canvasDir==="ltr"))}
@@ -4267,7 +4412,14 @@ function activeDesignSystem(){
 function activateDesignSystem(id){
   const sys=Registry.get("designSystems",id);
   if(!sys)throw new Error("design-system: «"+id+"» ثبت نشده است");
-  if(S.designSystem===id)return sys;
+  if(S.designSystem===id){
+    if(typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive()){
+      KeylineIcons.setActive(false);
+      if(currentView==="components")ensureCatalog();
+    }
+    return sys;
+  }
+  if(typeof KeylineIcons!=="undefined")KeylineIcons.setActive(false);
   S.designSystem=id;
   catFilter="all";
   const selComp=Registry.get("components",S.selected);
@@ -4546,14 +4698,28 @@ function showView(name){
   scrollTo({top:0});
   requestAnimationFrame(()=>{positionNavPucks();positionPucks($("#view-"+name))});
 }
+let sheetMode="component";
 function renderSheet(){
   const el=$("#comp-detail");if(!el)return;
+  const title=$(".sheet-head .t");
+  if(sheetMode!=="component"&&typeof KeylineIcons!=="undefined"){
+    if(title)title.textContent=sheetMode==="keyline-picker"
+      ?(isEn()?"Choose a Keyline icon":"انتخاب آیکون Keyline"):"Keyline Icons";
+    el.innerHTML=KeylineIcons.sheetHtml(sheetMode);
+    KeylineIcons.afterSheetRender();
+    return;
+  }
+  if(title)title.textContent=isEn()?"Component":"کامپوننت";
   el.innerHTML=renderStage();
   requestAnimationFrame(()=>positionPucks(el));
 }
-function openSheet(){renderSheet();$("#sheet-wrap").classList.add("open");
+function openSheet(){sheetMode="component";renderSheet();$("#sheet-wrap").classList.add("open");
   const c=$("#sheet-close");if(c)c.focus()}
-function closeSheet(){$("#sheet-wrap").classList.remove("open")}
+function closeSheet(){
+  $("#sheet-wrap").classList.remove("open");
+  if(sheetMode!=="component"&&typeof KeylineIcons!=="undefined")KeylineIcons.onSheetClose();
+  sheetMode="component";
+}
 
 
 /* ---------- palette generation (hue + harmony, OKLCH) ---------- */
@@ -6931,7 +7097,9 @@ document.addEventListener("keydown",e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){
     e.preventDefault();
     if(typeof showView==="function")showView("components");
-    const s=$("#cat-search");if(s)setTimeout(()=>s.focus(),60)}
+    const s=(typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive())
+      ?$("[data-kl-search]"):$("#cat-search");
+    if(s)setTimeout(()=>s.focus(),60)}
 });
 document.addEventListener("pointerdown",e=>{
   const handle=e.target.closest&&e.target.closest("[data-sh-handle]");
@@ -8911,6 +9079,15 @@ tool.innerHTML=`
           اینجا زیرمجموعه‌ی ۳۹۶ ایموجی بومی یونیکد در ۹ دسته با جستجوی فارسی/انگلیسی، رنگ پوست، اخیرها و حالت ری‌اکشن به وانيلا ترجمه شده؛
           نسخه‌ی کامل با <span dir="ltr" style="font-family:'JetBrains Mono',monospace">pnpm add emoji-picker-react</span>
           یا رجیستری shadcn خودش نصب می‌شود و دستورش در خروجی نصب می‌آید.</p>
+          <p class="note">آیکون‌ها از <a href="https://keylineicons.com/" target="_blank" rel="noopener">Keyline Icons</a>
+          و ریپوی <a href="https://github.com/keyline-icons/keyline-icons" target="_blank" rel="noopener">keyline-icons/keyline-icons</a>
+          با مجوز MIT آمده‌اند: ۲٬۶۰۹ آیکون روی شبکه‌ی ۲۴×۲۴، در چهار سبک stroke و two-tone و duotone و fill،
+          با گوشه‌ی گرد یا تیز. سیستم طراحی تازه نیست؛ در کتابخانه مرورگر خودش را دارد و در صفحه‌ساز هم می‌توانی
+          هر آیکون را به صفحه اضافه کنی. نام‌ها و فایل‌های SVG واقعی فقط وقتی بخش آیکون‌ها را باز می‌کنی از ریپوی
+          بالادست بارگذاری و در همان نشست کش می‌شوند؛ آفلاینِ بدون کش، فهرست تازه نمی‌آید.
+          نصب مجموعه در React با <span dir="ltr" style="font-family:'JetBrains Mono',monospace">npm i @keyline-icons/react</span>
+          و گرفتن یک آیکون با <span dir="ltr" style="font-family:'JetBrains Mono',monospace">npx @keyline-icons/cli add bell</span>
+          است؛ روی Iconify هم با پیشوند <span dir="ltr" style="font-family:'JetBrains Mono',monospace">keyline-icons</span> هست.</p>
           <p class="note">بخش «منابع بیشتر» در کتابخانه گزیده‌ای از فهرست
           <a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">alexpate/awesome-design-systems</a>
           است (مجوز Unlicense): حدود ۲۰۰ سیستم طراحی با برچسب کامپوننت / لحن و متن / کیت طراح / سورس باز.
@@ -8930,15 +9107,16 @@ tool.innerHTML=`
   </div>
 </section>
 <section class="view" id="view-components" aria-label="کامپوننت‌ها">
-  <div class="cat-head"><h2>کامپوننت‌ها</h2>
-    <p><span id="cat-count">۸۸ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
+  <div class="cat-head"><h2 id="cat-title">کامپوننت‌ها</h2>
+    <p id="cat-desc"><span id="cat-count">۸۸ کامپوننت و ۷ بلاک</span> آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.</p>
     <div class="ds-seg" id="ds-seg" role="group" aria-label="سیستم طراحی"></div>
     <div id="arch-panel"></div>
-    <div class="searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو در همه‌ی دسته‌ها: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت">
+    <section class="kl-browser" id="keyline-browser" aria-label="Keyline Icons" hidden></section>
+    <div class="searchbox" id="cat-searchbox">${icon("search",19)}<input id="cat-search" type="search" placeholder="جستجو در همه‌ی دسته‌ها: دکمه، نمودار، dock…" aria-label="جستجوی کامپوننت">
       <span class="kbd-hint" aria-hidden="true"><span class="c-kbd">⌘</span><span class="c-kbd">K</span></span></div>
     <div class="groupchips" id="group-chips" role="group" aria-label="دسته‌ها"></div>
   </div>
-  <div class="cat-layout">
+  <div class="cat-layout" id="cat-layout">
     <nav class="cat-side" id="cat-side" aria-label="منوی دسته‌های کامپوننت"></nav>
     <div id="cat-list"></div>
   </div>
@@ -9020,6 +9198,7 @@ function renderCatSidebar(){
    preselected, shown only while the shadcn system is active. */
 function renderArchPanel(){
   const el=$("#arch-panel");if(!el)return;
+  if(typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive()){el.innerHTML="";return}
   if(S.designSystem==="radix"){
     el.innerHTML=`<section class="arch-panel" aria-label="درباره‌ی Radix Primitives">
     <h3>بدون ظاهر؛ رفتار و دسترس‌پذیری</h3>
@@ -9058,19 +9237,35 @@ function renderArchPanel(){
 }
 function renderDsSeg(){
   const el=$("#ds-seg");if(!el)return;
+  const keyline=typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive();
   el.innerHTML=Registry.list("designSystems").map(sys=>
-    `<button type="button" data-ds="${escHtml(sys.id)}" aria-pressed="${sys.id===S.designSystem}">${escHtml(sys.nameEn||sys.nameFa)}</button>`).join("");
+    `<button type="button" data-ds="${escHtml(sys.id)}" aria-pressed="${!keyline&&sys.id===S.designSystem}">${escHtml(sys.nameEn||sys.nameFa)}</button>`).join("")+
+    `<button type="button" data-keyline-chip aria-pressed="${keyline}">Keyline Icons</button>`;
 }
 document.addEventListener("click",e=>{
+  const kb=e.target.closest&&e.target.closest("[data-keyline-chip]");
+  if(kb&&typeof KeylineIcons!=="undefined"){KeylineIcons.setActive(true);return}
   const b=e.target.closest&&e.target.closest("[data-ds]");
-  if(b&&b.dataset.ds!==S.designSystem)activateDesignSystem(b.dataset.ds);
+  if(b)activateDesignSystem(b.dataset.ds);
 });
 function updateCatalogCount(){
   renderDsSeg();renderArchPanel();
-  const el=$("#cat-count");if(!el)return;
+  const el=$("#cat-count");
+  if(typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive()){
+    KeylineIcons.syncCatalogHead();
+    return;
+  }
+  const title=$("#cat-title"),desc=$("#cat-desc");
+  if(title)title.textContent=isEn()?"Components":"کامپوننت‌ها";
+  if(desc&&!desc.contains(el)){
+    desc.innerHTML=`<span id="cat-count"></span> `+(isEn()
+      ?"ready, all in the look you built. Tap one to see it large, tune its gauges and add it to your code."
+      :"آماده، همه با همان ظاهری که ساختی. روی هرکدام بزن تا بزرگ ببینیش، با گیج‌هاش تنظیمش کنی و به کدت اضافه‌اش کنی.");
+  }
+  const count=$("#cat-count")||el;
   const all=componentsOfSystem(),blocks=all.filter(c=>c.group==="blocks").length;
   const sys=activeDesignSystem();
-  el.textContent=isEn()
+  count.textContent=isEn()
     ?(blocks?faNum(all.length-blocks)+" components and "+faNum(blocks)+" blocks"
       :faNum(all.length)+" components from "+(sys?sys.nameEn||sys.nameFa:""))
     :(blocks?faNum(all.length-blocks)+" کامپوننت و "+faNum(blocks)+" بلاک"
@@ -9109,6 +9304,10 @@ function observeDemo(el){
    and scroll position survives filtering. A component registered at
    runtime is appended as one tile — nothing else rebuilds. */
 function ensureCatalog(){
+  if(typeof KeylineIcons!=="undefined"&&KeylineIcons.isActive()){
+    KeylineIcons.renderBrowser();
+    return;
+  }
   if(catalogBuilt)return;catalogBuilt=true;
   renderGroupChips();updateCatalogCount();renderCatSidebar();
   const comps=componentsOfSystem();
@@ -9226,6 +9425,770 @@ function positionPucks(root=document){
     puck.style.transform=`translateX(${rtl?-x:x}px)`;
   }
 }
+
+/* ================================================================
+   Module 5B — Keyline Icons (keyline-icons/keyline-icons, MIT).
+   Not a design system and not registered as one: Library gains an
+   icon browser beside the five systems, and Builder gains an icon
+   node picked from the same browser. Names come from the upstream
+   registry/stroke/registry.json, search keywords from
+   lib/icon-keywords.json, and each drawing is the real upstream
+   file icons/<style>/<name>.svg (sharp: icons/sharp/<style>/…)
+   fetched lazily as tiles approach the viewport and cached in
+   memory for the session. Snippet shapes follow upstream
+   lib/icon-code.ts: SVG/JSX carry the file's own root attributes,
+   React imports from @keyline-icons/react[/sharp][/style], CLI is
+   @keyline-icons/cli add with --style/--corners, Iconify names are
+   keyline-icons:<name>[-sharp][-style].
+   ================================================================ */
+const KeylineIcons=(()=>{
+  const STYLES=[["stroke","خطی","Stroke"],["two-tone","دوتن","Two-tone"],
+    ["duotone","دوتون","Duotone"],["fill","پر","Fill"]];
+  const CORNERS=[["regular","گرد","Rounded"],["sharp","تیز","Sharp"]];
+  const NAME_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const RAW="https://raw.githubusercontent.com/keyline-icons/keyline-icons/main/";
+  const CDN="https://cdn.jsdelivr.net/gh/keyline-icons/keyline-icons@main/";
+  const state={active:false,style:"stroke",corners:"regular",size:28,stroke:2,
+    query:"",limit:120,names:[],titles:{},namesState:"idle",namesError:"",
+    partial:false,keywords:null,selected:null,picker:null,sheetArt:null,
+    sheetError:"",copyKind:"svg"};
+  const artCache=new Map(),artPromises=new Map(),artQueue=[];
+  let namesPromise=null,keywordsPromise=null,observer=null,running=0,gridRaf=0;
+  const t=(fa,en)=>isEn()?en:fa;
+  const styleLabel=v=>{const s=STYLES.find(x=>x[0]===v);return s?t(s[1],s[2]):v};
+  const cornersLabel=v=>{const s=CORNERS.find(x=>x[0]===v);return s?t(s[1],s[2]):v};
+  const comboKey=(name,style,corners)=>corners+"/"+style+"/"+name;
+  const svgPath=(name,style,corners)=>
+    "icons/"+(corners==="sharp"?"sharp/":"")+style+"/"+name+".svg";
+  const componentName=name=>String(name||"").split("-").filter(Boolean)
+    .map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join("");
+  const humanName=name=>String(name||"").split("-").filter(Boolean)
+    .map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join(" ");
+  const importPath=(style,corners)=>{
+    const base=corners==="sharp"?"@keyline-icons/react/sharp":"@keyline-icons/react";
+    return style==="stroke"?base:base+"/"+style;
+  };
+  const iconifyName=(name,style,corners)=>"keyline-icons:"+name+
+    (corners==="sharp"?"-sharp":"")+(style==="stroke"?"":"-"+style);
+  const num=v=>{const n=Math.round(Number(v)*1000)/1000;return String(n)};
+  async function fetchWithTimeout(url,ms=18000){
+    const ctl=typeof AbortController!=="undefined"?new AbortController():null;
+    const timer=ctl?setTimeout(()=>ctl.abort(),ms):0;
+    try{
+      const res=await fetch(url,{signal:ctl?ctl.signal:undefined,cache:"default"});
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      return res;
+    }finally{if(timer)clearTimeout(timer)}
+  }
+  /* ---- art sanitising: upstream drawings are <path> only; anything
+     else (scripts, urls, event attrs) is dropped before it can
+     reach innerHTML, a saved project or generated code. ---- */
+  const ROOT_ATTRS=new Set(["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin"]);
+  const PATH_ATTRS=new Set(["d","fill","stroke","fill-opacity","stroke-opacity",
+    "fill-rule","clip-rule","stroke-width","stroke-linecap","stroke-linejoin"]);
+  const safeValue=v=>typeof v==="string"&&v.length<=8000&&
+    /^[a-zA-Z0-9\s.,#%()\/-]+$/.test(v)&&!/url\s*\(/i.test(v);
+  function sanitizeArt(raw){
+    if(!raw||typeof raw!=="object"||typeof raw.body!=="string"||raw.body.length>20000)
+      return null;
+    const root={};
+    if(raw.root&&typeof raw.root==="object")
+      for(const[k,v]of Object.entries(raw.root))
+        if(ROOT_ATTRS.has(k)&&safeValue(String(v)))root[k]=String(v);
+    let doc;
+    try{doc=new DOMParser().parseFromString(
+      `<svg xmlns="http://www.w3.org/2000/svg">${raw.body}</svg>`,"image/svg+xml")}
+    catch{return null}
+    const svg=doc&&doc.documentElement;
+    if(!svg||svg.tagName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))return null;
+    const paths=[];
+    for(const el of svg.children){
+      if(el.tagName.toLowerCase()!=="path")return null;
+      const attrs=[];
+      for(const attr of el.attributes){
+        if(!PATH_ATTRS.has(attr.name)||!safeValue(attr.value))return null;
+        attrs.push(`${attr.name}="${escHtml(attr.value)}"`);
+      }
+      if(!el.getAttribute("d"))return null;
+      paths.push(`<path ${attrs.join(" ")}/>`);
+    }
+    return paths.length?{root,body:paths.join("\n  ")}:null;
+  }
+  function parseSvg(text){
+    let doc;
+    try{doc=new DOMParser().parseFromString(text,"image/svg+xml")}catch{return null}
+    const svg=doc&&doc.documentElement;
+    if(!svg||svg.tagName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))return null;
+    const root={};
+    for(const attr of svg.attributes)
+      if(ROOT_ATTRS.has(attr.name))root[attr.name]=attr.value;
+    const body=[...svg.children].map(el=>new XMLSerializer().serializeToString(el)).join("\n  ");
+    return sanitizeArt({root,body});
+  }
+  /* upstream scaleStrokes: a path's own width keeps its proportion
+     to the root width when the stroke gauge moves. */
+  function scaleBody(art,stroke){
+    const root=parseFloat(art.root["stroke-width"]||"");
+    if(!root||stroke===root||!art.body.includes("stroke-width="))return art.body;
+    return art.body.replace(/stroke-width="([\d.]+)"/g,
+      (_,w)=>`stroke-width="${num(parseFloat(w)*stroke/root)}"`);
+  }
+  const camelizeAttrs=s=>s.replace(/\b([a-z]+(?:-[a-z]+)+)=/g,(_,attr)=>
+    (attr.startsWith("aria-")||attr.startsWith("data-")?attr
+      :attr.replace(/-([a-z])/g,(__,c)=>c.toUpperCase()))+"=");
+  function svgMarkup(art,opts={}){
+    if(!art)return"";
+    const size=opts.size||24,stroke=opts.stroke||2,jsx=!!opts.jsx;
+    const pairs=Object.entries(art.root).map(([k,v])=>
+      [k,k==="stroke-width"?num(stroke):v]);
+    let attrs=pairs.map(([k,v])=>` ${k}="${escHtml(v)}"`).join("");
+    if(opts.label)attrs+=` role="img" aria-label="${escHtml(opts.label)}"`;
+    else attrs+=` aria-hidden="true" focusable="false"`;
+    let out=`<svg xmlns="http://www.w3.org/2000/svg" width="${num(size)}" height="${num(size)}" viewBox="0 0 24 24"${attrs}>\n  ${scaleBody(art,stroke)}\n</svg>`;
+    if(jsx)out=camelizeAttrs(out);
+    return out;
+  }
+  function snippet(kind,name,style,corners,art,size,stroke){
+    const comp=componentName(name);
+    if(kind==="svg")return svgMarkup(art,{size,stroke});
+    if(kind==="jsx")return svgMarkup(art,{size,stroke,jsx:true});
+    if(kind==="iconify")return iconifyName(name,style,corners);
+    if(kind==="cli"){
+      const exec={npm:"npx",pnpm:"pnpm dlx",yarn:"yarn dlx",bun:"bunx"}[S.pm]||"npx";
+      return `${exec} @keyline-icons/cli add ${name}`+
+        (style==="stroke"?"":` --style ${style}`)+
+        (corners==="sharp"?" --corners sharp":"");
+    }
+    const add={npm:"npm i",pnpm:"pnpm add",yarn:"yarn add",bun:"bun add"}[S.pm]||"npm i";
+    const props=(size!==24?` size={${num(size)}}`:"")+
+      (art&&art.root["stroke-width"]&&stroke!==2?` strokeWidth={${num(stroke)}}`:"");
+    return `${add} @keyline-icons/react\n\nimport { ${comp} } from "${importPath(style,corners)}"\n\n<${comp}${props} />`;
+  }
+  /* ---- names + keywords (lazy, cached for the session) ---- */
+  function loadKeywords(){
+    if(state.keywords)return Promise.resolve(state.keywords);
+    if(keywordsPromise)return keywordsPromise;
+    keywordsPromise=fetchWithTimeout(RAW+"lib/icon-keywords.json")
+      .then(r=>r.json())
+      .then(data=>{
+        const kw=data&&data.keywords;
+        if(!kw||typeof kw!=="object")throw new Error("keywords");
+        state.keywords=kw;
+        if(state.query)updateGrids();
+        return kw;
+      })
+      .catch(()=>{keywordsPromise=null;return null});
+    return keywordsPromise;
+  }
+  function loadNames(){
+    if(state.namesState==="ready")return Promise.resolve(state.names);
+    if(namesPromise)return namesPromise;
+    state.namesState="loading";state.namesError="";
+    namesPromise=fetchWithTimeout(RAW+"registry/stroke/registry.json")
+      .then(r=>r.json())
+      .then(data=>{
+        const items=data&&Array.isArray(data.items)?data.items:[];
+        const names=[],titles={};
+        for(const item of items){
+          if(item&&NAME_RE.test(item.name||"")&&!titles[item.name]){
+            names.push(item.name);
+            titles[item.name]=typeof item.title==="string"&&/^[A-Za-z][A-Za-z0-9]*$/.test(item.title)
+              ?item.title:componentName(item.name);
+          }
+        }
+        if(names.length<1000)throw new Error("registry");
+        state.names=names;state.titles=titles;state.partial=false;
+        state.namesState="ready";
+        loadKeywords();
+        return names;
+      })
+      .catch(async()=>{
+        /* Fallback: the keywords file names every non-container
+           drawing (2,446 of 2,609); say so instead of pretending. */
+        const kw=await loadKeywords();
+        const names=kw?Object.keys(kw).filter(n=>NAME_RE.test(n)).sort():[];
+        if(names.length<1000){
+          state.namesState="error";
+          state.namesError=t("فهرست آیکون‌ها از ریپوی بالادست نیامد؛ اتصال را بررسی کن.",
+            "The icon list did not arrive from the upstream repo; check the connection.");
+          namesPromise=null;
+          throw new Error("names");
+        }
+        state.names=names;state.partial=true;state.namesState="ready";
+        state.titles=Object.fromEntries(names.map(n=>[n,componentName(n)]));
+        return names;
+      })
+      .then(names=>{
+        if(state.active){renderBrowser();updateCatalogCount()}
+        if(sheetMode==="keyline-picker")renderSheet();
+        return names;
+      })
+      .catch(err=>{
+        if(state.active){renderBrowser();updateCatalogCount()}
+        if(sheetMode==="keyline-picker")renderSheet();
+        throw err;
+      });
+    return namesPromise;
+  }
+  /* ---- one drawing, queued + cached ---- */
+  function pumpQueue(){
+    while(running<6&&artQueue.length){
+      const job=artQueue.shift();running++;
+      job.run().finally(()=>{running--;pumpQueue()});
+    }
+  }
+  function fetchArt(name,style=state.style,corners=state.corners,priority=false){
+    if(!NAME_RE.test(name||""))return Promise.reject(new Error("name"));
+    const key=comboKey(name,style,corners);
+    if(artCache.has(key))return Promise.resolve(artCache.get(key));
+    if(artPromises.has(key))return artPromises.get(key);
+    const path=svgPath(name,style,corners);
+    const promise=new Promise((resolve,reject)=>{
+      const job={run:async()=>{
+        let lastError=null;
+        for(const base of[CDN,RAW]){
+          try{
+            const res=await fetchWithTimeout(base+path);
+            const art=parseSvg(await res.text());
+            if(!art)throw new Error("svg");
+            artCache.set(key,art);
+            resolve(art);
+            return;
+          }catch(err){lastError=err}
+        }
+        artPromises.delete(key);
+        reject(lastError||new Error("fetch"));
+      }};
+      if(priority)artQueue.unshift(job);else artQueue.push(job);
+      pumpQueue();
+    });
+    artPromises.set(key,promise);
+    return promise;
+  }
+  function keywordsFor(name){
+    if(!state.keywords)return[];
+    if(state.keywords[name])return state.keywords[name];
+    const base=name.replace(/^(square|circle)-/,"");
+    return state.keywords[base]||[];
+  }
+  function filteredNames(){
+    const q=state.query.trim().toLowerCase().replace(/[_\s]+/g,"-");
+    if(!q)return state.names.map((name,i)=>({name,score:0,i}));
+    const tokens=q.split("-").filter(Boolean);
+    const out=[];
+    state.names.forEach((name,i)=>{
+      const words=name.split("-");
+      const kws=keywordsFor(name).map(k=>String(k).toLowerCase());
+      let score=0;
+      for(const token of tokens){
+        if(name===token)score+=0;
+        else if(name.startsWith(token))score+=1;
+        else if(words.some(w=>w.startsWith(token)))score+=2;
+        else if(name.includes(token))score+=3;
+        else if(kws.some(k=>k===token||k.split(/\s+/).includes(token)))score+=4;
+        else if(kws.some(k=>k.includes(token)))score+=5;
+        else return;
+      }
+      out.push({name,score,i});
+    });
+    return out.sort((a,b)=>a.score-b.score||a.i-b.i);
+  }
+  /* ---- rendering ---- */
+  function controlsHtml(context){
+    const seg=(kind,items,cur)=>`<div class="kl-seg" role="group" aria-label="${escHtml(kind==="style"?t("سبک آیکون","Icon style"):t("گوشه‌ی آیکون","Icon corners"))}">
+      ${items.map(([v,fa,en])=>`<button type="button" data-kl-${kind}="${v}" data-kl-context="${context}" aria-pressed="${cur===v}">${escHtml(t(fa,en))}</button>`).join("")}</div>`;
+    return `<div class="kl-tools">
+      <label class="kl-field"><span class="kl-label">${escHtml(t("جستجوی آیکون","Search icons"))}</span>
+        <span class="searchbox kl-search">${icon("search",18)}<input type="search" data-kl-search data-kl-context="${context}"
+          value="${escHtml(state.query)}" placeholder="${escHtml(t("bell، arrow، heart، chart…","bell, arrow, heart, chart…"))}"
+          aria-label="${escHtml(t("جستجوی آیکون","Search icons"))}"></span></label>
+      <div class="kl-field"><span class="kl-label">${escHtml(t("سبک","Style"))}</span>${seg("style",STYLES,state.style)}</div>
+      <div class="kl-field"><span class="kl-label">${escHtml(t("گوشه‌ها","Corners"))}</span>${seg("corners",CORNERS,state.corners)}</div>
+    </div>
+    <div class="kl-gauges">
+      <label class="kl-gauge"><span class="kl-label">${escHtml(t("اندازه","Size"))}</span>
+        <input type="range" min="16" max="64" step="1" value="${state.size}" data-kl-size data-kl-context="${context}"
+          aria-label="${escHtml(t("اندازه‌ی آیکون","Icon size"))}">
+        <output data-kl-size-out>${num(state.size)}px</output></label>
+      <label class="kl-gauge"><span class="kl-label">${escHtml(t("ضخامت خط","Stroke"))}</span>
+        <input type="range" min="0.5" max="3.5" step="0.25" value="${state.stroke}" data-kl-stroke data-kl-context="${context}"
+          aria-label="${escHtml(t("ضخامت خط","Stroke width"))}">
+        <output data-kl-stroke-out>${num(state.stroke)}</output></label>
+    </div>`;
+  }
+  function statusText(matches,shown){
+    if(state.namesState==="loading")
+      return t("در حال گرفتن فهرست آیکون‌ها از ریپوی بالادست…","Loading the icon list from the upstream repo…");
+    if(state.namesState==="error")
+      return t("فهرست آیکون‌ها از ریپوی بالادست نیامد؛ اتصال را بررسی کن.",
+        "The icon list did not arrive from the upstream repo; check the connection.");
+    if(state.namesState!=="ready")
+      return t("فهرست آیکون‌ها وقتی این بخش را باز کنی بارگذاری می‌شود.","The icon list loads when you open this section.");
+    const loaded=t(`${faNum(state.names.length)} آیکون بارگذاری شد`,`${faNum(state.names.length)} icons loaded`);
+    const found=state.query
+      ?t(`${faNum(matches)} نتیجه، ${faNum(shown)} تا دیده می‌شود`,`${faNum(matches)} matches, showing ${faNum(shown)}`)
+      :t(`${faNum(shown)} تا دیده می‌شود`,`showing ${faNum(shown)}`);
+    const partial=state.partial
+      ?t(" — فهرست جایگزین است و آیکون‌های قاب‌دار (square/circle) در آن نیستند"," — fallback list, without the square/circle container icons"):"";
+    return `${loaded} · ${found} · ${styleLabel(state.style)} · ${cornersLabel(state.corners)}${partial}`;
+  }
+  function tileHtml(name,context){
+    const art=artCache.get(comboKey(name,state.style,state.corners));
+    const glyph=art?svgMarkup(art,{size:state.size,stroke:state.stroke})
+      :`<span class="kl-placeholder" aria-hidden="true"></span>`;
+    const label=context==="picker"
+      ?t(`افزودن ${name} به صفحه`,`Add ${name} to the page`)
+      :t(`دیدن ${name}`,`View ${name}`);
+    return `<button type="button" class="kl-tile" data-kl-tile="${escHtml(name)}"
+      data-kl-context="${context}" data-kl-tile-style="${state.style}" data-kl-tile-corners="${state.corners}"
+      aria-label="${escHtml(label)}">
+      <span class="kl-glyph" data-kl-glyph>${glyph}</span>
+      <span class="kl-name">${escHtml(name)}</span></button>`;
+  }
+  function gridHtml(context){
+    if(state.namesState==="error")
+      return `<div class="kl-error"><p>${escHtml(statusText(0,0))}</p>
+        <button type="button" class="tbtn primary" data-kl-retry>${escHtml(t("دوباره تلاش کن","Try again"))}</button></div>`;
+    if(state.namesState!=="ready")
+      return `<div class="kl-empty">${escHtml(statusText(0,0))}</div>`;
+    const matches=filteredNames();
+    const shown=matches.slice(0,state.limit);
+    if(!shown.length)
+      return `<div class="kl-empty">${escHtml(t(`برای «${state.query}» آیکونی پیدا نشد؛ یک کلمه‌ی دیگر امتحان کن.`,`No icon matched “${state.query}”; try another word.`))}</div>`;
+    return `<div class="kl-grid" data-kl-grid="${context}" style="--kl-size:${num(state.size)}px">
+      ${shown.map(x=>tileHtml(x.name,context)).join("")}</div>`+
+      (matches.length>shown.length
+        ?`<div class="kl-more"><button type="button" data-kl-more data-kl-context="${context}">
+          ${escHtml(t(`دیدن ${faNum(Math.min(120,matches.length-shown.length))} آیکون دیگر`,`Show ${faNum(Math.min(120,matches.length-shown.length))} more icons`))}</button></div>`:"");
+  }
+  function browserHtml(context){
+    const matches=state.namesState==="ready"?filteredNames().length:0;
+    const shown=Math.min(matches,state.limit);
+    const head=context==="picker"
+      ?`<p class="kl-picker-note">${escHtml(t("یک آیکون بزن تا با همین سبک، گوشه، اندازه و ضخامت خط به صفحه اضافه شود.",
+          "Tap an icon to add it to the page with this style, corners, size and stroke."))}</p>`
+      :`<div class="kl-head"><div><h3>${escHtml(t("مرور آیکون‌ها","Browse icons"))}</h3>
+        <p>${escHtml(t("۲٬۶۰۹ آیکون روی شبکه‌ی ۲۴×۲۴، چهار سبک و دو گوشه، با مجوز MIT. روی هر آیکون بزن تا SVG، JSX، ایمپورت React یا دستور CLI آن را کپی کنی؛ در صفحه‌ساز هم همین مرورگر آیکون را به صفحه اضافه می‌کند.",
+          "2,609 icons on one 24×24 grid, four styles and two corner treatments, MIT licensed. Tap any icon to copy its SVG, JSX, React import or CLI command; the same browser adds icons to a page in the builder."))}</p></div>
+        <span class="spacer"></span><div class="kl-links">
+          <button type="button" class="kl-install" data-kl-install>npm i @keyline-icons/react</button>
+          <a href="https://keylineicons.com/" target="_blank" rel="noopener">keylineicons.com</a>
+          <a href="https://github.com/keyline-icons/keyline-icons" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://icon-sets.iconify.design/keyline-icons/" target="_blank" rel="noopener">Iconify</a>
+        </div></div>`;
+    return `${head}${controlsHtml(context)}
+      <p class="kl-status" data-kl-status="${context}" role="status">
+        <span class="kl-count">${escHtml(statusText(matches,shown))}</span>
+        <span class="kl-source">${escHtml(svgPath("<name>",state.style,state.corners))}</span></p>
+      <div data-kl-grid-wrap="${context}">${gridHtml(context)}</div>`;
+  }
+  function fillTile(tile){
+    const name=tile.dataset.klTile,style=tile.dataset.klTileStyle,corners=tile.dataset.klTileCorners;
+    const glyph=tile.querySelector("[data-kl-glyph]");
+    if(!glyph)return;
+    const cached=artCache.get(comboKey(name,style,corners));
+    if(cached){glyph.innerHTML=svgMarkup(cached,{size:state.size,stroke:state.stroke});return}
+    fetchArt(name,style,corners).then(art=>{
+      if(tile.isConnected&&tile.dataset.klTileStyle===state.style&&tile.dataset.klTileCorners===state.corners)
+        glyph.innerHTML=svgMarkup(art,{size:state.size,stroke:state.stroke});
+    }).catch(()=>{});
+  }
+  function observeTiles(root){
+    if(observer)observer.disconnect();
+    const tiles=$$(".kl-tile[data-kl-tile]",root||document);
+    if(!("IntersectionObserver"in window)){tiles.forEach(fillTile);return}
+    observer=new IntersectionObserver(entries=>{
+      for(const en of entries)if(en.isIntersecting){
+        fillTile(en.target);observer.unobserve(en.target)}
+    },{rootMargin:"320px 0px"});
+    tiles.forEach(tile=>{
+      if(artCache.has(comboKey(tile.dataset.klTile,tile.dataset.klTileStyle,tile.dataset.klTileCorners)))
+        fillTile(tile);
+      else observer.observe(tile);
+    });
+  }
+  function updateGrids(){
+    $$("[data-kl-grid-wrap]").forEach(wrap=>{
+      const context=wrap.dataset.klGridWrap;
+      wrap.innerHTML=gridHtml(context);
+      const status=$(`[data-kl-status="${context}"] .kl-count`);
+      if(status){
+        const matches=state.namesState==="ready"?filteredNames().length:0;
+        status.textContent=statusText(matches,Math.min(matches,state.limit));
+      }
+      const source=$(`[data-kl-status="${context}"] .kl-source`);
+      if(source)source.textContent=svgPath("<name>",state.style,state.corners);
+    });
+    observeTiles(document);
+  }
+  function scheduleGrids(){
+    if(gridRaf)return;
+    gridRaf=requestAnimationFrame(()=>{gridRaf=0;updateGrids()});
+  }
+  function renderBrowser(){
+    const host=$("#keyline-browser");if(!host)return;
+    host.hidden=!state.active;
+    if(!state.active)return;
+    if(state.namesState==="idle")loadNames().catch(()=>{});
+    host.innerHTML=browserHtml("library");
+    observeTiles(host);
+  }
+  function syncCatalogHead(){
+    const title=$("#cat-title"),desc=$("#cat-desc");
+    if(title)title.textContent="Keyline Icons";
+    if(desc){
+      const count=state.namesState==="ready"?state.names.length:2609;
+      desc.innerHTML=`<span id="cat-count">${escHtml(isEn()
+        ?faNum(count)+" icons":faNum(count)+" آیکون")}</span> `+escHtml(t(
+        "آماده روی شبکه‌ی ۲۴×۲۴؛ جستجو کن، سبک و گوشه را عوض کن، بعد SVG یا JSX یا React یا CLI را کپی کن.",
+        "ready on one 24×24 grid — search, switch style and corners, then copy SVG, JSX, React or CLI."));
+    }
+  }
+  function setActive(on){
+    state.active=!!on;
+    const host=$("#keyline-browser");
+    if(host)host.hidden=!state.active;
+    for(const sel of["#cat-searchbox","#group-chips","#cat-layout","#more-sources"])
+      {const el=$(sel);if(el)el.hidden=state.active}
+    updateCatalogCount();
+    if(state.active){
+      renderBrowser();
+      if(currentView==="components"&&host)
+        host.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }
+  /* ---- detail sheet ---- */
+  function detailHtml(){
+    const name=state.selected;
+    if(!name)return"";
+    const art=state.sheetArt;
+    const preview=art?svgMarkup(art,{size:112,stroke:state.stroke})
+      :`<span class="kl-placeholder" aria-hidden="true"></span>`;
+    const kinds=[["svg","Copy SVG"],["jsx","Copy JSX"],["react","Copy React import"],
+      ["cli","Copy CLI command"],["iconify","Copy Iconify name"]];
+    const code=art?snippet(state.copyKind,name,state.style,state.corners,art,state.size,state.stroke)
+      :(state.sheetError?t("فایل SVG نیامد؛ اتصال را بررسی کن و دوباره روی آیکون بزن.",
+          "The SVG file did not arrive; check the connection and tap the icon again.")
+        :t("در حال گرفتن فایل SVG از ریپوی بالادست…","Fetching the SVG file from the upstream repo…"));
+    return `<div class="kl-sheet">
+      <div class="kl-detail-preview"><span class="kl-glyph" data-kl-detail-glyph>${preview}</span></div>
+      <div><div class="kl-detail-title"><h3>${escHtml(name)}</h3>
+        <span class="src-badge f">Keyline Icons</span></div>
+        <p class="kl-meta">${escHtml(styleLabel(state.style))} · ${escHtml(cornersLabel(state.corners))} ·
+          <code>${escHtml(svgPath(name,state.style,state.corners))}</code><br>
+          ${escHtml(t("کامپوننت React:","React component:"))} <code>${escHtml(state.titles[name]||componentName(name))}</code> ·
+          Iconify: <code>${escHtml(iconifyName(name,state.style,state.corners))}</code></p></div>
+      ${controlsHtml("detail").replace(/<label class="kl-field">[\s\S]*?<\/label>/,"")}
+      <div class="kl-copy-grid">
+        ${kinds.map(([kind,label])=>`<button type="button" class="kl-copy ${state.copyKind===kind?"primary":""}"
+          data-kl-copy="${kind}" ${art?"":"disabled"}>${escHtml(t(
+            {svg:"کپی SVG",jsx:"کپی JSX",react:"کپی ایمپورت React",cli:"کپی دستور CLI",iconify:"کپی نام Iconify"}[kind],
+            label))}</button>`).join("")}
+        <button type="button" class="kl-copy primary" data-kl-add-to-page ${art?"":"disabled"}>
+          ${escHtml(t("افزودن به صفحه","Add to page"))}</button>
+      </div>
+      <pre class="kl-code" data-kl-code>${escHtml(code)}</pre>
+    </div>`;
+  }
+  function sheetHtml(mode){
+    if(mode==="keyline-picker")
+      return `<div class="kl-sheet"><section class="kl-browser" aria-label="Keyline Icons">${browserHtml("picker")}</section></div>`;
+    return detailHtml();
+  }
+  function afterSheetRender(){
+    observeTiles($("#comp-detail"));
+    if(sheetMode==="keyline-picker"&&state.namesState==="idle")
+      loadNames().catch(()=>{});
+  }
+  function loadDetailArt(){
+    const name=state.selected;
+    if(!name)return;
+    state.sheetArt=artCache.get(comboKey(name,state.style,state.corners))||null;
+    state.sheetError="";
+    if(state.sheetArt)return;
+    fetchArt(name,state.style,state.corners,true).then(art=>{
+      if(state.selected===name&&sheetMode==="keyline-detail"){
+        state.sheetArt=art;renderSheet();
+      }
+    }).catch(()=>{
+      if(state.selected===name&&sheetMode==="keyline-detail"){
+        state.sheetError=t("فایل SVG نیامد؛ اتصال را بررسی کن و دوباره روی آیکون بزن.",
+          "The SVG file did not arrive; check the connection and tap the icon again.");
+        renderSheet();
+      }
+    });
+  }
+  function openDetail(name){
+    state.selected=name;state.copyKind="svg";
+    sheetMode="keyline-detail";
+    loadDetailArt();
+    renderSheet();
+    $("#sheet-wrap").classList.add("open");
+    const c=$("#sheet-close");if(c)c.focus();
+  }
+  function openPicker(opts={}){
+    state.picker=opts;
+    if(opts.style&&STYLES.some(s=>s[0]===opts.style))state.style=opts.style;
+    if(opts.corners&&CORNERS.some(s=>s[0]===opts.corners))state.corners=opts.corners;
+    if(opts.size)state.size=clamp(opts.size,16,64);
+    if(opts.stroke)state.stroke=clamp(opts.stroke,.5,3.5);
+    state.query="";state.limit=120;
+    sheetMode="keyline-picker";
+    renderSheet();
+    $("#sheet-wrap").classList.add("open");
+    if(state.namesState==="idle")loadNames().catch(()=>{});
+    const search=$("[data-kl-search]");
+    if(search)setTimeout(()=>search.focus(),60);
+  }
+  function selection(name,art){
+    return{name,style:state.style,corners:state.corners,size:state.size,
+      stroke:state.stroke,art,label:humanName(name)};
+  }
+  async function pickForBuilder(name,tile){
+    if(tile){tile.setAttribute("aria-busy","true");tile.disabled=true}
+    try{
+      const art=await fetchArt(name,state.style,state.corners,true);
+      const sel=selection(name,art);
+      const picker=state.picker;
+      state.picker=null;
+      closeSheet();
+      if(picker&&typeof picker.onPick==="function")picker.onPick(sel);
+    }catch{
+      if(tile){tile.removeAttribute("aria-busy");tile.disabled=false}
+      toast(t("آیکون بارگذاری نشد؛ اتصال را بررسی کن و دوباره بزن",
+        "The icon did not load; check the connection and try again"));
+    }
+  }
+  function refreshAfterControlChange(focusSelector){
+    if(state.active)renderBrowser();
+    if(sheetMode==="keyline-picker"||sheetMode==="keyline-detail"){
+      if(sheetMode==="keyline-detail")loadDetailArt();
+      renderSheet();
+    }
+    if(focusSelector){
+      const el=$(focusSelector);
+      if(el)el.focus({preventScroll:true});
+    }
+  }
+  document.addEventListener("click",async e=>{
+    const styleBtn=e.target.closest&&e.target.closest("[data-kl-style]");
+    if(styleBtn&&styleBtn.dataset.klContext){
+      state.style=styleBtn.dataset.klStyle;state.limit=120;
+      refreshAfterControlChange(`[data-kl-style="${state.style}"][data-kl-context="${styleBtn.dataset.klContext}"]`);
+      return;
+    }
+    const cornersBtn=e.target.closest&&e.target.closest("[data-kl-corners]");
+    if(cornersBtn&&cornersBtn.dataset.klContext){
+      state.corners=cornersBtn.dataset.klCorners;state.limit=120;
+      refreshAfterControlChange(`[data-kl-corners="${state.corners}"][data-kl-context="${cornersBtn.dataset.klContext}"]`);
+      return;
+    }
+    const tile=e.target.closest&&e.target.closest("[data-kl-tile]");
+    if(tile){
+      if(tile.dataset.klContext==="picker")pickForBuilder(tile.dataset.klTile,tile);
+      else openDetail(tile.dataset.klTile);
+      return;
+    }
+    if(e.target.closest&&e.target.closest("[data-kl-more]")){
+      state.limit+=120;updateGrids();return;
+    }
+    if(e.target.closest&&e.target.closest("[data-kl-retry]")){
+      state.namesState="idle";namesPromise=null;
+      loadNames().catch(()=>{});
+      refreshAfterControlChange("[data-kl-retry]");
+      return;
+    }
+    if(e.target.closest&&e.target.closest("[data-kl-install]")){
+      await copyText("npm i @keyline-icons/react");
+      toast(t("دستور نصب Keyline Icons کپی شد","Keyline Icons install command copied"));
+      return;
+    }
+    const copyBtn=e.target.closest&&e.target.closest("[data-kl-copy]");
+    if(copyBtn&&state.selected&&state.sheetArt){
+      state.copyKind=copyBtn.dataset.klCopy;
+      const text=snippet(state.copyKind,state.selected,state.style,
+        state.corners,state.sheetArt,state.size,state.stroke);
+      await copyText(text);
+      toast(t("کپی شد","Copied"));
+      $$("[data-kl-copy]").forEach(b=>
+        b.classList.toggle("primary",b.dataset.klCopy===state.copyKind));
+      const code=$("[data-kl-code]");if(code)code.textContent=text;
+      return;
+    }
+    if(e.target.closest&&e.target.closest("[data-kl-add-to-page]")&&state.selected&&state.sheetArt){
+      const sel=selection(state.selected,state.sheetArt);
+      closeSheet();
+      if(typeof Builder!=="undefined"&&Builder.addKeylineIcon){
+        Builder.addKeylineIcon(sel);
+        showView("builder");
+        toast(t("آیکون به صفحه اضافه شد","Icon added to the page"));
+      }
+    }
+  });
+  document.addEventListener("input",e=>{
+    const el=e.target;
+    if(el.dataset&&el.dataset.klSearch!==undefined){
+      state.query=el.value;state.limit=120;updateGrids();return;
+    }
+    if(el.dataset&&el.dataset.klSize!==undefined){
+      state.size=clamp(parseFloat(el.value)||28,16,64);
+      $$("[data-kl-size-out]").forEach(o=>o.textContent=num(state.size)+"px");
+      $$("[data-kl-grid]").forEach(g=>g.style.setProperty("--kl-size",num(state.size)+"px"));
+      const code=$("[data-kl-code]");
+      if(code&&state.selected&&state.sheetArt)
+        code.textContent=snippet(state.copyKind,state.selected,state.style,
+          state.corners,state.sheetArt,state.size,state.stroke);
+      return;
+    }
+    if(el.dataset&&el.dataset.klStroke!==undefined){
+      state.stroke=clamp(parseFloat(el.value)||2,.5,3.5);
+      $$("[data-kl-stroke-out]").forEach(o=>o.textContent=num(state.stroke));
+      scheduleGrids();
+      const glyph=$("[data-kl-detail-glyph]");
+      if(glyph&&state.sheetArt)
+        glyph.innerHTML=svgMarkup(state.sheetArt,{size:112,stroke:state.stroke});
+      const code=$("[data-kl-code]");
+      if(code&&state.selected&&state.sheetArt)
+        code.textContent=snippet(state.copyKind,state.selected,state.style,
+          state.corners,state.sheetArt,state.size,state.stroke);
+    }
+  });
+  /* ---- Builder node helpers ---- */
+  function cleanNode(n){
+    if(!n||!NAME_RE.test(n.icon||""))return null;
+    const style=STYLES.some(s=>s[0]===n.style)?n.style:"stroke";
+    const corners=CORNERS.some(s=>s[0]===n.corners)?n.corners:"regular";
+    const node={type:"icon",text:typeof n.text==="string"?n.text.slice(0,200):"",
+      icon:n.icon,style,corners,
+      size:clamp(Number(n.size)||28,12,96),
+      stroke:clamp(Number(n.stroke)||2,.5,4)};
+    const art=sanitizeArt(n.art);
+    if(art)node.art=art;
+    if(typeof n.nav==="string")node.nav=n.nav;
+    return node;
+  }
+  function nodeSvg(node,opts={}){
+    const art=sanitizeArt(node&&node.art);
+    if(!art)return"";
+    return svgMarkup(art,{size:opts.size||node.size||28,
+      stroke:opts.stroke||node.stroke||2,label:opts.label});
+  }
+  function pathAttrs(body){
+    const out=[];
+    for(const m of String(body||"").matchAll(/<path\s+([^>]*)\/>/g)){
+      const attrs={};
+      for(const a of m[1].matchAll(/([a-z-]+)="([^"]*)"/g))attrs[a[1]]=a[2];
+      out.push(attrs);
+    }
+    return out;
+  }
+  function pathCommands(d){
+    const tokens=String(d||"").match(/[MLHVCZ]|-?\d*\.?\d+(?:e[-+]?\d+)?/gi)||[];
+    const cmds=[];let i=0,cmd="";
+    const take=n=>tokens.slice(i,i+n).map(Number);
+    while(i<tokens.length){
+      if(/^[MLHVCZ]$/i.test(tokens[i])){cmd=tokens[i].toUpperCase();i++}
+      if(cmd==="Z"){cmds.push(["Z"]);cmd="";continue}
+      if(cmd==="M"||cmd==="L"){
+        const[x,y]=take(2);i+=2;
+        cmds.push([cmd,x,y]);if(cmd==="M")cmd="L";
+      }else if(cmd==="H"){cmds.push(["H",Number(tokens[i++])])}
+      else if(cmd==="V"){cmds.push(["V",Number(tokens[i++])])}
+      else if(cmd==="C"){const v=take(6);i+=6;cmds.push(["C",...v])}
+      else break;
+    }
+    return cmds;
+  }
+  function effectiveAttrs(art,attrs){
+    return{...art.root,...attrs};
+  }
+  function scaledStrokeWidth(art,attrs,node){
+    const root=parseFloat(art.root["stroke-width"]||"");
+    const own=parseFloat(attrs["stroke-width"]||"");
+    if(own&&root)return own*(node.stroke||2)/root;
+    return own||node.stroke||2;
+  }
+  function composeCode(node,label){
+    const art=sanitizeArt(node.art);
+    if(!art)return`// Keyline icon ${node.icon}: run npx @keyline-icons/cli add ${node.icon} and add the SVG as a vector asset\nBox(Modifier.size(${num(node.size||28)}.dp))`;
+    const color=(value,opacity)=>{
+      const base="LocalContentColor.current";
+      return opacity&&Number(opacity)<1?`${base}.copy(alpha = ${num(opacity)}f)`:base;
+    };
+    const cap=v=>({round:"StrokeCap.Round",butt:"StrokeCap.Butt",square:"StrokeCap.Square"}[v]||"StrokeCap.Round");
+    const join=v=>({round:"StrokeJoin.Round",miter:"StrokeJoin.Miter",bevel:"StrokeJoin.Bevel"}[v]||"StrokeJoin.Round");
+    const paths=pathAttrs(art.body).map(attrs=>{
+      const eff=effectiveAttrs(art,attrs),args=[];
+      if(eff.fill&&eff.fill!=="none")
+        args.push(`fill = SolidColor(${color(eff.fill,eff["fill-opacity"])})`);
+      if(eff.stroke&&eff.stroke!=="none"){
+        args.push(`stroke = SolidColor(${color(eff.stroke,eff["stroke-opacity"])})`);
+        args.push(`strokeLineWidth = ${num(scaledStrokeWidth(art,attrs,node))}f`);
+        args.push(`strokeLineCap = ${cap(eff["stroke-linecap"])}`);
+        args.push(`strokeLineJoin = ${join(eff["stroke-linejoin"])}`);
+      }
+      const lines=pathCommands(attrs.d).map(c=>{
+        if(c[0]==="M")return`moveTo(${num(c[1])}f, ${num(c[2])}f)`;
+        if(c[0]==="L")return`lineTo(${num(c[1])}f, ${num(c[2])}f)`;
+        if(c[0]==="H")return`horizontalLineTo(${num(c[1])}f)`;
+        if(c[0]==="V")return`verticalLineTo(${num(c[1])}f)`;
+        if(c[0]==="C")return`curveTo(${c.slice(1).map(v=>num(v)+"f").join(", ")})`;
+        return"close()";
+      });
+      return`path(${args.join(", ")}) {\n${lines.map(l=>"            "+l).join("\n")}\n        }`;
+    });
+    const desc=label?JSON.stringify(label).replace(/\$/g,"\\$"):"null";
+    return`Icon(\n    imageVector = ImageVector.Builder(\n        name = ${JSON.stringify("Keyline"+componentName(node.icon))},\n        defaultWidth = ${num(node.size||28)}.dp,\n        defaultHeight = ${num(node.size||28)}.dp,\n        viewportWidth = 24f,\n        viewportHeight = 24f\n    ).apply {\n        ${paths.join("\n        ")}\n    }.build(),\n    contentDescription = ${desc},\n    modifier = Modifier.size(${num(node.size||28)}.dp),\n    tint = Color.Unspecified\n)`;
+  }
+  function swiftCode(node,label){
+    const art=sanitizeArt(node.art);
+    if(!art)return`// Keyline icon ${node.icon}: run npx @keyline-icons/cli add ${node.icon} and add the SVG as an asset\nColor.clear.frame(width: ${num(node.size||28)}, height: ${num(node.size||28)})`;
+    const cap=v=>({round:".round",butt:".butt",square:".square"}[v]||".round");
+    const join=v=>({round:".round",miter:".miter",bevel:".bevel"}[v]||".round");
+    const layers=[];
+    for(const attrs of pathAttrs(art.body)){
+      const eff=effectiveAttrs(art,attrs);
+      const lines=pathCommands(attrs.d).map(c=>{
+        if(c[0]==="M")return`p.move(to: CGPoint(x: ${num(c[1])}, y: ${num(c[2])}))`;
+        if(c[0]==="L")return`p.addLine(to: CGPoint(x: ${num(c[1])}, y: ${num(c[2])}))`;
+        if(c[0]==="H")return`p.addLine(to: CGPoint(x: ${num(c[1])}, y: p.currentPoint?.y ?? 0))`;
+        if(c[0]==="V")return`p.addLine(to: CGPoint(x: p.currentPoint?.x ?? 0, y: ${num(c[1])}))`;
+        if(c[0]==="C")return`p.addCurve(to: CGPoint(x: ${num(c[5])}, y: ${num(c[6])}), control1: CGPoint(x: ${num(c[1])}, y: ${num(c[2])}), control2: CGPoint(x: ${num(c[3])}, y: ${num(c[4])}))`;
+        return"p.closeSubpath()";
+      });
+      const shape=`Path { p in ${lines.join("; ")} }`;
+      if(eff.fill&&eff.fill!=="none"){
+        const opacity=eff["fill-opacity"]&&Number(eff["fill-opacity"])<1
+          ?`.opacity(${num(eff["fill-opacity"])})`:"";
+        const eo=eff["fill-rule"]==="evenodd"?", style: FillStyle(eoFill: true)":"";
+        layers.push(`${shape}.fill(Color.primary${opacity}${eo})`);
+      }
+      if(eff.stroke&&eff.stroke!=="none"){
+        const opacity=eff["stroke-opacity"]&&Number(eff["stroke-opacity"])<1
+          ?`.opacity(${num(eff["stroke-opacity"])})`:"";
+        layers.push(`${shape}.stroke(Color.primary${opacity}, style: StrokeStyle(lineWidth: ${num(scaledStrokeWidth(art,attrs,node))}, lineCap: ${cap(eff["stroke-linecap"])}, lineJoin: ${join(eff["stroke-linejoin"])}))`);
+      }
+    }
+    const size=num(node.size||28);
+    const a11y=label?`.accessibilityLabel(${JSON.stringify(label)})`:".accessibilityHidden(true)";
+    return`ZStack {\n${layers.map(l=>"    "+l).join("\n")}\n}\n.frame(width: 24, height: 24)\n.scaleEffect(${size} / 24)\n.frame(width: ${size}, height: ${size})\n${a11y}`;
+  }
+  return{
+    isActive:()=>state.active,
+    setActive,syncCatalogHead,renderBrowser,sheetHtml,afterSheetRender,
+    openPicker,fetchArt,sanitizeArt,svgMarkup,snippet,componentName,
+    importPath,iconifyName,svgPath,cleanNode,nodeSvg,composeCode,swiftCode,
+    humanName,
+    get names(){return state.names},
+    get loadedCount(){return state.namesState==="ready"?state.names.length:0},
+    onSheetClose(){state.picker=null},
+    onLanguageChange(){
+      if(state.active)renderBrowser();
+      if(sheetMode==="keyline-picker"||sheetMode==="keyline-detail")renderSheet();
+      updateCatalogCount();
+    },
+  };
+})();
 
 /* ================================================================
    Module 6 — Preview: component stage + composite canvas.
@@ -9909,7 +10872,7 @@ function syncAll(){
   syncSettings();syncChips();
   if(codeBuilt)scheduleCode();
   syncCatalogState();
-  if($("#sheet-wrap").classList.contains("open"))renderSheet();
+  if(sheetMode==="component"&&$("#sheet-wrap").classList.contains("open"))renderSheet();
 }
 function applyPreset(axis,value,sync=true){
   if(axis==="scheme"){S.scheme=value}
@@ -10641,7 +11604,11 @@ const DEV_EXAMPLE=`GlassStudio.registerComponent({
 //   generate: (state, selected) => "..." })
 //
 // نوع گیج تازه:
-// GlassStudio.gauges.registerType("my-type", (gauge, value, attrs) => "...")`;
+// GlassStudio.gauges.registerType("my-type", (gauge, value, attrs) => "...")
+//
+// Keyline Icons (MIT, lazy upstream art):
+// GlassStudio.keylineIcons.openPicker({ onPick: sel =>
+//   GlassStudio.builder.addKeylineIcon(sel) })`;
 function renderDesignSystemSwitcher(){
   const el=$("#ds-switcher");if(!el)return;
   const systems=Registry.list("designSystems");
@@ -10665,13 +11632,14 @@ function renderDevDocs(){
     <h3>برای توسعه‌دهنده</h3>
     <p>این پلتفرم ماژولار است: افزودن قابلیت یعنی یک ثبت در رجیستری، بدون دست‌کاری هسته.
     الان ${faNum(counts.components)} کامپوننت، ${faNum(counts.systems)} سیستم طراحی،
-    ${faNum(counts.tokens)} توکن و ${faNum(counts.exporters)} خروجی ثبت شده‌اند.</p>
+    ${faNum(counts.tokens)} توکن و ${faNum(counts.exporters)} خروجی ثبت شده‌اند. Keyline Icons هم جدا از این شمارش، مرورگر خودش را در کتابخانه دارد.</p>
     <div class="module-map">
       <div><b>Core</b><span>رجیستری، زمان‌بند rAF، استور و ذخیره‌سازی پریست‌ها.</span></div>
       <div><b>Gauges</b><span>اسکیمای کنترلی اعلامی؛ گیج تم و کامپوننت یک رندرر دارند.</span></div>
       <div><b>Tokens</b><span>اسکیمای توکن، اعمال CSS variable و پریست‌های نام‌دار.</span></div>
       <div><b>Systems</b><span>سیستم طراحی فعال، ظاهرها و گروه‌های کاتالوگ را تعیین می‌کند.</span></div>
       <div><b>Components</b><span>کاتالوگ، جستجو، شیت و نصب از ثبت کامپوننت ساخته می‌شود.</span></div>
+      <div><b>Keyline Icons</b><span>مرورگر ۲٬۶۰۹ آیکون MIT با بارگذاری تنبل؛ جدا از سیستم‌های طراحی و وصل به صفحه‌ساز.</span></div>
       <div><b>Preview</b><span>بوم مرکب، صحنه‌ی کامپوننت و پس‌زمینه‌ها.</span></div>
       <div><b>Exporters</b><span>نمای کد، کپی و دانلود از ثبت خروجی ساخته می‌شود.</span></div>
     </div>
@@ -10685,7 +11653,13 @@ function renderDevDocs(){
       نوع‌های آماده: slider، hue، segmented، chips، toggle، select، text.</li>
       <li><b>خروجی تازه:</b> <code>GlassStudio.registerExporter({...})</code> با
       <code>generate(state, selected)</code>؛ تب، کپی و دانلودش خودکار ساخته می‌شود.</li>
+      <li><b>آیکون Keyline:</b> <code>GlassStudio.keylineIcons.openPicker({ onPick })</code>
+      همان مرورگر کتابخانه را باز می‌کند؛ <code>GlassStudio.builder.addKeylineIcon(selection)</code>
+      انتخاب را به صفحه‌ی جاری اضافه می‌کند.</li>
     </ul>
+    <p>Keyline Icons از
+    <a href="https://github.com/keyline-icons/keyline-icons" target="_blank" rel="noopener">keyline-icons/keyline-icons</a>
+    (MIT) می‌آید: نام‌ها، کلیدواژه‌ها و SVGهای واقعی فقط هنگام بازکردن مرورگر از ریپوی بالادست بارگذاری و در نشست کش می‌شوند؛ آفلاینِ بدون کش فهرست تازه نمی‌آید، ولی آیکونی که به صفحه اضافه شده هنر پاک‌سازی‌شده‌اش را در پروژه نگه می‌دارد و خروجی‌اش آفلاین هم ساخته می‌شود.</p>
     <ul>${Registry.list("designSystems").map(sys=>`<li><b>${escHtml(sys.nameEn||sys.nameFa)}</b> —
       ${escHtml(sys.descriptionFa||"")}${sys.repo?` <a href="${escHtml(sys.repo)}" target="_blank" rel="noopener">ریپو</a>`:""}${sys.docs?` · <a href="${escHtml(sys.docs)}" target="_blank" rel="noopener">مستندات</a>`:""}</li>`).join("")}</ul>
     <p>فهرست «منابع بیشتر» در کتابخانه از
@@ -10759,8 +11733,14 @@ const C={
   (t,v,s)=>`Button(onClick = { /* open emoji picker, then ${s} */ }, modifier = Modifier.fillMaxWidth()) { Text(${v}.ifEmpty { ${qd(t)} }) }`,
   (t,v)=>`Button(${v}.wrappedValue.isEmpty ? ${q(t)} : ${v}.wrappedValue) { /* open emoji picker */ }`,
   (t,v,s)=>`FilledButton(onPressed: () { /* open emoji picker, then call the setter */ }, child: Text(${v}.isEmpty ? ${qd(t)} : ${v}))`],
+ /* Keyline icon nodes are special-cased in preview/codegen; these
+    templates only keep the registry shape complete. */
+ icon:["آیکون","Icon","",t=>`<span class="kl-icon" role="img" aria-label="${e(t)}"></span>`,
+  t=>`<span className="kl-icon" role="img" aria-label={${q(t)}} />`,
+  t=>`Box(Modifier.size(28.dp))`,t=>`Color.clear.frame(width: 28, height: 28)`,
+  t=>`const SizedBox(width: 28, height: 28)`],
 };
-const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}`;
+const CSS=`.scr{display:flex;flex-direction:column;gap:12px;padding:16px}.scr h2,.scr p{margin:0}.btn{min-height:48px;border:0;border-radius:var(--glass-radius-button,999px);background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);font:inherit}.field{min-height:48px;padding:0 12px;border:1px solid #8886;border-radius:var(--glass-radius-control,12px);background:transparent;color:inherit;font:inherit}.row{display:flex;justify-content:space-between}.card{padding:16px;border:1px solid #8884;border-radius:var(--glass-radius-surface,20px)}.kl-icon{display:inline-flex;align-items:center;justify-content:center;color:inherit}.kl-icon svg{display:block}button.kl-icon{border:0;background:transparent;font:inherit;cursor:pointer;padding:6px}`;
 
 /* ---------- React export = the active system's real components ----------
    Node types map to upstream components (names/props verified
@@ -10792,6 +11772,32 @@ function reactNode(n,t,v,s,used){
     use(`import EmojiPicker from "emoji-picker-react";`,"emoji-picker-react");
     const ev=typeof eprVals==="function"?eprVals("emoji-picker"):{width:340,height:360};
     return `<div className="flex flex-col gap-2">\n  <EmojiPicker onEmojiClick={emojiData => ${s}(emojiData.emoji)} width={${ev.width}} height={${ev.height}} />\n  <p>{${v} || ${q(t)}}</p>\n</div>`;
+  }
+  if(n.type==="icon"){
+    /* Real upstream component; alias when the same component name
+       arrives from another style/corner entry point. */
+    const comp=KeylineIcons.componentName(n.icon);
+    const path=KeylineIcons.importPath(n.style,n.corners);
+    const key=path+"#"+comp;
+    used.iconImports=used.iconImports||new Map();
+    used.iconAliases=used.iconAliases||new Set();
+    let alias=used.iconImports.get(key);
+    if(!alias){
+      const suffix=(n.corners==="sharp"?"Sharp":"")+
+        (n.style==="stroke"?"":n.style.split("-").map(p=>p.charAt(0).toUpperCase()+p.slice(1)).join(""));
+      alias=comp+suffix;
+      let k=2;
+      while(used.iconAliases.has(alias))alias=comp+suffix+(k++);
+      used.iconImports.set(key,alias);used.iconAliases.add(alias);
+      use(`import { ${alias===comp?comp:comp+" as "+alias} } from "${path}";`,
+        "@keyline-icons/react");
+    }
+    const size=n.size||28,stroke=n.stroke||2;
+    const hasStroke=!!(n.art&&n.art.root&&n.art.root["stroke-width"]);
+    const props=(size!==24?` size={${size}}`:"")+
+      (hasStroke&&stroke!==2?` strokeWidth={${stroke}}`:"")+
+      (t?` role="img" aria-label={${q(t)}}`:` aria-hidden="true"`);
+    return `<${alias}${props} />`;
   }
   if(sys==="glasscn"){
     if(n.type==="button"){use(`import { Button } from "@/components/glass/button";`,"button");
@@ -10866,7 +11872,7 @@ function reactHeader(used,multi){
   const sys=S.designSystem||"glasscn";
   const pm={pnpm:"pnpm dlx",npm:"npx",bun:"bunx",yarn:"yarn dlx"}[S.pm]||"npx";
   const add={pnpm:"pnpm add",npm:"npm install",bun:"bun add",yarn:"yarn add"}[S.pm]||"npm install";
-  const names=[...used.install].filter(x=>x!=="emoji-picker-react"&&x!=="radix-ui");
+  const names=[...used.install].filter(x=>x!=="emoji-picker-react"&&x!=="radix-ui"&&x!=="@keyline-icons/react");
   let install="";
   if(sys==="glasscn"){
     const base=["glass-style","glass-effects","theme-"+(S.customPalette?"system":S.palette),
@@ -10878,17 +11884,23 @@ function reactHeader(used,multi){
     install=`// Install (glasscn, MIT — the exact upstream components below):\n// ${pm} shadcn@latest add ${[...base,...names].map(n=>"https://glasscn.app/r/"+n+".json").join(" ")}`;
     used.imports.add(`import { ThemeScope } from "@/components/glass/theme-scope";`);
   }else if(sys==="liquid-glass-ui"){
-    install=`// Install (Liquid Glass UI, MIT — WebGL2 lens components):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidglass.onemorethink.dev/r/"+n+".json").join(" ")}`;
+    install=names.length?`// Install (Liquid Glass UI, MIT — WebGL2 lens components):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidglass.onemorethink.dev/r/"+n+".json").join(" ")}`
+      :`// Liquid Glass UI (MIT) — no registry components used on this page.`;
   }else if(sys==="liquid-ui"){
-    install=`// Install (Liquid UI, MIT):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidcomponents.xyz/r/"+n+".json").join(" ")}`;
+    install=names.length?`// Install (Liquid UI, MIT):\n// ${pm} shadcn@latest add ${names.map(n=>"https://liquidcomponents.xyz/r/"+n+".json").join(" ")}`
+      :`// Liquid UI (MIT) — no registry components used on this page.`;
   }else if(sys==="shadcn"){
-    install=`// Install (shadcn/ui, MIT) — base: ${shBase().en}, style: ${shStyleId()}, direction: ${S.shadcnDir}\n// set "style": "${shStyleId()}" in components.json, then:\n// ${pm} shadcn@latest add ${names.join(" ")}`;
+    install=`// Install (shadcn/ui, MIT) — base: ${shBase().en}, style: ${shStyleId()}, direction: ${S.shadcnDir}`+
+      (names.length?`\n// set "style": "${shStyleId()}" in components.json, then:\n// ${pm} shadcn@latest add ${names.join(" ")}`
+        :`\n// no registry components used on this page.`);
   }else{
     install=`// Install (Radix Primitives, MIT — unstyled: behaviour + WAI-ARIA, your className):\n// ${add} radix-ui`;
     if(S.shadcnDir==="rtl")used.imports.add(`import { Direction } from "radix-ui";`);
   }
   if(used.install.has("emoji-picker-react"))
     install+=`\n// ${add} emoji-picker-react`;
+  if(used.install.has("@keyline-icons/react"))
+    install+=`\n// ${add} @keyline-icons/react  (Keyline Icons, MIT)`;
   const gaugeNote=componentGaugeComments().trim()
     ?"\n"+componentGaugeComments().trim().split("\n").map(l=>"// "+l.replace(/^# /,"")).join("\n"):"";
   return install+gaugeNote+"\n"+[...used.imports].join("\n")+"\n\n";
@@ -11080,6 +12092,11 @@ function cleanNodes(list,custom,budget,depth){
     const box=has(BOXES,n.type);
     if(budget.left<1||!(box?depth<=MAX_DEPTH:has(C,n.type)||has(custom,n.type)))continue;
     budget.left--;
+    if(n.type==="icon"){
+      const iconNode=KeylineIcons.cleanNode(n);
+      if(iconNode)out.push(iconNode);
+      continue;
+    }
     const node={type:n.type,text:str(n.text,200)};
     if(box){node.items=cleanNodes(n.items,custom,budget,depth+1);if(n.type==="grid")node.cols=n.cols===3?3:2}
     else if((n.type==="button"||has(custom,n.type))&&typeof n.nav==="string")node.nav=n.nav;
@@ -11121,7 +12138,7 @@ const fresh=()=>isEn()
   ?({screens:[{id:"s1",name:"Home",nodes:[{type:"title",text:"Welcome"},{type:"input",text:"Email"},{type:"button",text:"Continue"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true})
   :({screens:[{id:"s1",name:"خانه",nodes:[{type:"title",text:"خوش آمدی"},{type:"input",text:"ایمیل"},{type:"button",text:"ادامه"}]}],custom:{},cur:0,sel:-1,device:"android",target:"compose",arch:"simple",engine:true});
 const EN_NODE_TEXT={title:"Page title",text:"A short description",button:"Continue",
-  input:"Email",toggle:"Notifications",card:"Card content",divider:"",emoji:"😀"};
+  input:"Email",toggle:"Notifications",card:"Card content",divider:"",emoji:"😀",icon:"Icon"};
 const EN_TEMPLATES=[
   {name:"Login",nodes:[["title","Welcome back"],["input","Email"],["input","Password"],["button","Log in"],["text","No account? Sign up"]]},
   {name:"Profile",nodes:[["title","My profile"],["card","User name and photo"],["input","Name"],["input","Phone number"],["button","Save"]]},
@@ -11161,6 +12178,9 @@ save(); /* مهاجرت id/nav پروژه‌ی قدیمی همان اول ذخی
 /* ---------- code generation ---------- */
 const IDX={html:3,react:4,compose:5,swift:6,flutter:7};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+const hasIconNodes=screens=>screens.some(s=>flat(s.nodes).some(({n})=>n.type==="icon"));
+const COMPOSE_ICON_IMPORTS="import androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.graphics.SolidColor\nimport androidx.compose.ui.graphics.StrokeCap\nimport androidx.compose.ui.graphics.StrokeJoin\nimport androidx.compose.ui.graphics.vector.ImageVector\nimport androidx.compose.ui.graphics.vector.path\n";
+const FLUTTER_ICON_IMPORT="// Add flutter_svg to pubspec.yaml dependencies (Keyline Icons, MIT).\nimport 'package:flutter_svg/flutter_svg.dart';\n";
 function screenBody(si,multi,used){
   const T=P.target,A=P.arch,S_=P.screens[si],st=[],ev=[];
   let count=0;
@@ -11177,6 +12197,39 @@ function screenBody(si,multi,used){
       if(T==="compose")return `Box(Modifier.clickable { go(${ti}) }) { ${out} }`;
       if(T==="swift")return `Group { ${out} }.onTapGesture { go(${ti}) }`;
       return `GestureDetector(onTap: () => widget.go(${ti}), child: ${out})`}
+    if(n.type==="icon"){
+      const ti=multi&&n.nav?P.screens.findIndex(x=>x.id===n.nav):-1;
+      const label=n.text||"",size=n.size||28;
+      if(T==="html"){
+        const svg=KeylineIcons.nodeSvg(n,{label:ti>=0?"":label});
+        const inner=svg||`<!-- Keyline icon ${n.icon} (${n.style}, ${n.corners}): exact upstream SVG file; inline it to apply the stroke gauge -->\n<img src="https://cdn.jsdelivr.net/gh/keyline-icons/keyline-icons@main/${KeylineIcons.svgPath(n.icon,n.style,n.corners)}" width="${size}" height="${size}" alt="${ti>=0?"":e(label)}">`;
+        return ti>=0
+          ?`<button type="button" class="kl-icon" data-nav="${n.nav}" aria-label="${e(label)}">${inner}</button>`
+          :`<span class="kl-icon">${inner}</span>`;
+      }
+      if(T==="react"){
+        const inner=reactNode(n,ti>=0?"":label,"","",used);
+        return ti>=0
+          ?`<button type="button" onClick={() => go(${ti})} aria-label={${q(label)}} className="inline-flex items-center justify-center">${inner}</button>`
+          :inner;
+      }
+      if(T==="compose"){
+        const inner=KeylineIcons.composeCode(n,ti>=0?"":label);
+        return ti>=0?`Box(Modifier.clickable { go(${ti}) }) {\n${inner.replace(/^/gm,"    ")}\n}`:inner;
+      }
+      if(T==="swift"){
+        const inner=KeylineIcons.swiftCode(n,ti>=0?"":label);
+        return ti>=0
+          ?`Button { go(${ti}) } label: {\n${inner.replace(/^/gm,"    ")}\n}.buttonStyle(.plain)${label?`.accessibilityLabel(${q(label)})`:""}`
+          :inner;
+      }
+      /* Flutter: exact upstream SVG through flutter_svg. */
+      const svg=KeylineIcons.nodeSvg(n,{});
+      const inner=svg
+        ?`SvgPicture.string(${qd(svg)}, width: ${size}, height: ${size}${label?`, semanticsLabel: ${qd(label)}`:`, excludeFromSemantics: true`})`
+        :`SvgPicture.network("https://cdn.jsdelivr.net/gh/keyline-icons/keyline-icons@main/${KeylineIcons.svgPath(n.icon,n.style,n.corners)}", width: ${size}, height: ${size}${label?`, semanticsLabel: ${qd(label)}`:`, excludeFromSemantics: true`})`;
+      return ti>=0?`GestureDetector(onTap: () => widget.go(${ti}), child: ${inner})`:inner;
+    }
     const c=C[n.type];let v="",s="";
     if(c[2]==="event"){const ti=multi&&n.nav?P.screens.findIndex(x=>x.id===n.nav):-1;
       if(ti>=0){if(T==="html")return `<button class="btn" data-nav="${n.nav}">${e(n.text)}</button>`;
@@ -11210,7 +12263,8 @@ function screenCode(si,multi,used){
     return `${rImp}const initial = { ${L(st,([i,k])=>`${i}: ${val(k)}`,", ")} };\nfunction reducer(state, intent) {\n  switch (intent.type) {\n${L(st,([i])=>`    case "${i}": return { ...state, ${i}: intent.v };`)}\n    default: return state;\n  }\n}\n\n${rExp}function ${N}(${rSig}) {\n  const [state, dispatch] = useReducer(reducer, initial);\n  return (\n    ${tree}\n  );\n}`;
   }
   if(T==="compose"){
-    const imp=multi?"":"import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n";
+    const imp=multi?"":"import androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n"+
+      (hasIconNodes([P.screens[si]])?COMPOSE_ICON_IMPORTS:"");
     const col=`Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {\n${pad(body,4)}\n}`;
     const ty=k=>k==="bool"?"Boolean":"String";
     const fields=L(st,([i,k])=>`val ${i}: ${ty(k)} = ${val(k,T)}`,", ");
@@ -11231,12 +12285,14 @@ function screenCode(si,multi,used){
   /* Flutter */
   const col=`ListView(padding: const EdgeInsets.all(16), children: [\n${pad(body.map(x=>x+","),2)}\n])`;
   const dt=k=>k==="bool"?"bool":"String";
-  if(A==="simple")return `${multi?"":"import 'package:flutter/material.dart';\n\n"}class ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n  @override\n  Widget build(BuildContext context) => Scaffold(body: ${col});\n}`;
+  const flutterImp=multi?"":"import 'package:flutter/material.dart';\n"+
+    (hasIconNodes([P.screens[si]])?FLUTTER_ICON_IMPORT:"")+"\n";
+  if(A==="simple")return `${flutterImp}class ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n  @override\n  Widget build(BuildContext context) => Scaffold(body: ${col});\n}`;
   const model=`class ${N}Data {\n${L(st,([i,k])=>`  ${dt(k)} ${i} = ${val(k)};`)}\n}`;
   const logic=A==="mvvm"?`class ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n${L(st,([i,k])=>`  void on${cap(i)}(${dt(k)} v) { state.${i} = v; notifyListeners(); }`)}\n${L(ev,i=>`  void ${i}() {}`)}\n}`
    :`sealed class Intent {}\n${L(st,([i,k])=>`class ${cap(i)} extends Intent { ${cap(i)}(this.v); final ${dt(k)} v; }`)}\n${L(ev,i=>`class ${cap(i)} extends Intent {}`)}\n\nclass ${N}ViewModel extends ChangeNotifier {\n  final state = ${N}Data();\n  void onIntent(Intent i) {\n    switch (i) {\n${L(st,([i])=>`      case ${cap(i)}(): state.${i} = i.v;`)}\n      default: break;\n    }\n    notifyListeners();\n  }\n}`;
   const binds=A==="mvvm"?L([...st.map(([i])=>"on"+cap(i)),...ev],i=>`        final ${i} = vm.${i};`):"        final onIntent = vm.onIntent;";
-  return `${multi?"":"import 'package:flutter/material.dart';\n\n"}${model}\n\n${logic}\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n  final vm = ${N}ViewModel();\n  @override\n  void dispose() { vm.dispose(); super.dispose(); }\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    body: ListenableBuilder(\n      listenable: vm,\n      builder: (context, _) {\n        final state = vm.state;\n${binds}\n        return ${col};\n      },\n    ),\n  );\n}`;
+  return `${flutterImp}${model}\n\n${logic}\n\nclass ${N} extends StatefulWidget {\n  const ${N}({super.key${multi?", required this.go":""}});${multi?"\n  final void Function(int) go;":""}\n  @override\n  State<${N}> createState() => _${N}State();\n}\n\nclass _${N}State extends State<${N}> {\n  final vm = ${N}ViewModel();\n  @override\n  void dispose() { vm.dispose(); super.dispose(); }\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    body: ListenableBuilder(\n      listenable: vm,\n      builder: (context, _) {\n        final state = vm.state;\n${binds}\n        return ${col};\n      },\n    ),\n  );\n}`;
 }
 
 /* بدون لینک: خروجی تک‌صفحه مثل قبل. با لینک: همه‌ی صفحه‌ها + پوسته‌ی ناوبری
@@ -11277,19 +12333,36 @@ ${P.screens.map((s,i)=>`      {screen === ${i} && <Screen${i+1} go={go} />}`).jo
   }
   /* native targets: honest equivalent, theme tokens carried over */
   const pal=paletteColors(S.scheme);
-  const nativeHead=`// معادل نیتیو، نه خود کامپوننت وب — کامپوننت‌های ${activeDesignSystem().nameEn} وب‌اند؛\n// اینجا معادل پلتفرم با توکن‌های تم استودیو ساخته می‌شود.\n// theme: primary=${pal.primary} · scheme=${S.scheme} · palette=${S.customPalette?"custom":S.palette}\n`;
+  const nativeHead=`// معادل نیتیو، نه خود کامپوننت وب — کامپوننت‌های ${activeDesignSystem().nameEn} وب‌اند؛\n// اینجا معادل پلتفرم با توکن‌های تم استودیو ساخته می‌شود.\n// theme: primary=${pal.primary} · scheme=${S.scheme} · palette=${S.customPalette?"custom":S.palette}\n`+
+    (hasIconNodes(P.screens)?`// Keyline Icons (MIT): exact upstream ${T==="flutter"?"SVG":"path geometry"} below.\n`:"");
   if(!linked)return nativeHead+screenCode(P.cur,false);
   const screens=P.screens.map((s,i)=>`// ${cmt(s)}\n${screenCode(i,true)}`).join("\n\n");
-  if(T==="compose")return nativeHead+`import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("${isEn()?"Back":"بازگشت"}") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
+  if(T==="compose")return nativeHead+`import androidx.compose.foundation.clickable\nimport androidx.compose.foundation.layout.*\nimport androidx.compose.material3.*\nimport androidx.compose.runtime.*\nimport androidx.compose.ui.*\nimport androidx.compose.ui.unit.dp\n${hasIconNodes(P.screens)?COMPOSE_ICON_IMPORTS:""}\n${screens}\n\n@Composable\nfun App() {\n    var screen by remember { mutableStateOf(0) }\n    val stack = remember { mutableStateListOf<Int>() }\n    val go: (Int) -> Unit = { t -> stack.add(screen); screen = t }\n    val back = { if (stack.isNotEmpty()) screen = stack.removeAt(stack.lastIndex) }\n    Column {\n        if (stack.isNotEmpty()) TextButton(onClick = back) { Text("${isEn()?"Back":"بازگشت"}") }\n        when (screen) {\n${P.screens.map((s,i)=>`            ${i} -> Screen${i+1}(go = go)`).join("\n")}\n            else -> Screen1(go = go)\n        }\n    }\n}`;
   if(T==="swift")return nativeHead+`import SwiftUI\n\n${screens}\n\nstruct AppView: View {\n    @State private var screen = 0\n    @State private var stack: [Int] = []\n    var body: some View {\n        VStack {\n            if !stack.isEmpty {\n                Button("${isEn()?"Back":"بازگشت"}") { screen = stack.removeLast() }\n            }\n            switch screen {\n${P.screens.map((s,i)=>`            case ${i}:\n                Screen${i+1}(go: go)`).join("\n")}\n            default:\n                Screen1(go: go)\n            }\n        }\n    }\n    func go(_ target: Int) {\n        stack.append(screen)\n        screen = target\n    }\n}`;
-  return nativeHead+`import 'package:flutter/material.dart';\n\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
+  return nativeHead+`import 'package:flutter/material.dart';\n${hasIconNodes(P.screens)?FLUTTER_ICON_IMPORT:""}\n${screens}\n\nclass App extends StatefulWidget {\n  const App({super.key});\n  @override\n  State<App> createState() => _AppState();\n}\n\nclass _AppState extends State<App> {\n  int screen = 0;\n  final List<int> stack = [];\n  void go(int target) => setState(() { stack.add(screen); screen = target; });\n  void back() => setState(() { if (stack.isNotEmpty) screen = stack.removeLast(); });\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: stack.isEmpty ? null : AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: back)),\n    body: switch (screen) {\n${P.screens.map((s,i)=>`      ${i} => Screen${i+1}(go: go),`).join("\n")}\n      _ => Screen1(go: go),\n    },\n  );\n}`;
 }
 
 /* ---------- UI ---------- */
 const view=$("#view-builder");let built=false,preview=null,pvVals={};
 const btn=(a,label,extra="")=>`<button type="button" class="bx" data-b="${a}" ${extra}>${label}</button>`;
 const select=(k,opts)=>`<select data-bs="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(P[k])===String(v)?"selected":""}>${e(l)}</option>`).join("")}</select>`;
+const iconArtTried=new Set();
 function previewHtml(n){
+  if(n.type==="icon"){
+    const svg=KeylineIcons.nodeSvg(n,{label:n.text});
+    if(svg)return `<span class="kl-node">${svg}</span>`;
+    /* Imported metadata-only node: fetch the real art once, then
+       redraw; a failure leaves the placeholder, never a loop. */
+    const key=n.corners+"/"+n.style+"/"+n.icon;
+    if(!iconArtTried.has(key)){
+      iconArtTried.add(key);
+      KeylineIcons.fetchArt(n.icon,n.style,n.corners).then(art=>{
+        n.art=art;save();draw();
+      }).catch(()=>{});
+    }
+    const size=n.size||28;
+    return `<span class="kl-node kl-node-missing" style="width:${size}px;height:${size}px" role="img" aria-label="${e(n.text||n.icon)}" title="${e(n.icon)}">${e(n.icon)}</span>`;
+  }
   if(!has(P.custom,n.type))return C[n.type][3](n.text);
   /* sandbox خالی: هیچ اسکریپتی در HTML کاربر اجرا نمی‌شود */
   const doc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><body dir="${isEn()?"ltr":"rtl"}" style="margin:0;font-family:system-ui">${P.custom[n.type].html.split("{text}").join(e(n.text))}`;
@@ -11303,6 +12376,12 @@ function liveNode(n,i){
   if(n.type==="input")return `<input class="field" data-pv-input="${key}" value="${e(v??"")}" placeholder="${e(n.text)}" aria-label="${e(n.text)}">`;
   if(n.type==="toggle")return `<label class="row">${e(n.text)}<input type="checkbox" data-pv-toggle="${key}" ${v?"checked":""}></label>`;
   if(n.type==="emoji")return `<div class="pv-emoji-wrap"><button type="button" class="btn pv-emoji-btn" data-pv-emoji="${i}" aria-label="انتخاب ایموجی">${e(v||n.text||"😀")}</button><div data-pv-emoji-slot="${i}"></div></div>`;
+  if(n.type==="icon"&&n.nav){
+    const svg=KeylineIcons.nodeSvg(n,{});
+    if(!svg)previewHtml(n); /* trigger the one lazy art fetch */
+    const inner=svg||`<span class="kl-node kl-node-missing" style="width:${n.size||28}px;height:${n.size||28}px" aria-hidden="true">${e(n.icon)}</span>`;
+    return `<button type="button" class="kl-node" data-pv="${i}" aria-label="${e(n.text||n.icon)}">${inner}</button>`;
+  }
   if(has(P.custom,n.type)&&n.nav)return `<div class="pv-link" data-pv="${i}" role="button" tabindex="0">${previewHtml(n)}</div>`;
   return previewHtml(n);
 }
@@ -11323,14 +12402,68 @@ registerTemplate("تنظیمات",[["title","تنظیمات"],["toggle","اعل�
 registerTemplate("داشبورد",[["title","داشبورد"],["grid","",[["card","فروش امروز"],["card","سفارش‌ها"],["card","کاربران"],["card","پیام‌ها"]]],["row","",[["button","گزارش"],["button","سفارش تازه"]]]]);
 const ui={adding:false,code:false,custom:false,project:false};
 const panel=(k,title,body)=>`<details class="panel" data-ui="${k}" ${ui[k]?"open":""}><summary>${title}</summary>${body}</details>`;
-const ICONS={title:"T",text:"≡",button:"▭",input:"⌶",toggle:"◉",card:"▢",divider:"—",emoji:"😀"};
+const ICONS={title:"T",text:"≡",button:"▭",input:"⌶",toggle:"◉",card:"▢",divider:"—",emoji:"😀",icon:"◆"};
 function inspector(n){
   if(!n)return `<p class="hint">روی یک جزء در صفحه بزن تا ویرایشش کنی.</p>`;
-  const link=(n.type==="button"||has(P.custom,n.type))?`<label>رفتن به صفحه<select class="bx" data-bs="nav"><option value="">هیچ‌کدام</option>${P.screens.filter((x,i)=>i!==P.cur).map(x=>`<option value="${x.id}" ${n.nav===x.id?"selected":""}>${e(x.name)}</option>`).join("")}</select></label>`:"";
+  const link=(n.type==="button"||n.type==="icon"||has(P.custom,n.type))?`<label>رفتن به صفحه<select class="bx" data-bs="nav"><option value="">هیچ‌کدام</option>${P.screens.filter((x,i)=>i!==P.cur).map(x=>`<option value="${x.id}" ${n.nav===x.id?"selected":""}>${e(x.name)}</option>`).join("")}</select></label>`:"";
   if(n.items)return `<strong>${BOXES[n.type]}</strong>${n.type==="grid"?`<label>تعداد ستون<select class="bx" data-bs="cols">${[2,3].map(c=>`<option ${n.cols===c?"selected":""}>${c}</option>`).join("")}</select></label>`:""}
   ${btn("adding","+ افزودن داخل این")}<div class="row4">${btn("up","↑",'aria-label="بالا"')}${btn("down","↓",'aria-label="پایین"')}${btn("dup","کپی")}${btn("del","حذف")}</div>${btn("unpick","تمام")}`;
+  if(n.type==="icon"){
+    const glyph=KeylineIcons.nodeSvg(n,{size:36});
+    const styleOpts=[["stroke","خطی"],["two-tone","دوتن"],["duotone","دوتون"],["fill","پر"]];
+    const cornerOpts=[["regular","گرد"],["sharp","تیز"]];
+    return `<div class="kl-inspector-preview">${glyph||`<span>${e(n.icon)}</span>`}<span>${e(n.icon)}</span></div>
+  <label>برچسب دسترس‌پذیری<input class="bx" data-bs="text" value="${e(n.text)}"></label>
+  ${btn("changeIcon","تغییر آیکون")}
+  <label>سبک آیکون<select class="bx" data-bs="iconStyle">${styleOpts.map(([v,l])=>`<option value="${v}" ${n.style===v?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label>گوشه‌ی آیکون<select class="bx" data-bs="iconCorners">${cornerOpts.map(([v,l])=>`<option value="${v}" ${n.corners===v?"selected":""}>${l}</option>`).join("")}</select></label>
+  <label>اندازه‌ی آیکون<span class="kl-range"><input type="range" min="12" max="96" step="1" value="${n.size||28}" data-bs="iconSize" aria-label="اندازه‌ی آیکون"><output data-kl-inspector-size-out>${n.size||28}px</output></span></label>
+  <label>ضخامت خط<span class="kl-range"><input type="range" min="0.5" max="4" step="0.1" value="${n.stroke||2}" data-bs="iconStroke" aria-label="ضخامت خط"><output data-kl-inspector-stroke-out>${n.stroke||2}</output></span></label>
+  ${link}
+  <div class="row4">${btn("up","↑",'aria-label="بالا"')}${btn("down","↓",'aria-label="پایین"')}${btn("dup","کپی")}${btn("del","حذف")}</div>${btn("unpick","تمام")}`;
+  }
   return `${n.type==="divider"?"":`<label>متن<input class="bx" data-bs="text" value="${e(n.text)}"></label>`}${link}
   <div class="row4">${btn("up","↑",'aria-label="بالا"')}${btn("down","↓",'aria-label="پایین"')}${btn("dup","کپی")}${btn("del","حذف")}</div>${btn("unpick","تمام")}`;
+}
+function iconNodeFromSelection(sel){
+  if(!sel)return null;
+  return KeylineIcons.cleanNode({type:"icon",
+    text:sel.label||KeylineIcons.humanName(sel.name),
+    icon:sel.name,style:sel.style,corners:sel.corners,
+    size:sel.size,stroke:sel.stroke,art:sel.art});
+}
+function insertIconNode(node){
+  if(!node){toast("آیکون بارگذاری نشد؛ اتصال را بررسی کن و دوباره بزن");return false}
+  const s=P.screens[P.cur],all=flat(s.nodes),cur=all[P.sel];
+  if(all.length>=100){toast("حداکثر ۱۰۰ جزء در هر صفحه");return false}
+  const into=cur&&cur.n.items,list=into?cur.n.items:cur?cur.list:s.nodes;
+  change(()=>{
+    list.splice(into||!cur?list.length:cur.i+1,0,node);
+    ui.adding=false;
+    P.sel=flat(s.nodes).findIndex(x=>x.n===node);
+  });
+  return true;
+}
+function addKeylineIcon(sel){return insertIconNode(iconNodeFromSelection(sel))}
+function openIconPicker(){
+  const s=P.screens[P.cur];
+  if(flat(s.nodes).length>=100){toast("حداکثر ۱۰۰ جزء در هر صفحه");return}
+  KeylineIcons.openPicker({onPick:sel=>{
+    if(addKeylineIcon(sel))toast("آیکون به صفحه اضافه شد");
+  }});
+}
+function changeIcon(node){
+  KeylineIcons.openPicker({style:node.style,corners:node.corners,
+    size:node.size,stroke:node.stroke,onPick:sel=>{
+      const next=iconNodeFromSelection(sel);
+      if(!next){toast("آیکون بارگذاری نشد؛ اتصال را بررسی کن و دوباره بزن");return}
+      change(()=>{
+        node.icon=next.icon;node.style=next.style;node.corners=next.corners;
+        node.size=next.size;node.stroke=next.stroke;node.art=next.art;
+        /* label and nav are the user's; replacing art keeps both */
+      });
+      toast("آیکون عوض شد");
+    }});
 }
 function draw(){
   built=true;
@@ -11340,7 +12473,7 @@ function draw(){
   const tree=list=>list.map(x=>{const i=all.findIndex(a=>a.n===x);
     const inner=x.items?`<div class="box ${x.type}" style="--cols:${x.cols||2}">${tree(x.items)||"<small>خالی</small>"}</div>`:previewHtml(x);
     return `<div class="node ${i===P.sel?"on":""}" data-b="pick" data-i="${i}" tabindex="0" role="button" ${x.items?`aria-label="${BOXES[x.type]}"`:""}>${inner}</div>`}).join("");
-  const parts=[...Object.entries(C).map(([k,c])=>[k,c[0]]),...Object.entries(P.custom).map(([k,d])=>[k,d.name])];
+  const parts=[...Object.entries(C).map(([k,c])=>[k,k==="icon"?"Keyline Icons":c[0]]),...Object.entries(P.custom).map(([k,d])=>[k,d.name])];
   view.innerHTML=`<header class="top"><h1>طراحی صفحه</h1>
 <div class="bar">${btn("undo","↶",'aria-label="برگشت"')}${btn("redo","↷",'aria-label="دوباره"')}<button type="button" class="bx" data-goto="appearance">رنگ و ظاهر</button>${btn("preview","▶ امتحان کن")}</div></header>
 <nav class="tabs" aria-label="صفحه‌ها">${P.screens.map((x,i)=>btn("screen",e(x.name),`data-i="${i}" aria-current="${i===P.cur}"`)).join("")}${btn("addScreen","+ صفحه")}</nav>
@@ -11381,6 +12514,10 @@ view.addEventListener("click",ev=>{
   if(a==="pick"){P.sel=+t.dataset.i;ui.adding=false;draw()}
   else if(a==="unpick"){P.sel=-1;draw()}
   else if(a==="adding"){ui.adding=!ui.adding;draw()}
+  else if(a==="changeIcon"){
+    const node=flat(s.nodes)[i]?.n;
+    if(node&&node.type==="icon")changeIcon(node);
+  }
   else if(a==="screen"){P.cur=+t.dataset.i;P.sel=-1;draw()}
   else if(a==="device")change(()=>{P.device=t.dataset.v});
   else if((a==="addScreen"||a==="tpl"&&s.nodes.length)&&P.screens.length>=30)toast("حداکثر ۳۰ صفحه");
@@ -11392,7 +12529,8 @@ view.addEventListener("click",ev=>{
     const all=flat(s.nodes),cur=all[i],k=t.dataset.type;
     const into=a==="add"&&cur?.n.items,list=into?cur.n.items:cur?cur.list:s.nodes;
     const select=node=>{P.sel=flat(s.nodes).findIndex(x=>x.n===node)};
-    if(a==="add"){
+    if(a==="add"&&k==="icon")openIconPicker();
+    else if(a==="add"){
       const box=has(BOXES,k),depth=cur?cur.depth+(into?1:0):1;
       if(all.length>=100)toast("حداکثر ۱۰۰ جزء در هر صفحه");
       else if(box&&depth>MAX_DEPTH)toast("چیدمان بیشتر از سه لایه نمی‌شود");
@@ -11432,11 +12570,41 @@ view.addEventListener("change",async ev=>{
   else if(k==="cols")change(()=>{flat(P.screens[P.cur].nodes)[P.sel].n.cols=+t.value===3?3:2});
   else if(k==="nav")change(()=>{const node=flat(P.screens[P.cur].nodes)[P.sel].n;
     if(t.value)node.nav=t.value;else delete node.nav});
+  else if(k==="iconSize"||k==="iconStroke"){
+    const node=flat(P.screens[P.cur].nodes)[P.sel]?.n;
+    if(node&&node.type==="icon")change(()=>{
+      if(k==="iconSize")node.size=Math.min(96,Math.max(12,parseFloat(t.value)||28));
+      else node.stroke=Math.min(4,Math.max(.5,parseFloat(t.value)||2));
+    });
+  }
+  else if(k==="iconStyle"||k==="iconCorners"){
+    const node=flat(P.screens[P.cur].nodes)[P.sel]?.n;
+    if(!node||node.type!=="icon")return;
+    const style=k==="iconStyle"?t.value:node.style;
+    const corners=k==="iconCorners"?t.value:node.corners;
+    t.disabled=true;
+    try{
+      const art=await KeylineIcons.fetchArt(node.icon,style,corners,true);
+      /* Commit only if the same node is still selected. */
+      if(flat(P.screens[P.cur].nodes)[P.sel]?.n===node)
+        change(()=>{node.style=style;node.corners=corners;node.art=art});
+      else draw();
+    }catch{
+      toast("آیکون بارگذاری نشد؛ اتصال را بررسی کن و دوباره بزن");
+      draw();
+    }
+  }
   else if(k==="cur"){P.cur=+t.value;P.sel=-1;draw()}
   else if(k==="engine")change(()=>{P.engine=t.checked});
   else change(()=>{P[k]=t.value});
 });
-view.addEventListener("input",ev=>{if(!preview)return;const t=ev.target;
+view.addEventListener("input",ev=>{const t=ev.target;
+  if(t.dataset.bs==="iconSize"||t.dataset.bs==="iconStroke"){
+    const out=t.closest(".kl-range")?.querySelector("output");
+    if(out)out.textContent=t.dataset.bs==="iconSize"?t.value+"px":t.value;
+    return;
+  }
+  if(!preview)return;
   if(t.dataset.pvInput!==undefined)preview.vals[t.dataset.pvInput]=t.value;
   if(t.dataset.pvToggle!==undefined)preview.vals[t.dataset.pvToggle]=t.checked});
 document.addEventListener("glass-emoji-pick",ev=>{
@@ -11445,7 +12613,7 @@ document.addEventListener("glass-emoji-pick",ev=>{
   draw()});
 view.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;
   if(ev.target.dataset.b==="pick"||ev.target.dataset.pv!==undefined)ev.target.click()});
-return{code,registerTemplate,get project(){return P},get preview(){return preview},draw,ensure:()=>{if(!built)draw()}};
+return{code,registerTemplate,addKeylineIcon,get project(){return P},get preview(){return preview},draw,ensure:()=>{if(!built)draw()}};
 })();
 
 window.GlassStudio={
@@ -11463,6 +12631,7 @@ window.GlassStudio={
   effects:GlassEffects,legibility:legibilityReport,
   primitiveValue,encodeShareCode,decodeShareCode,
   getState:()=>S,activeDesignSystem,renderComponentDemo,builder:Builder,
+  keylineIcons:KeylineIcons,
 };
 
 
