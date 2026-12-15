@@ -2119,7 +2119,10 @@ textarea.sh-input{min-height:64px;padding:8px 10px}
 .kl-tile:active{transform:scale(.98)}
 .kl-glyph{width:var(--kl-size,28px);height:var(--kl-size,28px);display:flex;align-items:center;justify-content:center;
   color:var(--chrome-text);flex:none}
-.kl-glyph svg{width:100%;height:100%;display:block}
+.kl-glyph svg,.kl-glyph img{width:100%;height:100%;display:block}
+body[data-scheme="dark"] .kl-glyph img{filter:invert(1)}
+.kl-retry{margin-top:12px;min-height:44px;padding:8px 20px;border-radius:999px;
+  background:var(--chrome-text);color:var(--chrome-bg);font-weight:900}
 .kl-placeholder{width:72%;height:72%;border-radius:8px;border:1.5px dashed color-mix(in oklab,var(--chrome-text) 24%,transparent);
   opacity:.55}
 .kl-tile .kl-name{font-family:"JetBrains Mono",monospace;font-size:10.5px;line-height:1.35;direction:ltr;
@@ -2223,10 +2226,11 @@ if(PERF_LITE)document.documentElement.dataset.perf="lite";
      https://keylineicons.com/ · 2,609 icons on a 24x24 grid in
      stroke / two-tone / duotone / fill, rounded or sharp. Not a
      design system: an icon browser in Library plus a Builder node.
-     Names/keywords and the real SVG files load lazily from the
-     upstream repo (registry + icons/<style>/<name>.svg, sharp under
-     icons/sharp/<style>/<name>.svg) and are cached in memory; the
-     React/CLI/Iconify snippets follow lib/icon-code.ts upstream.
+     Names/keywords and the real SVG files load lazily (registry +
+     icons/<style>/<name>.svg, sharp under icons/sharp/<style>/<name>.svg)
+     via jsDelivr, then raw.githubusercontent, then the Iconify API,
+     and are cached in memory; the React/CLI/Iconify snippets follow
+     lib/icon-code.ts upstream.
 
    نقشه‌ی ماژول‌ها (هر ماژول یک مرز روشن دارد):
    1) Core      — Registry + Scheduler + Store + Persistence
@@ -9435,7 +9439,14 @@ function positionPucks(root=document){
    lib/icon-keywords.json, and each drawing is the real upstream
    file icons/<style>/<name>.svg (sharp: icons/sharp/<style>/…)
    fetched lazily as tiles approach the viewport and cached in
-   memory for the session. Snippet shapes follow upstream
+   memory for the session. Each drawing is tried on jsDelivr,
+   then raw.githubusercontent, then the Iconify API
+   (api.iconify.design/keyline-icons/<name>[-sharp][-style].svg,
+   whose <g> wrapper and per-path presentation attributes are
+   normalised back to the upstream root+paths shape); whichever
+   source answers first is tried first for the next drawing, and
+   if every fetch fails the glyph still renders as an <img> so a
+   blocked host never leaves a dotted placeholder. Snippet shapes follow upstream
    lib/icon-code.ts: SVG/JSX carry the file's own root attributes,
    React imports from @keyline-icons/react[/sharp][/style], CLI is
    @keyline-icons/cli add with --style/--corners, Iconify names are
@@ -9448,12 +9459,14 @@ const KeylineIcons=(()=>{
   const NAME_RE=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const RAW="https://raw.githubusercontent.com/keyline-icons/keyline-icons/main/";
   const CDN="https://cdn.jsdelivr.net/gh/keyline-icons/keyline-icons@main/";
+  const ICONIFY="https://api.iconify.design/keyline-icons/";
   const state={active:false,style:"stroke",corners:"regular",size:28,stroke:2,
     query:"",limit:120,names:[],titles:{},namesState:"idle",namesError:"",
-    partial:false,keywords:null,selected:null,picker:null,sheetArt:null,
-    sheetError:"",copyKind:"svg"};
+    partial:false,partialKind:"",keywords:null,selected:null,picker:null,sheetArt:null,
+    sheetError:"",sheetRaw:"",copyKind:"svg",lastSource:""};
   const artCache=new Map(),artPromises=new Map(),artQueue=[];
   let namesPromise=null,keywordsPromise=null,observer=null,running=0,gridRaf=0;
+  let preferredSource=null;
   const t=(fa,en)=>isEn()?en:fa;
   const styleLabel=v=>{const s=STYLES.find(x=>x[0]===v);return s?t(s[1],s[2]):v};
   const cornersLabel=v=>{const s=CORNERS.find(x=>x[0]===v);return s?t(s[1],s[2]):v};
@@ -9470,24 +9483,113 @@ const KeylineIcons=(()=>{
   };
   const iconifyName=(name,style,corners)=>"keyline-icons:"+name+
     (corners==="sharp"?"-sharp":"")+(style==="stroke"?"":"-"+style);
+  const iconifyFile=(name,style,corners)=>name+
+    (corners==="sharp"?"-sharp":"")+(style==="stroke"?"":"-"+style)+".svg";
+  /* Fallback chain for one drawing: jsDelivr, then GitHub raw,
+     then Iconify. A source that has already answered in this
+     session is tried first so a host blocked on this device is
+     not waited on for every tile. */
+  function artSources(name,style,corners){
+    const path=svgPath(name,style,corners);
+    const chain=[
+      {id:"jsdelivr",label:"jsDelivr",url:CDN+path},
+      {id:"github",label:"GitHub raw",url:RAW+path},
+      {id:"iconify",label:"Iconify",url:ICONIFY+iconifyFile(name,style,corners)},
+    ];
+    const i=chain.findIndex(s=>s.id===preferredSource);
+    return i>0?[chain[i],...chain.filter((_,j)=>j!==i)]:chain;
+  }
   const num=v=>{const n=Math.round(Number(v)*1000)/1000;return String(n)};
   async function fetchWithTimeout(url,ms=18000){
     const ctl=typeof AbortController!=="undefined"?new AbortController():null;
     const timer=ctl?setTimeout(()=>ctl.abort(),ms):0;
     try{
-      const res=await fetch(url,{signal:ctl?ctl.signal:undefined,cache:"default"});
+      const res=await fetch(url,{signal:ctl?ctl.signal:undefined,cache:"default",
+        mode:"cors",credentials:"omit"});
       if(!res.ok)throw new Error("HTTP "+res.status);
       return res;
     }finally{if(timer)clearTimeout(timer)}
   }
-  /* ---- art sanitising: upstream drawings are <path> only; anything
-     else (scripts, urls, event attrs) is dropped before it can
-     reach innerHTML, a saved project or generated code. ---- */
-  const ROOT_ATTRS=new Set(["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin"]);
+  /* Registry/keywords JSON: jsDelivr first, GitHub raw behind it,
+     so one blocked host cannot take the whole browser down. */
+  async function fetchJsonFirst(path){
+    let lastError=null;
+    for(const base of[CDN,RAW]){
+      try{return await (await fetchWithTimeout(base+path,12000)).json()}
+      catch(err){lastError=err}
+    }
+    throw lastError||new Error("fetch");
+  }
+  /* ---- art sanitising: upstream drawings are <path> only (all
+     20,872 files verified); anything else (scripts, urls, event
+     attrs) never reaches innerHTML, a saved project or generated
+     code. Attributes are read straight off the parsed elements
+     and rebuilt from a whitelist — never round-tripped through
+     XMLSerializer, which stamps xmlns="…" onto every serialized
+     <path>; the old whitelist then rejected that unknown
+     attribute and with it every real drawing, on every device,
+     while the name list (plain JSON) loaded fine. Unknown
+     attributes are now dropped, not fatal; a whitelisted
+     attribute with an unsafe value, or any element that is not
+     <path> or a plain <g> wrapper (Iconify's shape), still
+     rejects the drawing. ---- */
+  const ROOT_ATTRS=new Set(["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin","opacity"]);
   const PATH_ATTRS=new Set(["d","fill","stroke","fill-opacity","stroke-opacity",
-    "fill-rule","clip-rule","stroke-width","stroke-linecap","stroke-linejoin"]);
+    "fill-rule","clip-rule","stroke-width","stroke-linecap","stroke-linejoin",
+    "opacity","stroke-dasharray","stroke-dashoffset","stroke-miterlimit"]);
   const safeValue=v=>typeof v==="string"&&v.length<=8000&&
     /^[a-zA-Z0-9\s.,#%()\/-]+$/.test(v)&&!/url\s*\(/i.test(v);
+  /* Collect whitelisted path attributes under an <svg> or <g>,
+     folding <g> presentation attributes into root (Iconify puts
+     the upstream root attributes there). Returns null on any
+     other element or unsafe whitelisted value. */
+  function collectPaths(el,root,paths){
+    for(const child of el.children){
+      const tag=child.tagName.toLowerCase();
+      if(tag==="g"){
+        for(const attr of child.attributes)
+          if(ROOT_ATTRS.has(attr.name)&&!(attr.name in root)){
+            if(!safeValue(attr.value))return false;
+            root[attr.name]=attr.value;
+          }
+        if(!collectPaths(child,root,paths))return false;
+      }else if(tag==="path"){
+        const attrs=[];
+        for(const attr of child.attributes){
+          if(!PATH_ATTRS.has(attr.name))continue;
+          if(!safeValue(attr.value))return false;
+          attrs.push([attr.name,attr.value]);
+        }
+        if(!attrs.some(([k])=>k==="d"))return false;
+        paths.push(attrs);
+      }else return false;
+    }
+    return true;
+  }
+  function artFromPaths(root,paths){
+    if(!paths.length)return null;
+    /* Iconify's stroke files repeat the presentation attributes
+       on every path instead of the root; lift a value every path
+       shares back to the root so the art matches the upstream
+       file's shape (and the stroke gauge keeps working). */
+    for(const key of["fill","stroke","stroke-width","stroke-linecap","stroke-linejoin"]){
+      if(key in root)continue;
+      const values=paths.map(attrs=>{
+        const hit=attrs.find(([k])=>k===key);
+        return hit?hit[1]:null;
+      });
+      if(values.every(v=>v!==null&&v===values[0])){
+        root[key]=values[0];
+        for(const attrs of paths){
+          const i=attrs.findIndex(([k])=>k===key);
+          if(i>=0)attrs.splice(i,1);
+        }
+      }
+    }
+    const body=paths.map(attrs=>
+      `<path ${attrs.map(([k,v])=>`${k}="${escHtml(v)}"`).join(" ")}/>`).join("\n  ");
+    return{root,body};
+  }
   function sanitizeArt(raw){
     if(!raw||typeof raw!=="object"||typeof raw.body!=="string"||raw.body.length>20000)
       return null;
@@ -9502,28 +9604,21 @@ const KeylineIcons=(()=>{
     const svg=doc&&doc.documentElement;
     if(!svg||svg.tagName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))return null;
     const paths=[];
-    for(const el of svg.children){
-      if(el.tagName.toLowerCase()!=="path")return null;
-      const attrs=[];
-      for(const attr of el.attributes){
-        if(!PATH_ATTRS.has(attr.name)||!safeValue(attr.value))return null;
-        attrs.push(`${attr.name}="${escHtml(attr.value)}"`);
-      }
-      if(!el.getAttribute("d"))return null;
-      paths.push(`<path ${attrs.join(" ")}/>`);
-    }
-    return paths.length?{root,body:paths.join("\n  ")}:null;
+    if(!collectPaths(svg,root,paths))return null;
+    return artFromPaths(root,paths);
   }
   function parseSvg(text){
+    if(typeof text!=="string"||text.length>40000)return null;
     let doc;
     try{doc=new DOMParser().parseFromString(text,"image/svg+xml")}catch{return null}
     const svg=doc&&doc.documentElement;
     if(!svg||svg.tagName.toLowerCase()!=="svg"||doc.querySelector("parsererror"))return null;
     const root={};
     for(const attr of svg.attributes)
-      if(ROOT_ATTRS.has(attr.name))root[attr.name]=attr.value;
-    const body=[...svg.children].map(el=>new XMLSerializer().serializeToString(el)).join("\n  ");
-    return sanitizeArt({root,body});
+      if(ROOT_ATTRS.has(attr.name)&&safeValue(attr.value))root[attr.name]=attr.value;
+    const paths=[];
+    if(!collectPaths(svg,root,paths))return null;
+    return artFromPaths(root,paths);
   }
   /* upstream scaleStrokes: a path's own width keeps its proportion
      to the root width when the stroke gauge moves. */
@@ -9568,8 +9663,7 @@ const KeylineIcons=(()=>{
   function loadKeywords(){
     if(state.keywords)return Promise.resolve(state.keywords);
     if(keywordsPromise)return keywordsPromise;
-    keywordsPromise=fetchWithTimeout(RAW+"lib/icon-keywords.json")
-      .then(r=>r.json())
+    keywordsPromise=fetchJsonFirst("lib/icon-keywords.json")
       .then(data=>{
         const kw=data&&data.keywords;
         if(!kw||typeof kw!=="object")throw new Error("keywords");
@@ -9584,8 +9678,7 @@ const KeylineIcons=(()=>{
     if(state.namesState==="ready")return Promise.resolve(state.names);
     if(namesPromise)return namesPromise;
     state.namesState="loading";state.namesError="";
-    namesPromise=fetchWithTimeout(RAW+"registry/stroke/registry.json")
-      .then(r=>r.json())
+    namesPromise=fetchJsonFirst("registry/stroke/registry.json")
       .then(data=>{
         const items=data&&Array.isArray(data.items)?data.items:[];
         const names=[],titles={};
@@ -9597,16 +9690,35 @@ const KeylineIcons=(()=>{
           }
         }
         if(names.length<1000)throw new Error("registry");
-        state.names=names;state.titles=titles;state.partial=false;
+        state.names=names;state.titles=titles;state.partial=false;state.partialKind="";
         state.namesState="ready";
         loadKeywords();
         return names;
       })
       .catch(async()=>{
-        /* Fallback: the keywords file names every non-container
-           drawing (2,446 of 2,609); say so instead of pretending. */
+        /* Fallbacks, each labelled partial instead of pretending:
+           the keywords file names every non-container drawing
+           (2,446 of 2,609); behind that, Iconify's collection list
+           (variant names with -sharp/-style suffixes stripped back
+           to base names) covers a device that blocks both repo
+           hosts but reaches Iconify. */
         const kw=await loadKeywords();
-        const names=kw?Object.keys(kw).filter(n=>NAME_RE.test(n)).sort():[];
+        let names=kw?Object.keys(kw).filter(n=>NAME_RE.test(n)).sort():[];
+        let kind="keywords";
+        if(names.length<1000){
+          try{
+            const data=await (await fetchWithTimeout(
+              "https://api.iconify.design/collection?prefix=keyline-icons",12000)).json();
+            const all=Array.isArray(data&&data.uncategorized)?data.uncategorized:[];
+            const base=new Set();
+            for(const n of all){
+              if(typeof n!=="string")continue;
+              const b=n.replace(/-(two-tone|duotone|fill)$/,"").replace(/-sharp$/,"");
+              if(NAME_RE.test(b))base.add(b);
+            }
+            names=[...base].sort();kind="iconify";
+          }catch{names=[]}
+        }
         if(names.length<1000){
           state.namesState="error";
           state.namesError=t("فهرست آیکون‌ها از ریپوی بالادست نیامد؛ اتصال را بررسی کن.",
@@ -9614,7 +9726,8 @@ const KeylineIcons=(()=>{
           namesPromise=null;
           throw new Error("names");
         }
-        state.names=names;state.partial=true;state.namesState="ready";
+        state.names=names;state.partial=true;state.partialKind=kind;
+        state.namesState="ready";
         state.titles=Object.fromEntries(names.map(n=>[n,componentName(n)]));
         return names;
       })
@@ -9642,22 +9755,36 @@ const KeylineIcons=(()=>{
     const key=comboKey(name,style,corners);
     if(artCache.has(key))return Promise.resolve(artCache.get(key));
     if(artPromises.has(key))return artPromises.get(key);
-    const path=svgPath(name,style,corners);
     const promise=new Promise((resolve,reject)=>{
       const job={run:async()=>{
-        let lastError=null;
-        for(const base of[CDN,RAW]){
+        const failures=[];
+        let rawText="";
+        for(const source of artSources(name,style,corners)){
           try{
-            const res=await fetchWithTimeout(base+path);
-            const art=parseSvg(await res.text());
-            if(!art)throw new Error("svg");
+            const res=await fetchWithTimeout(source.url,9000);
+            const text=await res.text();
+            const art=parseSvg(text);
+            if(!art){
+              if(!rawText&&/<svg[\s>]/.test(text))rawText=text;
+              throw new Error("unusable SVG");
+            }
+            art.source=source.label;
+            preferredSource=source.id;
+            state.lastSource=source.label;
             artCache.set(key,art);
             resolve(art);
             return;
-          }catch(err){lastError=err}
+          }catch(err){
+            failures.push(source.label+": "+
+              (err&&err.name==="AbortError"?"timeout":
+               err&&err.message?err.message:"network error"));
+          }
         }
         artPromises.delete(key);
-        reject(lastError||new Error("fetch"));
+        const error=new Error("fetch");
+        error.failures=failures;
+        error.rawText=rawText;
+        reject(error);
       }};
       if(priority)artQueue.unshift(job);else artQueue.push(job);
       pumpQueue();
@@ -9665,6 +9792,34 @@ const KeylineIcons=(()=>{
     artPromises.set(key,promise);
     return promise;
   }
+  /* Display-only fallback when no source yields usable art: the
+     glyph still renders, as an <img> (script-inert even for raw
+     upstream text, recoloured from currentColor), while copy and
+     builder art keep requiring the sanitised drawing. Remote
+     <img> needs no CORS, so it also covers a device that blocks
+     fetch to these hosts outright. */
+  function glyphImgHtml(name,style,corners,rawText,color){
+    if(rawText){
+      const recoloured=rawText.replace(/currentColor/g,color||"#000");
+      return `<img alt="" aria-hidden="true" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(recoloured)}">`;
+    }
+    return `<img alt="" aria-hidden="true" data-kl-img-next="cdn"
+      src="${ICONIFY}${iconifyFile(name,style,corners)}">`;
+  }
+  document.addEventListener("error",e=>{
+    const img=e.target;
+    if(!img||img.tagName!=="IMG"||!img.dataset||!img.dataset.klImgNext)return;
+    const tile=img.closest("[data-kl-tile]");
+    const name=state.selected&&!tile?state.selected:(tile&&tile.dataset.klTile);
+    if(img.dataset.klImgNext==="cdn"&&name&&NAME_RE.test(name)){
+      img.dataset.klImgNext="none";
+      img.src=CDN+svgPath(name,state.style,state.corners);
+    }else{
+      img.dataset.klImgNext="none";
+      img.replaceWith(Object.assign(document.createElement("span"),
+        {className:"kl-placeholder"}));
+    }
+  },true);
   function keywordsFor(name){
     if(!state.keywords)return[];
     if(state.keywords[name])return state.keywords[name];
@@ -9729,7 +9884,9 @@ const KeylineIcons=(()=>{
       ?t(`${faNum(matches)} نتیجه، ${faNum(shown)} تا دیده می‌شود`,`${faNum(matches)} matches, showing ${faNum(shown)}`)
       :t(`${faNum(shown)} تا دیده می‌شود`,`showing ${faNum(shown)}`);
     const partial=state.partial
-      ?t(" — فهرست جایگزین است و آیکون‌های قاب‌دار (square/circle) در آن نیستند"," — fallback list, without the square/circle container icons"):"";
+      ?(state.partialKind==="iconify"
+        ?t(" — فهرست جایگزین از Iconify است و ممکن است چند آیکون در آن نباشد"," — fallback list from Iconify; a few icons may be missing")
+        :t(" — فهرست جایگزین است و آیکون‌های قاب‌دار (square/circle) در آن نیستند"," — fallback list, without the square/circle container icons")):"";
     return `${loaded} · ${found} · ${styleLabel(state.style)} · ${cornersLabel(state.corners)}${partial}`;
   }
   function tileHtml(name,context){
@@ -9779,7 +9936,7 @@ const KeylineIcons=(()=>{
     return `${head}${controlsHtml(context)}
       <p class="kl-status" data-kl-status="${context}" role="status">
         <span class="kl-count">${escHtml(statusText(matches,shown))}</span>
-        <span class="kl-source">${escHtml(svgPath("<name>",state.style,state.corners))}</span></p>
+        <span class="kl-source">${escHtml(svgPath("<name>",state.style,state.corners))}${state.lastSource?escHtml(" · via "+state.lastSource):""}</span></p>
       <div data-kl-grid-wrap="${context}">${gridHtml(context)}</div>`;
   }
   function fillTile(tile){
@@ -9791,7 +9948,11 @@ const KeylineIcons=(()=>{
     fetchArt(name,style,corners).then(art=>{
       if(tile.isConnected&&tile.dataset.klTileStyle===state.style&&tile.dataset.klTileCorners===state.corners)
         glyph.innerHTML=svgMarkup(art,{size:state.size,stroke:state.stroke});
-    }).catch(()=>{});
+    }).catch(err=>{
+      if(tile.isConnected&&tile.dataset.klTileStyle===state.style&&tile.dataset.klTileCorners===state.corners)
+        glyph.innerHTML=glyphImgHtml(name,style,corners,err&&err.rawText,
+          getComputedStyle(glyph).color);
+    });
   }
   function observeTiles(root){
     if(observer)observer.disconnect();
@@ -9817,7 +9978,8 @@ const KeylineIcons=(()=>{
         status.textContent=statusText(matches,Math.min(matches,state.limit));
       }
       const source=$(`[data-kl-status="${context}"] .kl-source`);
-      if(source)source.textContent=svgPath("<name>",state.style,state.corners);
+      if(source)source.textContent=svgPath("<name>",state.style,state.corners)+
+        (state.lastSource?" · via "+state.lastSource:"");
     });
     observeTiles(document);
   }
@@ -9863,13 +10025,12 @@ const KeylineIcons=(()=>{
     if(!name)return"";
     const art=state.sheetArt;
     const preview=art?svgMarkup(art,{size:112,stroke:state.stroke})
+      :state.sheetError?glyphImgHtml(name,state.style,state.corners,state.sheetRaw,"")
       :`<span class="kl-placeholder" aria-hidden="true"></span>`;
     const kinds=[["svg","Copy SVG"],["jsx","Copy JSX"],["react","Copy React import"],
       ["cli","Copy CLI command"],["iconify","Copy Iconify name"]];
     const code=art?snippet(state.copyKind,name,state.style,state.corners,art,state.size,state.stroke)
-      :(state.sheetError?t("فایل SVG نیامد؛ اتصال را بررسی کن و دوباره روی آیکون بزن.",
-          "The SVG file did not arrive; check the connection and tap the icon again.")
-        :t("در حال گرفتن فایل SVG از ریپوی بالادست…","Fetching the SVG file from the upstream repo…"));
+      :(state.sheetError||t("در حال گرفتن فایل SVG از ریپوی بالادست…","Fetching the SVG file from the upstream repo…"));
     return `<div class="kl-sheet">
       <div class="kl-detail-preview"><span class="kl-glyph" data-kl-detail-glyph>${preview}</span></div>
       <div><div class="kl-detail-title"><h3>${escHtml(name)}</h3>
@@ -9877,7 +10038,7 @@ const KeylineIcons=(()=>{
         <p class="kl-meta">${escHtml(styleLabel(state.style))} · ${escHtml(cornersLabel(state.corners))} ·
           <code>${escHtml(svgPath(name,state.style,state.corners))}</code><br>
           ${escHtml(t("کامپوننت React:","React component:"))} <code>${escHtml(state.titles[name]||componentName(name))}</code> ·
-          Iconify: <code>${escHtml(iconifyName(name,state.style,state.corners))}</code></p></div>
+          Iconify: <code>${escHtml(iconifyName(name,state.style,state.corners))}</code>${art&&art.source?escHtml(" · via "+art.source):""}</p></div>
       ${controlsHtml("detail").replace(/<label class="kl-field">[\s\S]*?<\/label>/,"")}
       <div class="kl-copy-grid">
         ${kinds.map(([kind,label])=>`<button type="button" class="kl-copy ${state.copyKind===kind?"primary":""}"
@@ -9888,6 +10049,7 @@ const KeylineIcons=(()=>{
           ${escHtml(t("افزودن به صفحه","Add to page"))}</button>
       </div>
       <pre class="kl-code" data-kl-code>${escHtml(code)}</pre>
+      ${state.sheetError?`<div><button type="button" class="kl-retry" data-kl-retry-art>${escHtml(t("دوباره تلاش کن","Try again"))}</button></div>`:""}
     </div>`;
   }
   function sheetHtml(mode){
@@ -9904,16 +10066,19 @@ const KeylineIcons=(()=>{
     const name=state.selected;
     if(!name)return;
     state.sheetArt=artCache.get(comboKey(name,state.style,state.corners))||null;
-    state.sheetError="";
+    state.sheetError="";state.sheetRaw="";
     if(state.sheetArt)return;
     fetchArt(name,state.style,state.corners,true).then(art=>{
       if(state.selected===name&&sheetMode==="keyline-detail"){
         state.sheetArt=art;renderSheet();
       }
-    }).catch(()=>{
+    }).catch(err=>{
       if(state.selected===name&&sheetMode==="keyline-detail"){
-        state.sheetError=t("فایل SVG نیامد؛ اتصال را بررسی کن و دوباره روی آیکون بزن.",
-          "The SVG file did not arrive; check the connection and tap the icon again.");
+        const detail=err&&err.failures&&err.failures.length
+          ?" ("+err.failures.join("; ")+")":"";
+        state.sheetError=t("فایل SVG نیامد؛ اتصال را بررسی کن و دوباره تلاش کن.",
+          "The SVG file did not arrive; check the connection and try again.")+detail;
+        state.sheetRaw=(err&&err.rawText)||"";
         renderSheet();
       }
     });
@@ -9997,6 +10162,9 @@ const KeylineIcons=(()=>{
       loadNames().catch(()=>{});
       refreshAfterControlChange("[data-kl-retry]");
       return;
+    }
+    if(e.target.closest&&e.target.closest("[data-kl-retry-art]")){
+      loadDetailArt();renderSheet();return;
     }
     if(e.target.closest&&e.target.closest("[data-kl-install]")){
       await copyText("npm i @keyline-icons/react");
@@ -10176,8 +10344,8 @@ const KeylineIcons=(()=>{
   return{
     isActive:()=>state.active,
     setActive,syncCatalogHead,renderBrowser,sheetHtml,afterSheetRender,
-    openPicker,fetchArt,sanitizeArt,svgMarkup,snippet,componentName,
-    importPath,iconifyName,svgPath,cleanNode,nodeSvg,composeCode,swiftCode,
+    openPicker,fetchArt,sanitizeArt,parseSvg,artSources,svgMarkup,snippet,componentName,
+    importPath,iconifyName,iconifyFile,svgPath,cleanNode,nodeSvg,composeCode,swiftCode,
     humanName,
     get names(){return state.names},
     get loadedCount(){return state.namesState==="ready"?state.names.length:0},
